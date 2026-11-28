@@ -1881,7 +1881,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=45">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=46">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4612,8 +4612,7 @@ function skyHtml(result,list,note){
  var me='<g class="sky-me" transform="translate(180 240)"><circle class="sky-halo" r="38"/><clipPath id="sky-me-clip"><circle r="20"/></clipPath>'+(t?'<image href="/assets/guardians/'+t.asset+'.webp?v=2" x="-20" y="-20" width="40" height="53" clip-path="url(#sky-me-clip)" preserveAspectRatio="xMidYMin slice"/>':'')+'<circle class="sky-me-ring" r="20"/><text class="sky-name" y="38">나</text></g>';
  return '<section class="sky" aria-label="나의 별첩">'+
   '<div class="sky-head"><p class="eyebrow">궁합</p><h2 class="album-heading">나의 별자리</h2><p class="sky-sub">'+(!result?'생일을 넣으면 나의 별자리가 만들어지고, 친구가 별로 떠요.':skyIsDemo()?'예시 별자리예요. 친구를 초대하면 이렇게 채워져요.':!sample?'친구 '+list.length+'명이 내 별자리에 있어요. 이름을 누르면 궁합이 열려요.':'친구를 초대하면 내 별자리에 별이 하나씩 생겨요.')+'</p></div>'+
-  (!sample?'<ul class="sky-list is-cards">'+list.map(function(e,i){var type=cardTypeOf(e),sc=Math.round(Number(e.score)||0);return '<li><button type="button" data-sky-open="'+i+'">'+(type?'<img class="sky-thumb" src="/assets/guardians/'+type.asset+'.webp?v=2" alt="" width="44" height="58" loading="lazy" decoding="async">':'<i class="sky-thumb"></i>')+'<span class="sky-who"><b>'+esc(e.nameB||'상대방')+'</b><span>'+esc((e.fromInviter?'나를 초대한 친구 · ':'')+(type?type.title+' · ':'')+skyWord(e))+'</span></span>'+(sc?'<em class="sky-score">'+sc+'<small>점</small></em>':'')+'<i class="sky-go" aria-hidden="true">›</i></button></li>';}).join('')+'</ul>'+'<div class="sky-actions"><button type="button" class="btn-primary album-invite-btn" data-album-invite>'+(skyIsDemo()?'친구 초대하기':'친구 더 초대하기')+'</button><button type="button" class="sky-direct-btn" data-album-direct>생일 직접 넣기</button></div>':'')+
-  skyRankHtml(result, real)+
+  (!sample?'<ul class="sky-list is-cards is-rail">'+list.map(function(e,i){var type=cardTypeOf(e),sc=Math.round(Number(e.score)||0);return '<li><button type="button" data-sky-open="'+i+'">'+(type?'<img class="sky-thumb" src="/assets/guardians/'+type.asset+'.webp?v=2" alt="" width="44" height="58" loading="lazy" decoding="async">':'<i class="sky-thumb"></i>')+'<span class="sky-who"><b>'+esc(e.nameB||'상대방')+'</b><span>'+esc((e.fromInviter?'나를 초대한 친구 · ':'')+(type?type.title+' · ':'')+skyWord(e))+'</span></span>'+(sc?'<em class="sky-score">'+sc+'<small>점</small></em>':'')+'<i class="sky-go" aria-hidden="true">›</i></button></li>';}).join('')+(skyIsDemo()?'':'<li class="sky-rail-add"><button type="button" data-album-invite><i class="sky-thumb" aria-hidden="true">+</i><span class="sky-who"><b>친구 자리</b><span>링크 보내기</span></span></button></li>')+'</ul>'+'<div class="sky-actions"><button type="button" class="btn-primary album-invite-btn" data-album-invite>'+(skyIsDemo()?'친구 초대하기':'친구 더 초대하기')+'</button><button type="button" class="sky-direct-btn" data-album-direct>생일 직접 넣기</button></div>':'')+
   '<div class="sky-stage is-open'+(sample?' is-sample':'')+(!sample&&list.length<3?' is-few':'')+'" data-sky style="--neb:'+SKY_TINT[dom]+'">'+
    '<div class="sky-depth" data-sky-depth aria-hidden="true"></div><div class="sky-cam" data-sky-cam>'+(NEBULA_ART?'<img class="sky-nebula-art" src="'+NEBULA_ART+'" alt="" decoding="async"><div class="sky-tint" aria-hidden="true"></div>':'<div class="sky-nebula" aria-hidden="true"></div>')+
    '<svg class="sky-map" viewBox="0 0 360 480" aria-hidden="false"><defs>'+skyGlowDefs()+'<radialGradient id="sky-glow"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset=".35" stop-color="#ffe2a0" stop-opacity=".3"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs>'+skyDust()+lines+empty+stars+me+'</svg></div>'+
@@ -4625,55 +4624,6 @@ function skyHtml(result,list,note){
   '</div>'+
   '<p class="sky-legend">가까이, 밝게 빛날수록 잘 맞는 사이예요. 하늘을 끌어서 둘러보세요.</p>'+
  '</section>';
-}
-/* 친구 3명이 모이면 열리는 순위. 고른 관계와 배우자 별까지 반영한 점수로 뽑는다. */
-var SKY_RANK_NEED = 3;
-function skyRankPick(rows, key, low, used){
- var best = null, fresh = rows.filter(function(r){ return used.indexOf(r.i) === -1; });
- /* 아직 안 나온 친구를 먼저 골라, 한 사람이 여러 칸을 차지하지 않게 한다 */
- if (fresh.length) rows = fresh;
- rows.forEach(function(r){
-  var v = r.c.scores[key], b = best ? best.c.scores[key] : null;
-  if (!best || (low ? v < b : v > b) || (v === b && used.indexOf(best.i) > -1 && used.indexOf(r.i) === -1)) best = r;
- });
- if (best) used.push(best.i);
- return best;
-}
-function skyRankData(me, list){
- var rows = list.map(function(e, i){
-  var c = me && e._sajuB ? computeCompat(me, e._sajuB) : null, sc = Number(e.score) || 0;
-  if (!c) c = { scores:{ total:sc, love:sc, personality:sc }, zhiRel:e.zhiRel, rel:'friend', spouse:{} };
-  return { i:i, e:e, c:c };
- });
- var used = [], loveRows = rows.filter(function(r){ return compatRelIsLove(r.c.rel); });
- var top = skyRankPick(rows, 'total', false, used);
- var love = skyRankPick(loveRows.length ? loveRows : rows, 'love', false, used);
- var pal = skyRankPick(rows, 'personality', false, used);
- var clashRows = rows.filter(function(r){ return r.c.zhiRel === 'chong'; });
- var clash = skyRankPick(clashRows.length ? clashRows : rows, 'total', true, used);
- return [
-  { label:'나랑 제일 잘 맞는 사람', r:top, why:function(r){ return '궁합 ' + r.c.scores.total + '점'; } },
-  { label:'연애로 보면', r:love, why:function(r){ return r.c.spouse && r.c.spouse.aSeesB && r.c.spouse.bSeesA ? '서로의 배우자 자리' : '친밀감 ' + r.c.scores.love + '점'; } },
-  { label:'친구로 보면', r:pal, why:function(r){ return '말이 잘 통해요 · 성격 ' + r.c.scores.personality + '점'; } },
-  { label:'부딪히기 쉬운 사람', r:clash, why:function(r){ return r.c.zhiRel === 'chong' ? '생활 속도가 달라요' : '맞춰 갈 게 있어요 · ' + r.c.scores.total + '점'; } }
- ];
-}
-function skyRankHtml(me, list){
- if (!me) return '';
- var n = list.length, slots = skyRankData(me, list), open = n >= SKY_RANK_NEED;
- var head = '<div class="sky-rank-head"><p class="sky-rank-kicker">우리 별자리 순위</p>' +
-  (open ? '<h3>친구 ' + n + '명 중에서 골랐어요</h3>' :
-   '<h3>친구 ' + (SKY_RANK_NEED - n) + '명만 더 모이면 열려요</h3><div class="sky-rank-dots" aria-label="' + n + '명 모임">' +
-   [0,1,2].map(function(k){ return '<i' + (k < n ? ' class="is-on"' : '') + '></i>'; }).join('') + '</div>') + '</div>';
- var rows = slots.map(function(s, k){
-  if (!open || !s.r) return '<li class="is-locked"><span class="sky-rank-no">' + (k + 1) + '</span><span class="sky-rank-who"><small>' + s.label + '</small><b>' + uiIcon('lock') + ' 잠겨 있어요</b></span></li>';
-  var type = cardTypeOf(s.r.e);
-  return '<li><button type="button" data-sky-open="' + s.r.i + '"><span class="sky-rank-no">' + (k + 1) + '</span>' +
-   (type ? '<img class="sky-rank-thumb" src="/assets/guardians/' + type.asset + '.webp?v=2" alt="" width="36" height="48" loading="lazy" decoding="async">' : '') +
-   '<span class="sky-rank-who"><small>' + s.label + '</small><b>' + esc(s.r.e.nameB || '상대방') + '</b><span>' + esc(s.why(s.r)) + '</span></span><i class="sky-go" aria-hidden="true">›</i></button></li>';
- }).join('');
- return '<div class="sky-rank' + (open ? ' is-open' : ' is-locked') + '">' + head + '<ol>' + rows + '</ol>' +
-  (open ? '' : '<button type="button" class="sky-rank-btn" data-album-invite>친구에게 링크 보내기</button>') + '</div>';
 }
 function skyFirst(text){text=String(text||'');var i=text.indexOf('. ');return i>0?text.slice(0,i+1):text;}
 function skyRelationCopy(e){return {liuhe:'함께 있을수록 편안해지는 사이예요. 작은 약속을 지키며 신뢰를 쌓아보세요.',sanhe:'함께할 목표가 있을 때 힘이 나는 사이예요. 각자 잘하는 역할을 나눠보세요.',chong:'반응과 생활 속도가 다를 수 있어요. 서로 편한 방식을 먼저 물어보세요.',same:'비슷한 점이 많아 말이 쉽게 통할 수 있어요. 다를 수 있는 취향도 존중해주세요.'}[e.zhiRel]||'서로 편안한 순간과 불편한 순간을 이야기해보세요. 차이를 알아갈수록 관계의 기준이 생겨요.';}

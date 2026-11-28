@@ -775,25 +775,6 @@ html body .destiny-card.destiny-v2.tier-s .card-tier-ribbon{border-color:#f0d38c
 .cp-spouse::before{content:"✦ ";color:#ff8a9b}
 .cr-spouse{border:1px solid #e0ad5555;background:#e0ad5512}
 
-/* 우리 별자리 순위: 3명이 모이면 열린다 */
-.sky-rank{margin:4px 0 18px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#141c3b,#0b1024);color:#f4ead2;box-shadow:inset 0 0 0 1px #e0ad5540}
-.sky-rank-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px}
-.sky-rank-kicker{width:100%;margin:0;font-size:.75rem;letter-spacing:.08em;color:#e0ad55}
-.sky-rank h3{margin:0;font-size:1.0625rem;color:#fff7e4}
-.sky-rank-dots{display:flex;gap:5px}.sky-rank-dots i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #e0ad5599}.sky-rank-dots i.is-on{background:#e0ad55;box-shadow:0 0 8px #e0ad55aa}
-.sky-rank ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.sky-rank li>button,.sky-rank li.is-locked{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:12px;background:#ffffff0d;color:inherit;text-align:left;font:inherit}
-.sky-rank li.is-locked{opacity:.62}
-.sky-rank-no{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e0ad5526;color:#e0ad55;font-size:.75rem;font-weight:700}
-.sky-rank-thumb{flex:none;width:36px;height:48px;border-radius:7px;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 1px #e0ad5555}
-.sky-rank-who{display:grid;gap:1px;min-width:0;flex:1}
-.sky-rank-who small{font-size:.75rem;color:#c9bfa6}
-.sky-rank-who b{font-size:.9375rem;color:#fff7e4;display:flex;align-items:center;gap:4px}
-.sky-rank-who b svg{width:14px;height:14px;color:#e0ad55}
-.sky-rank-who span{font-size:.8125rem;color:#e6d8b8}
-.sky-rank .sky-go{color:#e0ad55;font-style:normal}
-.sky-rank-btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#e0ad55;color:#1a1408;font-weight:700;font-size:.9375rem}
-
 /* 초대받은 친구의 첫 카드 */
 body.inv-open{overflow:hidden}
 .inv-reveal{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,#1c2550,#070b1c 70%);color:#f4ead2;text-align:center;overflow-y:auto;animation:ds-fade-in .4s ease both}
@@ -846,8 +827,19 @@ body.inv-open{overflow:hidden}
 .sky-av-ring{fill:none;stroke:var(--sc,#f1d896);stroke-width:1.2}
 .sky-stage.is-few .sky-av-ring{stroke-width:1.4}
 
-/* 4) 순위: 1위는 크게 */
-.sky-rank.is-open li:first-child>button{padding:12px;background:linear-gradient(135deg,#e0ad5530,#ffffff0d 60%);box-shadow:inset 0 0 0 1px #e0ad5577}
-.sky-rank.is-open li:first-child .sky-rank-thumb{width:64px;height:85px;border-radius:10px;box-shadow:0 0 0 1.5px #f1d08a,0 0 18px #e0ad5566}
-.sky-rank.is-open li:first-child .sky-rank-no{background:#e0ad55;color:#1a1408}
-.sky-rank.is-open li:first-child .sky-rank-who b{font-size:1.125rem}
+
+/* 나의 별자리 친구들: 옆으로 넘기는 카드 묶음 */
+html body .sky-list.is-rail{flex-direction:row;gap:10px;margin:14px -16px 0;padding:4px 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sky-list.is-rail::-webkit-scrollbar{display:none}
+.sky-list.is-rail li{flex:0 0 116px;scroll-snap-align:start}
+html body .sky-list.is-rail li button{position:relative;flex-direction:column;align-items:stretch;gap:8px;height:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:center}
+.sky-list.is-rail .sky-thumb{width:116px;height:155px;border-radius:12px;object-position:50% 50%;box-shadow:0 0 0 1px #e0ad5588,0 8px 18px #0b102433;transition:transform .25s ease}
+.sky-list.is-rail li button:active .sky-thumb{transform:scale(.96)}
+.sky-list.is-rail .sky-who{gap:1px;padding:0 2px}
+html body .sky-list.is-rail .sky-who span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.72rem}
+.sky-list.is-rail .sky-score{position:absolute;top:6px;right:6px;padding:2px 7px;border-radius:99px;background:#0b1024cc;color:#f0d38c;font-size:.95rem;line-height:1.3;box-shadow:inset 0 0 0 1px #e0ad5577}
+.sky-list.is-rail .sky-go{display:none}
+.sky-list.is-rail li:not(.sky-rail-add){animation:ds-rise .5s ease both}
+.sky-list.is-rail li:nth-child(2){animation-delay:.06s}.sky-list.is-rail li:nth-child(3){animation-delay:.12s}.sky-list.is-rail li:nth-child(4){animation-delay:.18s}.sky-list.is-rail li:nth-child(n+5){animation-delay:.24s}
+.sky-rail-add .sky-thumb{display:grid;place-items:center;font-style:normal;font-size:2rem;color:#e0ad55;background:#141b38 url(/assets/guardians/back.webp) center/cover;box-shadow:inset 0 0 0 1px #e0ad5588;opacity:.75}
+@media (prefers-reduced-motion:reduce){.sky-list.is-rail li{animation:none!important}}
