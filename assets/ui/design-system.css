@@ -843,3 +843,56 @@ html body .sky-list.is-rail .sky-who span{white-space:normal;display:-webkit-box
 .sky-list.is-rail li:nth-child(2){animation-delay:.06s}.sky-list.is-rail li:nth-child(3){animation-delay:.12s}.sky-list.is-rail li:nth-child(4){animation-delay:.18s}.sky-list.is-rail li:nth-child(n+5){animation-delay:.24s}
 .sky-rail-add .sky-thumb{display:grid;place-items:center;font-style:normal;font-size:2rem;color:#e0ad55;background:#141b38 url(/assets/guardians/back.webp) center/cover;box-shadow:inset 0 0 0 1px #e0ad5588;opacity:.75}
 @media (prefers-reduced-motion:reduce){.sky-list.is-rail li{animation:none!important}}
+
+/* 1) 궁합 첫 화면: 깊은 밤하늘 + 카드 */
+.compat-hero{background:linear-gradient(180deg,#0b1024f0 0%,#0b102499 36%,#0b102466 62%,#0b1024f2 94%),url(/assets/album/deep-space-v3.webp) center/cover no-repeat,#0b1024}
+.compat-hero-sub{margin-bottom:0}
+.ch-cards{position:relative;display:flex;justify-content:center;align-items:flex-start;margin:24px 0 22px;min-height:190px}
+.ch-thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.ch-thread path{fill:none;stroke:#ff6b81;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 3px #ff6b81aa);stroke-dasharray:240;stroke-dashoffset:240;animation:cpThread 1.6s .4s ease-out forwards}
+.ch-card{position:relative;z-index:1;margin:0;width:min(30vw,118px);text-align:center}
+.ch-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #e0ad5599,0 14px 30px #000a}
+.ch-card.is-glow img{box-shadow:0 0 0 1.5px #f1d08a,0 0 26px #e0ad5588,0 14px 30px #000a}
+.ch-card i{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#0b1024cc;box-shadow:0 0 0 1px #f1d08a;color:#f1d08a;font-style:normal;font-weight:700;font-size:1.2rem}
+.ch-card figcaption{margin-top:10px;font-size:.875rem;font-weight:700;color:#fff}
+.ch-cards.is-pair{gap:30px}
+.ch-cards.is-pair .is-l{transform:rotate(-7deg)}
+.ch-cards.is-pair .is-r{transform:rotate(7deg);animation:chFloat 3.4s ease-in-out infinite}
+.ch-cards.is-fan .ch-card{width:min(27vw,104px)}
+.ch-cards.is-fan .is-l{transform:translate(16px,14px) rotate(-12deg);animation:chFloat 3.6s ease-in-out .3s infinite}
+.ch-cards.is-fan .is-c{z-index:2;width:min(31vw,120px);animation:chFloat 3.2s ease-in-out infinite}
+.ch-cards.is-fan .is-r{transform:translate(-16px,14px) rotate(12deg);animation:chFloat 3.8s ease-in-out .6s infinite}
+@keyframes chFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* 2) 별 카드 선물 칸: 남색 카드 + 기다리는 카드 뒷면 + 버튼 위로 스치는 빛 */
+.star-gift:not(.is-done){background:linear-gradient(180deg,#0b1024e6,#141b3cee),url(/assets/album/deep-space-v3.webp) center/cover,#0b1024!important;border:1px solid #e0ad5544!important;color:#f4ead2}
+.star-gift:not(.is-done) h2{color:#fff7e4!important}
+.star-gift:not(.is-done) .editorial-tag{color:#e0ad55}
+.star-gift:not(.is-done) .star-gift-sub{color:#d5d8e6!important}
+.sg-peek{position:relative;width:96px;margin:18px auto 18px;animation:sgWobble 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.sg-peek[hidden]{display:none}
+.sg-peek img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1.5px #f1d08a,0 0 22px #e0ad5577,0 10px 24px #0009}
+.sg-peek i{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#0b1024cc;box-shadow:0 0 0 1px #f1d08a;color:#f1d08a;font-style:normal;font-weight:700}
+@keyframes sgWobble{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+html body .star-gift:not(.is-done) .btn-primary.star-make-btn{position:relative;overflow:hidden;background:#f1d08a!important;color:#1a1408!important;border:0!important}
+.star-gift:not(.is-done) .star-make-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-120%);animation:sgShine 3.2s ease-in-out 1s infinite}
+@keyframes sgShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+/* 3) 밤하늘: 별이 모인 만큼만 */
+html body .sky-stage:not(.is-focus):not(.is-few){height:clamp(440px,60svh,540px)}
+
+/* 4) 오늘의 운세: 첫 문장은 인용처럼, 영역별 운세는 색 띠 카드로 */
+.today-ganzhi-panel+.section-desc{margin-top:16px;padding:2px 0 2px 14px;border-left:3px solid #e0ad55;font-family:'Noto Serif KR',serif;font-size:1.0625rem;color:var(--ds-ink)}
+html body .fortune-tile{margin-top:10px;padding:14px 14px 14px 16px;border:0;border-left:3px solid var(--tile-color,var(--ds-gold));border-radius:12px;background:color-mix(in srgb,var(--tile-color,#e0ad55) 7%,transparent)}
+html body .fortune-tile:first-child{margin-top:12px;padding-top:14px}
+html body .fortune-tile:last-child{padding-bottom:14px}
+.fortune-grid.ui-arrive .fortune-tile{animation:ds-rise .5s cubic-bezier(.2,.7,.3,1) both}
+.fortune-grid.ui-arrive .fortune-tile:nth-child(2){animation-delay:.1s}.fortune-grid.ui-arrive .fortune-tile:nth-child(3){animation-delay:.2s}.fortune-grid.ui-arrive .fortune-tile:nth-child(4){animation-delay:.3s}
+
+/* 5) 콘텐츠 카드: 그림이 아주 천천히 확대됐다 돌아온다 */
+.report-cover{overflow:hidden}
+.report-cover img{animation:rcDrift 18s ease-in-out infinite alternate}
+.report-card:nth-child(2n) .report-cover img{animation-delay:-6s}
+.report-card:nth-child(3n) .report-cover img{animation-delay:-11s}
+@keyframes rcDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ch-card,.sg-peek,.report-cover img,.star-make-btn::after{animation:none!important}.ch-thread path{animation:none;stroke-dashoffset:0}}

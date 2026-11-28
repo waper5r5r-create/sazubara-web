@@ -1881,7 +1881,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=46">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=47">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4378,6 +4378,7 @@ function sajuBoardHtml(result){
 function starGiftHtml(result){
  var t=myStarType(result);if(!t)return '';
  return '<section class="star-gift" data-star-gift><p class="editorial-tag">선물</p><h2>'+secIc('star-card')+'나의 별 카드</h2><p class="star-gift-sub">내 사주를 닮은 동물 카드를 받아보세요.</p>'+
+  '<div class="sg-peek" aria-hidden="true"><img src="/assets/guardians/back.webp" alt="" decoding="async"><i>?</i></div>'+
   '<button type="button" class="btn-primary star-make-btn" data-star-make>내 별 카드 받기</button><div class="star-stage" data-star-stage hidden></div></section>';
 }
 function starRevealKey(result){return 'byeolcheop_star_'+(result.day?result.day.gan+result.day.zhi:'')+(result.year?result.year.gan+result.year.zhi:'');}
@@ -4392,7 +4393,7 @@ function playStarReveal(scope,result){
  if(reduce){starRevealDone(scope,result);return;}
  var glyphs=[result.time,result.day,result.month,result.year].filter(Boolean).reduce(function(a,p){return a.concat([p.gan,p.zhi]);},[]);
  var who=result.name?esc(result.name)+'님':'나';
- btn.hidden=true;stage.hidden=false;gift.classList.add('is-playing');stage.className='star-stage rv';
+ btn.hidden=true;stage.hidden=false;gift.classList.add('is-playing');var peek=$('.sg-peek',gift);if(peek)peek.hidden=true;stage.className='star-stage rv';
  stage.innerHTML='<img class="rv-sky" src="/assets/album/deep-space-v3.webp" alt="" decoding="async">'+
   '<div class="rv-ring">'+glyphs.map(function(g,i){return '<span style="--a:'+(i*(360/glyphs.length)-90)+'deg;--d:'+(i*0.1).toFixed(2)+'s">'+esc(g)+'</span>';}).join('')+'</div>'+
   '<i class="rv-core"></i><i class="rv-rays"></i>'+
@@ -9126,7 +9127,7 @@ function initVisualFeedback(){
   button.appendChild(dot);setTimeout(function(){dot.remove();},600);
  },true);
  if(!('IntersectionObserver' in window)||!('MutationObserver' in window))return;
- var seen=new WeakSet(),selector='.journal-hero,.card,.report-card,.personal-traits,.reading-point,.today-peek,.pillar-hero,.saju-quick-summary,.star-gift,.saju-hook,.next-steps,.home-contents,.tab-intro,.saju-hero,.reader-cover,.wolha-scene,.wolha-say,.free-chapter,.love-free-card,.love-letter,.ledger-row,.gumbi-scale,.ny-talk,.ny-year,.ny-scene,.ny-letter,.reader-offer h2,.ny-offer h2,.offer-benefits,.ny-teasers,.offer-toc,.report-stage-buy';
+ var seen=new WeakSet(),selector='.fortune-grid,.journal-hero,.card,.report-card,.personal-traits,.reading-point,.today-peek,.pillar-hero,.saju-quick-summary,.star-gift,.saju-hook,.next-steps,.home-contents,.tab-intro,.saju-hero,.reader-cover,.wolha-scene,.wolha-say,.free-chapter,.love-free-card,.love-letter,.ledger-row,.gumbi-scale,.ny-talk,.ny-year,.ny-scene,.ny-letter,.reader-offer h2,.ny-offer h2,.offer-benefits,.ny-teasers,.offer-toc,.report-stage-buy';
  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;if(!reduce||!reduce.matches)entry.target.classList.add('ui-arrive');observer.unobserve(entry.target);});},{threshold:.08});
  function scan(node){if(node.nodeType!==1)return;var nodes=Array.from(node.querySelectorAll(selector));if(node.matches(selector))nodes.unshift(node);nodes.forEach(function(el){if(seen.has(el))return;seen.add(el);observer.observe(el);});}
  scan(document.body);new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(scan);});}).observe(document.body,{childList:true,subtree:true});
@@ -9139,9 +9140,16 @@ function compatFirstTime(){
  if(INVITE_MYROOM_CACHE===null)return false;
  return !INVITE_MYROOM_CACHE.length&&!directSkyEntries([]).length;
 }
+function compatHeroCardsHtml(){
+ var me=typeof STATE!=='undefined'&&STATE.mySaju?myStarType(STATE.mySaju):null;
+ var img=function(a){return '<img src="/assets/guardians/'+a+'.webp'+(a==='back'?'':'?v=2')+'" alt="" decoding="async">';};
+ if(me)return '<div class="ch-cards is-pair" aria-hidden="true"><svg class="ch-thread" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M26 40 C 40 72, 60 72, 74 40" vector-effect="non-scaling-stroke"/></svg>'+
+  '<figure class="ch-card is-l is-glow">'+img(me.asset)+'<figcaption>나</figcaption></figure><figure class="ch-card is-r">'+img('back')+'<i>?</i><figcaption>그 사람</figcaption></figure></div>';
+ return '<div class="ch-cards is-fan" aria-hidden="true"><figure class="ch-card is-l">'+img('wood-yin')+'</figure><figure class="ch-card is-c is-glow">'+img('metal')+'</figure><figure class="ch-card is-r">'+img('water-yin')+'</figure></div>';
+}
 function compatHeroHtml(){
  return '<p class="compat-hero-tag">궁합</p><h1>그 사람과 나,<br>얼마나 잘 맞을까요?</h1>'+
-  '<p class="compat-hero-sub">생일만 넣으면 둘이 잘 맞는 점과<br>엇갈리는 점을 볼 수 있어요.</p>'+
+  '<p class="compat-hero-sub">생일만 넣으면 둘이 잘 맞는 점과<br>엇갈리는 점을 볼 수 있어요.</p>'+compatHeroCardsHtml()+
   '<button type="button" class="compat-hero-cta" data-compat-hero-go>'+(STATE.mySaju?'상대 생일 넣고 궁합 보기':'두 사람 생일 넣고 궁합 보기')+'</button>'+
   '<p class="compat-hero-note">상대 생일을 모르면 링크를 보내 직접 넣게 할 수 있어요.</p>';
 }
