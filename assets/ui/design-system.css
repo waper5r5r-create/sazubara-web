@@ -813,3 +813,41 @@ body.inv-open{overflow:hidden}
 .inv-note svg{width:13px;height:13px;vertical-align:-1px;margin-right:4px}
 .inv-go{display:block;width:100%;margin-top:6px;padding:14px;border:0;border-radius:14px;background:#e0ad55;color:#1a1408;font-weight:700;font-size:1rem}
 @media (prefers-reduced-motion:reduce){.inv-card-in,.inv-copy{transition:none}}
+
+/* 1) 초대 첫 화면: 별 두 개 그림 대신 깊은 밤하늘 + 뒤집힌 카드 두 장 */
+.char-me.is-invite{background:linear-gradient(180deg,#0b1024f0 0%,#0b102499 34%,#0b102466 60%,#0b1024f2 92%),url(/assets/album/deep-space-v3.webp) center/cover no-repeat #0b1024}
+.ip-pair{position:relative;display:flex;justify-content:center;gap:34px;margin:26px 0 22px}
+.ip-thread{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.ip-thread path{fill:none;stroke:#ff6b81;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 3px #ff6b81aa);stroke-dasharray:240;stroke-dashoffset:240;animation:cpThread 1.6s .5s ease-out forwards}
+.ip-card{position:relative;z-index:1;margin:0;width:min(31vw,124px);text-align:center}
+.ip-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #e0ad5599,0 14px 30px #000a}
+.ip-card.is-from{transform:rotate(-7deg)}
+.ip-card.is-me{transform:rotate(7deg);animation:ipFloat 3.2s ease-in-out infinite}
+.ip-card.is-me img{box-shadow:0 0 0 1.5px #f1d08a,0 0 26px #e0ad5588,0 14px 30px #000a}
+.ip-card i{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#0b1024cc;box-shadow:0 0 0 1px #f1d08a;color:#f1d08a;font-style:normal;font-weight:700;font-size:1.25rem}
+.ip-card figcaption{margin-top:10px;font-size:.875rem;font-weight:700;color:#fff}
+@keyframes ipFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.ip-card.is-me{animation:none}.ip-thread path{animation:none;stroke-dashoffset:0}}
+
+/* 2) 결과 첫 장면: 카드 두 장이 마주 보고, 점수가 높을수록 금빛이 세진다 */
+.cp-hero::before{background:url('/assets/album/deep-space-v3.webp') center/cover no-repeat;opacity:.5}
+.cp-pair{align-items:center}
+.cp-thread{height:150px}
+.cp-p img,.cp-p i{width:min(29vw,108px);height:auto;aspect-ratio:3/4;border-radius:12px;object-position:50% 50%;box-shadow:0 0 0 1px #e0ad5599,0 12px 26px #000a}
+.cp-pair>.cp-p:first-of-type img,.cp-pair>.cp-p:first-of-type i{transform:rotate(-6deg)}
+.cp-pair>.cp-p:last-of-type img,.cp-pair>.cp-p:last-of-type i{transform:rotate(6deg)}
+.cp-score{margin:0}
+.cp-t-b .cp-p img{box-shadow:0 0 0 1.5px #e0ad55,0 12px 26px #000a}
+.cp-t-a .cp-p img{box-shadow:0 0 0 1.5px #f1d08a,0 0 18px #e0ad5566,0 12px 26px #000a}
+.cp-t-s .cp-p img{box-shadow:0 0 0 2px #f6dc9c,0 0 30px #f1d08aaa,0 12px 26px #000a}
+.cp-t-s .cp-score b{text-shadow:0 0 30px #f1d08acc}
+
+/* 3) 하늘: 친구 별 가운데 얼굴 */
+.sky-av-ring{fill:none;stroke:var(--sc,#f1d896);stroke-width:1.2}
+.sky-stage.is-few .sky-av-ring{stroke-width:1.4}
+
+/* 4) 순위: 1위는 크게 */
+.sky-rank.is-open li:first-child>button{padding:12px;background:linear-gradient(135deg,#e0ad5530,#ffffff0d 60%);box-shadow:inset 0 0 0 1px #e0ad5577}
+.sky-rank.is-open li:first-child .sky-rank-thumb{width:64px;height:85px;border-radius:10px;box-shadow:0 0 0 1.5px #f1d08a,0 0 18px #e0ad5566}
+.sky-rank.is-open li:first-child .sky-rank-no{background:#e0ad55;color:#1a1408}
+.sky-rank.is-open li:first-child .sky-rank-who b{font-size:1.125rem}
