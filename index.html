@@ -1881,7 +1881,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=43">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=44">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -3915,9 +3915,13 @@ function attemptInviteRedeem(opts){
       INVITE_LANDING = false;
       if (data.registered || data.already){
         /* 무료로 열린 궁합 상세(구매 내역)를 먼저 받아 온 뒤에 리포트를 연다. 그래야 잠금 화면이 잠깐 보이지 않는다 */
-        OPEN_INVITER_PAIR = true; setTimeout(function(){ OPEN_INVITER_PAIR = false; }, 20000);
-        pullPaidUnlocks().then(function(){ INVITE_MYROOM_CACHE = null; switchTab('compat'); window.scrollTo({top:0,behavior:'instant'}); renderMyRoom(); });
-        if (data.registered) showToast('초대해 준 친구와 서로의 별자리에 별이 생겼어요.');
+        var goPair = function(){
+          OPEN_INVITER_PAIR = true; setTimeout(function(){ OPEN_INVITER_PAIR = false; }, 20000);
+          pullPaidUnlocks().then(function(){ INVITE_MYROOM_CACHE = null; switchTab('compat'); window.scrollTo({top:0,behavior:'instant'}); renderMyRoom(); });
+        };
+        /* 처음 등록한 사람에게는 궁합보다 먼저 자기 별 동물 카드를 건넨다 */
+        if (data.registered && STATE.mySaju && myStarType(STATE.mySaju)) openInviteReveal(STATE.mySaju, goPair);
+        else goPair();
       }
     }
   }).catch(function(){ /* 다음 사주 입력/제출 때 다시 시도됨 */ });
@@ -4292,6 +4296,28 @@ function myStarCardHtml(result){
   '<div class="my-star-actions"><button type="button" class="btn-primary" data-star-share>내 별 카드 저장·공유</button><button type="button" class="share-btn" data-star-album>내 별자리 보기</button></div>'+
   '<p class="hint">친구를 초대하면 내 별자리에 친구 별이 생겨요.</p></section>';
 }
+/* 초대받은 친구가 처음 등록하면: 카드 뒷면이 뒤집히며 내 별 동물이 나오고, 보낸 친구와의 궁합으로 이어진다 */
+function inviteRevealHtml(result){
+ var t=myStarType(result);if(!t)return '';
+ var who=result.name?esc(result.name)+'님':'나', from=INVITE_FROM?esc(INVITE_FROM)+'님':'초대한 친구';
+ return '<div class="inv-reveal" role="dialog" aria-modal="true" aria-label="'+who+'의 별 동물 카드">'+
+  '<p class="inv-kicker">'+who+'의 별 동물</p>'+
+  '<div class="inv-card" data-inv-card><div class="inv-card-in"><img class="inv-face inv-back" src="/assets/guardians/back.webp" alt="" decoding="async"><img class="inv-face inv-front" src="/assets/guardians/'+t.asset+'.webp?v=2" alt="'+esc(t.title)+' 카드" decoding="async"></div></div>'+
+  '<div class="inv-copy"><h2>'+esc(t.title)+'</h2><p class="inv-tags">일간 '+esc(t.stem)+' · '+esc(t.wx)+'의 기운</p><p>'+esc(STAR_SELF[t.id]||'')+'</p>'+
+  '<p class="inv-note">'+uiIcon('spark')+from+'의 별자리에 '+(result.name?who+'의':'내')+' 별이 떴어요.</p>'+
+  '<button type="button" class="inv-go" data-inv-go>'+(INVITE_FROM?from+'과':'초대한 친구와')+' 우리 사이 보기</button></div></div>';
+}
+function openInviteReveal(result, next){
+ var old=$('#inv-reveal-root');if(old)old.remove();
+ var root=document.createElement('div');root.id='inv-reveal-root';root.innerHTML=inviteRevealHtml(result);
+ document.body.appendChild(root);document.body.classList.add('inv-open');
+ var card=root.querySelector('[data-inv-card]'),done=false;
+ setTimeout(function(){card.classList.add('is-flip');try{soundTap();}catch(e){}},700);
+ card.addEventListener('click',function(){card.classList.add('is-flip');});
+ root.querySelector('[data-inv-go]').addEventListener('click',function(){
+  if(done)return;done=true;root.remove();document.body.classList.remove('inv-open');if(next)next();
+ });
+}
 /* 첫 화면 풀이꾼 순서: 가장 많이 찾는 결혼 사주를 크게 맨 앞에, 연애가 그 다음. 콘텐츠 탭 배너 순서는 그대로 둔다. */
 var HOME_CHAR_FIRST=['dc6f87f4-86a7-47ce-ae91-3f6715dee2b0','운명의-사람은-언제-올까-fyq1z'];
 function homeCharOrder(){
@@ -4322,7 +4348,7 @@ function starHeroHtml(){
  var stars=HERO_STARS.map(function(p,i){return '<i class="hero-star" style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+(0.35+i*0.13).toFixed(2)+'s;--t:'+(2.6+(i%3)*0.7).toFixed(1)+'s"></i>';}).join('');
  var names={};CONTENTS.forEach(function(e){if(e.who)names[String(e.id)]=e.who;});
  return '<div class="char-home"><div class="char-me'+(inv?' is-invite':'')+'">'+(inv?'<p class="editorial-tag" data-invite-from>'+inviteFromTag()+'</p><h1 data-invite-title>'+inviteFromTitle()+'</h1><p class="saju-hero-sub">내 생일만 넣으면 둘이 잘 맞는 점과<br>엇갈리는 점을 볼 수 있어요.</p>'+
-  '<button type="button" class="btn-primary saju-hero-cta" data-open-birth>내 생일 넣고 우리 사이 보기</button><p class="saju-hero-gift">'+uiIcon('spark')+'두 사람 궁합은 무료로 볼 수 있어요</p>':'<p class="editorial-tag">무료 사주풀이</p><h1>내 사주에 적힌<br>사랑과 일의 때</h1><p class="saju-hero-sub">태어난 날의 여덟 글자로 타고난 성향과<br>앞으로 10년의 흐름을 짚어 드려요.</p>'+
+  '<button type="button" class="btn-primary saju-hero-cta" data-open-birth>내 생일 넣고 우리 사이 보기</button><p class="saju-hero-gift">'+uiIcon('spark')+'궁합은 무료, 내 별 동물 카드도 한 장 받아요</p>':'<p class="editorial-tag">무료 사주풀이</p><h1>내 사주에 적힌<br>사랑과 일의 때</h1><p class="saju-hero-sub">태어난 날의 여덟 글자로 타고난 성향과<br>앞으로 10년의 흐름을 짚어 드려요.</p>'+
   '<button type="button" class="btn-primary saju-hero-cta" data-open-birth>생년월일 넣고 시작하기</button><p class="saju-hero-gift">'+uiIcon('spark')+'풀이가 끝나면 나만의 별 카드를 드려요</p>')+(inv?'<ul class="saju-hero-trust"><li><b>무료</b><span>두 사람 궁합</span></li><li><b>가입 없이</b><span>생일만 넣고</span></li><li><b>시간 몰라도</b><span>볼 수 있어요</span></li></ul></div></div>':'<ul class="saju-hero-trust"><li><b>무료</b><span>사주풀이와 운세</span></li><li><b>가입 없이</b><span>로그인 없이</span></li><li><b>시간 몰라도</b><span>생년월일만으로</span></li></ul></div>'+
   '<div class="char-list"><h2>오늘은 누구에게 물어볼까요?</h2><p class="char-list-sub">'+(['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'][HOME_BANNERS.length]||HOME_BANNERS.length)+' 명의 풀이꾼이 내 사주로 이야기를 들려줘요. 앞부분은 무료예요.</p>'+
   '<div class="char-grid">'+homeCharOrder().map(function(b,i){var nm=names[String(b.id)]||'';return '<button type="button" class="char-card'+(i===0?' is-feat':'')+'" data-char-go="'+esc(String(b.id))+'"><img src="'+b.img+'" alt="" loading="lazy" decoding="async"><span><small>'+(nm?'<b>'+nm+'</b>':'')+esc(b.kicker)+'</small><strong>'+b.title+'</strong>'+(i===0?'<em>무료로 앞부분 읽기</em>':'')+'</span></button>';}).join('')+'</div></div></div>')+'';

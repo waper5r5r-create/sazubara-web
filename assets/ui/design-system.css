@@ -793,3 +793,23 @@ html body .destiny-card.destiny-v2.tier-s .card-tier-ribbon{border-color:#f0d38c
 .sky-rank-who span{font-size:.8125rem;color:#e6d8b8}
 .sky-rank .sky-go{color:#e0ad55;font-style:normal}
 .sky-rank-btn{display:block;width:100%;margin-top:12px;padding:12px;border:0;border-radius:12px;background:#e0ad55;color:#1a1408;font-weight:700;font-size:.9375rem}
+
+/* 초대받은 친구의 첫 카드 */
+body.inv-open{overflow:hidden}
+.inv-reveal{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 30%,#1c2550,#070b1c 70%);color:#f4ead2;text-align:center;overflow-y:auto;animation:ds-fade-in .4s ease both}
+.inv-kicker{margin:0;font-size:.8125rem;letter-spacing:.1em;color:#e0ad55}
+.inv-card{width:min(58vw,240px);aspect-ratio:3/4;perspective:900px;cursor:pointer}
+.inv-card-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.1,.2,1)}
+.inv-card.is-flip .inv-card-in{transform:rotateY(180deg)}
+.inv-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px #e0ad5580,0 18px 40px #0008}
+.inv-front{transform:rotateY(180deg)}
+.inv-card.is-flip .inv-front{box-shadow:0 0 0 1px #e0ad55,0 0 36px #e0ad5566,0 18px 40px #0008}
+.inv-copy{max-width:340px;opacity:0;transform:translateY(10px);transition:opacity .6s .9s,transform .6s .9s}
+.inv-card.is-flip+.inv-copy{opacity:1;transform:none}
+.inv-copy h2{margin:0 0 4px;font-size:1.5rem;color:#fff7e4}
+.inv-tags{margin:0 0 10px;font-size:.8125rem;color:#c9bfa6}
+.inv-copy p{margin:0 0 10px;line-height:1.6;color:#e6d8b8}
+.inv-copy .inv-note{font-size:.875rem;color:#e0ad55}
+.inv-note svg{width:13px;height:13px;vertical-align:-1px;margin-right:4px}
+.inv-go{display:block;width:100%;margin-top:6px;padding:14px;border:0;border-radius:14px;background:#e0ad55;color:#1a1408;font-weight:700;font-size:1rem}
+@media (prefers-reduced-motion:reduce){.inv-card-in,.inv-copy{transition:none}}
