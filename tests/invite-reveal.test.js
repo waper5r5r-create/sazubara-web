@@ -27,3 +27,9 @@ test('the reveal shows my own animal card and leads to the pair with the inviter
 test('only a first registration shows the reveal; an earlier one goes straight to the pair',()=>{
   assert.match(html,/if \(data\.registered && STATE\.mySaju && myStarType\(STATE\.mySaju\)\) openInviteReveal\(STATE\.mySaju, goPair\);\s*else goPair\(\);/);
 });
+
+test('the Kakao invite picture shows the sender\'s own animal card, with a file for every animal',()=>{
+  assert.match(html,/kakaoShare\(text, url, '우리 사이 보기', title, image\)/);
+  assert.ok(fs.existsSync(path.join(__dirname,'..','kakao-invite.jpg')));
+  for (const m of html.matchAll(/title:'[^']+',asset:'([^']+)'/g)) assert.ok(fs.existsSync(path.join(__dirname,'..','kakao-invite-'+m[1]+'.jpg')),m[1]);
+});

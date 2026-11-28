@@ -120,8 +120,8 @@ test('compat share links use /compat, which has its own preview and forwards to 
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
   assert.match(html,/function compatShareUrl\(\)\{ return 'https:\/\/www\.byeolcheop\.com\/compat\?invite=' \+ encodeURIComponent\(DEVICE\.shareCode\); \}/);
   const page=fs.readFileSync(path.join(__dirname,'../compat.html'),'utf8');
-  assert.ok(page.includes('<meta property="og:image" content="https://www.byeolcheop.com/og-compat-v1.jpg">'));
-  assert.ok(fs.existsSync(path.join(__dirname,'../og-compat-v1.jpg')));
+  assert.ok(page.includes('<meta property="og:image" content="https://www.byeolcheop.com/og-compat-v2.jpg">'));
+  assert.ok(fs.existsSync(path.join(__dirname,'../og-compat-v2.jpg')));
   const rw=JSON.parse(fs.readFileSync(path.join(__dirname,'../vercel.json'),'utf8')).rewrites||[];
   assert.ok(rw.some(r=>r.source==='/compat'&&r.destination==='/compat.html'));
   const script=page.match(/<script>([\s\S]*?)<\/script>/)[1];
