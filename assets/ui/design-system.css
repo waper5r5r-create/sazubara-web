@@ -932,3 +932,47 @@ html body .report-grid:not(.is-small) .report-card .report-card-footer{margin-to
 /* 그림 위에 제목이 있으면 글 칸의 같은 제목은 화면에서 감춘다(읽어 주기는 그대로) */
 html body .report-card:has(.rc-letter) .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html body .report-card:has(.rc-letter) .tagline{margin-top:4px;color:var(--ds-ink);font-size:.875rem}
+
+/* 엄격 평가 1) 상품 첫 화면: 그림을 줄여 입력칸이 첫 화면에 걸치게 */
+.ci-art{height:min(36vh,300px)}
+.ci-body{margin-top:-44px}
+.ci-body .ci-title{font-size:1.5rem;margin:6px 0 12px}
+.ci-learn{margin-bottom:16px;padding:12px 14px}
+.ci-learn .ci-list li{font-size:.875rem}
+
+/* 엄격 평가 2) 홈 첫 화면: 카드를 줄이고 풀이꾼 얼굴을 안에 */
+html body .char-me:not(.is-invite){min-height:0}
+.hero-faces{margin:18px 0 18px}
+.hf-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px 4px}
+.hf-row::-webkit-scrollbar{display:none}
+.hf{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:#fff;cursor:pointer;animation:ds-rise .5s cubic-bezier(.2,.7,.3,1) calc(.15s + var(--i)*.07s) both}
+.hf img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#1a1d3a;box-shadow:0 0 0 1.5px #f1d08a,0 4px 12px #0008;transition:transform .16s ease}
+.hf:active img{transform:scale(.92)}
+.hf span{font-size:.75rem;font-weight:600;color:#f4ead2}
+.hero-faces>p{margin:8px 0 0;font-size:.8125rem;color:#c3c7da}
+html body .char-list{margin-top:24px;padding-top:20px}
+
+/* 엄격 평가 3) 사주 결과: 별 카드 버튼은 한 단계 낮추고, 살 풀이 아래 이어 볼 이야기 */
+html body .star-gift:not(.is-done) .btn-primary.star-make-btn{background:transparent!important;color:#f1d08a!important;box-shadow:inset 0 0 0 1.5px #f1d08a!important}
+.star-gift:not(.is-done) .star-make-btn::after{display:none}
+.sal-next{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;margin:14px 0 0;padding:14px 16px;border:0;border-radius:14px;background:#0b1024;color:#fff;text-align:left;cursor:pointer;box-shadow:0 8px 20px #0b102433;transition:transform .16s ease}
+.sal-next:active{transform:scale(.98)}
+.sal-next small{display:block;font-size:.8125rem;color:#c3c7da}
+.sal-next b{display:block;margin-top:2px;font-family:'Noto Serif KR',serif;font-size:1.0625rem;line-height:1.4;color:#fff7e4}
+.sal-next em{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;background:#f1d08a;color:#1a1408;font-style:normal;font-size:.8125rem;font-weight:700}
+.sal-next em svg{width:14px;height:14px}
+
+/* 엄격 평가 4) 궁합: 링크 보내기 보조 버튼 */
+.compat-hero-invite{display:block;width:100%;margin:10px 0 0;padding:13px 16px;border:0;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 1px #f1d08a99;color:#f1d08a;font-size:.9375rem;font-weight:700;cursor:pointer}
+.compat-hero-invite:active{transform:scale(.98)}
+
+/* 엄격 평가 5) 오늘의 운세: 위 남색 상자를 걷고 제목만 */
+html body #view-today .tab-intro{padding:4px 0 0!important;background:none!important;border:0!important;border-radius:0;box-shadow:none!important;overflow:visible}
+#view-today .tab-intro::after,#view-today .tab-intro::before{display:none!important}
+html body #view-today .tab-intro h1{color:var(--ds-ink)!important;font-size:1.5rem!important}
+html body #view-today .tab-intro .eyebrow{color:var(--ds-gold-ink,#8a6420)!important}
+html body #view-today .tab-intro .section-desc{color:var(--ds-ink-2)!important}
+@media (prefers-reduced-motion:reduce){.hf{animation:none!important}}
+.hero-faces>p{text-shadow:0 1px 3px #000,0 0 10px #0b1024}
+.hf span{text-shadow:0 1px 3px #000}
+.hf img.is-crop{object-position:50% 14%;transform-origin:50% 20%}
