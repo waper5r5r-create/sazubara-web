@@ -976,3 +976,9 @@ html body #view-today .tab-intro .section-desc{color:var(--ds-ink-2)!important}
 .hero-faces>p{text-shadow:0 1px 3px #000,0 0 10px #0b1024}
 .hf span{text-shadow:0 1px 3px #000}
 .hf img.is-crop{object-position:50% 14%;transform-origin:50% 20%}
+
+/* 엄격 재평가 남은 지적 */
+.ci-pillars-note{margin:-8px 0 16px;text-align:center;font-size:.75rem;color:#8f96b4}
+.sal-price{display:block;font-style:normal;font-size:.75rem;color:#aab1c8}
+.today-wx{margin:6px 0 0;font-size:.75rem;color:#c3c7da}
+.hero-faces>p{display:inline-block;padding:3px 10px;border-radius:99px;background:#0b1024cc;color:#e6e8f2;text-shadow:none}
