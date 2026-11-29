@@ -896,3 +896,10 @@ html body .fortune-tile:last-child{padding-bottom:14px}
 .report-card:nth-child(3n) .report-cover img{animation-delay:-11s}
 @keyframes rcDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.ch-card,.sg-peek,.report-cover img,.star-make-btn::after{animation:none!important}.ch-thread path{animation:none;stroke-dashoffset:0}}
+
+/* 콘텐츠 목록 카드: 그림은 3:4로 줄이고 글은 그림 가운데 높이에 맞춘다 */
+html body .report-grid:not(.is-small) .report-card{grid-template-columns:116px minmax(0,1fr);align-items:center}
+html body .report-grid:not(.is-small) .report-card .report-cover{width:116px;height:auto;min-height:0;aspect-ratio:3/4;align-self:center}
+html body .report-grid:not(.is-small) .report-card .report-text{align-self:center;padding:0 0 0 16px}
+html body .report-grid:not(.is-small) .report-card .report-card-footer{margin-top:10px}
+@media(max-width:374px){html body .report-grid:not(.is-small) .report-card{grid-template-columns:100px minmax(0,1fr)}html body .report-grid:not(.is-small) .report-card .report-cover{width:100px}}
