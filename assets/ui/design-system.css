@@ -903,3 +903,32 @@ html body .report-grid:not(.is-small) .report-card .report-cover{width:116px;hei
 html body .report-grid:not(.is-small) .report-card .report-text{align-self:center;padding:0 0 0 16px}
 html body .report-grid:not(.is-small) .report-card .report-card-footer{margin-top:10px}
 @media(max-width:374px){html body .report-grid:not(.is-small) .report-card{grid-template-columns:100px minmax(0,1fr)}html body .report-grid:not(.is-small) .report-card .report-cover{width:100px}}
+
+/* 청월당 비교 1) 입력칸 위에 이 풀이에서 알 수 있는 것 */
+.ci-body .ci-title{margin-bottom:14px}
+.ci-learn{margin:0 0 20px;padding:14px 16px;border-radius:14px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #e9c27a33}
+.ci-learn>p{margin:0 0 10px;font-size:.8125rem;font-weight:700;color:#e9c27a}
+.ci-learn .ci-list{margin:0;gap:8px}
+.ci-learn .ci-list li{animation-delay:.15s}.ci-learn .ci-list li:nth-child(2){animation-delay:.27s}.ci-learn .ci-list li:nth-child(3){animation-delay:.39s}
+
+/* 청월당 비교 2) 카드 그림 위 제목 글씨 */
+.rc-letter{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px 8px 9px;background:linear-gradient(180deg,transparent,#0b1024d9);font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:1.25rem;line-height:1.15;color:#fff7e4;text-align:center;text-shadow:0 0 10px #e0ad5599,0 1px 2px #000;word-break:keep-all;pointer-events:none}
+#view-reports .report-grid.is-small .rc-letter{font-size:1.5rem;padding-bottom:11px}
+
+/* 청월당 비교 3) 콘텐츠 탭 맨 위 큰 대표 카드 */
+.report-feature{position:relative;display:block;width:100%;height:250px;margin:14px 0 4px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0b1024;text-align:left;color:#fff;cursor:pointer;box-shadow:0 0 0 1px #e0ad5555,0 14px 30px #0b102440;animation:ds-rise .6s cubic-bezier(.2,.7,.3,1) both;transition:transform .16s ease}
+.report-feature:active{transform:scale(.98)}
+.report-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;animation:rcDrift 18s ease-in-out infinite alternate}
+.report-feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1024f2 0%,#0b1024b3 42%,transparent 70%),linear-gradient(0deg,#0b1024cc,transparent 45%)}
+.rf-text{position:absolute;left:18px;top:20px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:58%}
+.rf-kicker{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#f1d08a}
+.rf-kicker i{padding:1px 6px;border-radius:4px;background:#e0ad55;color:#1a1408;font-style:normal;font-size:.625rem;letter-spacing:.06em}
+.rf-title{font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:2.1rem;line-height:1.12;color:#fff7e4;text-shadow:0 0 14px #e0ad5577,0 2px 4px #000a;word-break:keep-all}
+.rf-note{font-size:.8125rem;line-height:1.45;color:#d5d8e6}
+.rf-go{margin-top:auto;display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:8px 14px;border-radius:99px;background:#f1d08a;color:#1a1408;font-size:.8125rem;font-weight:700}
+.rf-go svg{width:14px;height:14px}
+.report-group.has-feature .report-grid{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.report-feature,.report-feature>img{animation:none!important}}
+/* 그림 위에 제목이 있으면 글 칸의 같은 제목은 화면에서 감춘다(읽어 주기는 그대로) */
+html body .report-card:has(.rc-letter) .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body .report-card:has(.rc-letter) .tagline{margin-top:4px;color:var(--ds-ink);font-size:.875rem}
