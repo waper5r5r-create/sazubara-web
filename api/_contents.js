@@ -12,7 +12,6 @@ const wealth = require('./_wealth-content');
 const newyear = require('./_newyear-content');
 const ian = require('./_ian-content');
 const yeonseo = require('./_yeonseo-content');
-const jobtiming = require('./_jobtiming-content');
 
 // 직업·연애·재물·결혼: 이야기와 심층 리포트가 한 번에 열린다.
 const storyAndDetail = mod => (q, access) => ({ rows: access.story ? [mod.story] : [], detailRows: access.detail ? [mod.detail] : [], access, preview: !access.story, storyCount: 1 });
@@ -24,9 +23,6 @@ const CONTENTS = [
     read(q, access) { const s = ian.compose(q); return s && { rows: [], access, preview: !access.story, free: s.free, teasers: s.teasers, paid: access.story ? s.paid : null }; } },
   { concept: yeonseo.concept, place: 'front', sold: true, ownPrice: true,
     read(q, access) { const f = yeonseo.parseFacts(q.ys); return f && { rows: [], access, preview: !access.story, paid: access.story ? yeonseo.compose(f) : null }; } },
-  // 2027 상반기 이직·합격 타이밍: 내 일간·일지·약한 기운과 질문 네 개(갈래·분야·단계·이유·원하는 것)로 조합한다.
-  { concept: jobtiming.concept, place: 'front', sold: true, ownPrice: true,
-    read(q, access) { const r = jobtiming.compose({ gan: q.gan, zhi: q.zhi, weak: q.weak, branch: q.branch, field: q.field, stage: q.stage, why: q.why, want: q.want }); return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? r.paid : null }; } },
   { concept: love.concept, place: null, sold: false, read: storyAndDetail(love) },
   { concept: wealth.concept, place: null, sold: false, read: storyAndDetail(wealth) },
   { concept: career.concept, place: 'back', sold: true, read: storyAndDetail(career) },

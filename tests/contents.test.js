@@ -11,7 +11,7 @@ source=source.replace(/\}\)\(\);\s*$/,'globalThis.reg={CONTENTS,contentOf,conten
 const sandbox={document:{readyState:'loading',addEventListener(){}},window:{},localStorage:{getItem(){return null;}},console,setTimeout(){},clearTimeout(){},URLSearchParams,URL,Date,Math,Intl};
 vm.createContext(sandbox);vm.runInContext(source,sandbox);
 const {CONTENTS,contentOf,contentPrice,withRegistered,storyCategory,HOME_BANNERS,CONTENT_INTRO}=sandbox.reg;
-const SERVER={newyear:'_newyear-content',ian:'_ian-content',yeonseo:'_yeonseo-content',love:'_love-content',wealth:'_wealth-content',pocha:'_career-content',marriage:'_marriage-content',jobtiming:'_jobtiming-content'};
+const SERVER={newyear:'_newyear-content',ian:'_ian-content',yeonseo:'_yeonseo-content',love:'_love-content',wealth:'_wealth-content',pocha:'_career-content',marriage:'_marriage-content'};
 
 test('each content is registered once, with its own address',()=>{
   assert.equal(new Set(CONTENTS.map(e=>e.id)).size,CONTENTS.length);
@@ -45,9 +45,9 @@ test('the terms price table lists every content sold on its own',()=>{
 });
 
 test('contents the server list does not have yet are added in registry order',()=>{
-  const ny=CONTENTS[0].id,ian=CONTENTS[1].id,ys=CONTENTS[2].id,jt=CONTENTS[3].id;
+  const ny=CONTENTS[0].id,ian=CONTENTS[1].id,ys=CONTENTS[2].id;
   const rows=withRegistered([{id:ny},{id:ian},{id:'server-only'}]);
-  assert.deepEqual(rows.map(r=>r.id),[ny,ian,ys,jt,'server-only']);
+  assert.deepEqual(rows.map(r=>r.id),[ny,ian,ys,'server-only']);
   assert.equal(withRegistered(rows).length,rows.length,'nothing is added twice');
   assert.ok(contentOf(ys).single&&contentOf(ian).single&&!contentOf('운명의-사람은-언제-올까-fyq1z').single);
 });
@@ -63,7 +63,7 @@ test('checkout asks the same price as before for every content sold without a da
   process.env.SUPABASE_SERVICE_ROLE_KEY=process.env.SUPABASE_SERVICE_ROLE_KEY||'test-service-key';
   process.env.TOSS_SECRET_KEY=process.env.TOSS_SECRET_KEY||'test-secret-key';
   const unlock=require('../api/reports/unlock'),S=require('../api/_contents');
-  const BEFORE={'2027 신년운세':4900,'이안의 비밀':7900,'여우의 인연 장부':9900,'직업 사주':7900,'결혼 사주':7900,'2027 상반기 이직·합격 타이밍':7900};
+  const BEFORE={'2027 신년운세':4900,'이안의 비밀':7900,'여우의 인연 장부':9900,'직업 사주':7900,'결혼 사주':7900};
   const sold=S.CONTENTS.filter(c=>c.sold).map(c=>c.concept);
   assert.deepEqual(sold.map(c=>c.title).sort(),Object.keys(BEFORE).sort());
   const realFetch=global.fetch;global.fetch=async()=>new Response('[]',{status:200,headers:{'Content-Type':'application/json'}});
