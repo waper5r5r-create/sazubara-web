@@ -5940,6 +5940,8 @@ var IAN_CONCEPT={id:'20270102-5c1b-4e8a-a3f7-2b9d6e0c4f18',title:'이안의 비�
 function isIan(concept){return !!concept&&String(concept.id)===IAN_CONCEPT.id;}
 var YS_CONCEPT={id:'20271201-7a3e-4f1b-9c62-5d8e0b4a1f73',title:'여우의 인연 장부',tagline:'끊긴 줄, 아직 이어져 있을까',category:'연애',cover_img_url:'/assets/yeonseo/cover-thumb.webp',active:true,price_krw:9900};
 function isYeonseo(concept){return !!concept&&String(concept.id)===YS_CONCEPT.id;}
+/* 2027 상반기 이직·합격 타이밍: 시우(사주 보는 헤드헌터)가 쓰는 추천서. 문장은 서버(api/_jobtiming-content.js)가 조합하고, 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
+var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp',active:true,price_krw:7900};
 /* 콘텐츠 등록표. 새 콘텐츠는 여기에 한 칸을 더하면 콘텐츠 탭 카드·묶음, 홈 배너와 풀이꾼, 바로가기 주소(?c=slug),
    결제 이름, 결제 후 돌아오기, 이미 산 경우 다시 열기가 모두 따라온다. (결제 취소 화면 fail.html, 약관 가격표, 서버 등록표는 테스트가 맞는지 확인한다)
    kind 화면 종류 · group 콘텐츠 탭 묶음(year 2027년 준비 / story 이야기로 읽는 사주 / topic 주제별) · who 홈 풀이꾼 이름
@@ -5960,6 +5962,10 @@ var CONTENTS=[
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
   open:function(){location.href='/?yeonseo=1';},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.YS_ON_OWNED==='function')globalThis.YS_ON_OWNED();}},
+ {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp',
+  intro:['좋은 두 달과 조심할 한 달','서류 내기·면접 보기 좋은 날짜','추천서 첫 줄은 무료예요'],
+  open:function(){location.href='/?siwoo=1';},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
+  onOwned:function(){if(typeof globalThis.JT_ON_OWNED==='function')globalThis.JT_ON_OWNED();}},
  {id:'운명의-사람은-언제-올까-fyq1z',slug:'love',letter:'연애 사주',ask:'은 언제, 어떤 사람과 이어질까?',kind:'love',group:'topic',who:'해랑',card:'나는 어떤 사람에게 끌릴까?',
   banner:{img:'/assets/banners/love-v2.webp',kicker:'연애 사주',title:'언제, 어떤 사람과<br>이어질까?',note:'앞으로 10년, 연애운 좋은 해'},
   intro:['내가 끌리는 사람과 연애하는 방식','앞으로 10년 중 연애운이 좋은 세 해','썸·다툼·재회, 상황별 대응']},
@@ -9714,6 +9720,12 @@ globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replac
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
   var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=3';document.head.appendChild(ysCss);
   var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=4';ysJs.defer=true;document.head.appendChild(ysJs);
+}
+/* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
+globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
+if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=1';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=1';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 
 if (document.readyState==='loading'){

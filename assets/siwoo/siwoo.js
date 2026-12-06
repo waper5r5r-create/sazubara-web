@@ -1,0 +1,204 @@
+/* 시우의 추천서 — 2027 상반기 이직·합격 타이밍.
+   주소에 ?siwoo=1 이 있을 때만 불러온다. 사주 계산은 사이트(JT_ENGINE)가, 문장 조합은 서버(api/_jobtiming-content.js)가 한다.
+   결제 전에는 무료 부분만 내려오고, 유료 일곱 장은 서버가 결제를 확인한 기기에만 내려온다. */
+(function(){
+'use strict';
+var G = typeof globalThis!=='undefined' ? globalThis : window;
+var CONCEPT_ID='20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91';
+var ART='/assets/siwoo/';
+function eng(){ return G.JT_ENGINE; }
+var reduce = G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var wait = function(ms){ return new Promise(function(r){ setTimeout(r, reduce?0:ms); }); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function josa(w,a,b){ var c=String(w).charCodeAt(String(w).length-1); return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b; }
+function paras(t){ return String(t==null?'':t).split('\n\n').map(function(p){ return '<p>'+esc(p)+'</p>'; }).join(''); }
+
+/* 질문 네 개의 고르기 */
+var BRANCH=[['stay','지금 회사에 다니고 있어요'],['prep','일자리를 찾고 있어요']];
+var FIELD=[['office','사무·기획·경영지원'],['tech','개발·엔지니어'],['creative','디자인·콘텐츠'],['sales','영업·마케팅·고객'],['care','서비스·교육·돌봄'],['public','공공·공기업·시험']];
+var STAGE={stay:[['y1','일한 지 1~3년'],['y4','일한 지 4~7년'],['y8','일한 지 8년 이상']],prep:[['first','첫 일자리를 찾는 중'],['again','쉬었다가 다시 찾는 중'],['switch','다른 분야로 바꾸는 중']]};
+var WHY={stay:[['pay','연봉과 조건이 아쉬워서'],['people','사람 때문에 지쳐서'],['growth','더 배울 게 없어서'],['tired','너무 지쳐서'],['unstable','회사가 불안해서']],
+  prep:[['docs','서류에서 자꾸 떨어져요'],['interview','면접에서 막혀요'],['direction','어디에 지원할지 모르겠어요'],['gap','쉬는 기간이 길어져 불안해요']]};
+var WANT=[['money','연봉'],['stable','안정'],['growth','성장'],['balance','일과 삶의 균형']];
+
+var S={name:'', bd:'', ans:{}, chart:null};
+var root, body, stepsEl;
+
+function mount(){
+  root=document.createElement('div'); root.className='jt'; root.setAttribute('role','dialog'); root.setAttribute('aria-label','시우의 추천서');
+  root.innerHTML='<div class="jt-wrap"><header class="jt-top"><button type="button" class="jt-x" aria-label="별첩사주 콘텐츠로 돌아가기">‹ 별첩사주</button><div class="jt-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header><main class="jt-body"></main></div>';
+  document.body.appendChild(root); document.body.style.overflow='hidden';
+  body=root.querySelector('.jt-body'); stepsEl=root.querySelector('.jt-steps');
+  root.querySelector('.jt-x').addEventListener('click',function(){ root.remove(); document.body.style.overflow=''; var e=eng(); if(e&&e.home) e.home(); });
+}
+function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<n); }
+function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
+function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
+
+/* 장면: 그림 한 장 + 시우의 말 */
+function scene(img, lines, short){
+  body.innerHTML='<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure><div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
+  top(); return body.querySelector('.jt-ask');
+}
+function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); }
+
+/* 고르기 */
+function choose(box, q, list){
+  return new Promise(function(done){
+    var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><div class="jt-chips">'+list.map(function(x){ return '<button type="button" class="jt-chip" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>'; }).join('')+'</div>';
+    box.appendChild(w); bottom();
+    w.querySelectorAll('.jt-chip').forEach(function(b){ b.addEventListener('click',function(){
+      w.querySelectorAll('.jt-chip').forEach(function(x){ x.disabled=true; }); b.classList.add('on'); b.disabled=false;
+      setTimeout(function(){ done(b.dataset.v); }, reduce?0:260);
+    }); });
+  });
+}
+function ask(box, q, ph, hint, check){
+  return new Promise(function(done){
+    var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><form class="jt-row"><input class="jt-in" autocomplete="off" placeholder="'+esc(ph)+'"><button class="jt-btn" type="submit">다음</button></form>'+(hint?'<p class="jt-hint">'+esc(hint)+'</p>':'')+'<p class="jt-err" role="alert"></p>';
+    box.appendChild(w); var f=w.querySelector('form'), inp=w.querySelector('input'), err=w.querySelector('.jt-err');
+    setTimeout(function(){ try{ inp.focus({preventScroll:true}); }catch(e){} }, 300);
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); var v=inp.value.trim(), m=check?check(v):(v?'':'한 글자 이상 적어 주세요.');
+      if (m){ err.textContent=m; return; } inp.disabled=true; f.querySelector('button').disabled=true; done(v); });
+  });
+}
+function normDate(v){ var d=String(v).replace(/[^0-9]/g,''); return d.length===8?d:''; }
+function validDate(s){ if(!/^\d{8}$/.test(s)) return false; var y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8),x=new Date(y,m-1,d); return y>=1940&&y<=2012&&x.getMonth()===m-1&&x.getDate()===d; }
+function ymdKr(v){ return (+v.slice(0,4))+'년 '+(+v.slice(4,6))+'월 '+(+v.slice(6,8))+'일'; }
+
+/* 사주: 태어난 날의 두 글자와 가장 적은 기운 */
+function chartOf(bd, gender, time, city){
+  var known=!!time;
+  return eng().computeSaju({year:+bd.slice(0,4),month:+bd.slice(4,6),day:+bd.slice(6,8),hour:known?time.hour:12,minute:known?(time.minute||0):0,isLunar:false,isLeapMonth:false,unknownTime:!known,gender:gender||'f',name:S.name,city:city||'서울',useCorrection:true});
+}
+function weakest(r){ var c=r.wxCount||{},best='',n=Infinity; ['목','화','토','금','수'].forEach(function(w){ var v=c[w]||0; if(v<n){n=v;best=w;} }); return best; }
+function query(extra){
+  var e=eng(), r=S.chart, p=new URLSearchParams({conceptId:CONCEPT_ID, device_id:(e&&e.device&&e.device())||'', gan:r.day.gan, zhi:r.day.zhi, weak:weakest(r),
+    branch:S.ans.branch, field:S.ans.field, stage:S.ans.stage, why:S.ans.why, want:S.ans.want});
+  return p.toString()+(extra||'');
+}
+function fetchReport(){ return fetch('/api/reports/list?'+query(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('FAILED'); return r.json(); }); }
+
+/* 결제하고 돌아오거나 다시 들어왔을 때 같은 추천서를 펼치려고 입력값을 이 기기에만 남긴다 */
+var KEY='jt-resume';
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({name:S.name, bd:S.bd, g:S.g, t:S.t||null, city:S.city||'', ans:S.ans})); }catch(e){} }
+function load(){
+  var r=null; try{ r=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+  if (!r||!validDate(r.bd)||!r.ans||!r.ans.branch) return false;
+  S.name=r.name||''; S.bd=r.bd; S.g=r.g||'f'; S.t=r.t||null; S.city=r.city||''; S.ans=r.ans; S.chart=chartOf(S.bd,S.g,S.t,S.city); return true;
+}
+
+async function run(){
+  mount();
+  if (/[?&]resume=1(&|$)/.test(location.search)){
+    try{ history.replaceState({},'',location.pathname+'?siwoo=1'); }catch(e){}
+    if (load()){ await openPaid(null, true); return; }
+  }
+  /* 전에 결제한 추천서가 있으면 다시 펼칠지 먼저 묻는다 */
+  if (load()){
+    var owned=null; try{ owned=await fetchReport(); }catch(e){}
+    if (owned&&owned.ok&&owned.paid){
+      var b0=scene('S4',[(S.name?esc(S.name)+'님, ':'')+'다시 오셨네요.','지난번에 봉인해 드린 추천서는 그대로 있어요.'],true);
+      var again=await choose(b0,'어떻게 할까요?',[['old','지난 추천서 다시 보기'],['new','처음부터 새로 쓰기']]);
+      if (again==='old'){ render(owned); return; }
+    }
+    S={name:'', bd:'', ans:{}, chart:null};
+  }
+  step(1);
+  var box=scene('S1',['안녕하세요. 사주 보는 헤드헌터, 시우예요.','2027년 상반기에 언제 움직이면 좋을지, 사주를 보고 당신을 위한 추천서를 한 장 써 드릴게요.']);
+  var mine=eng()&&eng().mine?eng().mine():null; if (mine&&!validDate(mine.ymd)) mine=null;
+  if (mine){
+    addSay([(mine.name?esc(mine.name)+'님, ':'')+'별첩에 저장된 생일이 있네요. '+ymdKr(mine.ymd)+'생, 이걸로 볼까요?']);
+    var use=await choose(body,'',[['yes','네, 그걸로 봐 주세요'],['no','다른 생일로 볼게요']]);
+    if (use==='yes'){ S.bd=mine.ymd; S.g=mine.gender; S.t=mine.time; S.city=mine.city; S.name=mine.name||''; }
+  }
+  if (!S.name){ S.name=await ask(body,'추천서에 적을 이름을 알려 주세요.','이름 또는 별명'); }
+  if (!S.bd){
+    step(2); box=scene('S2',[esc(S.name)+'님, 반가워요.','태어난 날을 알려 주세요. 그날의 두 글자가 추천서의 첫 줄이 돼요.']);
+    var raw=await ask(box,'태어난 날 (양력)','1995.05.20','태어난 시간은 몰라도 괜찮아요.',function(v){ var d=normDate(v); return validDate(d)?'':'1995.05.20처럼 여덟 자리로 적어 주세요.'; });
+    S.bd=normDate(raw); S.g='f';
+  } else { step(2); box=scene('S2',[esc(S.name)+'님, 좋아요.','추천서를 쓰기 전에 몇 가지만 여쭤볼게요.']); }
+  S.chart=chartOf(S.bd,S.g,S.t,S.city);
+  S.ans.branch=await choose(body,'지금 어떤 상황인가요?',BRANCH);
+  S.ans.field=await choose(body, S.ans.branch==='stay'?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
+  S.ans.stage=await choose(body,'지금 어느 단계인가요?',STAGE[S.ans.branch]);
+  S.ans.why=await choose(body, S.ans.branch==='stay'?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
+  S.ans.want=await choose(body,'다음 자리에서 가장 원하는 건요?',WANT);
+  save();
+  await showFree();
+}
+
+async function showFree(){
+  step(3);
+  var box=scene('S3',['잠시만요. 사주를 펼쳐 볼게요…'],true), data=null;
+  try{ data=await fetchReport(); }catch(e){}
+  if (!data||!data.ok||!data.free){ box.innerHTML='<p class="jt-err">추천서를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+  if (data.paid){ render(data); return; }
+  var f=data.free;
+  body.querySelector('.jt-say').innerHTML='<span class="who">시우</span><p>'+esc(S.name)+'님의 추천서, 첫 줄을 먼저 적어 볼게요.</p>';
+  box.innerHTML=
+    '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
+    '<div class="jt-card"><span class="jt-kicker">타고난 일하는 기운</span><h3>'+esc(f.style.image)+'</h3>'+paras(f.style.line)+'</div>'+
+    '<div class="jt-card"><span class="jt-kicker">2027 상반기 주제</span><h3>'+esc(f.theme.title)+'</h3>'+paras(f.theme.body)+'</div>'+
+    '<div class="jt-card"><span class="jt-kicker">상반기 여섯 달</span><div class="jt-count"><span><b>'+f.summary.gold+'</b>좋은 달</span><span><b>'+f.summary.trap+'</b>조심할 달</span></div><p style="margin-top:10px">'+esc(f.summary.tease)+'</p></div>'+
+    '<div style="margin-top:18px"><button type="button" class="jt-btn gold jt-next">좋은 두 달과 날짜 보기</button></div>';
+  box.querySelector('.jt-next').addEventListener('click', showPay);
+}
+
+function showPay(){
+  step(4);
+  var box=scene('S4',['나머지 줄과 날짜는 이 봉투 안에 담아 두었어요.','좋은 두 달에 꺼내 보시면 좋겠어요.']);
+  box.innerHTML='<div class="jt-peek" aria-hidden="true"><span class="jt-kicker">추천 일자 미리보기</span><div class="rows"><p><b>○월 ○○일 (○)</b> 서류 내기 좋은 날</p><p><b>○월 ○○일 (○)</b> 면접 보기 좋은 날</p><p><b>○월 ○○일 (○)</b> 연락하기 좋은 날</p></div><em>봉투를 열면 내 사주로 고른 날짜가 보여요</em></div><div class="jt-locked"><p>봉투 안에 든 것</p><ol>'+
+    '<li>추천 대상자 — 위 글자와 아래 글자가 말하는 나</li><li>지원 동기 — 지금 마음이 움직이는 이유</li><li>추천 시기 — 2027 상반기 여섯 달</li>'+
+    '<li>추천 일자 — 서류·면접·연락하기 좋은 날짜</li><li>면접관에게 전할 말 — 분야별 면접 준비</li><li>처우 의견 — 연봉과 조건</li><li>봉인 — 완성된 추천서와 시우의 편지</li></ol></div>'+
+    '<div class="jt-pay"><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="jt-err" role="status"></p></div>';
+  var btn=box.querySelector('.jt-open'), msg=box.querySelector('.jt-err');
+  btn.addEventListener('click',function(){ openPaid({btn:btn,msg:msg}); });
+}
+
+async function openPaid(ui, fromPay){
+  if (ui) ui.btn.disabled=true;
+  var data=null; try{ data=await fetchReport(); }catch(e){}
+  if (ui) ui.btn.disabled=false;
+  if (data&&data.ok&&data.paid){ render(data); return true; }
+  if (!ui){ await showFree(); return false; }
+  if (!(data&&data.ok)){ ui.msg.textContent='추천서를 가져오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
+  var e=eng(); if (!e||!e.buy){ ui.msg.textContent='결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
+  save(); G.JT_ON_OWNED=function(){ openPaid(null); };
+  ui.msg.textContent='결제창을 여는 중이에요…'; e.buy();
+  setTimeout(function(){ if(ui.msg.isConnected) ui.msg.textContent=''; }, 6000);
+  return false;
+}
+
+/* 유료 일곱 장 */
+function blockHtml(b){
+  if (b.t==='say') return '<div class="jt-say"><span class="who">시우</span>'+paras(b.text)+'</div>';
+  if (b.t==='box') return '<div class="jt-box">'+paras(b.text)+'</div>';
+  if (b.t==='sec') return '<section class="jt-sec"><h3>'+esc(b.head)+'</h3>'+paras(b.text)+'</section>';
+  if (b.t==='note') return '<p class="jt-note">'+esc(b.text)+'</p>';
+  if (b.t==='list'&&b.head==='완성된 추천서') return '<div class="jt-final"><ol>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><span class="jt-seal" aria-label="금별 봉인"></span></div>';
+  if (b.t==='list') return '<div class="jt-list"><p>'+esc(b.head)+'</p><ul>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+  if (b.t==='steps') return '<div class="jt-steps-list"><p>'+esc(b.head)+'</p><dl>'+b.items.map(function(x){ return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'; }).join('')+'</dl></div>';
+  if (b.t==='qa') return '<section class="jt-sec jt-qa"><h3>'+esc(b.head)+'</h3>'+b.items.map(function(x){ return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'; }).join('')+'</section>';
+  if (b.t==='rec') return '<div class="jt-rec"><p class="line">'+esc(b.line)+'</p><p class="memo">'+esc(b.memo)+'</p></div>';
+  if (b.t==='card') return '<div class="jt-share"><span>시우의 추천서</span><b>“'+esc(b.line)+'”</b><small>좋은 달 '+b.gold.join('·')+'월 · 2027 상반기 이직·합격 타이밍</small></div>';
+  if (b.t==='months') return b.items.map(function(m){
+    var tag=m.mark==='gold'?'<small>좋은 달</small>':m.mark==='trap'?'<small>조심할 달</small>':'';
+    return '<div class="jt-month'+(m.mark?' '+m.mark:'')+'"><h4>'+m.month+'월 · '+esc(m.title)+tag+'</h4><p class="saju">'+esc(m.saju)+'</p>'+paras(m.story)+
+      (m.todo?'<ul>'+m.todo.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'<li>'+esc(m.care)+'</li></ul>':'')+'<p class="word">“'+esc(m.word)+'”</p></div>';
+  }).join('');
+  if (b.t==='days') return '<div class="jt-days">'+b.items.map(function(x){ return '<div class="jt-day"><b>'+esc(x.md)+'</b><small>'+esc(x.kind)+'</small><p>'+esc(x.why)+(x.use?' '+esc(x.use):'')+'</p></div>'; }).join('')+
+    (b.hold?'<div class="jt-day hold"><b>'+esc(b.hold.md)+'</b><small>미룰 날</small><p>'+esc(b.hold.why)+'</p></div>':'')+'</div>';
+  return '';
+}
+function render(data){
+  step(4);
+  body.innerHTML='<figure class="jt-art short" style="background-image:url('+ART+'S4.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure>'+
+    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열어 볼게요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
+    data.paid.chapters.map(function(c){ return '<section class="jt-chap"><div class="jt-chap-head"><span>'+c.no+'장</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</section>'; }).join('')+
+    (typeof G.reviewSlot==='function'?G.reviewSlot(CONCEPT_ID):'');
+  top();
+}
+
+if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ run(); }); else run();
+})();
