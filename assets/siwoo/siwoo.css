@@ -112,3 +112,8 @@
 .jt-peek .rows p{margin:8px 0 0;font-size:.9375rem}
 .jt-peek .rows b{display:inline-block;min-width:118px;color:var(--gold)}
 .jt-peek em{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-style:normal;font-size:.8125rem;white-space:nowrap}
+/* 장면 영상과 소리 켜기 */
+.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
+.jt-art.short .jt-v{object-position:center 30%}
+.jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
+.jt-sound[aria-pressed=true]{background:var(--gold)}
