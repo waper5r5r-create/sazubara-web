@@ -35,24 +35,10 @@ function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].class
 function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
 
-/* 장면 영상: 소리 없이 반복 재생하고, '소리 켜기'를 누르면 장면 소리(펜·종이)가 들린다. 영상이 없는 장면은 그림만 보여 준다. */
-var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4'}, sound=false;
-function artHtml(img, short){
-  var v=VID[img], src=ART+'video/'+v;
-  return '<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)">'+
-    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp" src="'+src+'.mp4" aria-hidden="true"></video>'+
-    '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>':'')+'</figure>';
-}
-function wireArt(){
-  var fig=body.querySelector('.jt-art'); if (!fig) return;
-  var v=fig.querySelector('video'), b=fig.querySelector('.jt-sound'); if (!v||!b) return;
-  v.addEventListener('error',function(){ v.remove(); b.remove(); });
-  b.addEventListener('click',function(){ sound=!sound; v.muted=!sound; if(sound){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } b.textContent=sound?'소리 끄기':'소리 켜기'; b.setAttribute('aria-pressed',String(sound)); });
-}
-/* 장면: 그림(영상) 한 장 + 시우의 말 */
+/* 장면: 그림 한 장 + 시우의 말 */
 function scene(img, lines, short){
-  body.innerHTML=artHtml(img, short)+'<div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
-  wireArt(); top(); return body.querySelector('.jt-ask');
+  body.innerHTML='<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure><div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
+  top(); return body.querySelector('.jt-ask');
 }
 function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); }
 
@@ -207,11 +193,11 @@ function blockHtml(b){
 }
 function render(data){
   step(4);
-  body.innerHTML=artHtml('S4', true)+
+  body.innerHTML='<figure class="jt-art short" style="background-image:url('+ART+'S4.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure>'+
     '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열어 볼게요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
     data.paid.chapters.map(function(c){ return '<section class="jt-chap"><div class="jt-chap-head"><span>'+c.no+'장</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</section>'; }).join('')+
     (typeof G.reviewSlot==='function'?G.reviewSlot(CONCEPT_ID):'');
-  wireArt(); top();
+  top();
 }
 
 if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ run(); }); else run();
