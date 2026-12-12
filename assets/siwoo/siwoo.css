@@ -145,3 +145,5 @@
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
 .jt-panel .bubble.up{top:12px;bottom:auto;left:10px;right:auto}
 .jt-panel .bubble.up::after{top:auto;bottom:-11px;left:auto;right:30px;transform:rotate(225deg)}
+.jt-qn{margin:14px 2px 0;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.jt-qn+div .jt-q{margin-top:4px}

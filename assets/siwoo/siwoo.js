@@ -88,6 +88,13 @@ function ask(box, q, ph, hint, check){
       if (m){ err.textContent=m; return; } inp.disabled=true; f.querySelector('button').disabled=true; done(v); });
   });
 }
+function labelOf(list, v){ for(var i=0;i<list.length;i++) if(list[i][0]===v) return list[i][1]; return ''; }
+/* 질문 한 개 = 한 화면: 장면 + 시우의 말 + 몇 번째 질문인지 + 고르기 */
+function quiz(n, img, lines, q, list){
+  var box=scene(img, lines, true);
+  box.insertAdjacentHTML('beforeend','<p class="jt-qn">질문 '+n+' / 5</p>');
+  return choose(box, q, list);
+}
 function normDate(v){ var d=String(v).replace(/[^0-9]/g,''); return d.length===8?d:''; }
 function validDate(s){ if(!/^\d{8}$/.test(s)) return false; var y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8),x=new Date(y,m-1,d); return y>=1940&&y<=2012&&x.getMonth()===m-1&&x.getDate()===d; }
 function ymdKr(v){ return (+v.slice(0,4))+'년 '+(+v.slice(4,6))+'월 '+(+v.slice(6,8))+'일'; }
@@ -143,13 +150,16 @@ async function run(){
     step(2); box=scene('S2',[esc(S.name)+'님, 반가워요.','태어난 날을 알려 주세요. 그날의 두 글자가 추천서의 첫 줄이 돼요.']);
     var raw=await ask(box,'태어난 날 (양력)','1995.05.20','태어난 시간은 몰라도 괜찮아요.',function(v){ var d=normDate(v); return validDate(d)?'':'1995.05.20처럼 여덟 자리로 적어 주세요.'; });
     S.bd=normDate(raw); S.g='f';
-  } else { step(2); box=scene('S2',[esc(S.name)+'님, 좋아요.','추천서를 쓰기 전에 몇 가지만 여쭤볼게요.']); }
+  } else { step(2); }
   S.chart=chartOf(S.bd,S.g,S.t,S.city);
-  S.ans.branch=await choose(body,'지금 어떤 상황인가요?',BRANCH);
-  S.ans.field=await choose(body, S.ans.branch==='stay'?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
-  S.ans.stage=await choose(body,'지금 어느 단계인가요?',STAGE[S.ans.branch]);
-  S.ans.why=await choose(body, S.ans.branch==='stay'?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
-  S.ans.want=await choose(body,'다음 자리에서 가장 원하는 건요?',WANT);
+  /* 질문은 한 화면에 하나씩. 시우가 앞 답을 받아 말하고 다음 질문을 건넨다 */
+  var nm=esc(S.name), stay;
+  S.ans.branch=await quiz(1,'S2',[nm+'님, 추천서를 쓰기 전에 몇 가지만 여쭤볼게요.','먼저 지금 상황부터요.'],'지금 어떤 상황인가요?',BRANCH);
+  stay=S.ans.branch==='stay';
+  S.ans.field=await quiz(2,'S1',[stay?'지금 회사에 계시는군요. 옮길 때를 보는 추천서로 쓸게요.':'새 자리를 찾고 계시는군요. 합격할 때를 보는 추천서로 쓸게요.','어떤 일인지 알면 추천서가 더 또렷해져요.'], stay?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
+  S.ans.stage=await quiz(3,'S2',['「'+esc(labelOf(FIELD,S.ans.field))+'」 쪽이군요. 적어 둘게요.','지금 어디쯤 와 계신지도 알려 주세요.'],'지금 어느 단계인가요?',STAGE[S.ans.branch]);
+  S.ans.why=await quiz(4,'S1',['좋아요. 이건 조금 솔직하게 여쭤볼게요.','정답은 없어요. 가장 가까운 걸 골라 주세요.'], stay?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
+  S.ans.want=await quiz(5,'S2',['말씀해 주셔서 고마워요. 그 마음을 알고 쓰면 추천서가 달라져요.','마지막 질문이에요.'],'다음 자리에서 가장 원하는 건요?',WANT);
   save();
   await showFree();
 }
