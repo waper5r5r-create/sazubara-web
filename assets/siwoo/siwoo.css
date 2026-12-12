@@ -143,3 +143,5 @@
 .jt-blur p{filter:blur(4px);user-select:none}
 .jt-blur em{display:block;margin-top:10px;font-style:normal;font-size:.8125rem;color:var(--gold);text-align:center}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+.jt-panel .bubble.up{top:12px;bottom:auto;left:10px;right:auto}
+.jt-panel .bubble.up::after{top:auto;bottom:-11px;left:auto;right:30px;transform:rotate(225deg)}
