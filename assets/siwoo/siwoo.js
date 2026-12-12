@@ -54,6 +54,18 @@ function scene(img, lines, short){
   body.innerHTML=artHtml(img, short)+'<div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
   wireArt(); top(); return body.querySelector('.jt-ask');
 }
+/* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
+var PANEL={F1:'F1',F2:'F2',F3:'F3'};
+function panel(img, lines, fx){
+  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=1" alt="" loading="lazy" decoding="async">'+(fx?'<span class="fx" aria-hidden="true">'+fx+'</span>':'')+
+    '<figcaption class="bubble">'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
+}
+function wirePanels(){
+  var els=body.querySelectorAll('.jt-panel,.jt-card,.jt-letter');
+  if (reduce||!('IntersectionObserver' in window)){ return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); },{threshold:.2});
+  els.forEach(function(e){ e.classList.add('rise'); io.observe(e); });
+}
 function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); }
 
 /* 고르기 */
@@ -148,15 +160,25 @@ async function showFree(){
   try{ data=await fetchReport(); }catch(e){}
   if (!data||!data.ok||!data.free){ box.innerHTML='<p class="jt-err">추천서를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
   if (data.paid){ render(data); return; }
-  var f=data.free;
-  body.querySelector('.jt-say').innerHTML='<span class="who">시우</span><p>'+esc(S.name)+'님의 추천서, 첫 줄을 먼저 적어 볼게요.</p>';
-  box.innerHTML=
-    '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
-    '<div class="jt-card"><span class="jt-kicker">타고난 일하는 기운</span><h3>'+esc(f.style.image)+'</h3>'+paras(f.style.line)+'</div>'+
+  var f=data.free, nm=esc(S.name), c=f.chars||{}, cal=f.calendar||[], open=cal.filter(function(x){ return x.open; })[0];
+  /* 무료 결과는 웹툰처럼: 시우 컷(말풍선) → 내 두 글자 → 올해 흐름 → 여섯 달 달력(한 달만 공개) → 추천서 첫 줄 → 가려 둔 다음 장 */
+  body.innerHTML=
+    panel('F1',[nm+'님 사주를 펼쳐 보니…','잠깐, 이건 꼭 먼저 말씀드려야겠어요.'],'!')+
+    '<div class="jt-card jt-chars"><span class="jt-kicker">태어난 날의 두 글자</span>'+
+      '<div class="pair"><div><b>'+esc(c.gan)+'</b><small>'+esc(c.ganKr)+' · 나 자신</small></div><div><b>'+esc(c.zhi)+'</b><small>'+esc(c.zhiKr)+' · 내 바탕</small></div></div>'+
+      '<h3>「'+esc(f.style.image)+'」</h3>'+paras(f.style.line)+'<p class="sub">바탕에는 '+esc(c.base)+'이 있어요.</p></div>'+
+    panel('F2',['올해 흐름도 같이 볼게요.','2027년 상반기, '+nm+'님에게 오는 기운은…'])+
     '<div class="jt-card"><span class="jt-kicker">2027 상반기 주제</span><h3>'+esc(f.theme.title)+'</h3>'+paras(f.theme.body)+'</div>'+
-    '<div class="jt-card"><span class="jt-kicker">상반기 여섯 달</span><div class="jt-count"><span><b>'+f.summary.gold+'</b>좋은 달</span><span><b>'+f.summary.trap+'</b>조심할 달</span></div><p style="margin-top:10px">'+esc(f.summary.tease)+'</p></div>'+
+    '<div class="jt-card jt-cal"><span class="jt-kicker">2027 상반기 여섯 달</span><div class="months">'+
+      cal.map(function(x){ return x.open?'<div class="m open"><span>'+x.month+'월</span><i aria-hidden="true">★</i><small>좋은 달</small></div>':'<div class="m"><span>'+x.month+'월</span><i aria-hidden="true">?</i><small>봉투 안에</small></div>'; }).join('')+
+      '</div>'+(open?'<p class="reveal"><b>'+open.month+'월</b> 「'+esc(open.title)+'」</p>':'')+
+      '<p>좋은 달은 두 번, 조심할 달은 한 번 있어요. 그중 '+(open?open.month+'월 하나만':'하나만')+' 먼저 알려 드릴게요. 나머지 좋은 달과 조심할 달, 서류 내기·면접 보기 좋은 날짜는 봉투 안에 있어요.</p></div>'+
+    panel('F3',['그래서 '+nm+'님 추천서 첫 줄은','이렇게 적었어요.'])+
+    '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
+    '<div class="jt-card jt-blur" aria-hidden="true"><span class="jt-kicker">다음 줄</span><p>지원 동기 — 지금 마음이 움직이는 이유를 사주로 짚고, 추천서 둘째 줄을 적어요.</p><p>추천 일자 — ○월 ○○일, ○월 ○○일, ○월 ○○일</p><em>봉투를 열면 이어서 볼 수 있어요</em></div>'+
     '<div style="margin-top:18px"><button type="button" class="jt-btn gold jt-next">좋은 두 달과 날짜 보기</button></div>';
-  box.querySelector('.jt-next').addEventListener('click', showPay);
+  wirePanels(); top();
+  body.querySelector('.jt-next').addEventListener('click', showPay);
 }
 
 function showPay(){
