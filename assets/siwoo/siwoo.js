@@ -40,7 +40,7 @@ var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4'}, sound=false;
 function artHtml(img, short){
   var v=VID[img], src=ART+'video/'+v;
   return '<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)">'+
-    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=2" src="'+src+'.mp4?v=2" aria-hidden="true"></video>'+
+    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=3" src="'+src+'.mp4?v=3" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>':'')+'</figure>';
 }
 function wireArt(){
