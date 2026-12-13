@@ -4265,20 +4265,20 @@ function bridgeHtml(kicker,line){
  return '<button type="button" class="saju-bridge" data-char-go="'+esc(String(e.id))+'"><span><small>'+esc(line)+' · '+esc(kicker)+'</small><b>'+esc(q)+'</b><em>앞부분 무료로 읽기</em></span>'+uiIcon('arrow')+'</button>';
 }
 /* 10년마다 바뀌는 큰 흐름: 지금 대운의 성격(십신 묶음)을 쉬운 말로 풀고, 다음 10년을 한 줄 보여 준다 */
-var DAEUN_LABEL={bigyeop:'홀로서기의 10년',siksang:'내 것을 만드는 10년',jaeseong:'결실을 거두는 10년',gwanseong:'자리가 커지는 10년',inseong:'실력을 채우는 10년'};
-var DAEUN_SHORT={bigyeop:'홀로서기',siksang:'만들기',jaeseong:'결실',gwanseong:'자리',inseong:'채우기'};
+var DAEUN_LABEL={bigyeop:'홀로서기의 10년',siksang:'내 것을 만드는 10년',jaeseong:'결실을 거두는 10년',gwanseong:'역할이 커지는 10년',inseong:'실력을 채우는 10년'};
+var DAEUN_SHORT={bigyeop:'홀로서기',siksang:'만들기',jaeseong:'결실',gwanseong:'역할',inseong:'채우기'};
 var DAEUN_FREE={
- bigyeop:'남에게 기대기보다 내 힘으로 서 보는 시기예요. 스스로 정하고 밀고 나가는 일이 늘어요. 같은 목표를 가진 사람과 부딪히기도 하지만, 그만큼 내 자리도 또렷해져요.',
- siksang:'말하고, 만들고, 보여 준 만큼 길이 열리는 시기예요. 머릿속에만 있던 생각을 밖으로 꺼낼수록 기회가 따라와요. 틀에 맞추기보다 내 방식을 시험해 보기 좋아요.',
- jaeseong:'애쓴 만큼 결과와 돈으로 돌아오는 시기예요. 무엇을 남길지 따져 보는 눈이 밝아져요. 벌이가 늘어나는 만큼 나가는 곳도 늘기 쉬우니 모으는 기준을 정해 두면 좋아요.',
- gwanseong:'맡는 자리와 책임이 커지는 시기예요. 일에서 이름이 알려지고 인정받을 기회가 늘어요. 부담도 함께 오니, 혼자 다 지려 하기보다 나눌 일을 고르는 게 중요해요.',
- inseong:'배우고 채우는 시기예요. 당장의 성과보다 실력과 자격을 쌓아 두면 다음 10년에 크게 쓰여요. 도와주는 사람을 만나기 쉬운 때라 묻고 배우는 걸 아끼지 마세요.'};
+ bigyeop:'남에게 기대기보다 내 힘으로 서 보는 시기예요. 스스로 정하고 밀고 나갈 일이 많아질 수 있어요. 같은 목표를 가진 사람과 부딪히기도 하지만, 그 과정에서 내 자리를 찾아가요.',
+ siksang:'말하고, 만들고, 보여 주며 길을 찾기 좋은 시기예요. 머릿속에만 있던 생각을 밖으로 꺼내 보면 기회로 이어지기 쉬워요. 틀에 맞추기보다 내 방식을 시험해 보기 좋아요.',
+ jaeseong:'그동안 애쓴 것이 성과나 수입으로 이어지기 쉬운 시기예요. 무엇을 남길지 판단하는 눈이 깊어져요. 수입이 늘면 지출도 함께 늘기 쉬우니 모으는 기준을 정해 두면 좋아요.',
+ gwanseong:'맡는 역할과 책임이 커지기 쉬운 시기예요. 일에서 실력을 알리고 인정받을 기회가 생길 수 있어요. 부담도 커질 수 있으니 모든 걸 혼자 지기보다 나눠 맡기는 게 중요해요.',
+ inseong:'배우고 채우는 시기예요. 당장의 성과보다 실력과 자격을 쌓아 두면 다음 10년의 밑거름이 돼요. 도와주는 사람을 만나기 쉬운 때라 묻고 배우는 걸 아끼지 마세요.'};
 function daeunChapterHtml(result){
  var list=result.daeun||[],i=-1;list.forEach(function(d,k){if(d.current)i=k;});if(i<0)return '';
  var d=list[i],g=SS_GROUP[d.ss],n=list[i+1],ng=n&&SS_GROUP[n.ss];if(!DAEUN_FREE[g])return '';
  return '<section class="saju-chapter daeun-chapter"><p class="saju-hook-kicker">10년마다 바뀌는 큰 흐름</p><h2>지금은 '+d.startAge+'~'+d.endAge+'세, '+DAEUN_LABEL[g]+'</h2><p class="section-desc">'+DAEUN_FREE[g]+'</p>'+
   '<div class="daeun-strip">'+list.map(function(x){return '<div class="daeun-chip'+(x.current?' current':'')+'"><span class="age">'+x.startAge+'~'+x.endAge+'세</span><span class="gz">'+esc(x.ganKr+x.zhiKr)+'</span><span class="ss">'+esc(DAEUN_SHORT[SS_GROUP[x.ss]]||x.ss)+'</span></div>';}).join('')+'</div>'+
-  (ng&&DAEUN_LABEL[ng]?'<p class="daeun-next"><b>다음 10년</b> '+n.startAge+'세부터는 '+DAEUN_LABEL[ng]+'이 와요.</p>':'')+'</section>';
+  (ng&&DAEUN_LABEL[ng]?'<p class="daeun-next"><b>다음 10년</b> '+n.startAge+'세부터는 '+DAEUN_LABEL[ng]+'이 시작돼요.</p>':'')+'</section>';
 }
 function everydaySajuHtml(result){
  return '<section class="everyday-saju"><p class="editorial-tag">나의 사주팔자</p><div class="saju-result-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="btn-link" id="btn-edit-saju">다시 입력</button></div>'+pillarHeroHtml(result)+sajuQuickSummaryHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+nextStepsHtml(result)+'<button type="button" class="home-stories-link" data-tab-go="reports"><span><small>더 깊이 읽고 싶다면</small>주제별 이야기 보기</span>'+uiIcon('arrow')+'</button></section>';
@@ -4391,7 +4391,7 @@ function sampleReadingHtml(){
  var r;try{r=computeSaju({year:1996,month:8,day:21,hour:12,minute:0,isLunar:false,isLeapMonth:false,unknownTime:true,gender:'f',name:'',city:'서울',useCorrection:true});}catch(e){return '';}
  return '<section class="sample-reading" aria-label="예시 풀이"><p class="sr-k">예시 풀이 · 1996년 8월 21일생</p><h2>생일을 넣으면 이렇게 풀어 드려요</h2>'+
   '<div class="sr-body" aria-hidden="true">'+pillarHeroHtml(r)+sajuQuickSummaryHtml(r)+'</div>'+
-  '<div class="sr-more"><p>이어서 사랑, 일과 돈, 10년의 흐름까지<br>처음부터 끝까지 무료로 읽어요.</p><button type="button" class="btn-primary" data-open-birth>내 생일로 보기</button></div></section>'+
+  '<div class="sr-more"><p>이어서 사랑, 일과 돈, 10년의 흐름도<br>모두 무료로 읽을 수 있어요.</p><button type="button" class="btn-primary" data-open-birth>내 생일로 보기</button></div></section>'+
   '<div class="home-free-tiles"><button type="button" data-tab-go="today"><small>무료</small><b>오늘의 운세</b><span>오늘 하루의 기운</span></button><button type="button" data-tab-go="compat"><small>무료</small><b>궁합</b><span>두 사람 생일로 보기</span></button></div>';
 }
 function starHeroHtml(){
