@@ -147,3 +147,6 @@
 .jt-panel .bubble.up::after{top:auto;bottom:-11px;left:auto;right:30px;transform:rotate(225deg)}
 .jt-qn{margin:14px 2px 0;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
 .jt-qn+div .jt-q{margin-top:4px}
+/* 질문 4: 메모장이 보이도록 조금 아래를 보여 준다 */
+.jt-art.short[data-s="Q4"]{background-position:center 48%}
+.jt-art.short[data-s="Q4"] .jt-v{object-position:center 48%}

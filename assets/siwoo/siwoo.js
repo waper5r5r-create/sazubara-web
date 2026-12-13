@@ -36,10 +36,10 @@ function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }ca
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
 
 /* 장면 영상: 소리 없이 반복 재생하고, '소리 켜기'를 누르면 장면 소리(펜·종이)가 들린다. 영상이 없는 장면은 그림만 보여 준다. */
-var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4'}, sound=false;
+var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4',Q1:'vq1',Q2:'vq2',Q3:'vq3',Q4:'vq4',Q5:'vq5'}, sound=false;
 function artHtml(img, short){
   var v=VID[img], src=ART+'video/'+v;
-  return '<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)">'+
+  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp)">'+
     (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=3" src="'+src+'.mp4?v=3" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>':'')+'</figure>';
 }
@@ -154,12 +154,12 @@ async function run(){
   S.chart=chartOf(S.bd,S.g,S.t,S.city);
   /* 질문은 한 화면에 하나씩. 시우가 앞 답을 받아 말하고 다음 질문을 건넨다 */
   var nm=esc(S.name), stay;
-  S.ans.branch=await quiz(1,'S2',[nm+'님, 추천서를 쓰기 전에 몇 가지만 여쭤볼게요.','먼저 지금 상황부터요.'],'지금 어떤 상황인가요?',BRANCH);
+  S.ans.branch=await quiz(1,'Q1',[nm+'님, 추천서를 쓰기 전에 몇 가지만 여쭤볼게요.','먼저 지금 상황부터요.'],'지금 어떤 상황인가요?',BRANCH);
   stay=S.ans.branch==='stay';
-  S.ans.field=await quiz(2,'S1',[stay?'지금 회사에 계시는군요. 옮길 때를 보는 추천서로 쓸게요.':'새 자리를 찾고 계시는군요. 합격할 때를 보는 추천서로 쓸게요.','어떤 일인지 알면 추천서가 더 또렷해져요.'], stay?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
-  S.ans.stage=await quiz(3,'S2',['「'+esc(labelOf(FIELD,S.ans.field))+'」 쪽이군요. 적어 둘게요.','지금 어디쯤 와 계신지도 알려 주세요.'],'지금 어느 단계인가요?',STAGE[S.ans.branch]);
-  S.ans.why=await quiz(4,'S1',['좋아요. 이건 조금 솔직하게 여쭤볼게요.','정답은 없어요. 가장 가까운 걸 골라 주세요.'], stay?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
-  S.ans.want=await quiz(5,'S2',['말씀해 주셔서 고마워요. 그 마음을 알고 쓰면 추천서가 달라져요.','마지막 질문이에요.'],'다음 자리에서 가장 원하는 건요?',WANT);
+  S.ans.field=await quiz(2,'Q2',[stay?'지금 회사에 계시는군요. 옮길 때를 보는 추천서로 쓸게요.':'새 자리를 찾고 계시는군요. 합격할 때를 보는 추천서로 쓸게요.','어떤 일인지 알면 추천서가 더 또렷해져요.'], stay?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
+  S.ans.stage=await quiz(3,'Q3',['「'+esc(labelOf(FIELD,S.ans.field))+'」 쪽이군요. 적어 둘게요.','지금 어디쯤 와 계신지도 알려 주세요.'],'지금 어느 단계인가요?',STAGE[S.ans.branch]);
+  S.ans.why=await quiz(4,'Q4',['좋아요. 이건 조금 솔직하게 여쭤볼게요.','정답은 없어요. 가장 가까운 걸 골라 주세요.'], stay?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
+  S.ans.want=await quiz(5,'Q5',['말씀해 주셔서 고마워요. 그 마음을 알고 쓰면 추천서가 달라져요.','마지막 질문이에요.'],'다음 자리에서 가장 원하는 건요?',WANT);
   save();
   await showFree();
 }
