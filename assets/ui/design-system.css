@@ -1031,3 +1031,14 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 #view-reports .report-grid.is-small .report-card-footer{margin-top:6px}
 #view-reports .report-grid.is-small .report-discover{font-size:var(--ds-fs-cap);color:var(--ds-gold-ink)}
 #view-reports .report-group.has-feature{margin-top:8px}
+/* ===== 무료 풀이: 장마다 한 줄 다리, 10년 흐름 (2026-12) ===== */
+.saju-bridge{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:-4px 0 8px;padding:14px 16px;border:1px dashed var(--ds-line);border-radius:var(--ds-r-ctl);background:transparent;color:var(--ds-ink);font:inherit;text-align:left;cursor:pointer}
+.saju-bridge small{display:block;font-size:var(--ds-fs-cap);color:var(--ds-ink-3)}
+.saju-bridge b{display:block;margin-top:2px;font-size:var(--ds-fs-body);font-weight:700;color:var(--ds-gold-ink)}
+.saju-bridge svg{width:18px;height:18px;flex:none;color:var(--ds-gold-ink)}
+.saju-chapter{padding:var(--ds-pad);border:1px solid var(--ds-line);border-radius:var(--ds-r-card);background:var(--ds-card)}
+.saju-chapter h2{margin:6px 0 10px;font-family:var(--ds-display);font-size:var(--ds-fs-h2);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:var(--ds-ink)}
+.daeun-chapter .daeun-strip{margin-top:14px}
+.daeun-next{margin:10px 0 0;font-size:var(--ds-fs-cap);color:var(--ds-ink-2)}
+.daeun-next b{margin-right:6px;color:var(--ds-gold-ink)}
+.everyday-saju .saju-hook:not(.saju-hook-self) .saju-hook-foot{display:none}
