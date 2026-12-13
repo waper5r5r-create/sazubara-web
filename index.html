@@ -1884,7 +1884,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=59">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=60">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4261,7 +4261,8 @@ function shinsalPeekHtml(result){
 /* 무료 풀이 장 끝에 붙는 한 줄 다리: 그 주제의 이야기로 이어 준다(캐릭터 그림 없이 글 한 줄) */
 function bridgeHtml(kicker,line){
  var e=CONTENTS.filter(function(x){return x.banner&&x.banner.kicker===kicker;})[0];if(!e)return '';
- return '<button type="button" class="saju-bridge" data-char-go="'+esc(String(e.id))+'"><span><small>'+esc(line)+'</small><b>'+esc(kicker)+'에서 이어 읽기</b></span>'+uiIcon('arrow')+'</button>';
+ var q=String(e.banner.title||'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]*>/g,'');
+ return '<button type="button" class="saju-bridge" data-char-go="'+esc(String(e.id))+'"><span><small>'+esc(line)+' · '+esc(kicker)+'</small><b>'+esc(q)+'</b><em>앞부분 무료로 읽기</em></span>'+uiIcon('arrow')+'</button>';
 }
 /* 10년마다 바뀌는 큰 흐름: 지금 대운의 성격(십신 묶음)을 쉬운 말로 풀고, 다음 10년을 한 줄 보여 준다 */
 var DAEUN_LABEL={bigyeop:'홀로서기의 10년',siksang:'내 것을 만드는 10년',jaeseong:'결실을 거두는 10년',gwanseong:'자리가 커지는 10년',inseong:'실력을 채우는 10년'};
@@ -4878,7 +4879,7 @@ function renderSajuResult(result){
   wrap.appendChild(evidence);
   wireStarGift(wrap,result);fillHomeContents(wrap,result);
   $all('[data-everyday-cat]',wrap).forEach(function(btn){btn.addEventListener('click',function(){var target=$all('#worry-chips .chip-btn').find(function(chip){return chip.dataset.cat===btn.dataset.everydayCat;});if(target){target.click();target.closest('.card').scrollIntoView({behavior:'smooth',block:'start'});}});});
-  if (SHOW_TODAY_PEEK){var peek=todayPeekHtml(result);if(peek){var pk=document.createElement('div');pk.innerHTML=peek;wrap.insertBefore(pk.firstChild,wrap.firstChild);var pb=$('[data-today-peek]',wrap);if(pb)pb.addEventListener('click',function(){var cur=$('.tab-btn.active');if(cur&&cur.dataset.tab!=='today')navPushTab();switchTab('today');window.scrollTo({top:0,behavior:'instant'});});}}
+  if (SHOW_TODAY_PEEK){var peek=todayPeekHtml(result);if(peek){var pk=document.createElement('div');pk.innerHTML=peek;var at=$('.year-peek',wrap);if(at)at.parentNode.insertBefore(pk.firstChild,at);else wrap.appendChild(pk.firstChild);var pb=$('[data-today-peek]',wrap);if(pb)pb.addEventListener('click',function(){var cur=$('.tab-btn.active');if(cur&&cur.dataset.tab!=='today')navPushTab();switchTab('today');window.scrollTo({top:0,behavior:'instant'});});}}
   wrap.hidden = false;
   $('#saju-form').hidden = true;
   $('#btn-edit-saju').addEventListener('click', function(){
@@ -5776,7 +5777,7 @@ function reportCardHtml(c){
       '<span class="report-cover">'+coverInner+(reg&&reg.letter?'<b class="rc-letter" aria-hidden="true">'+esc(reg.letter)+'</b>':'')+'</span>'+
       '<span class="report-text"><span class="report-format">'+esc(c.category||'')+(available?'':' · 준비 중')+'</span><span class="nm">'+esc(c.title)+'</span><span class="tagline">'+esc((reg?reg.card:{연애:'나는 어떤 사람에게 끌릴까?',재물:'돈을 모으는 힘과 새는 습관은?',직장:'내게 맞는 일하는 방식은?',결혼:'함께 살 때 중요하게 여기는 것은?'}[c.category])||c.tagline||'')+'</span>'+
         '<span class="report-card-footer">'+
-        (unlocked?'<span class="report-price">콘텐츠 보유</span>':available?('<span class="report-discover">무료 풀이 읽기 '+uiIcon('arrow')+'</span>'):'')+'</span>'+
+        (unlocked?'<span class="report-price">콘텐츠 보유</span>':available?('<span class="report-discover">앞부분 무료로 읽기 '+uiIcon('arrow')+'</span>'):'')+'</span>'+
       '</span>'+
     '</button>';
 }

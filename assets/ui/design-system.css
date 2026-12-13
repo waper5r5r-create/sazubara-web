@@ -1042,3 +1042,7 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .daeun-next{margin:10px 0 0;font-size:var(--ds-fs-cap);color:var(--ds-ink-2)}
 .daeun-next b{margin-right:6px;color:var(--ds-gold-ink)}
 .everyday-saju .saju-hook:not(.saju-hook-self) .saju-hook-foot{display:none}
+.saju-bridge{margin:-4px 0 10px;padding:16px 18px;border:1px solid var(--ds-gold-soft);border-left:4px solid var(--ds-gold);background:var(--ds-inset)}
+.saju-bridge b{margin-top:4px;font-family:var(--ds-display);font-size:var(--ds-fs-h3);color:var(--ds-ink)}
+.saju-bridge em{display:block;margin-top:6px;font-style:normal;font-size:var(--ds-fs-cap);font-weight:700;color:var(--ds-gold-ink)}
+.everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
