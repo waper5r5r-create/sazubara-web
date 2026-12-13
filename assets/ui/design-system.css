@@ -982,3 +982,19 @@ html body #view-today .tab-intro .section-desc{color:var(--ds-ink-2)!important}
 .sal-price{display:block;font-style:normal;font-size:.75rem;color:#aab1c8}
 .today-wx{margin:6px 0 0;font-size:.75rem;color:#c3c7da}
 .hero-faces>p{display:inline-block;padding:3px 10px;border-radius:99px;background:#0b1024cc;color:#e6e8f2;text-shadow:none}
+
+/* ===== 홈 퍼널: 콘텐츠 홍보 대신 무료 풀이를 먼저 (2026-12) ===== */
+.char-me{min-height:460px}
+.char-me>h1,.char-me>.saju-hero-sub{text-shadow:0 1px 10px #0d1024,0 0 2px #0d1024cc}
+.char-me>h1{font-size:2rem}
+.char-me .saju-hero-note{margin:12px 0 0!important;text-align:center;font-size:var(--ds-fs-cap);color:#c3c7da!important}
+.free-map{margin-top:20px;padding:20px;border:1px solid var(--ds-line);border-radius:var(--ds-r-card);background:var(--ds-card)}
+.free-map>h2{margin:0 0 10px;font-family:var(--ds-display);font-size:var(--ds-fs-h3);font-weight:700;color:var(--ds-ink)}
+.free-map ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.free-map li{display:flex;align-items:center;gap:10px;font-size:var(--ds-fs-body);color:var(--ds-ink)}
+.free-map li svg{width:18px;height:18px;flex:none;color:var(--ds-gold-ink)}
+.fm-foot{margin:12px 0 0;font-size:var(--ds-fs-cap);color:var(--ds-ink-3)}
+.home-stories-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin:12px 0 4px;padding:16px 4px;border:0;background:none;color:var(--ds-ink);font:inherit;font-size:var(--ds-fs-body);font-weight:600;text-align:left;cursor:pointer}
+.home-stories-link small{display:block;margin-bottom:2px;font-size:var(--ds-fs-cap);font-weight:500;color:var(--ds-ink-3)}
+.home-stories-link svg{width:18px;height:18px;flex:none;color:var(--ds-gold-ink)}
+.char-me .saju-hero-cta{margin-top:28px}
