@@ -150,3 +150,8 @@
 /* 질문 4: 메모장이 보이도록 조금 아래를 보여 준다 */
 .jt-art.short[data-s="Q4"]{background-position:center 48%}
 .jt-art.short[data-s="Q4"] .jt-v{object-position:center 48%}
+/* 결제 뒤 봉투 여는 장면 */
+.jt-open .jt-v{object-position:center 60%}
+.jt-open{background-position:center 60%}
+.jt-skip{margin-top:14px;text-align:center}
+.jt-skip .jt-btn{background:transparent;color:var(--ink);border:1px solid var(--line)}

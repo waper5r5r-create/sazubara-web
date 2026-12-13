@@ -206,7 +206,7 @@ async function openPaid(ui, fromPay){
   if (ui) ui.btn.disabled=true;
   var data=null; try{ data=await fetchReport(); }catch(e){}
   if (ui) ui.btn.disabled=false;
-  if (data&&data.ok&&data.paid){ render(data); return true; }
+  if (data&&data.ok&&data.paid){ render(data, true); return true; }
   if (!ui){ await showFree(); return false; }
   if (!(data&&data.ok)){ ui.msg.textContent='추천서를 가져오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
   var e=eng(); if (!e||!e.buy){ ui.msg.textContent='결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
@@ -237,10 +237,25 @@ function blockHtml(b){
     (b.hold?'<div class="jt-day hold"><b>'+esc(b.hold.md)+'</b><small>미룰 날</small><p>'+esc(b.hold.why)+'</p></div>':'')+'</div>';
   return '';
 }
-function render(data){
+/* 결제 뒤 한 번: 시우가 봉인을 열고 추천서를 꺼내는 영상. 끝나거나 '건너뛰기'를 누르면 일곱 장이 열린다 */
+function openScene(done){
+  if (reduce){ done(); return; }
+  var src=ART+'video/vopen', fin=false;
+  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=1)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=1" src="'+src+'.mp4?v=1" aria-hidden="true"></video></figure>'+
+    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉인을 열어 볼게요.</p></div>'+
+    '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
+  top();
+  var v=body.querySelector('video'), go=function(){ if(fin) return; fin=true; done(); };
+  v.addEventListener('ended', function(){ setTimeout(go, 600); });
+  v.addEventListener('error', go);
+  body.querySelector('.jt-skip button').addEventListener('click', go);
+  setTimeout(go, 12000);
+}
+function render(data, opening){
+  if (opening){ openScene(function(){ render(data); }); return; }
   step(4);
   body.innerHTML=artHtml('S4', true)+
-    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열어 볼게요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
+    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열었어요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
     data.paid.chapters.map(function(c){ return '<section class="jt-chap"><div class="jt-chap-head"><span>'+c.no+'장</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</section>'; }).join('')+
     (typeof G.reviewSlot==='function'?G.reviewSlot(CONCEPT_ID):'');
   wireArt(); top();
