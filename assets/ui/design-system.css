@@ -1014,3 +1014,20 @@ html[data-theme="dark"] .sr-more{background:linear-gradient(180deg,transparent 0
 .sr-more{margin-top:-96px;padding-top:96px;background:linear-gradient(180deg,#fffaf000 0,var(--ds-card) 80px)!important}
 html[data-theme="dark"] .sr-more{background:linear-gradient(180deg,transparent 0,var(--ds-card) 80px)!important}
 .sr-body{max-height:500px}
+/* ===== 콘텐츠 탭: 분류 칩 + 같은 크기 포스터 카드 (2026-12) ===== */
+.report-chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*var(--ds-gutter)) 14px;padding:2px var(--ds-gutter);scrollbar-width:none}
+.report-chips::-webkit-scrollbar{display:none}
+.report-chips button{flex:none;min-height:36px;padding:0 16px;border:1px solid var(--ds-line);border-radius:var(--ds-r-pill);background:var(--ds-card);color:var(--ds-ink-2);font:inherit;font-size:var(--ds-fs-cap);font-weight:600;cursor:pointer}
+.report-chips button[aria-pressed="true"]{background:var(--ds-ink);border-color:var(--ds-ink);color:#fff}
+html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var(--ds-gold-soft);border-color:var(--ds-gold-soft);color:#15172e}
+#view-reports .report-grid.is-small{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+#view-reports .report-grid.is-small .report-card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;box-shadow:none;text-align:left}
+#view-reports .report-grid.is-small .report-card[hidden]{display:none}
+#view-reports .report-grid.is-small .report-cover{display:block;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden}
+#view-reports .report-grid.is-small .report-cover img{width:100%;height:100%;object-fit:cover}
+#view-reports .report-grid.is-small .report-text{padding:10px 2px 0}
+#view-reports .report-grid.is-small .nm{display:block;font-size:var(--ds-fs-body);font-weight:700;color:var(--ds-ink)}
+#view-reports .report-grid.is-small .tagline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--ds-ink-3)}
+#view-reports .report-grid.is-small .report-card-footer{margin-top:6px}
+#view-reports .report-grid.is-small .report-discover{font-size:var(--ds-fs-cap);color:var(--ds-gold-ink)}
+#view-reports .report-group.has-feature{margin-top:8px}

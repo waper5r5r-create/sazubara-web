@@ -1884,7 +1884,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=57">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=58">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -5778,7 +5778,9 @@ function wireReportGridClicks(grid, list){
 function reportSectionsFrom(list){
   var owned=[],year=[],story=[],topic=[];
   list.forEach(function(c){var g=(contentOf(c)||{}).group;(reportStageOwned(c,'story')?owned:g==='year'?year:g==='story'?story:topic).push(c);});
-  return [{title:'내가 구매한 콘텐츠',rows:owned},{title:'2027년 준비',rows:year,feature:true},{title:'이야기로 읽는 사주',rows:story},{title:'주제별로 보기',rows:topic,small:true}].filter(function(g){return g.rows.length;});
+  /* 기한이 있는 2027 편지만 큰 배너로 두고, 나머지 이야기는 같은 모양의 포스터 카드로 한데 모아 분류 칩으로 거른다 */
+  var feat=year.filter(function(c){var r=contentOf(c);return r&&r.feature&&r.banner;}),all=year.filter(function(c){return feat.indexOf(c)<0;}).concat(story,topic);
+  return [{title:'내가 구매한 콘텐츠',rows:owned,small:true},{title:'',rows:feat,feature:true},{title:'모든 이야기',rows:all,small:true,chips:true}].filter(function(g){return g.rows.length;});
 }
 function reportFeatureHtml(c){
   var reg=contentOf(c),ban=reg&&reg.banner,ft=reg&&reg.feature;
@@ -5789,7 +5791,8 @@ function reportFeatureHtml(c){
 }
 function reportGroupHtml(g){
   var feat=g.feature?g.rows.filter(function(c){var r=contentOf(c);return r&&r.feature&&r.banner;}):[],rest=g.rows.filter(function(c){return feat.indexOf(c)<0;});
-  return '<section class="report-group'+(feat.length?' has-feature':'')+'"><h2 class="report-list-title">'+esc(g.title)+'</h2>'+feat.map(reportFeatureHtml).join('')+
+  var cats=[];if(g.chips)rest.forEach(function(c){var k=c.category||'';if(k&&cats.indexOf(k)<0)cats.push(k);});
+  return '<section class="report-group'+(feat.length?' has-feature':'')+'">'+(g.title?'<h2 class="report-list-title">'+esc(g.title)+'</h2>':'')+(cats.length>1?'<div class="report-chips" role="group" aria-label="분류">'+['전체'].concat(cats).map(function(k,i){return '<button type="button" data-cat-filter="'+(i?esc(k):'')+'" aria-pressed="'+(i?'false':'true')+'">'+esc(k)+'</button>';}).join('')+'</div>':'')+feat.map(reportFeatureHtml).join('')+
    (rest.length?'<div class="report-grid'+(g.small?' is-small':'')+'">'+rest.map(reportCardHtml).join('')+'</div>':'')+'</section>';
 }
 function renderReportGrid(list){
@@ -5798,6 +5801,7 @@ function renderReportGrid(list){
   list = withRegistered(list);
   root.innerHTML = list.length ? reportSectionsFrom(list).map(reportGroupHtml).join('') : '<p class="section-desc">콘텐츠를 준비하고 있어요.</p>';
   $all('.report-grid',root).forEach(function(grid){wireReportGridClicks(grid,list);});
+  $all('.report-chips',root).forEach(function(bar){var grid=bar.parentNode.querySelector('.report-grid');$all('[data-cat-filter]',bar).forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.catFilter;$all('[data-cat-filter]',bar).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});if(grid)$all('.report-card',grid).forEach(function(card){card.hidden=!!k&&card.dataset.cat!==k;});});});});
   $all('.report-feature',root).forEach(function(el){el.addEventListener('click',function(){var c=list.filter(function(x){return String(x.id)===el.dataset.reportId;})[0];if(c)openReportViewer(c);});});
 }
 function renderReportsTabView(){
