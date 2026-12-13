@@ -112,3 +112,46 @@
 .jt-peek .rows p{margin:8px 0 0;font-size:.9375rem}
 .jt-peek .rows b{display:inline-block;min-width:118px;color:var(--gold)}
 .jt-peek em{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-style:normal;font-size:.8125rem;white-space:nowrap}
+/* 장면 영상과 소리 켜기 */
+.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
+.jt-art.short .jt-v{object-position:center 30%}
+.jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
+.jt-sound[aria-pressed=true]{background:var(--gold)}
+/* 무료 결과: 웹툰 컷 */
+.jt-panel{position:relative;margin:22px 0 0;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff}
+.jt-panel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
+.jt-panel .bubble{position:absolute;right:10px;bottom:12px;max-width:74%;margin:0;padding:12px 15px;border-radius:20px;background:#fff;border:2px solid var(--ink);font-size:.95rem;line-height:1.6;word-break:keep-all;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.jt-panel .bubble::after{content:'';position:absolute;top:-11px;left:26px;width:16px;height:16px;background:#fff;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.jt-panel .bubble p{margin:0}.jt-panel .bubble p+p{margin-top:4px}
+.jt-panel .fx{position:absolute;left:14px;top:12px;font-size:2.4rem;font-weight:900;color:var(--gold);-webkit-text-stroke:2px var(--ink);transform:rotate(-12deg)}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rise.seen{opacity:1;transform:none}
+.jt-chars .pair{display:flex;gap:10px;margin:8px 0 12px}
+.jt-chars .pair div{flex:1;text-align:center;padding:12px 6px;border-radius:12px;background:#fbf7ee;border:1px solid var(--gold-2)}
+.jt-chars .pair b{display:block;font-size:2.2rem;line-height:1.1;font-family:serif;color:var(--ink)}
+.jt-chars .pair small{font-size:.75rem;color:var(--gold)}
+.jt-chars .sub{margin-top:8px;font-size:.875rem;opacity:.8}
+.jt-cal .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 12px}
+.jt-cal .m{text-align:center;padding:10px 2px;border-radius:10px;background:#f1efe9;border:1px dashed #cfc8b8}
+.jt-cal .m span{display:block;font-size:.8125rem;font-weight:700}
+.jt-cal .m i{display:block;font-style:normal;font-size:1.2rem;margin:4px 0;color:#b5ad9c}
+.jt-cal .m small{font-size:.625rem;opacity:.75}
+.jt-cal .m.open{background:#fff8e2;border:1.5px solid var(--gold)}
+.jt-cal .m.open i{color:var(--gold)}
+.jt-cal .reveal{margin-bottom:8px;font-size:1rem}
+.jt-blur{position:relative}
+.jt-blur p{filter:blur(4px);user-select:none}
+.jt-blur em{display:block;margin-top:10px;font-style:normal;font-size:.8125rem;color:var(--gold);text-align:center}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+.jt-panel .bubble.up{top:12px;bottom:auto;left:10px;right:auto}
+.jt-panel .bubble.up::after{top:auto;bottom:-11px;left:auto;right:30px;transform:rotate(225deg)}
+.jt-qn{margin:14px 2px 0;font-size:.75rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.jt-qn+div .jt-q{margin-top:4px}
+/* 질문 4: 메모장이 보이도록 조금 아래를 보여 준다 */
+.jt-art.short[data-s="Q4"]{background-position:center 48%}
+.jt-art.short[data-s="Q4"] .jt-v{object-position:center 48%}
+/* 결제 뒤 봉투 여는 장면 */
+.jt-open .jt-v{object-position:center 60%}
+.jt-open{background-position:center 60%}
+.jt-skip{margin-top:14px;text-align:center}
+.jt-skip .jt-btn{background:transparent;color:var(--ink);border:1px solid var(--line)}

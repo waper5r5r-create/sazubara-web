@@ -35,10 +35,36 @@ function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].class
 function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
 
-/* 장면: 그림 한 장 + 시우의 말 */
+/* 장면 영상: 소리 없이 반복 재생하고, '소리 켜기'를 누르면 장면 소리(펜·종이)가 들린다. 영상이 없는 장면은 그림만 보여 준다. */
+var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4',Q1:'vq1',Q2:'vq2',Q3:'vq3',Q4:'vq4',Q5:'vq5'}, sound=false;
+function artHtml(img, short){
+  var v=VID[img], src=ART+'video/'+v;
+  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp)">'+
+    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=3" src="'+src+'.mp4?v=3" aria-hidden="true"></video>'+
+    '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>':'')+'</figure>';
+}
+function wireArt(){
+  var fig=body.querySelector('.jt-art'); if (!fig) return;
+  var v=fig.querySelector('video'), b=fig.querySelector('.jt-sound'); if (!v||!b) return;
+  v.addEventListener('error',function(){ v.remove(); b.remove(); });
+  b.addEventListener('click',function(){ sound=!sound; v.muted=!sound; if(sound){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } b.textContent=sound?'소리 끄기':'소리 켜기'; b.setAttribute('aria-pressed',String(sound)); });
+}
+/* 장면: 그림(영상) 한 장 + 시우의 말 */
 function scene(img, lines, short){
-  body.innerHTML='<figure class="jt-art'+(short?' short':'')+'" style="background-image:url('+ART+img+'.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure><div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
-  top(); return body.querySelector('.jt-ask');
+  body.innerHTML=artHtml(img, short)+'<div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
+  wireArt(); top(); return body.querySelector('.jt-ask');
+}
+/* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
+var PANEL={F1:'F1',F2:'F2',F3:'F3'};
+function panel(img, lines, fx, up){
+  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=2" alt="" loading="lazy" decoding="async">'+(fx?'<span class="fx" aria-hidden="true">'+fx+'</span>':'')+
+    '<figcaption class="bubble'+(up?' up':'')+'">'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
+}
+function wirePanels(){
+  var els=body.querySelectorAll('.jt-panel,.jt-card,.jt-letter');
+  if (reduce||!('IntersectionObserver' in window)){ return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); },{threshold:.2});
+  els.forEach(function(e){ e.classList.add('rise'); io.observe(e); });
 }
 function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); }
 
@@ -61,6 +87,13 @@ function ask(box, q, ph, hint, check){
     f.addEventListener('submit',function(ev){ ev.preventDefault(); var v=inp.value.trim(), m=check?check(v):(v?'':'한 글자 이상 적어 주세요.');
       if (m){ err.textContent=m; return; } inp.disabled=true; f.querySelector('button').disabled=true; done(v); });
   });
+}
+function labelOf(list, v){ for(var i=0;i<list.length;i++) if(list[i][0]===v) return list[i][1]; return ''; }
+/* 질문 한 개 = 한 화면: 장면 + 시우의 말 + 몇 번째 질문인지 + 고르기 */
+function quiz(n, img, lines, q, list){
+  var box=scene(img, lines, true);
+  box.insertAdjacentHTML('beforeend','<p class="jt-qn">질문 '+n+' / 5</p>');
+  return choose(box, q, list);
 }
 function normDate(v){ var d=String(v).replace(/[^0-9]/g,''); return d.length===8?d:''; }
 function validDate(s){ if(!/^\d{8}$/.test(s)) return false; var y=+s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8),x=new Date(y,m-1,d); return y>=1940&&y<=2012&&x.getMonth()===m-1&&x.getDate()===d; }
@@ -117,13 +150,16 @@ async function run(){
     step(2); box=scene('S2',[esc(S.name)+'님, 반가워요.','태어난 날을 알려 주세요. 그날의 두 글자가 추천서의 첫 줄이 돼요.']);
     var raw=await ask(box,'태어난 날 (양력)','1995.05.20','태어난 시간은 몰라도 괜찮아요.',function(v){ var d=normDate(v); return validDate(d)?'':'1995.05.20처럼 여덟 자리로 적어 주세요.'; });
     S.bd=normDate(raw); S.g='f';
-  } else { step(2); box=scene('S2',[esc(S.name)+'님, 좋아요.','추천서를 쓰기 전에 몇 가지만 여쭤볼게요.']); }
+  } else { step(2); }
   S.chart=chartOf(S.bd,S.g,S.t,S.city);
-  S.ans.branch=await choose(body,'지금 어떤 상황인가요?',BRANCH);
-  S.ans.field=await choose(body, S.ans.branch==='stay'?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
-  S.ans.stage=await choose(body,'지금 어느 단계인가요?',STAGE[S.ans.branch]);
-  S.ans.why=await choose(body, S.ans.branch==='stay'?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
-  S.ans.want=await choose(body,'다음 자리에서 가장 원하는 건요?',WANT);
+  /* 질문은 한 화면에 하나씩. 시우가 앞 답을 받아 말하고 다음 질문을 건넨다 */
+  var nm=esc(S.name), stay;
+  S.ans.branch=await quiz(1,'Q1',[nm+'님, 추천서를 쓰기 전에 몇 가지만 여쭤볼게요.','먼저 지금 상황부터요.'],'지금 어떤 상황인가요?',BRANCH);
+  stay=S.ans.branch==='stay';
+  S.ans.field=await quiz(2,'Q2',[stay?'지금 회사에 계시는군요. 옮길 때를 보는 추천서로 쓸게요.':'새 자리를 찾고 계시는군요. 합격할 때를 보는 추천서로 쓸게요.','어떤 일인지 알면 추천서가 더 또렷해져요.'], stay?'어떤 일을 하고 있나요?':'어떤 일을 하고 싶나요?', FIELD);
+  S.ans.stage=await quiz(3,'Q3',['「'+esc(labelOf(FIELD,S.ans.field))+'」 쪽이군요. 적어 둘게요.','지금 어디쯤 와 계신지도 알려 주세요.'],'지금 어느 단계인가요?',STAGE[S.ans.branch]);
+  S.ans.why=await quiz(4,'Q4',['좋아요. 이건 조금 솔직하게 여쭤볼게요.','정답은 없어요. 가장 가까운 걸 골라 주세요.'], stay?'옮기고 싶은 가장 큰 이유는요?':'가장 막히는 곳은 어디인가요?', WHY[S.ans.branch]);
+  S.ans.want=await quiz(5,'Q5',['말씀해 주셔서 고마워요. 그 마음을 알고 쓰면 추천서가 달라져요.','마지막 질문이에요.'],'다음 자리에서 가장 원하는 건요?',WANT);
   save();
   await showFree();
 }
@@ -134,15 +170,25 @@ async function showFree(){
   try{ data=await fetchReport(); }catch(e){}
   if (!data||!data.ok||!data.free){ box.innerHTML='<p class="jt-err">추천서를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
   if (data.paid){ render(data); return; }
-  var f=data.free;
-  body.querySelector('.jt-say').innerHTML='<span class="who">시우</span><p>'+esc(S.name)+'님의 추천서, 첫 줄을 먼저 적어 볼게요.</p>';
-  box.innerHTML=
-    '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
-    '<div class="jt-card"><span class="jt-kicker">타고난 일하는 기운</span><h3>'+esc(f.style.image)+'</h3>'+paras(f.style.line)+'</div>'+
+  var f=data.free, nm=esc(S.name), c=f.chars||{}, cal=f.calendar||[], open=cal.filter(function(x){ return x.open; })[0];
+  /* 무료 결과는 웹툰처럼: 시우 컷(말풍선) → 내 두 글자 → 올해 흐름 → 여섯 달 달력(한 달만 공개) → 추천서 첫 줄 → 가려 둔 다음 장 */
+  body.innerHTML=
+    panel('F1',[nm+'님 사주를 펼쳐 보니…','잠깐, 이건 꼭 먼저 말씀드려야겠어요.'],'!')+
+    '<div class="jt-card jt-chars"><span class="jt-kicker">태어난 날의 두 글자</span>'+
+      '<div class="pair"><div><b>'+esc(c.gan)+'</b><small>'+esc(c.ganKr)+' · 나 자신</small></div><div><b>'+esc(c.zhi)+'</b><small>'+esc(c.zhiKr)+' · 내 바탕</small></div></div>'+
+      '<h3>「'+esc(f.style.image)+'」</h3>'+paras(f.style.line)+'<p class="sub">바탕에는 '+esc(c.base)+'이 있어요.</p></div>'+
+    panel('F2',['올해 흐름도 같이 볼게요.','2027년 상반기, '+nm+'님에게 오는 기운은…'],'',true)+
     '<div class="jt-card"><span class="jt-kicker">2027 상반기 주제</span><h3>'+esc(f.theme.title)+'</h3>'+paras(f.theme.body)+'</div>'+
-    '<div class="jt-card"><span class="jt-kicker">상반기 여섯 달</span><div class="jt-count"><span><b>'+f.summary.gold+'</b>좋은 달</span><span><b>'+f.summary.trap+'</b>조심할 달</span></div><p style="margin-top:10px">'+esc(f.summary.tease)+'</p></div>'+
+    '<div class="jt-card jt-cal"><span class="jt-kicker">2027 상반기 여섯 달</span><div class="months">'+
+      cal.map(function(x){ return x.open?'<div class="m open"><span>'+x.month+'월</span><i aria-hidden="true">★</i><small>좋은 달</small></div>':'<div class="m"><span>'+x.month+'월</span><i aria-hidden="true">?</i><small>봉투 안에</small></div>'; }).join('')+
+      '</div>'+(open?'<p class="reveal"><b>'+open.month+'월</b> 「'+esc(open.title)+'」</p>':'')+
+      '<p>좋은 달은 두 번, 조심할 달은 한 번 있어요. 그중 '+(open?open.month+'월 하나만':'하나만')+' 먼저 알려 드릴게요. 나머지 좋은 달과 조심할 달, 서류 내기·면접 보기 좋은 날짜는 봉투 안에 있어요.</p></div>'+
+    panel('F3',['그래서 '+nm+'님 추천서 첫 줄은','이렇게 적었어요.'],'',true)+
+    '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
+    '<div class="jt-card jt-blur" aria-hidden="true"><span class="jt-kicker">다음 줄</span><p>지원 동기 — 지금 마음이 움직이는 이유를 사주로 짚고, 추천서 둘째 줄을 적어요.</p><p>추천 일자 — ○월 ○○일, ○월 ○○일, ○월 ○○일</p><em>봉투를 열면 이어서 볼 수 있어요</em></div>'+
     '<div style="margin-top:18px"><button type="button" class="jt-btn gold jt-next">좋은 두 달과 날짜 보기</button></div>';
-  box.querySelector('.jt-next').addEventListener('click', showPay);
+  wirePanels(); top();
+  body.querySelector('.jt-next').addEventListener('click', showPay);
 }
 
 function showPay(){
@@ -160,7 +206,7 @@ async function openPaid(ui, fromPay){
   if (ui) ui.btn.disabled=true;
   var data=null; try{ data=await fetchReport(); }catch(e){}
   if (ui) ui.btn.disabled=false;
-  if (data&&data.ok&&data.paid){ render(data); return true; }
+  if (data&&data.ok&&data.paid){ render(data, true); return true; }
   if (!ui){ await showFree(); return false; }
   if (!(data&&data.ok)){ ui.msg.textContent='추천서를 가져오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
   var e=eng(); if (!e||!e.buy){ ui.msg.textContent='결제창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'; return false; }
@@ -191,13 +237,28 @@ function blockHtml(b){
     (b.hold?'<div class="jt-day hold"><b>'+esc(b.hold.md)+'</b><small>미룰 날</small><p>'+esc(b.hold.why)+'</p></div>':'')+'</div>';
   return '';
 }
-function render(data){
+/* 결제 뒤 한 번: 시우가 봉인을 열고 추천서를 꺼내는 영상. 끝나거나 '건너뛰기'를 누르면 일곱 장이 열린다 */
+function openScene(done){
+  if (reduce){ done(); return; }
+  var src=ART+'video/vopen', fin=false;
+  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=1)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=1" src="'+src+'.mp4?v=1" aria-hidden="true"></video></figure>'+
+    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉인을 열어 볼게요.</p></div>'+
+    '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
+  top();
+  var v=body.querySelector('video'), go=function(){ if(fin) return; fin=true; done(); };
+  v.addEventListener('ended', function(){ setTimeout(go, 600); });
+  v.addEventListener('error', go);
+  body.querySelector('.jt-skip button').addEventListener('click', go);
+  setTimeout(go, 12000);
+}
+function render(data, opening){
+  if (opening){ openScene(function(){ render(data); }); return; }
   step(4);
-  body.innerHTML='<figure class="jt-art short" style="background-image:url('+ART+'S4.webp)" aria-hidden="true"><span class="jt-name">사주 보는 헤드헌터 · 시우</span></figure>'+
-    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열어 볼게요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
+  body.innerHTML=artHtml('S4', true)+
+    '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열었어요. 장마다 추천서에 한 줄씩 적어 두었어요.</p></div>'+
     data.paid.chapters.map(function(c){ return '<section class="jt-chap"><div class="jt-chap-head"><span>'+c.no+'장</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</section>'; }).join('')+
     (typeof G.reviewSlot==='function'?G.reviewSlot(CONCEPT_ID):'');
-  top();
+  wireArt(); top();
 }
 
 if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ run(); }); else run();

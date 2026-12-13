@@ -549,6 +549,9 @@ function compose(input) {
   const free = b.free;
   free.answers = {field:F.name, stage:S.name, why:W.name, want:N.name};
   free.firstLine = R.FIRST_LINE[gan];
+  // 무료 맛보기: 태어난 날 두 글자와 바탕, 여섯 달 달력에서 첫 번째 좋은 달 하나만 연다(나머지 좋은 달·조심할 달·날짜는 유료)
+  free.chars = {gan, zhi, ganKr: GAN_KR[gan], zhiKr: ZHI_KR[zhi], base: more15.BASE[zhi].name, image: style.image};
+  free.calendar = months.map(m => m.month === g1 ? {month: m.month, open: true, title: m.title} : {month: m.month, open: false});
   free.summary.tease += ' 좋은 두 달 안에서 서류 내기 좋은 날과 면접 보기 좋은 날도 날짜로 알려 드려요.';
   return {free, paid:{chapters:[c1, c2, c3, c4, c5, c6, c7], gold:gold.map(g => g.month), trap:p.trap.month}};
 }
