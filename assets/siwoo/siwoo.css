@@ -117,6 +117,9 @@
 .jt-art.short .jt-v{object-position:center 30%}
 .jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;min-height:44px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
 .jt-sound[aria-pressed=true]{background:var(--gold)}
+.jt-pause{position:absolute;right:10px;top:60px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;padding:0;background:#1f2a44b3;color:#fff;font-size:.9375rem;letter-spacing:-1px;cursor:pointer;backdrop-filter:blur(4px)}
+.jt:focus{outline:none}
+.jt-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* 무료 결과: 웹툰 컷 */
 .jt-panel{position:relative;margin:22px 0 0;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff}
 .jt-panel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
