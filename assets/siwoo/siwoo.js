@@ -47,7 +47,7 @@ function mount(){
   try{ root.focus({preventScroll:true}); }catch(e){}
 }
 /* 시우의 말을 화면 낭독기에 한 번 읽어 준다 (태그는 빼고) */
-function speak(lines){ if(!liveEl) return; var t=lines.join(' ').replace(/<[^>]*>/g,''); liveEl.textContent=''; setTimeout(function(){ liveEl.textContent='시우: '+t; }, 60); }
+function speak(lines){ if(!liveEl) return; var t=lines.join(' '); try{ t=new DOMParser().parseFromString(t,'text/html').body.textContent; }catch(e){ t=t.replace(/<[^>]*>/g,''); } liveEl.textContent=''; setTimeout(function(){ liveEl.textContent='시우: '+t; }, 60); }
 function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<n); stepsEl.setAttribute('aria-label','4단계 중 '+n+'단계'); }
 function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
