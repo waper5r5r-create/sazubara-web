@@ -1060,3 +1060,7 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .sl-links a{padding:12px 0}
 .eyebrow,.editorial-tag,.quick-heading,.next-steps-k,.report-format{font-size:.75rem!important}
 .rf-kicker i{font-size:.6875rem}
+/* 그림 위 글자: 그림자·그라데이션을 조금 더 진하게 */
+.rc-letter{background:linear-gradient(180deg,transparent,#0b102480 35%,#0b1024f2);text-shadow:0 1px 3px #000000b3}
+.rf-kicker{text-shadow:0 1px 3px #000000cc}
+.rf-note,.rf-go{text-shadow:0 1px 3px #000000b3}
