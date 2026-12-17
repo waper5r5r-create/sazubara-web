@@ -4278,7 +4278,7 @@ function daeunChapterHtml(result){
  var d=list[i],g=SS_GROUP[d.ss],n=list[i+1],ng=n&&SS_GROUP[n.ss];if(!DAEUN_FREE[g])return '';
  return '<section class="saju-chapter daeun-chapter"><p class="saju-hook-kicker">10년마다 바뀌는 큰 흐름</p><h2>지금은 '+d.startAge+'~'+d.endAge+'세, '+DAEUN_LABEL[g]+'</h2><p class="section-desc">'+DAEUN_FREE[g]+'</p>'+
   '<div class="daeun-strip">'+list.map(function(x){return '<div class="daeun-chip'+(x.current?' current':'')+'"><span class="age">'+x.startAge+'~'+x.endAge+'세</span><span class="gz">'+esc(x.ganKr+x.zhiKr)+'</span><span class="ss">'+esc(DAEUN_SHORT[SS_GROUP[x.ss]]||x.ss)+'</span></div>';}).join('')+'</div>'+
-  (ng&&DAEUN_LABEL[ng]?'<p class="daeun-next"><b>다음 10년</b> '+n.startAge+'세부터는 '+DAEUN_LABEL[ng]+'이 시작돼요.</p>':'')+'</section>';
+  (ng&&DAEUN_LABEL[ng]?'<p class="daeun-next"><b>다음 10년</b> '+n.startAge+(ng===g?'세부터도 같은 흐름이 10년 더 이어져요. 앞 10년에 쌓은 것을 굳히는 때예요.':'세부터는 '+DAEUN_LABEL[ng]+'이 시작돼요.')+'</p>':'')+'</section>';
 }
 function everydaySajuHtml(result){
  return '<section class="everyday-saju"><p class="editorial-tag">나의 사주팔자</p><div class="saju-result-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="btn-link" id="btn-edit-saju">다시 입력</button></div>'+pillarHeroHtml(result)+sajuQuickSummaryHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+nextStepsHtml(result)+'<button type="button" class="home-stories-link" data-tab-go="reports"><span><small>더 깊이 읽고 싶다면</small>주제별 이야기 보기</span>'+uiIcon('arrow')+'</button></section>';
@@ -6208,7 +6208,7 @@ function newYearPageHtml(result,data){
  if(!owned){
   html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지 11통도 받아 볼래요?</h2><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
    '<ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><img src="/assets/daon/'+esc(t.seal)+'.webp" alt="" loading="lazy" decoding="async"><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul>'+
-   '<button type="button" class="btn-primary report-stage-buy" data-ny-buy>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원에 11통 모두 받기</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="ny-price-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p></section>';
+   '<button type="button" class="btn-primary report-stage-buy" data-ny-buy>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원에 11통 모두 받기</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="ny-price-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p></section>';
  }else{
   var nyEnding=paid.ending;if(nyEnding)html+='<section class="ny-year ny-summary"><p class="ny-kicker">한 해 정리</p><h2>올해 달력에 적어 둘 것</h2>'+nyEnding.best.map(function(x){return '<p class="ny-summary-row"><b>'+x.month+'월 · '+esc(x.title)+'</b>'+esc(x.why)+'</p>';}).join('')+'<p class="ny-summary-row is-watch"><b>'+nyEnding.watch.month+'월 · 조심할 달</b>'+esc(nyEnding.watch.why)+'</p><p class="ny-tip"><b>올해 기억할 한 가지</b>'+esc(nyEnding.remember)+'</p></section>';
   html+='<section class="ny-end"><img src="/assets/daon/bye.webp" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
@@ -9754,8 +9754,8 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=3';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=4';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=4';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=5';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};

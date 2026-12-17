@@ -480,3 +480,10 @@
 .ys-flow dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px}
 .ys-flow dt{font-weight:700;color:var(--gold);font-size:.875rem;white-space:nowrap}
 .ys-flow dd{margin:0;font-size:.875rem;line-height:1.7}
+
+/* 돌아가기 버튼은 연출 레이어(z-index:5) 위에서도 눌리게 */
+.ys-top{z-index:6}
+/* 캘린더 카드: 안내 한 줄은 카드 안에, 진행 바와 아래 문장 사이 띄우기 */
+.ys-cal-say{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #c9a45c33;font:400 .9375rem/1.7 'Noto Serif KR',serif;color:#f3ecdd;word-break:keep-all;overflow-wrap:anywhere}
+.ys-calwrap .ys-gauge{margin-bottom:14px}
+.ys-calwrap{overflow:hidden}
