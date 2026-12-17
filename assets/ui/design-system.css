@@ -1075,3 +1075,11 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .calc-how[open] summary::after{content:'⌃'}
 .calc-how ol{margin:4px 0 0;padding:12px 14px 12px 30px;border-radius:12px;background:#ffffff0d;line-height:1.7}
 .calc-how li+li{margin-top:6px}
+
+/* 콘텐츠 탭 맨 위 돌아가는 배너 (신년운세 + 이안·연서·서림) */
+.rf-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rf-track::-webkit-scrollbar{display:none}
+.rf-track>.report-feature{flex:0 0 100%;scroll-snap-align:start}
+.rf-dots{margin:4px 0 0}
+.report-feature.is-rot .rf-title{font-size:1.6rem;line-height:1.2}
+.report-feature.is-rot .rf-text{max-width:54%}

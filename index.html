@@ -1884,7 +1884,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=64">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=65">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -5812,19 +5812,39 @@ function reportSectionsFrom(list){
   list.forEach(function(c){var g=(contentOf(c)||{}).group;(reportStageOwned(c,'story')?owned:g==='year'?year:g==='story'?story:topic).push(c);});
   /* 기한이 있는 2027 편지만 큰 배너로 두고, 나머지 이야기는 같은 모양의 포스터 카드로 한데 모아 분류 칩으로 거른다 */
   var feat=year.filter(function(c){var r=contentOf(c);return r&&r.feature&&r.banner;}),all=year.filter(function(c){return feat.indexOf(c)<0;}).concat(story,topic);
-  return [{title:'내가 구매한 콘텐츠',rows:owned,small:true},{title:'',rows:feat,feature:true},{title:'모든 이야기',rows:all,small:true,chips:true}].filter(function(g){return g.rows.length;});
+  var rot=story.concat(topic).filter(function(c){var r=contentOf(c);return r&&r.banner&&r.banner.rotate;});
+  return [{title:'내가 구매한 콘텐츠',rows:owned,small:true},{title:'',rows:feat,feature:true,extra:rot},{title:'모든 이야기',rows:all,small:true,chips:true}].filter(function(g){return g.rows.length;});
 }
 function reportFeatureHtml(c){
-  var reg=contentOf(c),ban=reg&&reg.banner,ft=reg&&reg.feature;
-  return '<button type="button" class="report-feature" data-report-id="'+esc(String(c.id))+'">'+
+  var reg=contentOf(c),ban=reg&&reg.banner,isNew=!!(reg&&reg.feature),ft=(reg&&reg.feature)||{title:ban.title,go:'앞부분 무료로 읽기'};
+  return '<button type="button" class="report-feature'+(isNew?'':' is-rot')+'" data-report-id="'+esc(String(c.id))+'">'+
    '<img src="'+esc(ban.img)+'" alt="" decoding="async">'+
-   '<span class="rf-text"><span class="rf-kicker"><i>NEW</i>'+esc(ban.kicker)+'</span><b class="rf-title">'+ft.title+'</b>'+
+   '<span class="rf-text"><span class="rf-kicker">'+(isNew?'<i>NEW</i>':'')+esc(ban.kicker)+'</span><b class="rf-title">'+ft.title+'</b>'+
    '<span class="rf-note">'+esc(ban.note)+'</span><span class="rf-go">'+esc(ft.go)+' '+uiIcon('arrow')+'</span></span></button>';
+}
+/* 콘텐츠 탭 맨 위 배너: 한 장이면 그대로, 여러 장이면 옆으로 넘기고 가만히 두면 5초마다 다음 장 */
+function featureTrackHtml(rows){
+  if(rows.length<2)return rows.map(reportFeatureHtml).join('');
+  return '<div class="rf-carousel" role="region" aria-roledescription="carousel" aria-label="추천 콘텐츠"><div class="rf-track" data-rf-track>'+rows.map(reportFeatureHtml).join('')+'</div>'+
+   '<div class="banner-dots rf-dots" aria-hidden="true">'+rows.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</div></div>';
+}
+function wireFeatureTrack(root){
+  var track=$('[data-rf-track]',root);if(!track)return;
+  var dots=$all('.rf-dots i',root),n=track.children.length,holdUntil=0;
+  function index(){return track.clientWidth?Math.round(track.scrollLeft/(track.clientWidth+10)):0;}
+  track.addEventListener('scroll',function(){var at=index();dots.forEach(function(d,i){d.classList.toggle('on',i===at);});},{passive:true});
+  ['pointerdown','touchstart','focusin','mouseenter'].forEach(function(e){track.addEventListener(e,function(){holdUntil=Date.now()+8000;},{passive:true});});
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var timer=setInterval(function(){
+    if(!track.isConnected){clearInterval(timer);return;}
+    if(track.offsetParent===null||Date.now()<holdUntil||document.hidden||$('#report-page-root'))return;
+    track.scrollTo({left:((index()+1)%n)*(track.clientWidth+10),behavior:'smooth'});
+  },5000);
 }
 function reportGroupHtml(g){
   var feat=g.feature?g.rows.filter(function(c){var r=contentOf(c);return r&&r.feature&&r.banner;}):[],rest=g.rows.filter(function(c){return feat.indexOf(c)<0;});
   var cats=[];if(g.chips)rest.forEach(function(c){var k=c.category||'';if(k&&cats.indexOf(k)<0)cats.push(k);});
-  return '<section class="report-group'+(feat.length?' has-feature':'')+'">'+(g.title?'<h2 class="report-list-title">'+esc(g.title)+'</h2>':'')+(cats.length>1?'<div class="report-chips" role="group" aria-label="분류">'+['전체'].concat(cats).map(function(k,i){return '<button type="button" data-cat-filter="'+(i?esc(k):'')+'" aria-pressed="'+(i?'false':'true')+'">'+esc(k)+'</button>';}).join('')+'</div>':'')+feat.map(reportFeatureHtml).join('')+
+  return '<section class="report-group'+(feat.length?' has-feature':'')+'">'+(g.title?'<h2 class="report-list-title">'+esc(g.title)+'</h2>':'')+(cats.length>1?'<div class="report-chips" role="group" aria-label="분류">'+['전체'].concat(cats).map(function(k,i){return '<button type="button" data-cat-filter="'+(i?esc(k):'')+'" aria-pressed="'+(i?'false':'true')+'">'+esc(k)+'</button>';}).join('')+'</div>':'')+featureTrackHtml(feat.length?feat.concat(g.extra||[]):[])+
    (rest.length?'<div class="report-grid'+(g.small?' is-small':'')+'">'+rest.map(reportCardHtml).join('')+'</div>':'')+'</section>';
 }
 function renderReportGrid(list){
@@ -5834,6 +5854,7 @@ function renderReportGrid(list){
   root.innerHTML = list.length ? reportSectionsFrom(list).map(reportGroupHtml).join('') : '<p class="section-desc">콘텐츠를 준비하고 있어요.</p>';
   $all('.report-grid',root).forEach(function(grid){wireReportGridClicks(grid,list);});
   $all('.report-chips',root).forEach(function(bar){var grid=bar.parentNode.querySelector('.report-grid');$all('[data-cat-filter]',bar).forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.catFilter;$all('[data-cat-filter]',bar).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});if(grid)$all('.report-card',grid).forEach(function(card){card.hidden=!!k&&card.dataset.cat!==k;});});});});
+  wireFeatureTrack(root);
   $all('.report-feature',root).forEach(function(el){el.addEventListener('click',function(){var c=list.filter(function(x){return String(x.id)===el.dataset.reportId;})[0];if(c)openReportViewer(c);});});
 }
 function renderReportsTabView(){
@@ -6000,11 +6021,11 @@ var CONTENTS=[
   intro:['한 해 총평과 좋은 달·조심할 달','달마다 연애·돈·일·건강 편지','1월 편지까지 무료로 읽어요'],left:'편지 11통이 더 남았어요',
   open:function(c){openNewYearViewer(c);},afterPay:function(c){openNewYearViewer(c);},onOwned:function(c){openNewYearViewer(c);}},
  {id:IAN_CONCEPT.id,concept:IAN_CONCEPT,slug:'ian',letter:'이안의 비밀',ask:'에게 빠지는 사람은 누구일까?',kind:'ian',group:'story',who:'이안',single:true,thumb:'/assets/ian/cover-thumb.webp',
-  banner:{img:'/assets/banners/ian.webp',kicker:'이안의 비밀',title:'누가 나에게 빠지고,<br>나는 언제 무너질까?',note:'향으로 읽는 내 사주 이야기'},
+  banner:{rotate:true,img:'/assets/banners/ian-v2.webp',kicker:'이안의 비밀',title:'누가 나에게 빠지고,<br>나는 언제 무너질까?',note:'향으로 읽는 내 사주 이야기'},
   intro:['향으로 따라가는 내 연애의 비밀','누가 나에게 빠지고, 나는 언제 무너지는지','7장 중 2장까지 무료예요'],left:'다섯 장이 더 남았어요',
   open:function(c){openIanViewer(c);},afterPay:function(c){openIanViewer(c,true);},onOwned:function(c){openIanViewer(c);}},
  {id:YS_CONCEPT.id,concept:YS_CONCEPT,slug:'yeonseo',letter:'인연 장부',ask:'의 끊긴 인연, 아직 이어져 있을까?',kind:'yeonseo',group:'story',who:'연서',single:true,thumb:'/assets/yeonseo/cover-thumb.webp?v=2',
-  banner:{img:'/assets/banners/yeonseo.webp',kicker:'여우의 인연 장부',title:'그 사람과 나,<br>인연은 어디까지 닿을까?',note:'여우 연서가 적어 주는 둘의 장부'},
+  banner:{rotate:true,img:'/assets/banners/yeonseo-v2.webp',kicker:'여우의 인연 장부',title:'그 사람과 나,<br>인연은 어디까지 닿을까?',note:'여우 연서가 적어 주는 둘의 장부'},
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
   open:function(){location.href='/?yeonseo=1';},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.YS_ON_OWNED==='function')globalThis.YS_ON_OWNED();}},
@@ -6019,7 +6040,7 @@ var CONTENTS=[
   banner:{img:'/assets/banners/wealth-v2.webp',kicker:'재물 사주',title:'내 돈은 어디로<br>새고 있을까?',note:'수입·지출·저축을 점수로 확인'},
   intro:['돈이 들어오는 힘과 새는 힘 점수','돈 흐름이 좋은 세 해','지출·저축·투자, 나에게 맞는 방법']},
  {id:'7c5db9e6-59cb-4a81-8b0a-73da4db7b051',slug:'work',letter:'직업 사주',ask:'에게 맞는 일은 따로 있을까?',kind:'pocha',group:'topic',who:'서림',
-  banner:{img:'/assets/banners/career-v2.webp',kicker:'직업 사주',title:'나에게 맞는 일은<br>따로 있을까?',note:'일하는 스타일과 잘 풀리는 해'},
+  banner:{rotate:true,img:'/assets/banners/career-v3.webp',kicker:'직업 사주',title:'나에게 맞는 일은<br>따로 있을까?',note:'일하는 스타일과 잘 풀리는 해'},
   intro:['일하는 스타일과 잘 맞는 일','길이 크게 열리는 세 해','이직·연봉·번아웃, 상황별 대응']},
  {id:'dc6f87f4-86a7-47ce-ae91-3f6715dee2b0',slug:'marriage',letter:'결혼 사주',ask:'은 언제쯤 결혼하게 될까?',kind:'marriage',group:'topic',who:'월하',card:'함께 살 때 중요하게 여기는 것은?',
   banner:{img:'/assets/banners/marriage-v2.webp',kicker:'결혼 사주',title:'나는 언제쯤<br>결혼하게 될까?',note:'잘 맞는 배우자와 좋은 시기'},

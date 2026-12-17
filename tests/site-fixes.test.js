@@ -87,3 +87,13 @@ test("'계산 방법 보기'는 원국표 아래에 접혀 있다", () => {
   assert.ok(/function calcHowHtml\(result\)/.test(html));
   assert.ok(html.includes('<summary>계산 방법 보기'), '접는 제목 없음');
 });
+
+test('콘텐츠 탭 맨 위 돌아가는 배너: 신년운세 뒤에 이안·연서·서림 새 그림이 붙는다', () => {
+  for (const k of ['ian-v2', 'yeonseo-v2', 'career-v3']) {
+    assert.ok(html.includes("banner:{rotate:true,img:'/assets/banners/" + k + ".webp'"), k + ' 배너 없음');
+    assert.ok(fs.existsSync(path.join(root, 'assets/banners/' + k + '.webp')), k + '.webp 파일 없음');
+  }
+  assert.ok(/function featureTrackHtml\(rows\)/.test(html) && /function wireFeatureTrack\(root\)/.test(html), '돌아가는 배너 코드 없음');
+  assert.ok(html.includes("(isNew?'<i>NEW</i>':'')"), 'NEW는 원래 큰 배너에만');
+  assert.ok(/prefers-reduced-motion: reduce\)'\)\.matches\)return;\n    var timer=setInterval|matches\)return;\s*var timer=setInterval/.test(html), '움직임 줄이기 설정이면 자동 넘김을 멈춰야 함');
+});
