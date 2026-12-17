@@ -5,7 +5,7 @@
 .jt *{box-sizing:border-box}
 .jt-wrap{max-width:480px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
 .jt-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 0;background:linear-gradient(180deg,var(--cream) 70%,transparent)}
-.jt-x{border:0;background:none;color:var(--ink-2);font-size:.9375rem;padding:6px 4px;cursor:pointer}
+.jt-x{border:0;background:none;color:var(--ink-2);font-size:.9375rem;padding:6px 4px;min-height:44px;cursor:pointer}
 .jt-steps{display:flex;gap:5px;margin-left:auto}
 .jt-steps i{width:18px;height:4px;border-radius:2px;background:#1f2a441f;transition:background .4s}
 .jt-steps i.on{background:var(--gold)}
@@ -16,7 +16,7 @@
 .jt-say{position:relative;margin:-26px 6px 0;z-index:2;padding:14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);
   box-shadow:0 6px 18px #1f2a4412;font-size:1rem;line-height:1.7;word-break:keep-all;animation:jtIn .4s ease-out both}
 .jt-say p{margin:0}.jt-say p+p{margin-top:8px}
-.jt-say .who{display:block;font-size:.75rem;color:var(--gold);font-weight:700;margin-bottom:4px}
+.jt-say .who{display:block;font-size:.75rem;color:#8a6420;font-weight:700;margin-bottom:4px}
 .jt-q{margin:18px 2px 8px;font-weight:700;font-size:1rem}
 .jt-chips{display:flex;flex-wrap:wrap;gap:8px}
 .jt-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 14px;font-size:.9375rem;cursor:pointer;transition:transform .15s,background .2s}
@@ -115,8 +115,11 @@
 /* 장면 영상과 소리 켜기 */
 .jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
 .jt-art.short .jt-v{object-position:center 30%}
-.jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
+.jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;min-height:44px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
 .jt-sound[aria-pressed=true]{background:var(--gold)}
+.jt-pause{position:absolute;right:10px;top:60px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;padding:0;background:#1f2a44b3;color:#fff;font-size:.9375rem;letter-spacing:-1px;cursor:pointer;backdrop-filter:blur(4px)}
+.jt:focus{outline:none}
+.jt-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* 무료 결과: 웹툰 컷 */
 .jt-panel{position:relative;margin:22px 0 0;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff}
 .jt-panel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}

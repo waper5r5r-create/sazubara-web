@@ -1046,3 +1046,21 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .saju-bridge b{margin-top:4px;font-family:var(--ds-display);font-size:var(--ds-fs-h3);color:var(--ds-ink)}
 .saju-bridge em{display:block;margin-top:6px;font-style:normal;font-size:var(--ds-fs-cap);font-weight:700;color:var(--ds-gold-ink)}
 .everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
+
+/* ===== 접근성 다듬기 (WCAG AA): 글자 대비 4.5:1, 누르는 곳 44px, 작은 글자 12px 이상 ===== */
+html:not([data-theme="dark"]){--ds-ink-3:#6b6f82;--ds-rose:#9a4a52}
+html:not([data-theme="dark"]) .tabs-bar .tab-btn:not(.active){color:#6b6878}
+html:not([data-theme="dark"]) .zhirel-chip.rel-liuhe span,html:not([data-theme="dark"]) .zhirel-chip.rel-sanhe span{color:#4f7a46}
+html:not([data-theme="dark"]) .zhirel-chip.rel-chong span,html:not([data-theme="dark"]) .zhirel-chip.rel-xing span{color:#9a4f57}
+html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
+.saju-hero-cta:focus-visible,.today-peek:focus-visible,.year-peek-row:focus-visible{outline-color:#f0d38c}
+.header-actions .header-icon-btn{width:44px;height:44px}
+.report-chips button{min-height:44px}
+.btn-link{min-height:44px}
+.sl-links a{padding:12px 0}
+.eyebrow,.editorial-tag,.quick-heading,.next-steps-k,.report-format{font-size:.75rem!important}
+.rf-kicker i{font-size:.6875rem}
+/* 그림 위 글자: 그림자·그라데이션을 조금 더 진하게 */
+.rc-letter{background:linear-gradient(180deg,transparent,#0b102480 35%,#0b1024f2);text-shadow:0 1px 3px #000000b3}
+.rf-kicker{text-shadow:0 1px 3px #000000cc}
+.rf-note,.rf-go{text-shadow:0 1px 3px #000000b3}

@@ -22,16 +22,33 @@ var WHY={stay:[['pay','연봉과 조건이 아쉬워서'],['people','사람 때�
 var WANT=[['money','연봉'],['stable','안정'],['growth','성장'],['balance','일과 삶의 균형']];
 
 var S={name:'', bd:'', ans:{}, chart:null};
-var root, body, stepsEl;
+var root, body, stepsEl, liveEl;
 
 function mount(){
-  root=document.createElement('div'); root.className='jt'; root.setAttribute('role','dialog'); root.setAttribute('aria-label','시우의 추천서');
-  root.innerHTML='<div class="jt-wrap"><header class="jt-top"><button type="button" class="jt-x" aria-label="별첩사주 콘텐츠로 돌아가기">‹ 별첩사주</button><div class="jt-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header><main class="jt-body"></main></div>';
+  root=document.createElement('div'); root.className='jt'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','시우의 추천서'); root.tabIndex=-1;
+  root.innerHTML='<div class="jt-wrap"><header class="jt-top"><button type="button" class="jt-x" aria-label="별첩사주 콘텐츠로 돌아가기">‹ 별첩사주</button><div class="jt-steps" role="img" aria-label="4단계 중 0단계"><i></i><i></i><i></i><i></i></div></header><main class="jt-body"></main><p class="jt-live" aria-live="polite"></p></div>';
+  var before=document.activeElement, hidden=[];
+  /* 뒤 화면은 키보드·화면 낭독기가 닿지 않게 잠근다 */
+  Array.prototype.forEach.call(document.body.children, function(el){ if(!el.inert&&el.tagName!=='SCRIPT'){ el.inert=true; hidden.push(el); } });
   document.body.appendChild(root); document.body.style.overflow='hidden';
-  body=root.querySelector('.jt-body'); stepsEl=root.querySelector('.jt-steps');
-  root.querySelector('.jt-x').addEventListener('click',function(){ root.remove(); document.body.style.overflow=''; var e=eng(); if(e&&e.home) e.home(); });
+  body=root.querySelector('.jt-body'); stepsEl=root.querySelector('.jt-steps'); liveEl=root.querySelector('.jt-live');
+  function close(){ root.remove(); document.body.style.overflow=''; hidden.forEach(function(el){ el.inert=false; }); try{ if(before&&before.focus) before.focus(); }catch(e){} var g=eng(); if(g&&g.home) g.home(); }
+  root.querySelector('.jt-x').addEventListener('click',close);
+  /* Esc로 닫고, Tab은 창 안에서만 돈다 */
+  root.addEventListener('keydown',function(ev){
+    if (ev.key==='Escape'){ ev.preventDefault(); close(); return; }
+    if (ev.key!=='Tab') return;
+    var f=Array.prototype.filter.call(root.querySelectorAll('button,input,a[href],select,textarea,[tabindex]:not([tabindex="-1"])'),function(el){ return !el.disabled&&el.offsetParent!==null; });
+    if (!f.length){ ev.preventDefault(); root.focus(); return; }
+    var a=f[0], z=f[f.length-1];
+    if (ev.shiftKey&&(document.activeElement===a||document.activeElement===root)){ ev.preventDefault(); z.focus(); }
+    else if (!ev.shiftKey&&document.activeElement===z){ ev.preventDefault(); a.focus(); }
+  });
+  try{ root.focus({preventScroll:true}); }catch(e){}
 }
-function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<n); }
+/* 시우의 말을 화면 낭독기에 한 번 읽어 준다 (태그는 빼고) */
+function speak(lines){ if(!liveEl) return; var t=lines.join(' '); try{ t=new DOMParser().parseFromString(t,'text/html').body.textContent; }catch(e){ t=t.replace(/<[^>]*>/g,''); } liveEl.textContent=''; setTimeout(function(){ liveEl.textContent='시우: '+t; }, 60); }
+function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<n); stepsEl.setAttribute('aria-label','4단계 중 '+n+'단계'); }
 function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
 
@@ -41,18 +58,20 @@ function artHtml(img, short){
   var v=VID[img], src=ART+'video/'+v;
   return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp)">'+
     (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=3" src="'+src+'.mp4?v=3" aria-hidden="true"></video>'+
-    '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>':'')+'</figure>';
+    '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
+    '<button type="button" class="jt-pause" aria-pressed="false" aria-label="영상 멈춤">❚❚</button>':'')+'</figure>';
 }
 function wireArt(){
   var fig=body.querySelector('.jt-art'); if (!fig) return;
-  var v=fig.querySelector('video'), b=fig.querySelector('.jt-sound'); if (!v||!b) return;
-  v.addEventListener('error',function(){ v.remove(); b.remove(); });
+  var v=fig.querySelector('video'), b=fig.querySelector('.jt-sound'), pz=fig.querySelector('.jt-pause'); if (!v||!b) return;
+  v.addEventListener('error',function(){ v.remove(); b.remove(); if(pz) pz.remove(); });
+  if (pz) pz.addEventListener('click',function(){ var stop=!v.paused; if(stop) v.pause(); else { var q=v.play(); if(q&&q.catch) q.catch(function(){}); } pz.textContent=stop?'▶':'❚❚'; pz.setAttribute('aria-label',stop?'영상 재생':'영상 멈춤'); pz.setAttribute('aria-pressed',String(stop)); });
   b.addEventListener('click',function(){ sound=!sound; v.muted=!sound; if(sound){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } b.textContent=sound?'소리 끄기':'소리 켜기'; b.setAttribute('aria-pressed',String(sound)); });
 }
 /* 장면: 그림(영상) 한 장 + 시우의 말 */
 function scene(img, lines, short){
   body.innerHTML=artHtml(img, short)+'<div class="jt-say"><span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</div><div class="jt-ask"></div>';
-  wireArt(); top(); return body.querySelector('.jt-ask');
+  wireArt(); top(); speak(lines); return body.querySelector('.jt-ask');
 }
 /* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
 var PANEL={F1:'F1',F2:'F2',F3:'F3'};
@@ -66,7 +85,7 @@ function wirePanels(){
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); },{threshold:.2});
   els.forEach(function(e){ e.classList.add('rise'); io.observe(e); });
 }
-function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); }
+function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); speak(lines); }
 
 /* 고르기 */
 function choose(box, q, list){
