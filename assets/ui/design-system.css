@@ -1083,3 +1083,8 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .rf-dots{margin:4px 0 0}
 .report-feature.is-rot .rf-title{font-size:1.6rem;line-height:1.2}
 .report-feature.is-rot .rf-text{max-width:54%}
+.rf-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px}
+.rf-ctrl .rf-dots{margin:0}
+.rf-pause{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#6b6f82;cursor:pointer}
+.rf-pause span{font-size:.75rem;line-height:1;letter-spacing:-1px}
+.rf-pause:focus-visible{outline:2px solid #c9a24e;outline-offset:-4px}

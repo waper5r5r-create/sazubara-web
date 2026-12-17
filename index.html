@@ -5826,18 +5826,25 @@ function reportFeatureHtml(c){
 function featureTrackHtml(rows){
   if(rows.length<2)return rows.map(reportFeatureHtml).join('');
   return '<div class="rf-carousel" role="region" aria-roledescription="carousel" aria-label="추천 콘텐츠"><div class="rf-track" data-rf-track>'+rows.map(reportFeatureHtml).join('')+'</div>'+
-   '<div class="banner-dots rf-dots" aria-hidden="true">'+rows.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</div></div>';
+   '<div class="rf-ctrl"><button type="button" class="rf-pause" data-rf-pause aria-pressed="false" aria-label="배너 자동 넘김 멈추기"><span aria-hidden="true">❚❚</span></button>'+
+   '<div class="banner-dots rf-dots" aria-hidden="true">'+rows.map(function(c,i){return '<i'+(i?'':' class="on"')+'></i>';}).join('')+'</div></div></div>';
 }
 function wireFeatureTrack(root){
   var track=$('[data-rf-track]',root);if(!track)return;
-  var dots=$all('.rf-dots i',root),n=track.children.length,holdUntil=0;
+  var dots=$all('.rf-dots i',root),n=track.children.length,holdUntil=0,hover=false,focus=false,stopped=false,pb=$('[data-rf-pause]',root);
   function index(){return track.clientWidth?Math.round(track.scrollLeft/(track.clientWidth+10)):0;}
   track.addEventListener('scroll',function(){var at=index();dots.forEach(function(d,i){d.classList.toggle('on',i===at);});},{passive:true});
-  ['pointerdown','touchstart','focusin','mouseenter'].forEach(function(e){track.addEventListener(e,function(){holdUntil=Date.now()+8000;},{passive:true});});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  /* 손으로 넘기면 8초 쉬고, 마우스가 올라가 있거나 포커스가 안에 있는 동안은 계속 멈춘다 */
+  ['pointerdown','touchstart'].forEach(function(e){track.addEventListener(e,function(){holdUntil=Date.now()+8000;},{passive:true});});
+  track.addEventListener('mouseenter',function(){hover=true;});track.addEventListener('mouseleave',function(){hover=false;});
+  track.addEventListener('focusin',function(){focus=true;});track.addEventListener('focusout',function(){focus=false;});
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function setStopped(v){stopped=v;if(!pb)return;pb.setAttribute('aria-pressed',v?'true':'false');pb.setAttribute('aria-label',v?'배너 자동 넘김 다시 켜기':'배너 자동 넘김 멈추기');pb.innerHTML='<span aria-hidden="true">'+(v?'▶':'❚❚')+'</span>';}
+  if(pb){if(reduce)pb.hidden=true;pb.addEventListener('click',function(){setStopped(!stopped);});}
+  if(reduce)return;
   var timer=setInterval(function(){
     if(!track.isConnected){clearInterval(timer);return;}
-    if(track.offsetParent===null||Date.now()<holdUntil||document.hidden||$('#report-page-root'))return;
+    if(stopped||hover||focus||track.offsetParent===null||Date.now()<holdUntil||document.hidden||$('#report-page-root'))return;
     track.scrollTo({left:((index()+1)%n)*(track.clientWidth+10),behavior:'smooth'});
   },5000);
 }

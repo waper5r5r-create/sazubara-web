@@ -97,3 +97,10 @@ test('콘텐츠 탭 맨 위 돌아가는 배너: 신년운세 뒤에 이안·연
   assert.ok(html.includes("(isNew?'<i>NEW</i>':'')"), 'NEW는 원래 큰 배너에만');
   assert.ok(/prefers-reduced-motion: reduce\)'\)\.matches\)return;\n    var timer=setInterval|matches\)return;\s*var timer=setInterval/.test(html), '움직임 줄이기 설정이면 자동 넘김을 멈춰야 함');
 });
+
+test('돌아가는 배너: 멈춤 버튼이 있고, 마우스·포커스가 있는 동안과 멈춤 상태에서는 넘기지 않는다 (WCAG 2.2.2)', () => {
+  assert.ok(html.includes('class="rf-pause" data-rf-pause aria-pressed="false" aria-label="배너 자동 넘김 멈추기"'), '멈춤 버튼 없음');
+  assert.ok(html.includes("if(stopped||hover||focus||"), '멈춤·마우스·포커스 조건 없음');
+  assert.ok(/addEventListener\('mouseleave'/.test(html) && /addEventListener\('focusout'/.test(html), '마우스·포커스가 빠지면 다시 넘겨야 함');
+  assert.ok(/\.rf-pause\{[^}]*width:44px;height:44px/.test(fs.readFileSync(path.join(root, 'assets/ui/design-system.css'), 'utf8')), '멈춤 버튼 44px');
+});
