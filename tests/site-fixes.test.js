@@ -73,3 +73,17 @@ test('10년 흐름: 다음 구간이 다른 묶음이면 그 라벨을 그대로
   const out = f({ daeun: [dw(27, '정재', true), dw(37, '편관')] });
   assert.ok(out.includes('37세부터는 역할이 커지는 10년이 시작돼요.'), out);
 });
+
+test('환불 정책 링크 줄은 결제 칸의 환불 문구를 한 번 더 쓰지 않는다', () => {
+  const rows = html.match(/<p class="offer-refund">[\s\S]*?<\/p>/g) || [];
+  assert.ok(rows.length >= 6, '환불 정책 링크 줄 수: ' + rows.length);
+  rows.forEach((r) => {
+    assert.ok(r.includes('href="/legal.html#refund"'), r);
+    assert.ok(!r.includes('환불이 제한'), '같은 문구가 두 번 나옴: ' + r);
+  });
+});
+
+test("'계산 방법 보기'는 원국표 아래에 접혀 있다", () => {
+  assert.ok(/function calcHowHtml\(result\)/.test(html));
+  assert.ok(html.includes('<summary>계산 방법 보기'), '접는 제목 없음');
+});

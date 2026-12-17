@@ -1064,3 +1064,14 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .rc-letter{background:linear-gradient(180deg,transparent,#0b102480 35%,#0b1024f2);text-shadow:0 1px 3px #000000b3}
 .rf-kicker{text-shadow:0 1px 3px #000000cc}
 .rf-note,.rf-go{text-shadow:0 1px 3px #000000b3}
+/* 결제 버튼 아래 환불 정책 링크 */
+.offer-refund{margin:6px 0 0;text-align:center;font-size:.75rem;line-height:1.6;color:#c9cfe0}
+.offer-refund a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* 원국표 아래 '계산 방법 보기' */
+.calc-how{margin:12px 0 0;text-align:left;font-size:.8125rem;color:#d5d8e6}
+.calc-how summary{min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:#f1d08a;font-weight:600;list-style:none}
+.calc-how summary::-webkit-details-marker{display:none}
+.calc-how summary::after{content:'⌄';font-size:.9em}
+.calc-how[open] summary::after{content:'⌃'}
+.calc-how ol{margin:4px 0 0;padding:12px 14px 12px 30px;border-radius:12px;background:#ffffff0d;line-height:1.7}
+.calc-how li+li{margin-top:6px}
