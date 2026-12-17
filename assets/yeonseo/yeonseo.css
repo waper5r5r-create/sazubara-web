@@ -103,9 +103,10 @@
 
 /* ---- 연출 레이어 ---- */
 .ys-layer{position:absolute;inset:0;z-index:5;animation:ysFade .45s ease-out both}
-/* 상단 바(‹ 별첩사주)는 연출 레이어보다 위에 둔다. 레이어가 화면을 다 덮어 돌아가기 버튼이 눌리지 않던 문제를 고친다. */
+/* 상단 바(‹ 별첩사주)는 연출 레이어보다 위에 둔다. 레이어가 화면을 다 덮어 돌아가기 버튼이 눌리지 않던 문제를 고친다.
+   레이어 안의 글이 바 위로 지나가도 읽히도록 위에 어두운 띠를 깐다. */
 .ys-top{z-index:7}
-.ys-top::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;margin:-14px -16px 0;background:linear-gradient(180deg,#0d0f14d9 30%,#0d0f1400);pointer-events:none;z-index:-1}
+.ys-top::before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;height:104px;background:linear-gradient(180deg,#0d0f14e6 0%,#0d0f14a6 62%,#0d0f1400 100%);pointer-events:none;z-index:-1}
 .ys-layer.out{animation:ysFadeOut .45s ease-in forwards}
 @keyframes ysFade{from{opacity:0}to{opacity:1}}
 @keyframes ysFadeOut{to{opacity:0}}
