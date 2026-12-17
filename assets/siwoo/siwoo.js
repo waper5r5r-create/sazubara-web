@@ -197,7 +197,7 @@ function showPay(){
   box.innerHTML='<div class="jt-peek" aria-hidden="true"><span class="jt-kicker">추천 일자 미리보기</span><div class="rows"><p><b>○월 ○○일 (○)</b> 서류 내기 좋은 날</p><p><b>○월 ○○일 (○)</b> 면접 보기 좋은 날</p><p><b>○월 ○○일 (○)</b> 연락하기 좋은 날</p></div><em>봉투를 열면 내 사주로 고른 날짜가 보여요</em></div><div class="jt-locked"><p>봉투 안에 든 것</p><ol>'+
     '<li>추천 대상자 — 위 글자와 아래 글자가 말하는 나</li><li>지원 동기 — 지금 마음이 움직이는 이유</li><li>추천 시기 — 2027 상반기 여섯 달</li>'+
     '<li>추천 일자 — 서류·면접·연락하기 좋은 날짜</li><li>면접관에게 전할 말 — 분야별 면접 준비</li><li>처우 의견 — 연봉과 조건</li><li>봉인 — 완성된 추천서와 시우의 편지</li></ol></div>'+
-    '<div class="jt-pay"><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="jt-err" role="status"></p></div>';
+    '<div class="jt-pay"><ul class="jt-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>봉투 안 이야기</span></li><li><b>추천 일자</b><span>서류·면접·연락</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="jt-err" role="status"></p></div>';
   var btn=box.querySelector('.jt-open'), msg=box.querySelector('.jt-err');
   btn.addEventListener('click',function(){ openPaid({btn:btn,msg:msg}); });
 }

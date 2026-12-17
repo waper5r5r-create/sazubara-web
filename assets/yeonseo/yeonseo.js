@@ -413,7 +413,7 @@ function showResult(P, D){
   var pay='<div class="ys-paywall"><div class="ys-pn-art" data-img="T2" style="background-image:'+artUrl('T2')+'">'+sparks(10)+'</div>'+
     '<div class="ys-bb round tr">나머지 일곱 장은 봉인해 뒀어. 풀어 볼래?</div>'+
     '<div class="ys-locked"><p>장부의 나머지 일곱 장</p><ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li></ul></div>'+
-    '<div class="ys-pay"><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p><p class="ys-proto" role="status"></p></div></div>';
+    '<div class="ys-pay"><ul class="ys-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>남은 장부</span></li><li><b>부적 1장</b><span>여우의 부적</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p><p class="ys-proto" role="status"></p></div></div>';
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},
