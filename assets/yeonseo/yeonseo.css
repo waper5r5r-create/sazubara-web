@@ -54,7 +54,7 @@
 .ys-gauge p,.ys-cal-h,.ys-locked>p{margin:0 0 8px;font-weight:700;font-size:.9375rem}
 .ys-bar{height:12px;border-radius:99px;background:#ffffff14;overflow:hidden}.ys-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#3c7fa8,var(--fire));box-shadow:0 0 14px #86d8ff88}
 .ys-gauge small,.ys-legend{display:block;margin-top:6px;font-size:.75rem;color:var(--silver-2)}
-.ys-cal-first{margin:0 0 10px;font-size:.875rem;line-height:1.6;color:var(--silver)}
+.ys-cal-first{margin:14px 0 10px;font-size:.875rem;line-height:1.6;color:var(--silver)}
 .ys-cal-first b{color:var(--fire)}
 .ys-month{margin-bottom:12px}.ys-month p{margin:0 0 6px;font-size:.8125rem;color:var(--gold)}
 .ys-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.75rem}
@@ -71,6 +71,12 @@
 .ys-pay button:disabled{opacity:.7}
 .ys-pay p{margin:8px 0 0;text-align:center;font-size:.75rem;color:var(--silver-2)}
 .ys-pay p.ys-refund{margin-top:4px;font-size:11px;line-height:1.9;opacity:.7}
+/* 결제 직전 가치·분량 블록: 분량·구성·기간을 같은 모양으로 */
+.ys-facts{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 12px;padding:12px 0;list-style:none;border-top:1px solid #c9a45c33;border-bottom:1px solid #c9a45c33}
+.ys-facts li{padding:0 4px;text-align:center;word-break:keep-all}
+.ys-facts li+li{border-left:1px solid #c9a45c33}
+.ys-facts b{display:block;font-family:'Noto Serif KR',serif;font-size:1rem;color:var(--gold);line-height:1.3}
+.ys-facts span{display:block;margin-top:3px;font-size:.75rem;color:var(--silver-2)}
 .ys-more-months{margin-bottom:12px}
 .ys-more-months>summary{list-style:none;cursor:pointer;padding:10px 12px;border:1px solid #c9a45c44;border-radius:10px;text-align:center;font-size:.8125rem;color:var(--gold)}
 .ys-more-months>summary::-webkit-details-marker{display:none}
@@ -97,6 +103,9 @@
 
 /* ---- 연출 레이어 ---- */
 .ys-layer{position:absolute;inset:0;z-index:5;animation:ysFade .45s ease-out both}
+/* 상단 바(‹ 별첩사주)는 연출 레이어보다 위에 둔다. 레이어가 화면을 다 덮어 돌아가기 버튼이 눌리지 않던 문제를 고친다. */
+.ys-top{z-index:7}
+.ys-top::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;margin:-14px -16px 0;background:linear-gradient(180deg,#0d0f14d9 30%,#0d0f1400);pointer-events:none;z-index:-1}
 .ys-layer.out{animation:ysFadeOut .45s ease-in forwards}
 @keyframes ysFade{from{opacity:0}to{opacity:1}}
 @keyframes ysFadeOut{to{opacity:0}}
