@@ -1909,7 +1909,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/celestial.css?v=6">
 <link rel="stylesheet" href="/assets/ui/night.css?v=3">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=11">
-<link rel="stylesheet" href="/assets/ui/newyear.css?v=4">
+<link rel="stylesheet" href="/assets/ui/newyear.css?v=5">
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
@@ -6034,6 +6034,8 @@ function readerLeftLine(root){
  var reg=contentOf(REPORT_READER.concept);if(reg&&reg.left)return reg.left;
  var t=root.textContent;return t.indexOf('??월')>-1?'좋은 달 세 개가 가려져 있어요':t.indexOf('????년')>-1?'좋은 해 두 개가 가려져 있어요':'나머지 풀이가 이어져요';
 }
+/* 화면에 가린 '??월' 개수에 맞춰 결제 영역 제목을 고른다(다온=두 개, 주제·결혼 사주=세 개) */
+function hiddenMonthWord(root){var n=(String(root&&root.textContent||'').match(/\?\?월/g)||[]).length;return n===2?'두':n===3?'세':n>0?n+'':'';}
 function readerPrice(){return contentPrice(REPORT_READER.concept);}
 /* 읽기 화면 맨 위의 진행 표시 줄 */
 document.addEventListener('scroll',function(e){
@@ -6046,7 +6048,7 @@ document.addEventListener('scroll',function(e){
  var gate=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer'),bar=root.querySelector('.reader-cta');
  if(!gate){if(bar)bar.remove();return;}
  var my=STATE.mySaju||{},who=my.name?esc(my.name)+'님의':'내';
- if(!gate.dataset.hooked&&(root.textContent.indexOf('??월')>-1||root.textContent.indexOf('????년')>-1)){gate.dataset.hooked='1';var h=gate.querySelector('h2');if(h){h.innerHTML=root.textContent.indexOf('??월')>-1?who+' 가까운 좋은 달 세 개가<br>아직 가려져 있어요':who+' 좋은 해 두 개가<br>아직 가려져 있어요';h.classList.add('gate-hook-h');}}
+ if(!gate.dataset.hooked&&(root.textContent.indexOf('??월')>-1||root.textContent.indexOf('????년')>-1)){gate.dataset.hooked='1';var h=gate.querySelector('h2');if(h){var hw=hiddenMonthWord(root);h.innerHTML=root.textContent.indexOf('??월')>-1?who+' 가까운 좋은 달 '+(hw||'세')+' 개가<br>아직 가려져 있어요':who+' 좋은 해 두 개가<br>아직 가려져 있어요';h.classList.add('gate-hook-h');}}
  var show=root.scrollTop>420&&gate.getBoundingClientRect().top>window.innerHeight*0.85;
  if(show&&!bar){bar=document.createElement('div');bar.className='reader-cta';bar.innerHTML='<span><b>'+who+' 나머지 이야기</b><small>'+esc(readerLeftLine(root))+'</small></span><button type="button">전체 보기 '+krwFmt(readerPrice())+'원</button>';root.appendChild(bar);
   bar.querySelector('button').addEventListener('click',function(){var g=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});});
@@ -6287,30 +6289,65 @@ function wireHomeBanners(scope){
   track.scrollTo({left:next*(track.clientWidth+10),behavior:'smooth'});
  },5000);
 }
-function nyLetterHtml(l){
- return '<article class="ny-letter" id="ny-m'+l.month+'"><header class="ny-letter-head"><img src="/assets/daon/'+esc(l.seal)+'.webp" alt="" loading="lazy" decoding="async"><div><small>'+l.month+'월 편지</small><h3>'+esc(l.title)+'</h3></div></header>'+
-  '<div class="ny-talk"><img src="/assets/daon/f-'+esc(l.mood)+'.webp" alt="" loading="lazy" decoding="async"><p>'+esc(l.opening)+'</p></div>'+
-  (l.note||[]).map(function(t){return '<p class="ny-note">'+esc(t)+'</p>';}).join('')+
+function nySealImg(m){return '/assets/daon/m'+String(m).padStart(2,'0')+'.webp';}
+/* 첫 화면 결과 카드: 좋은 달 3개 중 첫 1개만 이름을 보여 주고 나머지 2개는 ??월로 가린다(유료 문장은 응답에 없다). */
+function nyDalCardsHtml(free){
+ var best=free.best||[],watch=free.watch,first=best[0],hidden=best.slice(1);
+ var html='<div class="ny-dal is-best" style="--ny-i:0"><img src="'+nySealImg(first)+'" alt="" decoding="async"><small>좋은 달</small><b>'+first+'월</b><em>이유는 편지에</em></div>';
+ hidden.forEach(function(m,i){html+='<div class="ny-dal is-best is-hidden" style="--ny-i:'+(i+1)+'"><img src="'+nySealImg(m)+'" alt="" aria-hidden="true" decoding="async"><small>좋은 달</small><b>??월</b><em>가려져 있어요</em></div>';});
+ html+='<div class="ny-dal is-watch" style="--ny-i:'+best.length+'"><img src="'+nySealImg(watch)+'" alt="" decoding="async"><small>조심할 달</small><b>'+watch+'월</b><em>미리 챙겨 둬요</em></div>';
+ return html;
+}
+function nyResultHtml(free,name){
+ var best=free.best||[],watch=free.watch,hn=best.length>1?best.length-1:0,hw=hn===2?'두 개':hn+'개';
+ return '<section class="ny-result" aria-label="2027년 흐름 요약"><p class="ny-kicker">2027년 · 내 사주 기준</p>'+
+  '<h2 class="ny-answer">'+(name?name+'의 ':'')+'2027년,<br><b>'+best[0]+'월</b>에 흐름이 좋아요</h2>'+
+  '<p class="ny-answer-sub">좋은 달이 <b>'+hw+' 더</b> 있어요. 조심할 달은 한 번, <b>'+watch+'월</b>이에요.<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
+  '<div class="ny-dals">'+nyDalCardsHtml(free)+'</div>'+
+  '<p class="ny-dals-note">좋은 달 '+best.length+'개 중 '+hn+'개는 가려져 있어요. 나머지 좋은 달 '+hw+'는 콘텐츠에서 볼 수 있어요.</p></section>';
+}
+/* 결제 전 미리보기: 연애·재물·직업·결혼 사주와 같은 흐린 미리보기 블록을 다온 2~12월 구간에도 적용한다.
+   앞의 세 달은 실제 제목을 보여 주고 다음 달은 실제 제목을 흐리게 가린다. 항목 수는 응답 구조로 센 값만 쓴다. */
+function nyOfferPeekHtml(free){
+ var ts=(free.teasers||[]).slice(),shown=ts.slice(0,3),blur=ts[3],letters=ts.length;
+ var freeItems=7,lockedItems=letters*7+4+5,total=freeItems+lockedItems;
+ return '<div class="lock-peek ny-peek" data-peek="newyear" aria-label="결제하면 열리는 부분 미리보기">'+
+  '<p class="lp-k">'+uiIcon('lock')+'결제하면 여기서부터 이어져요</p>'+
+  '<ol class="lp-list">'+shown.map(function(t){return '<li><b>'+t.month+'월</b> '+esc(t.title)+'</li>';}).join('')+
+  (blur?'<li class="lp-blur" aria-hidden="true"><span>'+blur.month+'월 '+esc(blur.title)+' · 연애·돈·일·건강과 이달의 한 가지</span></li>':'')+'</ol>'+
+  '<p class="lp-count">'+total+'개 항목 중 '+freeItems+'개만 열려 있어요</p></div>';
+}
+function nyLetterHtml(l,fold){
+ var body=(l.note||[]).map(function(t){return '<p class="ny-note">'+esc(t)+'</p>';}).join('')+
   '<dl class="ny-areas">'+NY_AREAS.map(function(a){return '<div><dt><img src="/assets/daon/i-'+a[0]+'.webp" alt="" loading="lazy" decoding="async">'+a[1]+'</dt><dd>'+esc(l[a[0]])+'</dd></div>';}).join('')+'</dl>'+
   '<p class="ny-summary-row ny-fit"><b>이달 잘 맞는 일</b>'+esc(l.good)+'</p><p class="ny-summary-row ny-fit"><b>이달 피할 일</b>'+esc(l.avoid)+'</p>'+
-  '<p class="ny-tip"><b>이달의 한 가지</b>'+esc(l.tip)+'</p></article>';
+  '<p class="ny-tip"><b>이달의 한 가지</b>'+esc(l.tip)+'</p>';
+ return '<article class="ny-letter" id="ny-m'+l.month+'"><header class="ny-letter-head"><img src="/assets/daon/'+esc(l.seal)+'.webp" alt="" loading="lazy" decoding="async"><div><small>'+l.month+'월 편지</small><h3>'+esc(l.title)+'</h3></div></header>'+
+  '<div class="ny-talk"><img src="/assets/daon/f-'+esc(l.mood)+'.webp" alt="" loading="lazy" decoding="async"><p>'+esc(l.opening)+'</p></div>'+
+  (fold?'<details class="ny-fold ny-letter-more"><summary><b>'+l.month+'월 편지 전체 보기</b><small>연애·돈·일·건강 · 잘 맞는 일 · 이달의 한 가지</small></summary>'+body+'</details>':body)+
+  '</article>';
 }
 function newYearPageHtml(result,data){
  var free=data.free,paid=data.paid,owned=!!(data.access&&data.access.story&&paid),name=result&&result.name?esc(result.name)+'님':'',year=free.year;
  var letters=[free.letter].concat(owned?paid.letters:[]);
  var SEASON={2:['spring','봄 편지'],5:['summer','여름 편지'],8:['autumn','가을 편지'],11:['winter','겨울 편지']};
- var html='<section class="ny-cover"><img src="/assets/daon/cover.webp" alt="눈 오는 밤, 편지를 내미는 다온" decoding="async"><div><p>2027년이 보낸 편지</p><h1>'+(name?name+'께<br>':'')+'편지 왔어요</h1></div></section>'+
-  '<div class="ny-talk ny-talk-hello"><img src="/assets/daon/f-wink.webp" alt="" decoding="async"><p>안녕하세요, 편지 배달부 다온이에요. 2027년이 '+(name||'나')+'에게 보낸 편지 12통을 가져왔어요. 한 해 이야기부터 읽어 드릴게요.</p></div>'+
-  '<section class="ny-year"><img src="/assets/daon/read.webp" alt="" loading="lazy" decoding="async"><p class="ny-kicker">2027년 한 해 총평</p><h2>'+esc(year.title)+'</h2><p class="ny-basis">2027년 · 내 사주 기준</p>'+
-  year.body.map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+
-  '<div class="ny-months"><div><small>흐름이 좋은 달</small><b>'+free.best.map(function(m){return m+'월';}).join(' · ')+'</b></div><div><small>조심할 달</small><b>'+free.watch+'월</b></div></div></section>'+
+ var html='<section class="ny-cover ny-cover-mini"><img src="/assets/daon/cover-thumb.webp" alt="눈 오는 밤, 편지를 내미는 다온" decoding="async"><div><p>2027년이 보낸 편지 · 다온</p><h1>'+(name?name+'께<br>':'')+'편지 왔어요</h1></div></section>'+
+  nyResultHtml(free,name)+
+  '<div class="ny-talk ny-talk-hello"><img src="/assets/daon/f-wink.webp" alt="" decoding="async"><p>안녕하세요, 편지 배달부 다온이에요. 2027년이 '+(name||'나')+'에게 보낸 편지 12통을 가져왔어요.</p></div>'+
+  '<section class="ny-year"><img class="ny-year-bg" src="/assets/daon/read.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><p class="ny-kicker">2027년 한 해 총평</p><h2>'+esc(year.title)+'</h2><p class="ny-basis">2027년 · 내 사주 기준</p>'+
+  year.body.slice(0,1).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+
+  (year.body.length>1?'<details class="ny-fold ny-year-more"><summary><span class="ny-fold-open">총평 더 보기 ('+(year.body.length-1)+'문단)</span><span class="ny-fold-close">총평 접기</span></summary>'+year.body.slice(1).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</details>':'')+
+  '</section>'+
   (owned&&paid.yearAreas?'<section class="ny-year ny-year-areas"><p class="ny-kicker">한 해 네 가지</p><h2>연애·돈·일·건강</h2><dl class="ny-areas">'+NY_AREAS.map(function(a){return '<div><dt><img src="/assets/daon/i-'+a[0]+'.webp" alt="" loading="lazy" decoding="async">'+a[1]+'</dt><dd>'+esc(paid.yearAreas[a[0]])+'</dd></div>';}).join('')+'</dl></section>':'');
  html+='<nav class="ny-nav" aria-label="달별 편지">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){var open=m===1||owned;return '<button type="button" data-ny-go="'+m+'"'+(open?'':' class="is-locked"')+'>'+m+'월</button>';}).join('')+'</nav>';
  html+='<figure class="ny-scene"><img src="/assets/daon/jan.webp" alt="" loading="lazy" decoding="async"><figcaption>첫 번째 편지</figcaption></figure>';
- letters.forEach(function(l){if(SEASON[l.month])html+='<figure class="ny-scene"><img src="/assets/daon/'+SEASON[l.month][0]+'.webp" alt="" loading="lazy" decoding="async"><figcaption>'+SEASON[l.month][1]+'</figcaption></figure>';html+=nyLetterHtml(l);});
+ letters.forEach(function(l,i){if(SEASON[l.month])html+='<figure class="ny-scene"><img src="/assets/daon/'+SEASON[l.month][0]+'.webp" alt="" loading="lazy" decoding="async"><figcaption>'+SEASON[l.month][1]+'</figcaption></figure>';html+=nyLetterHtml(l,!owned&&i===0);});
  if(!owned){
+  var tease=free.best[0]!==1?free.best[0]:0,hn=free.best.length>1?free.best.length-1:0;
+  html+='<p class="ny-bridge">1월은 여기까지예요. '+(tease?'<b>'+tease+'월</b>이 왜 좋은 달인지는 '+tease+'월 편지에 있어요.':'<b>남은 좋은 달 '+(hn===2?'두 개':hn+'개')+'</b>가 왜 좋은 달인지는 그 달 편지에 적어 뒀어요.')+'</p>';
   html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지 11통도 받아 볼래요?</h2><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
-   '<ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><img src="/assets/daon/'+esc(t.seal)+'.webp" alt="" loading="lazy" decoding="async"><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul>'+
+   nyOfferPeekHtml(free)+
+   '<details class="ny-fold ny-all-months"><summary><span class="ny-fold-open">2~12월 편지 11통 제목 모두 보기</span><span class="ny-fold-close">제목 접기</span></summary><ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><img src="/assets/daon/'+esc(t.seal)+'.webp" alt="" loading="lazy" decoding="async"><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul></details>'+
    offerFactsHtml([['11통','남은 편지'],['4개 주제','돈·연애·일·건강'],['1년','다시 보기']],'is-quiet')+
    '<button type="button" class="btn-primary report-stage-buy" data-ny-buy>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원에 11통 모두 받기</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="ny-price-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p></section>';
  }else{

@@ -65,3 +65,52 @@
 .banner-dots{display:flex;justify-content:center;gap:6px;margin-top:9px}
 .banner-dots i{width:6px;height:6px;border-radius:50%;background:#1b214030;transition:background .25s,width .25s}
 .banner-dots i.on{width:16px;border-radius:3px;background:#c9a24e}
+/* B-1: 첫 화면에 답부터 — 작은 표지, 결과 카드, 달 봉인 카드 4장, 접기(더 보기) */
+.ny-cover-mini{flex-direction:row;align-items:center;gap:12px;margin:0;padding:11px 13px;border:1px solid #d9a95766;border-radius:16px;background:#0d143099}
+.ny .ny-cover-mini>img{flex:none;width:44px;height:56px;border-radius:8px;object-fit:cover;object-position:center 28%}
+.ny-cover-mini>div{padding:0;text-align:left}
+.ny-cover-mini p{margin:0 0 2px;color:#f1d896;font-size:.75rem;letter-spacing:.04em}
+.ny-cover-mini h1{color:#fff8e6;font-size:1.0625rem;line-height:1.35;text-shadow:none}
+.ny-result{padding:18px 14px 14px;border-radius:20px;border:1px solid #e9c27a99;background:linear-gradient(165deg,#1c2858,#111a3e);box-shadow:0 14px 34px #03071480;text-align:center}
+.ny-result .ny-kicker{margin:0 0 4px;color:#f1d896}
+.ny .ny-answer{margin:0 0 8px;font-size:1.5rem;line-height:1.38;color:#fff8e6;letter-spacing:-.03em}
+.ny-answer b{color:#f6d47a;font-weight:700}
+.ny-answer-sub{margin:0 0 13px;color:#e8e2d2;font-size:.8125rem;line-height:1.65}
+.ny-answer-sub b{color:#fff8e6;font-weight:700}
+.ny-dals{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ny-dal{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 3px 7px;border:1px solid #e9c27a80;border-radius:14px;background:linear-gradient(180deg,#2c315899,#151c3dcc);animation:ny-dal-in .5s both;animation-delay:calc(var(--ny-i,0) * .15s)}
+.ny .ny-dal img{width:38px;height:38px;max-width:none;border-radius:0;filter:drop-shadow(0 4px 8px #0006)}
+.ny-dal small{color:#c8c1ad;font-size:.625rem;line-height:1.3}
+.ny .ny-dal b{font-family:var(--font-serif-heading);font-size:1.125rem;line-height:1.3;color:#fff8e6;white-space:nowrap}
+.ny-dal em{color:#a9a6a0;font-size:.5625rem;font-style:normal;line-height:1.3}
+.ny-dal.is-hidden{border-style:dashed;border-color:#e9c27a66;background:#0d143077}
+.ny .ny-dal.is-hidden img{filter:blur(5px) grayscale(.4);opacity:.5}
+.ny .ny-dal.is-hidden b{color:#f3dfb7}
+.ny-dal.is-watch{border-color:#e08a6a80;background:linear-gradient(180deg,#3c2435aa,#1c1730cc)}
+.ny-dal.is-watch em{color:#e3b4a2}
+.ny-dals-note{margin:10px 0 0;color:#a9a6a0;font-size:.6875rem;line-height:1.55}
+@keyframes ny-dal-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ny-dal{animation:none}}
+.ny-year{position:relative;overflow:hidden}
+.ny-year>*{position:relative;z-index:1}
+.ny .ny-year>img.ny-year-bg{position:absolute;inset:0;z-index:0;margin:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:.16;filter:blur(3px);border-radius:0;pointer-events:none}
+.ny-fold{margin:4px 0 0}
+.ny-fold>summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:10px 12px;border:1px dashed #c9a24e99;border-radius:12px;background:#f1e6c880;color:#6d5320;font-size:.8125rem;font-weight:700;cursor:pointer;list-style:none}
+.ny-fold>summary::-webkit-details-marker{display:none}
+.ny-fold>summary::after{content:'▾';font-size:.7rem;line-height:1}
+.ny-fold[open]>summary::after{content:'▴'}
+.ny-fold-close{display:none}
+.ny-fold[open] .ny-fold-open{display:none}
+.ny-fold[open] .ny-fold-close{display:inline}
+.ny-year-more p{margin:12px 0 0;font-size:.9375rem;line-height:1.75}
+.ny-letter-more>summary{background:#1f2a5c;border-style:solid;border-color:#d9a95766;color:#f6ecd6}
+.ny-letter-more>summary b{color:#f1d896;font-size:.875rem}
+.ny-letter-more>summary small{color:#c8c1ad;font-size:.6875rem;font-weight:500}
+.ny-letter-more[open]>summary{margin-bottom:2px}
+.ny-bridge{margin:0;padding:14px 16px;border-radius:14px;border:1px solid #d9a9574d;background:#0d143066;color:#e8e2d2;font-size:.875rem;line-height:1.65;text-align:center}
+.ny-bridge b{color:#f6d47a}
+.ny-peek{margin:14px 0 10px;text-align:left}
+.ny-peek .lp-list li b{color:#84621f;margin-right:4px}
+.ny-peek .lp-count{color:#6d6656}
+.ny-all-months{margin:0 0 14px}
+.ny-all-months .ny-teasers{margin:10px 0 0}
