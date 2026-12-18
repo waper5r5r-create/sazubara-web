@@ -59,7 +59,7 @@ test('B-1 ①·②: 어떤 사주든 ??월은 정확히 2개이고 결제 제목
     assert.equal(api.hiddenMonthWord({textContent:free}),'두',gan+zhi+' 결제 영역 제목 단어');
     const next=c.free.best[0]!==1?c.free.best[0]:0;
     if(next) assert.ok(free.includes('<b>'+next+'월</b>이 왜 좋은 달인지는 '+next+'월 편지에 있어요'),'잠금 직전 문구');
-    else assert.ok(free.includes('남은 좋은 달 두 개</b>가 왜 좋은 달인지는 그 달 편지에 적어 뒀어요'),'1월이 좋은 달이면 가린 달 이름을 말하지 않는다');
+    else assert.ok(free.includes('남은 좋은 달 두 개</b>의 이유는 그 달 편지에 적어 뒀어요'),'1월이 좋은 달이면 가린 달 이름을 말하지 않는다');
     if(c.free.best[0]===1&&!janGood) janGood={gan,zhi};
     checked++;
   }
@@ -94,7 +94,8 @@ test('B-1 ③: 1월 편지는 삭제하지 않고 접어 두되 펼치면 전문
   const {c,free,owned}=page('甲','子');
   assert.equal((free.match(/class="ny-letter"/g)||[]).length,1);
   assert.equal((free.match(/class="ny-fold ny-letter-more"/g)||[]).length,1);
-  assert.ok(free.includes('<b>1월 편지 전체 보기</b>'));
+  assert.ok(free.includes('1월 편지 전체 보기</b>'));
+  assert.ok(free.includes('1월 편지 접기</b>'));
   const L=c.free.letter;
   for(const k of ['opening','love','money','work','health','good','avoid','tip']) assert.ok(free.includes(escText(L[k])),'1월 편지 '+k+' 전문 유지');
   /* 결제한 사람에게는 12통 모두 접지 않고 그대로 보인다 */
