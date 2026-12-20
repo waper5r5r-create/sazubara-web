@@ -407,17 +407,17 @@ function showResult(P, D){
   var first=D.lights[0], meSym=SYMBOL[S.me.day.gan], themSym=S.them?SYMBOL[S.them.day.gan]:'?';
   var page='<div class="ys-page"><p class="ys-kicker dark">'+esc(S.name)+'의 장부 · 한 페이지</p><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(meSym)+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName||'그 사람')+'</b><small>'+esc(themSym)+'</small></span></div>'+
     '<p class="ys-say">"'+esc(LINE_TEXT[P.line])+'"</p>'+(P.rel?'<p class="ys-basis">근거 · 두 사람의 연인 자리(일지) '+esc(S.me.day.zhiKr||S.me.day.zhi)+' · '+esc(S.them.day.zhiKr||S.them.day.zhi)+'</p>':'')+'</div>';
-  var cal='<div class="ys-calwrap"><p class="ys-cal-say">여우불이 켜지는 날은, 두 사람 자리가 맞물리는 날이야.</p><div class="ys-gauge"><p>앞으로 90일, 여우불의 세기</p><div class="ys-bar"><i style="width:'+D.gauge+'%"></i></div></div>'+
+  var cal='<div class="ys-calwrap"><div class="ys-gauge"><p>앞으로 90일, 여우불의 세기</p><div class="ys-bar"><i style="width:'+D.gauge+'%"></i></div></div>'+
     (first?'<p class="ys-cal-first">가장 가까운 날은 <b>'+fmt(first.date)+'</b>. '+(D.lights.length>1?'나머지 '+(D.lights.length-1)+'개는 연기에 가려 있어.':'')+'</p>':'<p class="ys-cal-first">90일 안에는 여우불이 잘 안 켜져. 왜 그런지는 장부 7장에 적어 뒀어.</p>')+
     calendarHtml(D)+'<p class="ys-legend"><span class="fire">●</span> 켜지는 날 <span class="dark">●</span> 연락을 아낄 날</p></div>';
   var pay='<div class="ys-paywall"><div class="ys-pn-art" data-img="T2" style="background-image:'+artUrl('T2')+'">'+sparks(10)+'</div>'+
     '<div class="ys-bb round tr">나머지 일곱 장은 봉인해 뒀어. 풀어 볼래?</div>'+
     '<div class="ys-locked"><p>장부의 나머지 일곱 장</p><ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li></ul></div>'+
-    '<div class="ys-pay"><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p><p class="ys-proto" role="status"></p></div></div>';
+    '<div class="ys-pay"><ul class="ys-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>남은 장부</span></li><li><b>부적 1장</b><span>여우의 부적</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p><p class="ys-proto" role="status"></p></div></div>';
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},
-    {html:cal, frameless:true},
+    {html:cal, frameless:true, bubbles:[{type:'box',text:'여우불이 켜지는 날은, 두 사람 자리가 맞물리는 날이야.',pos:'t'}]},
     {ratio:'2/1', img:'F11', crop:'eyes', label:'F11', bubbles:[{type:'round',text:'근데 말이야… 그 사람 마음은 따로 적혀 있어.',pos:'b'},{type:'sfx',text:'스윽',pos:'tr'}]},
     {html:pay, frameless:true}
   ]).then(function(l){ var btn=l.querySelector('.ys-open-paid'); if(btn) btn.addEventListener('click',function(){ openPaid(P,D,l); }); });

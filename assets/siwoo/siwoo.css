@@ -48,6 +48,12 @@
 .jt-locked p{margin:0 0 8px;font-weight:700}
 .jt-locked ol{margin:0;padding-left:20px;line-height:1.9;font-size:.9375rem}
 .jt-pay{margin:16px 0 0;text-align:center}
+/* 결제 직전 가치·분량 블록: 분량·구성·기간을 같은 모양으로 */
+.jt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 14px;padding:12px 0;list-style:none;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f}
+.jt-facts li{padding:0 4px;text-align:center;word-break:keep-all}
+.jt-facts li+li{border-left:1px solid #ffffff1f}
+.jt-facts b{display:block;font-family:'Noto Serif KR',serif;font-size:1rem;color:#f3d48f;line-height:1.3}
+.jt-facts span{display:block;margin-top:3px;font-size:.75rem;color:#c9cde0}
 .jt-pay small{display:block;margin-top:8px;font-size:.8125rem;color:var(--ink-2)}
 .jt-pay .jt-refund{font-size:.75rem}
 /* 유료 본문 */

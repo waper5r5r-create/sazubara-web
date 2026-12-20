@@ -1,4 +1,4 @@
-// 2026-12-17 실제 사이트 점검에서 나온 문제 4개가 다시 생기지 않게 지키는 테스트
+// 2026-12-17 사이트 점검·결재 반영분 테스트 (연서 캘린더·10년 흐름은 main의 conversion-pass.test.js가 지킨다)
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -41,12 +41,6 @@ test('결제 칸이 있는 상품은 모두 환불 제한 문구를 보여 준�
   assert.ok(ysJs.includes(REFUND), '연서 결제 칸 환불 문구 없음');
 });
 
-test('연서 캘린더: 안내 문장은 카드 안에 있고, 진행 바 아래에 간격이 있다', () => {
-  assert.ok(/<div class="ys-calwrap"><p class="ys-cal-say">여우불이 켜지는 날은/.test(ysJs), '안내 문장이 카드 안에 없음');
-  assert.ok(!/bubbles:\[\{type:'box',text:'여우불이 켜지는 날은/.test(ysJs), '카드 밖 말풍선이 남아 있음');
-  assert.ok(/\.ys-calwrap \.ys-gauge\{[^}]*margin-bottom:(1[2-9]|[2-9]\d)px/.test(ysCss), '진행 바 아래 간격 없음');
-});
-
 // 무료 사주풀이 10년 흐름: 대운 천간은 같은 오행이 두 번씩 이어져(예: 戊→己) 같은 묶음 라벨이 연달아 나올 수 있다
 function loadDaeun() {
   const a = html.indexOf('var DAEUN_LABEL=');
@@ -59,14 +53,6 @@ function loadDaeun() {
   return ctx.daeunChapterHtml;
 }
 const dw = (startAge, ss, current) => ({ startAge, endAge: startAge + 9, ss, ganKr: '무', zhiKr: '오', current: !!current });
-
-test('10년 흐름: 다음 구간이 같은 묶음이면 같은 라벨을 두 번 쓰지 않는다', () => {
-  const f = loadDaeun();
-  const out = f({ daeun: [dw(17, '식신'), dw(27, '편재', true), dw(37, '정재'), dw(47, '편관')] });
-  const label = '결실을 거두는 10년';
-  assert.strictEqual(out.split(label).length - 1, 1, '라벨이 두 번 나옴: ' + out);
-  assert.ok(out.includes('37세부터도 같은 흐름이 10년 더 이어져요'), out);
-});
 
 test('10년 흐름: 다음 구간이 다른 묶음이면 그 라벨을 그대로 알려 준다', () => {
   const f = loadDaeun();
