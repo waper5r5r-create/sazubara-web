@@ -1053,5 +1053,8 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
 
 /* ===== 홈 첫 화면 배경에 다온 그림 1장 — 문구 3줄·별 그대로, 글자 쪽은 어둡게 덮어 읽히게 ===== */
-.char-me.has-char{background:linear-gradient(180deg,#0d1024f5 0%,#0d1024c7 30%,#0d102433 52%,#0d102400 64%,#0d1024eb 88%),var(--hero-char) center 30%/cover no-repeat #0d1024}
+.char-me.has-char{background:linear-gradient(180deg,#0d1024 0%,#0d1024f2 24%,#0d102400 44%,#0d102400 66%,#0d1024f2 82%,#0d1024 100%),var(--hero-char) center 70px/100% auto no-repeat #0d1024}
+html body .char-me.has-char:not(.is-invite){min-height:590px}
+/* 다온 얼굴이 부제 아래, 편지가 버튼 바로 위에 오도록 그림을 글 아래로 내린다 */
+.char-me.has-char>h1,.char-me.has-char>.saju-hero-sub{text-shadow:0 1px 12px #0d1024}
 .char-me.has-char[data-hero-art="daon"]{--hero-char:url(/assets/daon/cover.webp)}
