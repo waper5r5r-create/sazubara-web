@@ -1913,7 +1913,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=60">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=61">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4493,11 +4493,15 @@ function sampleReadingHtml(){
   '<div class="sr-more"><p>이어서 사랑, 일과 돈, 10년의 흐름도<br>모두 무료로 읽을 수 있어요.</p><button type="button" class="btn-primary" data-open-birth>내 생일로 보기</button></div></section>'+
   '<div class="home-free-tiles"><button type="button" data-tab-go="today"><small>무료</small><b>오늘의 운세</b><span>오늘 하루의 기운</span></button><button type="button" data-tab-go="compat"><small>무료</small><b>궁합</b><span>두 사람 생일로 보기</span></button></div>';
 }
+/* 시안: 홈 첫 화면 배경 캐릭터. 기본은 다온(2027년이 보낸 편지), 주소에 ?hero=ian|haerang|daon|off 로 바꿔 비교 */
+var HERO_ARTS=['daon','ian','haerang'];
+function heroArt(){var m=typeof location!=='undefined'&&/[?&]hero=([a-z]+)/.exec(location.search);var v=m?m[1]:'daon';return HERO_ARTS.indexOf(v)>=0?v:'';}
 function starHeroHtml(){
  var inv=INVITE_LANDING&&!(typeof STATE!=='undefined'&&STATE.mySaju);
  var stars=HERO_STARS.map(function(p,i){return '<i class="hero-star" style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+(0.35+i*0.13).toFixed(2)+'s;--t:'+(2.6+(i%3)*0.7).toFixed(1)+'s"></i>';}).join('');
  var names={};CONTENTS.forEach(function(e){if(e.who)names[String(e.id)]=e.who;});
- return '<div class="char-home"><div class="char-me'+(inv?' is-invite':'')+'">'+(inv?'<p class="editorial-tag" data-invite-from>'+inviteFromTag()+'</p><h1 data-invite-title>'+inviteFromTitle()+'</h1><p class="saju-hero-sub">내 생일만 넣으면 둘이 잘 맞는 점과<br>엇갈리는 점을 볼 수 있어요.</p>'+
+ var art=inv?'':heroArt();
+ return '<div class="char-home"><div class="char-me'+(inv?' is-invite':'')+(art?' has-char" data-hero-art="'+art:'')+'">'+(inv?'<p class="editorial-tag" data-invite-from>'+inviteFromTag()+'</p><h1 data-invite-title>'+inviteFromTitle()+'</h1><p class="saju-hero-sub">내 생일만 넣으면 둘이 잘 맞는 점과<br>엇갈리는 점을 볼 수 있어요.</p>'+
   '<div class="ip-pair" aria-hidden="true"><svg class="ip-thread" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M24 34 C 38 70, 62 70, 76 34" vector-effect="non-scaling-stroke"/></svg>'+
    '<figure class="ip-card is-from"><img src="/assets/guardians/back.webp" alt="" decoding="async"><figcaption data-invite-name>'+(INVITE_FROM?esc(INVITE_FROM)+'님':'친구')+'</figcaption></figure>'+
    '<figure class="ip-card is-me"><img src="/assets/guardians/back.webp" alt="" decoding="async"><i>?</i><figcaption>나</figcaption></figure></div>'+
