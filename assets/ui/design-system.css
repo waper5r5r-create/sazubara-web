@@ -178,7 +178,7 @@ body{background:var(--ds-paper)}
 .app-header{background:#f5efe4eb}
 /* 버튼: 밝은 바탕에서는 남색, 밤 바탕에서는 무광 금색. 한 화면에 강조 버튼은 하나. */
 .btn-primary,.unlock-btn{background:var(--ds-ink)!important;color:#fbf3df!important;border:0;box-shadow:0 8px 20px rgba(23,29,66,.16);font-weight:600;letter-spacing:-.01em}
-.report-page .btn-primary,.ci .btn-primary,.site-menu .btn-primary,.sky .btn-primary,.sky-page .btn-primary,.sky-stage .btn-primary,.sky-panel .btn-primary{background:var(--ds-gold)!important;color:#1a1436!important;box-shadow:none}
+.report-page .btn-primary,.ci .btn-primary,.site-menu .btn-primary,.sky .btn-primary,.sky-page .btn-primary,.sky-stage .btn-primary,.sky-panel .btn-primary,.y27-line .btn-primary{background:var(--ds-gold)!important;color:#1a1436!important;box-shadow:none}
 .btn-primary:disabled{background:#e9e1cf!important;color:#8d8a94!important;box-shadow:none}
 .btn-secondary,.share-btn{box-shadow:none}
 /* 글자: 라벨은 작고 넓게, 제목은 명조로 또렷하게, 본문은 넉넉한 줄 간격 */
@@ -1051,3 +1051,18 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .saju-bridge b{margin-top:4px;font-family:var(--ds-display);font-size:var(--ds-fs-h3);color:var(--ds-ink)}
 .saju-bridge em{display:block;margin-top:6px;font-style:normal;font-size:var(--ds-fs-cap);font-weight:700;color:var(--ds-gold-ink)}
 .everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
+/* 2027 한 줄: 무료풀이 결과 맨 위 */
+.y27-line{margin:4px 0 18px;padding:18px 18px 16px;border:1px solid #f3d48f55;border-radius:var(--ds-r-card,16px);background:linear-gradient(180deg,#1b1f3d 0%,#12152b 100%);color:#eef0fa}
+.y27-kick{margin:0 0 6px;font-size:var(--ds-fs-cap);letter-spacing:.04em;color:#f3d48f}
+.y27-main{margin:0 0 8px;font-family:var(--ds-display);font-size:20px;line-height:1.4;word-break:keep-all}
+.y27-main b{color:#f3d48f}
+.y27-sub{margin:0 0 6px;font-size:var(--ds-fs-body,15px);line-height:1.6;color:#d6d9ea;word-break:keep-all}
+.y27-glyph{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:99px;background:#f3d48f22;color:#f3d48f;font-size:var(--ds-fs-cap)}
+.y27-glyph.is-watch{background:#ff8f8f22;color:#ffb3b3}
+.y27-calc{margin:0;font-size:var(--ds-fs-cap);color:#9da3c2}
+.y27-offer{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff1f}
+.y27-offer-lead{margin:0 0 10px;font-size:var(--ds-fs-body,15px);line-height:1.5;word-break:keep-all}
+.y27-line .y27-go{width:100%}
+.y27-offer-note{margin:6px 0 0;text-align:center;font-size:var(--ds-fs-cap);color:#c9cde0}
+.y27-alt{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:11px 14px;border:1px dashed #ffffff33;border-radius:var(--ds-r-ctl);background:transparent;color:#eef0fa;font:inherit;font-size:var(--ds-fs-cap);cursor:pointer;text-align:left}
+.y27-alt svg{flex:none;width:16px;height:16px}
