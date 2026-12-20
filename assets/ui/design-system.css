@@ -1076,3 +1076,4 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .y27-alt svg{flex:none;width:16px;height:16px;color:#aeb3cf}
 .y27-alt:focus-visible,.y27-line .y27-go:focus-visible{outline:2px solid #f0d38c;outline-offset:3px}
 @media (max-width:359px){.y27-word{font-size:30px}.y27-price b{font-size:23px}}
+.y27-offer-lead span{display:block;margin-top:2px;color:#c3c7da}
