@@ -1051,18 +1051,28 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .saju-bridge b{margin-top:4px;font-family:var(--ds-display);font-size:var(--ds-fs-h3);color:var(--ds-ink)}
 .saju-bridge em{display:block;margin-top:6px;font-style:normal;font-size:var(--ds-fs-cap);font-weight:700;color:var(--ds-gold-ink)}
 .everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
-/* 2027 한 줄: 무료풀이 결과 맨 위 */
-.y27-line{margin:4px 0 18px;padding:18px 18px 16px;border:1px solid #f3d48f55;border-radius:var(--ds-r-card,16px);background:linear-gradient(180deg,#1b1f3d 0%,#12152b 100%);color:#eef0fa}
-.y27-kick{margin:0 0 6px;font-size:var(--ds-fs-cap);letter-spacing:.04em;color:#f3d48f}
-.y27-main{margin:0 0 8px;font-family:var(--ds-display);font-size:20px;line-height:1.4;word-break:keep-all}
-.y27-main b{color:#f3d48f}
-.y27-sub{margin:0 0 6px;font-size:var(--ds-fs-body,15px);line-height:1.6;color:#d6d9ea;word-break:keep-all}
-.y27-glyph{display:inline-block;margin:0 6px 2px 0;padding:1px 8px;border-radius:99px;background:#f3d48f22;color:#f3d48f;font-size:var(--ds-fs-cap)}
-.y27-glyph.is-watch{background:#ff8f8f22;color:#ffb3b3}
-.y27-calc{margin:0;font-size:var(--ds-fs-cap);color:#9da3c2}
-.y27-offer{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff1f}
-.y27-offer-lead{margin:0 0 10px;font-size:var(--ds-fs-body,15px);line-height:1.5;word-break:keep-all}
-.y27-line .y27-go{width:100%}
-.y27-offer-note{margin:6px 0 0;text-align:center;font-size:var(--ds-fs-cap);color:#c9cde0}
-.y27-alt{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:11px 14px;border:1px dashed #ffffff33;border-radius:var(--ds-r-ctl);background:transparent;color:#eef0fa;font:inherit;font-size:var(--ds-fs-cap);cursor:pointer;text-align:left}
-.y27-alt svg{flex:none;width:16px;height:16px}
+/* 2027 한 줄: 무료풀이 결과 맨 위. 밤하늘 판 위에 키워드 한 단어만 크게, 결제는 안쪽 판에 가격 → 버튼 순서 */
+.y27-line{position:relative;margin:6px 0 22px;padding:22px 20px 8px;border:1px solid #e7c27a40;border-radius:var(--ds-r-card,20px);background:radial-gradient(120% 70% at 100% 0%,#2a2f5e 0%,#171b3d 46%,#11142e 100%);color:#e9ebf6;box-shadow:0 1px 2px #0d10242e,0 14px 32px #0d102438}
+.y27-seal{position:absolute;top:18px;right:18px;display:grid;place-items:center;gap:0;width:38px;height:52px;padding:4px 0;border:1.5px solid #e7c27ab3;border-radius:6px;color:#e7c27a;font-family:var(--ds-display);line-height:1.05;font-size:17px}
+.y27-seal b{font-weight:700}
+.y27-main{margin:0 52px 14px 0;font-weight:400}
+.y27-lead{display:block;font-size:var(--ds-fs-body,15px);color:#c3c7da;letter-spacing:-.01em}
+.y27-word{display:block;margin-top:4px;font-family:var(--ds-display);font-size:34px;line-height:1.2;color:#e9ebf6;letter-spacing:-.02em;word-break:keep-all}
+.y27-word em{font-style:normal;font-weight:700;color:#f0d38c}
+.y27-glyph{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 10px 4px 9px;border:1px solid #f0d38c59;border-radius:99px;font-size:var(--ds-fs-cap);color:#f0d38c}
+.y27-glyph b{font-family:var(--ds-display);font-size:15px;font-weight:700}
+.y27-glyph.is-watch{border-color:#f4a9a066;color:#f7beb6}
+.y27-sub{margin:0 0 8px;font-size:var(--ds-fs-body,15px);line-height:1.65;color:#dfe2f0;word-break:keep-all}
+.y27-calc{margin:0;font-size:var(--ds-fs-cap);line-height:1.5;color:#aeb3cf}
+.y27-offer{margin:18px -8px 0;padding:18px 16px 16px;border-radius:calc(var(--ds-r-card,20px) - 6px);background:#ffffff0f;border:1px solid #ffffff14}
+.y27-offer-lead{margin:0 0 14px;font-size:var(--ds-fs-body,15px);line-height:1.6;color:#e9ebf6;word-break:keep-all}
+.y27-price{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.y27-price b{font-family:var(--ds-display);font-size:26px;font-weight:700;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.y27-price span{padding-left:12px;border-left:1px solid #ffffff2e;font-size:var(--ds-fs-cap);line-height:1.45;color:#c3c7da}
+.y27-line .y27-go{width:100%;min-height:52px;font-weight:700}
+.y27-alt{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:4px 0 0;padding:0 2px;border:0;background:transparent;color:#dfe2f0;font:inherit;font-size:var(--ds-fs-body,15px);cursor:pointer;text-align:left}
+.y27-alt span{flex:1}
+.y27-alt b{font-weight:600;color:#c3c7da}
+.y27-alt svg{flex:none;width:16px;height:16px;color:#aeb3cf}
+.y27-alt:focus-visible,.y27-line .y27-go:focus-visible{outline:2px solid #f0d38c;outline-offset:3px}
+@media (max-width:359px){.y27-word{font-size:30px}.y27-price b{font-size:23px}}

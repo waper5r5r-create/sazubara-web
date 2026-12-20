@@ -1913,7 +1913,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=64">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=65">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4386,17 +4386,20 @@ function y27Line(result){
 function y27LineHtml(result){
  var y=y27Line(result);if(!y)return '';
  var ny=contentOf(NEWYEAR_CONCEPT.id),kind=FOCUS_KIND[STATE.focus]||Y27_TOPIC[y.ss],topic=CONTENTS.filter(function(e){return e.kind===kind;})[0];
- var who=result.name?esc(result.name)+'님':'나';
- return '<section class="y27-line" data-y27="'+esc(y.ss+'-'+y.rel)+'" aria-label="2027년 한 줄">'+
-  '<p class="y27-kick">무료 · 2027년 한 줄</p>'+
-  '<p class="y27-main">'+who+'의 2027년 키워드는 <b>‘'+esc(y.keyword)+'’</b>'+(y27Jong(y.keyword)?'이에요':'예요')+'.</p>'+
-  '<p class="y27-sub"><span class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b>未</b></span>2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
-  '<p class="y27-calc">내 일간 '+esc(y.gan)+' · 일지 '+esc(y.zhi)+'를 2027년 丁未와 맞춰 본 결과예요</p>'+
-  (ny?'<div class="y27-offer"><p class="y27-offer-lead">‘'+esc(y.keyword)+'’ 흐름이 가장 좋은 달과 조심할 달은 다온의 편지에 적어 뒀어요.</p>'+
+ var who=result.name?esc(result.name)+'님':'나',ieyo=y27Jong(y.keyword)?'이에요':'예요';
+ /* 읽는 순서: 키워드(결과) → 未 글자(이유) → 가격 → 버튼. 키워드 한 단어만 크게, 나머지는 조용하게 */
+ return '<section class="y27-line" data-y27="'+esc(y.ss+'-'+y.rel)+'" aria-labelledby="y27-title">'+
+  '<span class="y27-seal" aria-hidden="true"><b>丁</b><b>未</b></span>'+
+  '<h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word"><em>'+esc(y.keyword)+'</em>'+ieyo+'</span></h2>'+
+  '<p class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b lang="zh">未</b></p>'+
+  '<p class="y27-sub">2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
+  '<p class="y27-calc">내 일간 '+esc(y.gan)+', 일지 '+esc(y.zhi)+'를 2027년 丁未에 맞춰 계산했어요</p>'+
+  (ny?'<div class="y27-offer">'+
+   '<p class="y27-offer-lead">'+esc(y.keyword)+' 흐름이 가장 좋은 달과 조심할 달은 다온의 편지에 적어 뒀어요.</p>'+
+   '<p class="y27-price"><b>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</b><span>편지 12통 전체<br>한 해 총평과 1월 편지는 무료</span></p>'+
    '<button type="button" class="btn-primary y27-go" data-y27-go="'+esc(String(ny.id))+'">2027년 편지 열어 보기</button>'+
-   '<p class="y27-offer-note">한 해 총평·1월 편지는 무료 · 12통 전체 '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원'+'</p>'+
-   (topic?'<button type="button" class="y27-alt" data-y27-go="'+esc(String(topic.id))+'"><span>'+esc(topic.letter)+'로 더 깊이 · '+krwFmt(REPORT_STAGE_PRICE.story)+'원'+'</span>'+uiIcon('arrow')+'</button>':'')+
   '</div>':'')+
+  (topic?'<button type="button" class="y27-alt" data-y27-go="'+esc(String(topic.id))+'"><span>'+esc(topic.letter)+'로 더 깊이 보기</span> <b>'+krwFmt(REPORT_STAGE_PRICE.story)+'원</b>'+uiIcon('arrow')+'</button>':'')+
  '</section>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-y27-go]');if(!b)return;trackStep('y27_go',b.dataset.y27Go===NEWYEAR_CONCEPT.id?'newyear':'topic');openContentById(b.dataset.y27Go,'story');});
