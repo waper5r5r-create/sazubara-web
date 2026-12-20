@@ -1052,8 +1052,6 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 .saju-bridge em{display:block;margin-top:6px;font-style:normal;font-size:var(--ds-fs-cap);font-weight:700;color:var(--ds-gold-ink)}
 .everyday-saju~.today-peek,.today-peek{margin:4px 0 12px}
 
-/* ===== 시안(home-hero-art): 홈 첫 화면 배경에 캐릭터 그림 1장 — 문구 3줄·별 그대로, 글자 쪽은 어둡게 덮어 읽히게 ===== */
+/* ===== 홈 첫 화면 배경에 다온 그림 1장 — 문구 3줄·별 그대로, 글자 쪽은 어둡게 덮어 읽히게 ===== */
 .char-me.has-char{background:linear-gradient(180deg,#0d1024f5 0%,#0d1024c7 30%,#0d102433 52%,#0d102400 64%,#0d1024eb 88%),var(--hero-char) center 30%/cover no-repeat #0d1024}
 .char-me.has-char[data-hero-art="daon"]{--hero-char:url(/assets/daon/cover.webp)}
-.char-me.has-char[data-hero-art="ian"]{--hero-char:url(/assets/ian/cover-thumb.webp)}
-.char-me.has-char[data-hero-art="haerang"]{--hero-char:url(/assets/love/scenes/cover.webp)}
