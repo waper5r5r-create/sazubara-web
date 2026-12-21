@@ -1139,3 +1139,6 @@ html body .char-me.has-char:not(.is-invite){min-height:590px}
 .y27-taste:focus-visible{outline:2px solid #f0d38c;outline-offset:3px}
 .y27-pay{padding:8px 20px 8px}
 .y27-pay .y27-offer{margin:10px -8px 0}
+/* 결제 칸 위 실제 숫자 (api/stats.js): 산 사람 수·구매자 후기 별점 */
+.offer-proof{margin:10px 0 0;text-align:center;font-size:var(--ds-fs-cap);line-height:1.5;color:#dfe2f0}
+.ny-offer .offer-proof,.ian-offer .offer-proof{color:#3f4456}

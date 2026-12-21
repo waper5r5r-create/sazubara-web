@@ -1913,7 +1913,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=73">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=74">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -3666,7 +3666,10 @@ function syncThemeButton(){var b=document.getElementById&&document.getElementByI
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#btn-theme');if(!b)return;var d=document.documentElement,on=d.getAttribute('data-theme')!=='dark';if(on)d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');try{localStorage.setItem('byeolcheop_theme',on?'dark':'light');}catch(x){}syncThemeButton();});
 try{syncThemeButton();}catch(x){}
 /* 구매 흐름 측정: 어느 단계에서 빠져나가는지 보려고 단계 이름만 보낸다(개인 정보 없음). 결제 처리와는 무관하게 클릭만 듣는다. */
-function trackStep(name,content){try{if(typeof window!=='undefined'&&window.va)window.va('event',{name:name,data:content?{content:content}:{}});}catch(e){}}
+/* 단계 기록: Vercel 통계 + 우리 표(funnel_events, api/stats.js). 이름·생일은 보내지 않는다. */
+function trackRef(){try{var q=new URLSearchParams(location.search),r=q.get('ref')||q.get('utm_source');if(r)sessionStorage.setItem('bc_ref',r.slice(0,40));return sessionStorage.getItem('bc_ref')||'';}catch(e){return '';}}
+function trackStep(name,content){try{if(typeof window!=='undefined'&&window.va)window.va('event',{name:name,data:content?{content:content}:{}});}catch(e){}
+ try{if(typeof navigator!=='undefined'&&navigator.sendBeacon&&typeof Blob==='function'){var dev=(typeof DEVICE!=='undefined'&&DEVICE&&DEVICE.shareCode)||'';navigator.sendBeacon('/api/stats',new Blob([JSON.stringify({step:name,content:content||'',ref:trackRef(),deviceId:dev})],{type:'application/json'}));}}catch(e){}}
 function trackContentName(){try{var t=document.querySelector('.report-page-topbar-title');return t?String(t.textContent||'').trim().slice(0,20):'';}catch(e){return '';}}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
  if(t.closest('.ci-go'))trackStep('intro_start');
@@ -7727,8 +7730,19 @@ function reviewFormHtml(){
   '<label class="pr-consent"><input type="checkbox"> 이 후기를 사이트에 공개하는 데 동의해요. 이름은 보이지 않아요.</label>'+
   '<button type="submit" class="pr-submit">후기 남기기</button><p class="pr-status" role="status"></p></form>';
 }
+/* 결제 칸 위 실제 숫자: 산 사람 10명 이상일 때만 사람 수, 공개 후기가 있을 때만 별점. 둘 다 없으면 아무것도 넣지 않는다. */
+function offerProofText(d){var a=[];if(d&&d.buyers)a.push('지금까지 구매한 분 '+d.buyers+'명');if(d&&d.reviews&&d.reviews.count)a.push('구매자 후기 ★ '+d.reviews.average.toFixed(1)+' ('+d.reviews.count+'개)');return a.join(' · ');}
+function fillOfferProof(slot){
+ var box=slot.parentElement,id=slot.getAttribute('data-review-product');if(!box||!id)return;
+ var assure=box.querySelector('.reader-offer .offer-assure,.ny-offer .offer-assure,.ian-offer .offer-assure');if(!assure||box.querySelector('.offer-proof'))return;
+ fetch('/api/stats?conceptId='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
+  var t=d&&d.ok?offerProofText(d):'';if(!t||!assure.isConnected||box.querySelector('.offer-proof'))return;
+  var p=document.createElement('p');p.className='offer-proof';p.textContent=t;assure.parentNode.insertBefore(p,assure);
+ }).catch(function(){});
+}
 function fillReviewSlot(slot){
  slot.setAttribute('data-filled','1');
+ fillOfferProof(slot);
  var id=slot.getAttribute('data-review-product'),dev=(typeof DEVICE!=='undefined'&&DEVICE.shareCode)||'';
  fetch('/api/reports/reviews?conceptId='+encodeURIComponent(id)+(dev?'&deviceId='+encodeURIComponent(dev):''))
   .then(function(r){return r.json();}).then(function(d){
