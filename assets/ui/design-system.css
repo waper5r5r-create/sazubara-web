@@ -1131,3 +1131,11 @@ html body .char-me.has-char:not(.is-invite){min-height:590px}
 /* 밝은 결제 칸(다온 #fbf4e4, 이안 #dfe3ec) 위 안내 두 줄: 어두운 글씨로 대비 4.5:1 이상 (금색 #6b4a0c 6.3~7.3:1, 회청 #3f4456 7.5~8.8:1) */
 .ny-offer .offer-assure,.ian-offer .offer-assure{color:#6b4a0c}
 .ny-offer .offer-refund,.ian-offer .offer-refund{color:#3f4456}
+
+/* 2027 한 줄: 원국 아래 무료 카드는 가격 없이 맛보기 링크만, 결제는 본문 뒤 .y27-pay 카드 */
+.y27-line:not(.y27-pay){padding-bottom:20px}
+.y27-taste{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;margin:16px 0 0;padding:0 16px;border:1px solid #f0d38c66;border-radius:12px;background:#ffffff0a;color:#f0d38c;font:inherit;font-size:var(--ds-fs-body,15px);font-weight:600;cursor:pointer;text-align:left}
+.y27-taste svg{flex:none;width:16px;height:16px}
+.y27-taste:focus-visible{outline:2px solid #f0d38c;outline-offset:3px}
+.y27-pay{padding:8px 20px 8px}
+.y27-pay .y27-offer{margin:10px -8px 0}

@@ -26,9 +26,26 @@ test('2027 one line: keyword and branch relation match the newyear letter for ev
   }
 });
 
-test('2027 one line sits at the top of the free result and links to real products only', () => {
-  assert.match(html, /다시 입력<\/button><\/div>'\+y27LineHtml\(result\)\+pillarHeroHtml/);
-  const fn = grab(/function y27LineHtml\(result\)\{[\s\S]*?\n\}/);
-  assert.match(fn, /NEWYEAR_CONCEPT\.price_krw/);
-  assert.doesNotMatch(fn, /바로|즉시|할인|후기/);
+test('2027 one line comes after the chart without prices; the paid card comes after the free reading', () => {
+  // 무료 결과를 먼저 읽게: 원국·세 줄 요약 → 2027 한 줄(가격 없음) … 신살 → 결제 카드
+  assert.match(html, /다시 입력<\/button><\/div>'\+pillarHeroHtml\(result\)\+sajuQuickSummaryHtml\(result\)\+y27LineHtml\(result\)/);
+  assert.match(html, /shinsalPeekHtml\(result\)\+y27OfferHtml\(result\)\+yearPeekHtml/);
+  const line = grab(/function y27LineHtml\(result\)\{[\s\S]*?\n\}/);
+  assert.doesNotMatch(line, /price_krw|REPORT_STAGE_PRICE|krwFmt|원</);
+  assert.match(line, /무료 총평·1월 편지 읽어 보기/);
+  const pay = grab(/function y27OfferHtml\(result\)\{[\s\S]*?\n\}/);
+  assert.match(pay, /NEWYEAR_CONCEPT\.price_krw/);
+  for (const fn of [line, pay]) assert.doesNotMatch(fn, /바로|즉시|할인|후기/);
+  assert.match(html, /trackStep\('y27_go'/); // 이벤트 이름은 그대로
+});
+
+test('contents tab: 2027 newyear card always leads the all-stories list', () => {
+  const fn = grab(/function reportSectionsFrom\(list\)\{[\s\S]*?\n\}/);
+  const run = new Function('contentOf', 'reportStageOwned', 'focusFirst', fn + ';return reportSectionsFrom;');
+  const reg = { ny: { group: 'year', feature: { title: 't' }, banner: { img: 'x' } }, a: { group: 'story', banner: { rotate: true } }, b: { group: 'topic' } };
+  const list = [{ id: 'a', category: '연애' }, { id: 'b', category: '일·진로' }, { id: 'ny', category: '신년운세' }];
+  const groups = run(c => reg[c.id], () => false, x => x.slice().reverse())(list);
+  const all = groups.find(g => g.title === '모든 이야기');
+  assert.equal(all.rows[0].id, 'ny');
+  assert.ok(groups.find(g => g.feature).rows.some(c => c.id === 'ny'));
 });
