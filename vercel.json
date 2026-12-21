@@ -50,6 +50,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/stats",
+      "destination": "/api/reports/reviews?stats=1"
+    },
+    {
       "source": "/compat",
       "destination": "/compat.html"
     },

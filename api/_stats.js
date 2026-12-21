@@ -3,7 +3,8 @@
 //                     산 사람이 BUYERS_MIN명보다 적으면 buyers는 null로 보낸다(작은 숫자는 보여 주지 않는다).
 // POST { step, content, ref, deviceId }   funnel_events 표에 한 줄. 이름·생일은 받지 않는다.
 //                     기록이 실패해도 손님 화면에는 영향이 없다.
-// Vercel Hobby는 서버 함수가 12개까지라, 숫자 보기와 단계 기록을 이 파일 하나에 둔다.
+// Vercel Hobby는 서버 함수가 12개까지(middleware.js 포함)라 따로 함수를 두지 않는다.
+// /api/stats 주소는 vercel.json에서 /api/reports/reviews?stats=1 로 넘겨, 거기서 이 처리기를 부른다.
 const { sbFetch, readJsonBody } = require('./_supabase');
 const { PRODUCTS, productOf, rowsAt } = require('./_review-products');
 

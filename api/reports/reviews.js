@@ -9,7 +9,11 @@ const { productOf, ownsProduct, rowsAt } = require('../_review-products');
 
 const reviewerHashOf = (conceptId, deviceId) => createHash('sha256').update(conceptId + '\0' + deviceId).digest('hex');
 
+// /api/stats(결제 수·단계 기록)는 함수 개수 한도 때문에 이 함수가 같이 받는다(vercel.json rewrite).
+const isStats = req => (req.query && req.query.stats === '1') || /^\/api\/stats(\?|$)/.test(req.url || '');
+
 module.exports = async (req, res) => {
+  if (isStats(req)) return require('../_stats')(req, res);
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   if (!['GET', 'POST'].includes(req.method)) return res.status(405).json({ ok: false });
