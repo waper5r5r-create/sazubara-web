@@ -28,7 +28,8 @@ test('2027 one line: keyword and branch relation match the newyear letter for ev
 
 test('2027 one line comes after the chart without prices; the paid card comes after the free reading', () => {
   // 무료 결과를 먼저 읽게: 원국·세 줄 요약 → 2027 한 줄(가격 없음) … 신살 → 결제 카드
-  assert.match(html, /다시 입력<\/button><\/div>'\+pillarHeroHtml\(result\)\+sajuQuickSummaryHtml\(result\)\+y27LineHtml\(result\)/);
+  // 기준표 8-3: ① 원국 → ② 나를 닮은 풍경·이런 사람이에요 → ③ 무료 2027 카드
+  assert.match(html, /다시 입력<\/button><\/div>'\+pillarHeroHtml\(result\)\+sajuQuickSummaryHtml\(result\)\+focusLeadHtml\(result\)\+sajuHookHtml\('self'[^\n]*?이런 사람이에요'\)\+y27LineHtml\(result\)/);
   assert.match(html, /shinsalPeekHtml\(result\)\+y27OfferHtml\(result\)\+yearPeekHtml/);
   const line = grab(/function y27LineHtml\(result\)\{[\s\S]*?\n\}/);
   assert.doesNotMatch(line, /price_krw|REPORT_STAGE_PRICE|krwFmt|원</);
