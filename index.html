@@ -1913,7 +1913,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=65">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=70">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4368,6 +4368,41 @@ function daeunChapterHtml(result){
 var FOCUS_KIND={'연애':'love','일':'pocha','돈':'wealth','결혼':'marriage'};
 var FOCUS_LINE={'연애':'지금 가장 궁금한 건 연애라고 했죠. 연애 이야기를 먼저 아래에 놓았어요.','일':'지금 가장 궁금한 건 일이라고 했죠. 일 이야기를 먼저 아래에 놓았어요.','돈':'지금 가장 궁금한 건 돈이라고 했죠. 돈 이야기를 먼저 아래에 놓았어요.','결혼':'지금 가장 궁금한 건 결혼이라고 했죠. 결혼 이야기를 먼저 아래에 놓았어요.'};
 function focusKind(){return FOCUS_KIND[STATE.focus]||'';}
+/* 2027 한 줄: 생일만 넣으면 결과 맨 위에 바로 보이는 무료 한 줄. 2027년 丁未를 내 일간(키워드)·일지(글자 관계)에 맞춰 본다.
+   다온 신년운세(api/_newyear-content.js)의 한 해 총평과 같은 계산이라 편지를 열면 같은 키워드로 이어진다. 바로 아래에서 다온(4,900원)·주제 사주로 넘어간다. */
+var Y27_KEY={bigyeon:'동료',geopjae:'승부욕',siksin:'재능',sanggwan:'표현',pyeonjae:'기회',jeongjae:'안정',pyeongwan:'도전',jeonggwan:'인정',pyeonin:'통찰',jeongin:'도움'};
+var Y27_REL={same:['닮았어요','익숙한 일에 뿌리가 깊어지는 해예요'],liuhe:['잘 맞물려요','사람 사이 인연이 부드럽게 이어져요'],sanhe:['힘을 합쳐요','함께하는 일에서 힘이 나기 쉬워요'],
+ chong:['부딪혀요','이사·이직 같은 변화가 생기기 쉬워요'],xing:['살짝 긁어요','작은 마찰은 크게 받아들이지 않는 게 좋아요'],hai:['어긋나요','가까운 사이의 말 한마디를 챙겨 주세요'],yuanjin:['엇갈려요','서운한 일은 쌓아 두지 말고 그때그때 풀어 주세요'],none:['크게 부딪히지 않아요','노력한 만큼 결과가 나오는 흐름이에요']};
+var Y27_WATCH={chong:1,xing:1,hai:1,yuanjin:1};
+/* 키워드에 맞는 주제 사주. 입력 때 고른 관심사(STATE.focus)가 있으면 그쪽을 먼저 */
+var Y27_TOPIC={bigyeon:'wealth',geopjae:'wealth',pyeonjae:'wealth',jeongjae:'wealth',siksin:'pocha',sanggwan:'pocha',pyeongwan:'pocha',jeonggwan:'pocha',pyeonin:'pocha',jeongin:'pocha'};
+function y27Jong(w){var c=String(w).charCodeAt(String(w).length-1)-0xAC00;return c>=0&&c<11172&&c%28>0;}
+function y27Shishen(gan){var G='甲乙丙丁戊己庚辛壬癸',a=G.indexOf(gan),b=3;if(a<0)return '';var d=((b>>1)-(a>>1)+5)%5,same=a%2===b%2;return [['bigyeon','geopjae'],['siksin','sanggwan'],['pyeonjae','jeongjae'],['pyeongwan','jeonggwan'],['pyeonin','jeongin']][d][same?0:1];}
+function y27Line(result){
+ if(!result||!result.day||!result.day.gan||!result.day.zhi)return null;
+ var ss=y27Shishen(result.day.gan),rel=zhiRelation(result.day.zhi,'未');if(!ss||!Y27_REL[rel])return null;
+ return {ss:ss,keyword:Y27_KEY[ss],rel:rel,watch:!!Y27_WATCH[rel],gan:result.day.gan,zhi:result.day.zhi,zhiKr:ZHI_KR[result.day.zhi]||'',animal:(ZHI_ANIMAL[result.day.zhi]||{}).animal||''};
+}
+function y27LineHtml(result){
+ var y=y27Line(result);if(!y)return '';
+ var ny=contentOf(NEWYEAR_CONCEPT.id),kind=FOCUS_KIND[STATE.focus]||Y27_TOPIC[y.ss],topic=CONTENTS.filter(function(e){return e.kind===kind;})[0];
+ var who=result.name?esc(result.name)+'님':'나',ieyo=y27Jong(y.keyword)?'이에요':'예요';
+ /* 읽는 순서: 키워드(결과) → 未 글자(이유) → 가격 → 버튼. 키워드 한 단어만 크게, 나머지는 조용하게 */
+ return '<section class="y27-line" data-y27="'+esc(y.ss+'-'+y.rel)+'" aria-labelledby="y27-title">'+
+  '<span class="y27-seal" aria-hidden="true"><b>丁</b><b>未</b></span>'+
+  '<h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word"><em>'+esc(y.keyword)+'</em>'+ieyo+'</span></h2>'+
+  '<p class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b lang="zh">未</b></p>'+
+  '<p class="y27-sub">2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
+  '<p class="y27-calc">내 일간 '+esc(y.gan)+', 일지 '+esc(y.zhi)+'를 2027년 丁未에 맞춰 계산했어요</p>'+
+  (ny?'<div class="y27-offer">'+
+   '<p class="y27-offer-lead">'+who+'에게 ‘'+esc(y.keyword)+'’ 기운이 가장 강한 달은 언제일까요? <span>다온의 편지에 적어 뒀어요.</span></p>'+
+   '<p class="y27-price"><b>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</b><span>편지 12통 전체<br>한 해 총평과 1월 편지는 무료</span></p>'+
+   '<button type="button" class="btn-primary y27-go" data-y27-go="'+esc(String(ny.id))+'">내 2027년 편지 열어 보기</button>'+
+  '</div>':'')+
+  (topic?'<button type="button" class="y27-alt" data-y27-go="'+esc(String(topic.id))+'"><span>'+esc(topic.letter)+'로 더 깊이 보기</span> <b>'+krwFmt(REPORT_STAGE_PRICE.story)+'원</b>'+uiIcon('arrow')+'</button>':'')+
+ '</section>';
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-y27-go]');if(!b)return;trackStep('y27_go',b.dataset.y27Go===NEWYEAR_CONCEPT.id?'newyear':'topic');openContentById(b.dataset.y27Go,'story');});
 function focusLeadHtml(result){
  var f=FOCUS_LINE[STATE.focus]||'',r=STATE.relation&&STATE.relation!=='비공개'?'연애는 <b>'+esc(STATE.relation)+'</b> 상태로 읽었어요.':'';
  if(!f&&!r)return '';
@@ -4380,7 +4415,7 @@ function focusFirst(list){
  return hit.length?hit.concat(list.filter(function(c){return hit.indexOf(c)<0;})):list;
 }
 function everydaySajuHtml(result){
- return '<section class="everyday-saju"><p class="editorial-tag">나의 사주팔자</p><div class="saju-result-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="btn-link" id="btn-edit-saju">다시 입력</button></div>'+pillarHeroHtml(result)+sajuQuickSummaryHtml(result)+focusLeadHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+nextStepsHtml(result)+'<button type="button" class="home-stories-link" data-tab-go="reports"><span><small>더 깊이 읽고 싶다면</small>주제별 이야기 보기</span>'+uiIcon('arrow')+'</button></section>';
+ return '<section class="everyday-saju"><p class="editorial-tag">나의 사주팔자</p><div class="saju-result-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="btn-link" id="btn-edit-saju">다시 입력</button></div>'+y27LineHtml(result)+pillarHeroHtml(result)+sajuQuickSummaryHtml(result)+focusLeadHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+nextStepsHtml(result)+'<button type="button" class="home-stories-link" data-tab-go="reports"><span><small>더 깊이 읽고 싶다면</small>주제별 이야기 보기</span>'+uiIcon('arrow')+'</button></section>';
 }
 var WORRY_PREVIEW_LENS={
  목:{연애:'서로의 가능성을 알아가고 함께 경험을 넓히는 관계',직장:'새로운 역할을 배우고 시도하며 방향을 만드는 과정',재물:'새로운 기회를 발견하고 자원을 활용하는 과정',건강:'활동과 회복 사이에 지속 가능한 리듬을 만드는 과정',인간관계:'새로운 만남과 기존 관계를 함께 넓혀가는 과정'},
