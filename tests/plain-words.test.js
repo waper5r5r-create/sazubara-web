@@ -74,7 +74,7 @@ test('first screen and result reveal use stars only; content characters stay ins
   const stars=html.match(/var HERO_STARS=(\[[^;]*\]);/);assert.ok(stars);assert.equal(JSON.parse(stars[1]).length,8);
   const hero=html.slice(html.indexOf('function starHeroHtml('),html.indexOf('/* 결과 화면 맨 위: 원국표'));
   const reveal=html.slice(html.indexOf('function sajuRevealHtml('),html.indexOf('/* 생년월일·태어난 시간 입력'));
-  for(const part of [hero,reveal])assert.ok(!/faces|daon|\/ian\//.test(part));
+  assert.ok(!/faces|\/ian\//.test(hero));assert.ok(!/faces|daon|\/ian\//.test(reveal));
   assert.ok(html.includes('(BF_SKIP_REVEAL?function(r,cb){BF_SKIP_REVEAL=false;cb();}:showSajuReveal)(result, function(){'));
   assert.match(reveal,/prefers-reduced-motion/);assert.match(reveal,/addEventListener\('click',finish\)/);
 });
