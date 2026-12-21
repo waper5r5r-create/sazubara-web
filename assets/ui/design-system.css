@@ -1127,3 +1127,6 @@ html body .char-me.has-char:not(.is-invite){min-height:590px}
 /* 다온 얼굴이 부제 아래, 편지가 버튼 바로 위에 오도록 그림을 글 아래로 내린다 */
 .char-me.has-char>h1,.char-me.has-char>.saju-hero-sub{text-shadow:0 1px 12px #0d1024}
 .char-me.has-char[data-hero-art="daon"]{--hero-char:url(/assets/daon/cover.webp)}
+
+/* 결제 칸 위 실제 숫자 (api/stats.js): 산 사람 수·구매자 후기 별점 */
+.offer-proof{margin:10px 0 0;text-align:center;font-size:var(--ds-fs-cap);line-height:1.5;color:#dfe2f0}
