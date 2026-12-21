@@ -1913,7 +1913,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=71">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=72">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4263,7 +4263,7 @@ function sajuDepthHtml(result){
  var html='<section class="card saju-depth">'+heading+'<h3>일간 · 나를 읽는 기준</h3><p>'+esc(result.day.ganKr)+' 일간은 '+esc(stemText[result.day.ganKr]||'자신의 기본 반응')+'에 비유해요. 같은 '+esc(result.dayGanWx)+' 오행이라도 일간이 다르면 표현 방식의 비유가 달라져요. 아래 월주와 십신을 함께 읽어보세요.</p>';
  if(month)html+='<h3>월지 · 태어난 계절의 배경</h3><p>나의 월지는 <strong>'+esc(month.zhiKr)+'</strong>, 월지의 대표 오행은 <strong>'+esc(month.wxZhi)+'</strong>'+josaIeyo(month.wxZhi)+'. 월지는 절기를 기준으로 정하는 계절의 배경이에요. 일간의 기운이 어떤 환경에 놓였는지 함께 살펴보는 기준이며, 오행의 단순 개수와는 구분해서 읽어요.</p>';
  if(rows.length)html+='<h3>지장간 · 지지 안에 담긴 기운</h3><p>겉에 드러난 천간과 달리, 지장간은 각 지지 안에 담긴 천간이에요. 아래 십신은 그 기운을 내 일간과 비교한 관계예요.</p><div class="depth-table-wrap"><table class="depth-table"><caption>기둥별 지장간과 십신</caption><thead><tr><th scope="col">기둥</th><th scope="col">지장간</th><th scope="col">십신</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+esc(r.label)+'</th><td>'+r.hidden.map(esc).join(' · ')+'</td><td>'+r.hiddenSS.map(esc).join(' · ')+'</td></tr>';}).join('')+'</tbody></table></div><p>예를 들어 식신·상관은 표현과 생산, 정재·편재는 자원과 관리, 정관·편관은 규칙과 책임, 정인·편인은 배움과 수용, 비견·겁재는 자율성과 동료 관계를 살펴보는 실마리예요. 다른 기둥과 함께 읽을 때 의미가 더 선명해져요.</p>';
- html+='<h3>신강·신약 · 계산한 범위</h3><p>현재 표시는 일간과 같은 오행 및 일간을 생하는 오행이 지장간까지 포함해 차지하는 비중'+(Number.isFinite(result.strengthRatio)?' <strong>'+Math.round(result.strengthRatio*100)+'%</strong>':'')+'을 이용한 간이 분류예요. 지지 속 지장간과 월지(월령)에 가중치를 둬서 계산하지만, 절기별 정밀 비중이나 통근까지 세밀하게 따지는 전문 명리 상담의 판단과는 차이가 있을 수 있어요.</p>';
+ html+='<h3>신강·신약 · 계산한 범위</h3><p>현재 표시는 일간과 같은 오행 및 일간을 생하는 오행이 지장간까지 포함해 차지하는 비중'+(Number.isFinite(result.strengthRatio)?' <strong>'+Math.round(result.strengthRatio*100)+'%</strong>를 ':'을 ')+'이용한 간이 분류예요. 지지 속 지장간과 월지(월령)에 가중치를 둬서 계산하지만, 절기별 정밀 비중이나 통근까지 세밀하게 따지는 전문 명리 상담의 판단과는 차이가 있을 수 있어요.</p>';
  if(result.yongshin){
    html+='<h3>용신(간이) · 지금 기대어 볼 기운</h3><p>신강·신약 판정을 바탕으로, 일간을 돕거나 덜어내는 역할 중 내 사주 안에 실제로 가장 잘 갖춰진 쪽을 짚어봤어요. 지금은 <strong>'+esc(result.yongshin.wx)+'('+esc(result.yongshin.label)+')</strong> 기운에 기대어 보면 균형을 잡는 데 도움이 될 수 있어요. 조후·통관까지 고려한 정식 용신·희신 확정과는 다를 수 있는 간이 판정이에요.</p>';
  }
@@ -4281,7 +4281,7 @@ function sajuDepthHtml(result){
      result.zhiInteractions.forEach(function(r){ if(!relSeen[r.rel]){ relSeen[r.rel]=1; relNotes.push(esc(r.relLabel)+'은(는) '+esc(relMeaning[r.rel]||'')); } });
      if (relNotes.length) html+='<p>'+relNotes.join(', ')+'(이)에요.</p>';
      if (result.fullSanhe && result.fullSanhe.length){
-       html+='<p>'+result.fullSanhe.map(function(f){ return esc(f.pillarLabels.join('·'))+'의 지지가 '+esc(f.groupKr)+'로 세 글자를 모두 갖춰 완전한 삼합을 이뤄요.'; }).join(' ')+'</p>';
+       html+='<p>'+result.fullSanhe.map(function(f){ return esc(f.pillarLabels.join('·'))+'의 지지가 '+esc(f.groupKr)+joRo(f.groupKr)+' 세 글자를 모두 갖춰 완전한 삼합을 이뤄요.'; }).join(' ')+'</p>';
      }
      html+='<p class="hint">합충형파해는 그 자체로 좋고 나쁨을 가르지 않아요. 합은 조화와 결속을, 충·형·해·원진은 변화와 자극이 필요한 자리로 참고해보세요.</p>';
    } else {
@@ -4393,7 +4393,7 @@ function y27LineHtml(result){
   '<h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word"><em>'+esc(y.keyword)+'</em>'+ieyo+'</span></h2>'+
   '<p class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b lang="zh">未</b></p>'+
   '<p class="y27-sub">2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
-  '<p class="y27-calc">내 일간 '+esc(y.gan)+', 일지 '+esc(y.zhi)+'를 2027년 丁未에 맞춰 계산했어요</p>'+
+  '<p class="y27-calc">내 일간 '+esc(y.gan)+', 일지 '+esc(y.zhi)+jo(ZHI_KR[y.zhi],'을','를')+' 2027년 丁未에 맞춰 계산했어요</p>'+
   (ny?'<div class="y27-offer">'+
    '<p class="y27-offer-lead">'+who+'에게 ‘'+esc(y.keyword)+'’ 기운이 가장 강한 달은 언제일까요? <span>다온의 편지에 적어 뒀어요.</span></p>'+
    '<p class="y27-price"><b>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</b><span>편지 12통 전체<br>한 해 총평과 1월 편지는 무료</span></p>'+
@@ -6654,7 +6654,7 @@ function premiumReportHtml(concept,result){
     dominant[1]+' '+dominant[2],money?'선택을 평가할 때는 결과만 보지 말고 결정 당시의 정보와 기준도 남겨두세요. 우연히 잘된 선택이 좋은 습관처럼 굳어지는 것과, 합리적인 선택이 일시적인 결과 때문에 버려지는 것을 구분해야 해요.':'상대의 말보다 내가 붙인 의미가 감정을 키웠는지도 살펴보세요. 실제로 들은 말, 내가 해석한 뜻, 느낀 감정을 세 줄로 분리하면 대화에서 확인할 질문이 더 명확해져요.'
   ]);
   html+=section('03',money?'잘하는 관리와 놓치기 쉬운 관리':'잘하는 표현과 놓치기 쉬운 표현',[
-    '대표 기운 '+v.domWx+'는 이미 자주 사용하는 방식이고, 보완 기운 '+v.weakWx+'는 반대 성격의 사람을 반드시 찾아야 한다는 뜻이 아니에요. 스스로 덜 사용하던 행동을 조금씩 늘리는 접근이 현실적이에요.',
+    '대표 기운 '+v.domWx+jo(v.domWx,'은','는')+' 이미 자주 사용하는 방식이고, 보완 기운 '+v.weakWx+jo(v.weakWx,'은','는')+' 반대 성격의 사람을 반드시 찾아야 한다는 뜻이 아니에요. 스스로 덜 사용하던 행동을 조금씩 늘리는 접근이 현실적이에요.',
     weak[0]+' 이 반응을 일주일에 한 번 작은 상황에서 시도해보세요. '+weak[2],money?'예를 들어 기록은 잘하지만 실행을 미룬다면 자동이체나 지출 한도를 정하고, 행동은 빠르지만 점검을 놓친다면 결제 전에 금액·필요성·대체안 세 가지를 확인해보세요. 부족한 부분을 한꺼번에 바꾸려 하면 오히려 지속하기 어려워요.':'예를 들어 속마음을 잘 정리하지만 말하지 못한다면 긴 설명 대신 한 문장으로 요청해보세요. 표현은 빠르지만 상대의 반응을 기다리기 어렵다면 질문 뒤에 바로 해결책을 덧붙이지 않는 연습부터 시작할 수 있어요.',
     '보완의 목표는 성격을 뒤집는 것이 아니라 사용할 수 있는 선택지를 늘리는 거예요. 실천 후에는 잘했는지 못했는지보다 이전과 어떤 차이가 있었는지, 다음에는 무엇을 줄이거나 늘릴지 기록해주세요.'
   ]);
@@ -6784,7 +6784,7 @@ function readingPreviewHtml(concept,result){
  var answer=career?'내가 힘을 쓰는 방식':money?'내 돈의 선택 기준':'내 마음이 움직이는 방식';
  var next=career?'강점이 드러나는 업무 환경, 일을 떠안거나 지치게 되는 조건, 다음 선택에서 확인할 기준':money?'기회를 고르는 습관, 돈을 쓰고 남길 때의 기준, 만족과 후회가 갈리는 조건':'끌리는 사람의 특징, 편안하게 만나는 속도, 서운함이 반복될 때 확인할 기준';
  return '<section class="reading-preview" data-reading-topic="'+kind+'"><p class="reader-kicker">내 사주 무료 풀이 · 먼저 읽힌 특징</p><h2>'+esc(hook)+'</h2><p class="reading-basis">'+esc(result.name?result.name+'님 · ':'')+'일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+') · 표면 오행 '+esc(p.dom)+' '+(Number(result.wxCount[p.dom])||0)+'개'+(p.ss.length?' · 천간 십신 '+esc(p.ss.join('·')):'')+'</p>'+
- '<figure class="reading-intro-art"><img src="'+esc(career?'/assets/career/scenes/strength.webp':reportCoverSource(concept,result))+'" alt="'+(career?'일과 진로의 방향을 살펴보는 사주 상담':money?'돈과 선택을 돌아보는 장면':'마음과 관계를 돌아보는 장면')+'" decoding="async"></figure>'+readingComboHtml(concept,result)+'<section class="reading-point"><h3>'+answer+'</h3><p>일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+')은 <strong>'+esc(t[kind])+'</strong>으로 해석해요.</p><p>표면 오행에서 '+esc(p.dom)+' 기운이 '+(Number(result.wxCount[p.dom])||0)+'개로 나타나는 점도 함께 참고해요. 오행의 개수와 일간은 서로 다른 기준이에요.</p></section>'+
+ '<figure class="reading-intro-art"><img src="'+esc(career?'/assets/career/scenes/strength.webp':reportCoverSource(concept,result))+'" alt="'+(career?'일과 진로의 방향을 살펴보는 사주 상담':money?'돈과 선택을 돌아보는 장면':'마음과 관계를 돌아보는 장면')+'" decoding="async"></figure>'+readingComboHtml(concept,result)+'<section class="reading-point"><h3>'+answer+'</h3><p>일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+')'+jo(result.day.ganKr,'은','는')+' <strong>'+esc(t[kind])+'</strong>으로 해석해요.</p><p>표면 오행에서 '+esc(p.dom)+' 기운이 '+(Number(result.wxCount[p.dom])||0)+'개로 나타나는 점도 함께 참고해요. 오행의 개수와 일간은 서로 다른 기준이에요.</p></section>'+
  '<section class="reading-point"><h3>'+(career?'잘하는 일인데도 지치는 이유':money?'알아보고 골라도 후회가 남는 이유':'좋아하는데도 같은 고민이 남는 이유')+'</h3><p><strong>'+esc(reason)+'</strong></p><p>'+esc(balance)+'</p></section>'+
  '<section class="reading-point"><h3>내 사주에서 함께 볼 부분</h3><p>'+(role?'입력된 천간 십신 '+esc(p.ss.join('·'))+'에서는 <strong>'+esc(role)+'</strong>도 함께 읽어요.':'일간의 성향과 표면 오행 분포를 함께 읽어 균형을 살펴봐요.')+'</p><p>이 콘텐츠에서는 '+esc(next)+'을 연결해 풀이해요.</p></section><p class="reading-note">일간·표면 오행·확인 가능한 천간 십신과 간이 신강·신약 분류를 활용한 참고 해석이에요. 출생시간을 모르면 시주를 제외하며, 미래의 사건이나 상대의 마음을 확정하지 않아요.</p></section>';
 
@@ -7197,7 +7197,7 @@ function storyNarrativePlan(concept,result){
  [money?'그때 나는 무엇을 기대했던 걸까?':'그때 나는 어떤 마음이었을까?',money?'최근 고민했던 지출이나 제안을 떠올렸다. 정말 필요했던 것인지, 기회를 놓치고 싶지 않았던 것인지 이유를 나눠봤다.':'함께 보낸 시간 중 유난히 기억에 남는 순간을 떠올렸다. 상대의 말과 행동에서 나는 무엇을 좋게 느꼈는지 적어봤다.'],
  [money?'내가 먼저 보는 조건이 있었네.':'나에게 편한 관계의 모습도 있구나.','내 사주에는 '+p.dom+' 기운이 상대적으로 두드러진다. '+natural[1]+'과 연결해 보는 해석이다. '+(money?'내 선택에 이런 모습이 나타났는지, 실제 경험과 비교해봤다.':'내가 사람을 알아가고 마음을 표현할 때도 이런 모습이 있었는지 돌아봤다.')],
  [money?'확신이 들 때도 한 번은 확인하자.':'내 마음과 상대의 마음을 같이 봐야겠어.',p.strong?(money?'간이 신강·신약 분류에서는 스스로 정한 방향을 유지하는 쪽에 무게가 실린다. 내 판단을 믿는 힘이 도움이 됐던 때와, 다른 의견도 들었으면 좋았을 때를 나눠봤다.':'간이 신강·신약 분류에서는 자기 방향과 표현을 유지하는 쪽에 무게가 실린다. 내 마음을 전하는 것과 상대에게 같은 반응을 기대하는 것은 다를 수 있겠다고 생각했다.'):(money?'간이 신강·신약 분류에서는 주변 조건을 살피며 조정하는 쪽에 무게가 실린다. 다른 사람의 의견을 듣더라도, 내가 감당할 금액과 선택 이유는 따로 적어두기로 했다.':'간이 신강·신약 분류에서는 주변 조건에 맞춰 조정하는 쪽에 무게가 실린다. 상대를 배려하는 동안 내가 원하는 것은 말하지 못한 적이 없었는지 돌아봤다.')],
- [money?'다른 사람의 추천보다 내 기준이 먼저겠지.':'나는 이 관계에서 무엇을 기대하고 있을까?',p.roles.length?'사주에 드러난 십신에서는 '+p.roles.join(' · ')+'을 함께 살펴본다. '+(money?'이런 성향이 돈이나 기회를 다룰 때 어떻게 나타나는지, 내 선택과 비교해봤다.':'상대에게 바라는 모습과 내가 자주 맡는 역할을 실제 관계에 비춰봤다.'):'십신이 말하는 내 반응 패턴을 편안했던 경험, 부담스러웠던 경험에 하나씩 비춰봤다.'],
+ [money?'다른 사람의 추천보다 내 기준이 먼저겠지.':'나는 이 관계에서 무엇을 기대하고 있을까?',p.roles.length?'사주에 드러난 십신에서는 '+p.roles.join(' · ')+jo(p.roles[p.roles.length-1],'을','를')+' 함께 살펴본다. '+(money?'이런 성향이 돈이나 기회를 다룰 때 어떻게 나타나는지, 내 선택과 비교해봤다.':'상대에게 바라는 모습과 내가 자주 맡는 역할을 실제 관계에 비춰봤다.'):'십신이 말하는 내 반응 패턴을 편안했던 경험, 부담스러웠던 경험에 하나씩 비춰봤다.'],
  [r.line,r.action],
  [money?'익숙하지 않은 방식도 한번 해보자.':'늘 하던 방식에서 조금 바꿔볼까.','내 사주에서 상대적으로 적은 '+p.weak+' 기운도 함께 봤다. '+balance[2]+' 적게 나타난다는 이유로 내 능력이나 가능성이 부족하다는 뜻은 아니다.'],
  [money?'다음 선택에는 내 기준을 써먹어보자.':'이번에는 내가 원하는 것도 말해보자.',money?'다음에 비슷한 제안을 받거나 큰돈을 쓰게 되면, 내가 왜 원하는지와 어디까지 감당할 수 있는지 먼저 확인하기로 했다.':'상대의 반응을 혼자 추측하기보다 내 마음을 짧게 전해보기로 했다. 내가 편한 방식도 이야기하고, 상대의 생각도 들어보고 싶다.'],
@@ -7228,7 +7228,7 @@ function storyPaidScenes(concept,data,result){
 
 function reportSampleHtml(concept,result){
  var p=storyProfile(result),money=storyCategory(concept)==='wealth',r=STORY_RESPONSE[money?'wealth':'love'][p.wx];
- return '<section class="report-real-sample"><p class="reader-kicker">심층 리포트 · 내 해석 미리 읽기</p><h2>'+(money?'나의 선택을 읽는 기준':'나의 관계를 읽는 기준')+'</h2><p>일간 <strong>'+esc(result.day.ganKr)+'('+esc(p.wx)+')</strong>은 '+esc(EVERYDAY_TRAITS[p.wx][0])+'으로 읽어요. '+esc(money?'새로운 기회와 지출을 마주할 때 무엇을 먼저 살피는지':'마음을 표현하고 상대를 알아가는 과정에서 무엇을 중요하게 느끼는지')+' 돌아보는 기준이에요.</p><p>분포에서 <strong>'+esc(p.dom)+' '+(Number(result.wxCount[p.dom])||0)+'개</strong>가 나타나요. '+esc(EVERYDAY_TRAITS[p.dom][1])+'을 살펴볼 수 있어요. 일간과 분포는 서로 다른 기준이라, 두 설명을 함께 읽을 때 내 모습이 더 입체적으로 보여요.</p><div class="sample-question"><b>내 경험에 비춰볼 질문</b><p>'+esc(r.question)+'</p></div><div class="sample-action"><b>먼저 해볼 한 가지</b><p>'+esc(r.action)+'</p></div><p class="sample-method">입력한 일간과 표면 오행 분포를 참고한 해석이에요. 출생시간을 모르는 경우 시주는 제외해요.</p></section>';
+ return '<section class="report-real-sample"><p class="reader-kicker">심층 리포트 · 내 해석 미리 읽기</p><h2>'+(money?'나의 선택을 읽는 기준':'나의 관계를 읽는 기준')+'</h2><p>일간 <strong>'+esc(result.day.ganKr)+'('+esc(p.wx)+')</strong>'+jo(result.day.ganKr,'은','는')+' '+esc(EVERYDAY_TRAITS[p.wx][0])+'으로 읽어요. '+esc(money?'새로운 기회와 지출을 마주할 때 무엇을 먼저 살피는지':'마음을 표현하고 상대를 알아가는 과정에서 무엇을 중요하게 느끼는지')+' 돌아보는 기준이에요.</p><p>분포에서 <strong>'+esc(p.dom)+' '+(Number(result.wxCount[p.dom])||0)+'개</strong>가 나타나요. '+esc(EVERYDAY_TRAITS[p.dom][1])+'을 살펴볼 수 있어요. 일간과 분포는 서로 다른 기준이라, 두 설명을 함께 읽을 때 내 모습이 더 입체적으로 보여요.</p><div class="sample-question"><b>내 경험에 비춰볼 질문</b><p>'+esc(r.question)+'</p></div><div class="sample-action"><b>먼저 해볼 한 가지</b><p>'+esc(r.action)+'</p></div><p class="sample-method">입력한 일간과 표면 오행 분포를 참고한 해석이에요. 출생시간을 모르는 경우 시주는 제외해요.</p></section>';
 }
 /* ---- 결혼 사주: 인연 공방의 매듭장 "월하"가 배우자 자리(일지)와 앞으로 10년의 흐름을 대화로 읽어준다.
    무료 문구와 계산은 여기, 유료 문구는 api/_marriage-content.js에서 결제 확인 후 내려온다. ---- */
@@ -7276,6 +7276,9 @@ function marriagePersonalYear(story,result,r){
 }
 var REL_NAME_KR={liuhe:'합(서로 끌어당김)을 이뤄요',sanhe:'삼합(힘을 모음)을 이뤄요',chong:'충(정면으로 부딪힘)을 이뤄요',xing:'형(서로 긁힘)을 이뤄요',hai:'해(조금씩 엇나감)를 이뤄요',yuanjin:'원진(자꾸 엇갈림)을 이뤄요',same:'같은 글자로 겹쳐요',none:'특별히 부딪히거나 묶이지 않아요'};
 function hasBatchimKr(w){var t=String(w||''),c=t.charCodeAt(t.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0;}
+/* 앞말 받침에 맞춘 조사: jo('목','은','는')→은, jo('토','은','는')→는. 으로/로는 ㄹ 받침도 '로' */
+function jo(w,a,b){return hasBatchimKr(w)?a:b;}
+function joRo(w){var t=String(w||''),c=t.charCodeAt(t.length-1)-0xAC00;return c>=0&&c<11172&&c%28!==0&&c%28!==8?'으로':'로';}
 function jo(w,a,b){return hasBatchimKr(w)?a:b;}
 /* 근거 문장을 앞에 붙일 때, 관계를 다시 설명하는 첫 문장(그해 기운이 배우자 자리와 …)은 겹치므로 뺀다 */
 function afterRelLead(t){t=String(t||'');return /^(그해 기운|그해엔 배우자 자리|그해 기운과 배우자 자리)/.test(t)?t.replace(/^[^.]*\.\s*/,''):t;}
@@ -8650,8 +8653,8 @@ function compatLongReportHtml(a,b,compat,previewOnly){
  // 3. 서로 채워 주는 기운
  if(a.wxCount&&b.wxCount){
   var aw=weakestWx(a.wxCount).wx,bw=weakestWx(b.wxCount).wx,ad=dominantWx(a.wxCount).wx,bd=dominantWx(b.wxCount).wx,lines=[];
-  lines.push((b.wxCount[aw]||0)>=2?B+'에게는 '+A+'에게 적은 '+aw+'('+CR_GIFT[aw]+')이 넉넉해요. 곁에 있으면 그 힘이 채워져요.':aw+'('+CR_GIFT[aw]+')은 둘 다 적은 편이에요. 이 힘이 필요한 일은 함께 의식해서 챙겨요.');
-  if(bw!==aw)lines.push((a.wxCount[bw]||0)>=2?A+'에게는 '+B+'에게 적은 '+bw+'('+CR_GIFT[bw]+')이 넉넉해요. '+B+'에게 기대도 되는 사람이 돼 줄 수 있어요.':bw+'('+CR_GIFT[bw]+')은 '+B+'에게 적고 '+A+'도 많지 않아요. 서로 다그치지 말고 천천히 가요.');
+  lines.push((b.wxCount[aw]||0)>=2?B+'에게는 '+A+'에게 적은 '+aw+'('+CR_GIFT[aw]+')'+jo(aw,'이','가')+' 넉넉해요. 곁에 있으면 그 힘이 채워져요.':aw+'('+CR_GIFT[aw]+')'+jo(aw,'은','는')+' 둘 다 적은 편이에요. 이 힘이 필요한 일은 함께 의식해서 챙겨요.');
+  if(bw!==aw)lines.push((a.wxCount[bw]||0)>=2?A+'에게는 '+B+'에게 적은 '+bw+'('+CR_GIFT[bw]+')'+jo(bw,'이','가')+' 넉넉해요. '+B+'에게 기대도 되는 사람이 돼 줄 수 있어요.':bw+'('+CR_GIFT[bw]+')'+jo(bw,'은','는')+' '+B+'에게 적고 '+A+'도 많지 않아요. 서로 다그치지 말고 천천히 가요.');
   lines.push(ad===bd?'둘 다 '+ad+' 기운이 많아 잘 통하지만, 같은 쪽으로 치우치기 쉬워요. 한 사람은 브레이크 역할을 맡아 주세요.':crJo(A,'은','는')+' '+ad+', '+crJo(B,'은','는')+' '+bd+' 기운이 많아요. 서로 다른 강점을 가진 조합이라 역할을 나누면 좋아요.');
   secs.push(crSec(3,'서로 채워 주는 기운',lines.map(crP).join('')));
  }

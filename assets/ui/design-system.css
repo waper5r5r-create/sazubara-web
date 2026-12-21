@@ -1127,3 +1127,7 @@ html body .char-me.has-char:not(.is-invite){min-height:590px}
 /* 다온 얼굴이 부제 아래, 편지가 버튼 바로 위에 오도록 그림을 글 아래로 내린다 */
 .char-me.has-char>h1,.char-me.has-char>.saju-hero-sub{text-shadow:0 1px 12px #0d1024}
 .char-me.has-char[data-hero-art="daon"]{--hero-char:url(/assets/daon/cover.webp)}
+
+/* 밝은 결제 칸(다온 #fbf4e4, 이안 #dfe3ec) 위 안내 두 줄: 어두운 글씨로 대비 4.5:1 이상 (금색 #6b4a0c 6.3~7.3:1, 회청 #3f4456 7.5~8.8:1) */
+.ny-offer .offer-assure,.ian-offer .offer-assure{color:#6b4a0c}
+.ny-offer .offer-refund,.ian-offer .offer-refund{color:#3f4456}
