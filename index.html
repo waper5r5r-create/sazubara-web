@@ -6079,7 +6079,7 @@ function stageOfferHtml(concept,stage){
  if(isPocha(concept))return careerOffer(stage);
  var money=storyCategory(concept)==='wealth';
  var features=money?['돈을 쓰거나 새로운 기회를 고를 때의 습관','만족한 소비와 후회한 소비가 갈리는 기준','돈을 남기기 위해 점검할 나의 선택 방식']:['끌리는 사람의 특징과 마음을 표현하는 방식','편안한 관계의 속도와 서운함이 생기는 지점','반복되는 연애 고민에서 확인할 나의 기준'];
- return '<section class="story-gate reader-offer" data-gate="'+stage+'"><span class="story-lock" aria-hidden="true">'+uiIcon('lock')+'</span><p class="reader-kicker">내 사주를 더 읽어보면</p><h2>'+(money?'나는 왜 돈 앞에서<br>이런 선택을 할까요?':'내 마음은 어떤 관계에서<br>자연스럽게 움직일까요?')+'</h2><p>'+(money?'내가 돈을 쓰고 기회를 고르는 모습을 돌아보며<br><strong>기회와 소비를 대하는 습관</strong>을 살펴보세요.':'내가 끌리고 마음을 표현하는 모습을 돌아보며<br><strong>끌림·표현·관계의 속도</strong>를 살펴보세요.')+'</p><ul class="offer-benefits">'+features.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<p class="offer-outcome">'+(money?'읽고 나면: 최근 지출과 선택을 돌아보며 나에게 반복되는 이유를 찾아볼 수 있어요.':'읽고 나면: 내가 편안한 관계와 힘들어지는 순간을 구분하는 데 참고할 수 있어요.')+'</p><button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">'+(money?'재물 사주 전체 보기':'연애 사주 전체 보기')+' · 7,900원</button><p class="reader-price-note">1회 결제 · 이야기와 세부 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p></section>';
+ return '<section class="story-gate reader-offer" data-gate="'+stage+'"><span class="story-lock" aria-hidden="true">'+uiIcon('lock')+'</span><p class="reader-kicker">내 사주를 더 읽어보면</p><h2>'+(money?'나는 왜 돈 앞에서<br>이런 선택을 할까요?':'내 마음은 어떤 관계에서<br>자연스럽게 움직일까요?')+'</h2><p>'+(money?'내가 돈을 쓰고 기회를 고르는 모습을 돌아보며<br><strong>기회와 소비를 대하는 습관</strong>을 살펴보세요.':'내가 끌리고 마음을 표현하는 모습을 돌아보며<br><strong>끌림·표현·관계의 속도</strong>를 살펴보세요.')+'</p><ul class="offer-benefits">'+features.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<p class="offer-outcome">'+(money?'읽고 나면: 최근 지출과 선택을 돌아보며 나에게 반복되는 이유를 찾아볼 수 있어요.':'읽고 나면: 내가 편안한 관계와 힘들어지는 순간을 구분하는 데 참고할 수 있어요.')+'</p><button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">'+(money?'재물 사주 전체 보기':'연애 사주 전체 보기')+' · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 이야기와 세부 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p></section>';
 }
 function startReportUnlock(concept,stage,method){
   if(stage!=='story')return;
@@ -7730,14 +7730,14 @@ function reviewFormHtml(){
   '<label class="pr-consent"><input type="checkbox"> 이 후기를 사이트에 공개하는 데 동의해요. 이름은 보이지 않아요.</label>'+
   '<button type="submit" class="pr-submit">후기 남기기</button><p class="pr-status" role="status"></p></form>';
 }
-/* 결제 칸 위 실제 숫자: 산 사람 10명 이상일 때만 사람 수, 공개 후기가 있을 때만 별점. 둘 다 없으면 아무것도 넣지 않는다. */
-function offerProofText(d){var a=[];if(d&&d.buyers)a.push('지금까지 구매한 분 '+d.buyers+'명');if(d&&d.reviews&&d.reviews.count)a.push('구매자 후기 ★ '+d.reviews.average.toFixed(1)+' ('+d.reviews.count+'개)');return a.join(' · ');}
+/* 결제 칸 맨 아래 실제 숫자(기준표 D-07: 칩→가격→버튼→결제·환불→후기→누적 수): 공개 후기가 있을 때만 별점, 구매한 사람 10명 이상일 때만 사람 수. 둘 다 없으면 아무것도 넣지 않는다. */
+function offerProofText(d){var a=[];if(d&&d.reviews&&d.reviews.count)a.push('구매자 후기 ★ '+d.reviews.average.toFixed(1)+' ('+d.reviews.count+'개)');if(d&&d.buyers)a.push('지금까지 구매한 분 '+d.buyers+'명');return a.join(' · ');}
 function fillOfferProof(slot){
  var box=slot.parentElement,id=slot.getAttribute('data-review-product');if(!box||!id)return;
  var assure=box.querySelector('.reader-offer .offer-assure,.ny-offer .offer-assure,.ian-offer .offer-assure');if(!assure||box.querySelector('.offer-proof'))return;
  fetch('/api/stats?conceptId='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
   var t=d&&d.ok?offerProofText(d):'';if(!t||!assure.isConnected||box.querySelector('.offer-proof'))return;
-  var p=document.createElement('p');p.className='offer-proof';p.textContent=t;assure.parentNode.insertBefore(p,assure);
+  var p=document.createElement('p');p.className='offer-proof';p.textContent=t;assure.parentNode.appendChild(p);
  }).catch(function(){});
 }
 function fillReviewSlot(slot){
