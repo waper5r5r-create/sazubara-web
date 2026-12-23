@@ -8836,8 +8836,8 @@ function compatLongReportHtml(a,b,compat,previewOnly){
  // 3. 서로 채워 주는 기운
  if(a.wxCount&&b.wxCount){
   var aw=weakestWx(a.wxCount).wx,bw=weakestWx(b.wxCount).wx,ad=dominantWx(a.wxCount).wx,bd=dominantWx(b.wxCount).wx,lines=[];
-  lines.push((b.wxCount[aw]||0)>=2?B+'에게는 '+A+'에게 적은 '+aw+'('+CR_GIFT[aw]+')'+jo(aw,'이','가')+' 넉넉해요. 곁에 있으면 그 힘이 채워져요.':aw+'('+CR_GIFT[aw]+')'+jo(aw,'은','는')+' 둘 다 적은 편이에요. 이 힘이 필요한 일은 함께 의식해서 챙겨요.');
-  if(bw!==aw)lines.push((a.wxCount[bw]||0)>=2?A+'에게는 '+B+'에게 적은 '+bw+'('+CR_GIFT[bw]+')'+jo(bw,'이','가')+' 넉넉해요. '+B+'에게 기대도 되는 사람이 돼 줄 수 있어요.':bw+'('+CR_GIFT[bw]+')'+jo(bw,'은','는')+' '+B+'에게 적고 '+A+'도 많지 않아요. 서로 다그치지 말고 천천히 가요.');
+  lines.push((b.wxCount[aw]||0)>=2?crJo(B,'은','는')+' '+A+'에게 부족한 '+aw+'('+CR_GIFT[aw]+')'+jo(aw,'이','가')+' 넉넉해요. 곁에 있으면 그 힘이 채워져요.':aw+'('+CR_GIFT[aw]+')'+jo(aw,'은','는')+' 둘 다 적은 편이에요. 이 힘이 필요한 일은 함께 의식해서 챙겨요.');
+  if(bw!==aw)lines.push((a.wxCount[bw]||0)>=2?crJo(A,'은','는')+' '+B+'에게 부족한 '+bw+'('+CR_GIFT[bw]+')'+jo(bw,'이','가')+' 넉넉해요. '+B+'에게 기대도 되는 사람이 돼 줄 수 있어요.':bw+'('+CR_GIFT[bw]+')'+jo(bw,'은','는')+' '+B+'에게 적고 '+A+'도 많지 않아요. 서로 다그치지 말고 천천히 가요.');
   lines.push(ad===bd?'둘 다 '+ad+' 기운이 많아 잘 통하지만, 같은 쪽으로 치우치기 쉬워요. 한 사람은 브레이크 역할을 맡아 주세요.':crJo(A,'은','는')+' '+ad+', '+crJo(B,'은','는')+' '+bd+' 기운이 많아요. 서로 다른 강점을 가진 조합이라 역할을 나누면 좋아요.');
   secs.push(crSec(3,'서로 채워 주는 기운',lines.map(crP).join('')));
  }
