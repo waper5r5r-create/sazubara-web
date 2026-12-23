@@ -243,4 +243,10 @@ function compose(input) {
   };
 }
 
-module.exports = {concept, compose, shishen, zhiRelation, MONTHS, AREA, YEAR_TEXT};
+// 지금이 2027년 몇 월인가(한국 시각). 2027년 전이면 1, 뒤면 13. 첫 화면이 이보다 앞선 달을 '지나간 달'로 표시한다.
+function nowMonth(date) {
+  const k = new Date(date.getTime() + 9 * 3600000), y = k.getUTCFullYear();
+  return y < 2027 ? 1 : y > 2027 ? 13 : k.getUTCMonth() + 1;
+}
+
+module.exports = {concept, compose, nowMonth, shishen, zhiRelation, MONTHS, AREA, YEAR_TEXT};

@@ -147,6 +147,7 @@
 .jt-cal .m small{font-size:.625rem;opacity:.75}
 .jt-cal .m.open{background:#fff8e2;border:1.5px solid var(--gold)}
 .jt-cal .m.open i{color:var(--gold)}
+.jt-cal .m.past{background:none;border-style:solid;opacity:.75}
 .jt-cal .reveal{margin-bottom:8px;font-size:1rem}
 .jt-blur{position:relative}
 .jt-blur p{filter:blur(4px);user-select:none}

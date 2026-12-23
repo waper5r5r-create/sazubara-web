@@ -21,14 +21,15 @@ const storyAndDetail = mod => (q, access) => ({ rows: access.story ? [mod.story]
 
 const CONTENTS = [
   { concept: newyear.concept, place: 'front', sold: true, ownPrice: true,
-    read(q, access) { const l = newyear.compose({ gan: q.gan, zhi: q.zhi, weak: q.weak }); return l && { rows: [], access, preview: !access.story, free: l.free, paid: access.story ? l.paid : null }; } },
+    read(q, access) { const l = newyear.compose({ gan: q.gan, zhi: q.zhi, weak: q.weak }); if (l) l.free.now = newyear.nowMonth(new Date()); return l && { rows: [], access, preview: !access.story, free: l.free, paid: access.story ? l.paid : null }; } },
   { concept: ian.concept, place: 'front', sold: true,
     read(q, access) { const s = ian.compose(q); return s && { rows: [], access, preview: !access.story, free: s.free, teasers: s.teasers, paid: access.story ? s.paid : null }; } },
   { concept: yeonseo.concept, place: 'front', sold: true, ownPrice: true,
     read(q, access) { const f = yeonseo.parseFacts(q.ys); return f && { rows: [], access, preview: !access.story, paid: access.story ? yeonseo.compose(f) : null }; } },
   // 2027 상반기 이직·합격 타이밍: 내 일간·일지·약한 기운과 질문 네 개(갈래·분야·단계·이유·원하는 것)로 조합한다.
-  { concept: jobtiming.concept, place: 'front', sold: true, ownPrice: true,
-    read(q, access) { const r = jobtiming.compose({ gan: q.gan, zhi: q.zhi, weak: q.weak, branch: q.branch, field: q.field, stage: q.stage, why: q.why, want: q.want }); return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? r.paid : null }; } },
+  { concept: jobtiming.concept, place: 'front', sold: true, ownPrice: true, dated: true,
+    read(q, access, boughtAt) { const r = jobtiming.compose({ from: jobtiming.firstMonth(access.story ? boughtAt || new Date(0) : new Date()), gan: q.gan, zhi: q.zhi, weak: q.weak, branch: q.branch, field: q.field, stage: q.stage, why: q.why, want: q.want }); return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? r.paid : null }; } },
+  // 달은 무료는 오늘, 유료는 구매한 날의 다음 달부터 6월까지에서 고른다(다시 열어도 그대로). 구매한 날을 모르면 예전처럼 여섯 달 전체.
   // 2027 갈림길: 내 일간·일지와 고른 고민(concern)으로 두 갈래를 조합한다.
   // 정할 달은 지난 달이 나오지 않게 무료는 오늘, 유료는 구매한 날 다음 달부터 고른다(다시 열어도 그대로). 구매한 날을 모르면 달을 뺀다.
   { concept: fork.concept, place: 'front', sold: true, ownPrice: true, dated: true,

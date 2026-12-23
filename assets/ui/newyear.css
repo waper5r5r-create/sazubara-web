@@ -88,6 +88,10 @@
 .ny .ny-dal.is-hidden b{color:var(--tx-on)}
 .ny-dal.is-watch{border-color:#e08a6a80;background:linear-gradient(180deg,#3c2435aa,#1c1730cc)}
 .ny-dal.is-watch em{color:var(--tx-on-rose)}
+.ny-dal.is-past{border-style:solid;border-color:#ffffff24;background:none}
+.ny .ny-dal.is-past img{filter:grayscale(1);opacity:.55}
+.ny-dal.is-past em{color:var(--tx-on-2)}
+.ny .ny-dal.is-past b{color:var(--tx-on-2)}
 .ny-dals-note{margin:10px 0 0;color:var(--tx-on-2);font-size:var(--ds-fs-label);line-height:1.5}
 @keyframes ny-dal-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ny-dal{animation:none}}
