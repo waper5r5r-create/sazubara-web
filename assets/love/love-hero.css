@@ -1,0 +1,66 @@
+/* 연애 사주 첫 화면(견본). 글자 크기와 색은 design-system.css의 공통 값을 쓴다. */
+.love-hero{--lh-bg:#0e1220;--lh-out:cubic-bezier(.23,1,.32,1);--lh-move:cubic-bezier(.77,0,.175,1);position:relative;flex:none;overflow:hidden;background:var(--lh-bg);color:var(--tx-on);word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lh-scene{position:relative;height:clamp(220px,36svh,360px)}
+.lh-media{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.lh-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 48px,#0e1220c7 92px,transparent 190px)}
+.lh-sound{position:absolute;top:12px;right:12px;z-index:3;min-height:44px;padding:0 16px;border:1px solid #ffffff4d;border-radius:999px;background:#0e1220cc;color:var(--tx-on);font:inherit;font-size:var(--ds-fs-cap);font-weight:700;cursor:pointer}
+.lh-words{position:relative;z-index:2;padding:0 20px}
+.love-hero:not(.is-still) .lh-words{margin-top:-84px}
+.lh-kicker{margin:0;font-size:var(--ds-fs-cap);font-weight:700;line-height:1.5;color:var(--tx-on-gold)}
+.lh-title{margin:4px 0 0;font-family:var(--font-serif-heading);font-size:var(--ds-fs-h2);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.lh-title b{display:block;font-size:var(--ds-fs-hero);line-height:1.35;color:var(--tx-on-gold)}
+.lh-why{margin:8px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on)}
+.lh-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
+.lh-facts b{color:var(--tx-on-gold)}
+.lh-garden{position:relative;padding:0 20px;margin-top:4px}
+.lh-grow{position:relative;width:50%}
+.lh-flower{display:block;height:clamp(150px,23.5svh,220px);width:auto;max-width:none;overflow:visible;position:relative;left:75%;transform:translateX(-50%)}
+.lh-note{position:absolute;right:20px;top:50%;width:38%;margin:0;transform:translateY(-60%);font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
+.lh-note span{display:block;text-wrap:balance}
+.at-year .lh-grow{margin-left:50%}.at-year .lh-note{right:auto;left:20px}
+.lh-note b{display:block;margin-bottom:4px;color:var(--tx-on)}
+.lh-cells{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:1px solid #f0d38c40}
+.lh-cells li{position:relative;padding:8px 0;text-align:center;color:var(--tx-on-2)}
+.lh-cells b{position:relative;display:block;font-family:'Noto Serif KR',serif;font-size:var(--ds-fs-h2);line-height:1.35}
+.lh-cells small{position:relative;display:block;font-size:var(--ds-fs-label);line-height:1.5}
+.lh-cells .is-key b,.lh-cells .is-key small{color:var(--tx-on-gold)}
+.lh-cells .is-key::before{content:'';position:absolute;left:50%;top:-10px;width:88px;height:72px;margin-left:-44px;background:radial-gradient(closest-side,#f0d38c80,transparent)}
+.lh-next{display:block;width:calc(100% - 40px);min-height:48px;margin:8px 20px 20px;border:0;border-radius:14px;background:#d9b25f;color:#1a1408;font:inherit;font-size:var(--ds-fs-body);font-weight:700;cursor:pointer;transition:transform .16s var(--lh-out)}
+.lh-next:active{transform:scale(.97)}
+.lh-sound:focus-visible,.lh-next:focus-visible{outline:2px solid var(--tx-on-gold);outline-offset:2px}
+.lh-stem,.lh-twig,.lh-line{fill:none;stroke:#7da777;stroke-width:3;stroke-linecap:round}
+.lh-stem{stroke-dasharray:1;stroke-dashoffset:0}
+.lh-stem.is-thin,.lh-twig.is-main{stroke-width:2}
+.lh-twig{stroke-width:.9}
+.lh-line{stroke:inherit;stroke-width:1.4}
+.lh-leaf{fill:#5f8f63;stroke:#a9cba0;stroke-width:.6}
+.lh-bloom{stroke-width:.7}
+.lh-p{transform-origin:0 0}
+/* 인스타 안처럼 낮은 화면: 이어서 읽기까지 한 화면에 */
+@media (max-height:740px) and (max-width:767px){.lh-scene{height:clamp(196px,33svh,240px)}.lh-scene::after{background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 32px,#0e1220c7 60px,transparent 118px)}.love-hero:not(.is-still) .lh-words{margin-top:-58px}.love-hero:not(.is-still) .lh-garden .lh-flower{height:clamp(108px,17svh,140px)}.lh-note{transform:translateY(-68%)}.lh-title b{font-size:var(--ds-fs-h1)}.lh-why{margin-top:4px}.lh-facts{margin-top:4px}.lh-cells li{padding:4px 0}.lh-next{margin-bottom:12px}}
+/* 움직임: 0.45초 글자에 불 → 1초 줄기 → 1.6초 꽃 → 2.9초 안에 끝. 되풀이하지 않는다 */
+.is-play .is-key::before{animation:lh-fade .5s .45s var(--lh-out) backwards}
+.is-play .is-key b,.is-play .is-key small{animation:lh-lit .5s .45s ease backwards}
+.is-play .lh-stem{animation:lh-draw .7s 1s var(--lh-move) backwards}
+.is-play .lh-leaf,.is-play .lh-bud{transform-origin:0 0;animation:lh-open .5s calc(1.4s + var(--d)) var(--lh-out) backwards}
+.is-play .lh-twig,.is-play .lh-line{animation:lh-fade .4s 1.6s var(--lh-out) backwards}
+.is-play .lh-halo{animation:lh-fade .9s 1.7s var(--lh-out) backwards}
+.is-play .lh-p{animation:lh-open .75s calc(1.65s + var(--d)) var(--lh-out) backwards}
+.is-play .lh-note{animation:lh-fade .4s 2.4s var(--lh-out) backwards}
+@keyframes lh-fade{from{opacity:0}}
+@keyframes lh-lit{from{color:#8a90a8}}
+@keyframes lh-draw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
+@keyframes lh-open{from{opacity:0;transform:scale(.3,.5)}}
+/* 다시 온 사람, 움직임 줄이기: 결론만 짧게 두고 바로 본문 */
+.love-hero.is-still{display:flex;align-items:center;gap:12px;padding:16px;cursor:auto}
+.is-still .lh-words{flex:1;min-width:0;padding:0}
+.is-still .lh-title b{font-size:var(--ds-fs-h2)}
+.is-still .lh-title{font-size:var(--ds-fs-h3)}
+.lh-mini{flex:none;width:96px;text-align:center}
+.lh-mini .lh-flower{left:0;transform:none;width:96px;height:auto}
+.lh-mini p{margin:4px 0 0;font-size:var(--ds-fs-label);color:var(--tx-on-2)}
+/* 첫 화면에 같은 가게 장면이 이미 있으므로 본문의 인사 장면과 불러오는 그림은 숨긴다 */
+.has-love-hero .haerang-talk>.wolha-scene:first-child,.has-love-hero .skel-cover{display:none}
+@media(prefers-reduced-motion:reduce){.love-hero *{animation:none!important}}
+.has-love-hero #report-panel-list{scroll-margin-top:72px}
+.lh-sooner{display:block;color:var(--tx-on-2)}

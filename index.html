@@ -1910,8 +1910,10 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/celestial.css?v=7">
 <link rel="stylesheet" href="/assets/ui/night.css?v=4">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=12">
-<link rel="stylesheet" href="/assets/ui/newyear.css?v=6">
+<link rel="stylesheet" href="/assets/ui/newyear.css?v=7">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=1">
+<link rel="stylesheet" href="/assets/love/love-hero.css?v=1">
+<script defer src="/assets/love/love-hero.js?v=1"></script>
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
@@ -5947,12 +5949,13 @@ function reportCardHtml(c){
     '</button>';
 }
 var reportViewerRequest=0;
+function readerHeroHeight(){var h=$('#reader-hero');return h?h.offsetHeight:0;}
 function wireReadingResume(concept){
  var page=$('#report-page-root');if(!page)return;var key='reading-position:'+concept.id,old=0;try{old=Number(sessionStorage.getItem(key))||0;}catch(e){}
- if(old>300){var b=document.createElement('button');b.type='button';b.className='reader-resume';b.textContent='읽던 곳에서 이어보기';page.insertBefore(b,$('#report-panel-list'));b.addEventListener('click',function(){page.scrollTo({top:old,behavior:'smooth'});b.remove();});}
- var timer;page.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(function(){try{sessionStorage.setItem(key,String(page.scrollTop));}catch(e){}},200);},{passive:true});
+ if(old>300){var b=document.createElement('button');b.type='button';b.className='reader-resume';b.textContent='읽던 곳에서 이어보기';page.insertBefore(b,$('#report-panel-list'));b.addEventListener('click',function(){page.scrollTo({top:old+readerHeroHeight(),behavior:'smooth'});b.remove();});}
+ var timer;page.addEventListener('scroll',function(){clearTimeout(timer);timer=setTimeout(function(){try{sessionStorage.setItem(key,String(Math.max(0,page.scrollTop-readerHeroHeight())));}catch(e){}},200);},{passive:true});
 }
-function closeReportSheet(){reportViewerRequest++;var r=$('#report-sheet-root');if(r)r.innerHTML='';$('.app').inert=false;document.body.style.overflow=REPORT_READER.previousOverflow||'';document.removeEventListener('keydown',readerKeydown);var focus=REPORT_READER.previousFocus;if(focus&&focus.isConnected)focus.focus();}
+function closeReportSheet(){reportViewerRequest++;if(window.LOVE_HERO)LOVE_HERO.mute();var r=$('#report-sheet-root');if(r)r.innerHTML='';$('.app').inert=false;document.body.style.overflow=REPORT_READER.previousOverflow||'';document.removeEventListener('keydown',readerKeydown);var focus=REPORT_READER.previousFocus;if(focus&&focus.isConnected)focus.focus();}
 function wireReportGridClicks(grid, list){
   $all('.report-card', grid).forEach(function(el){
     el.addEventListener('click', function(){
@@ -6143,9 +6146,11 @@ document.addEventListener('scroll',function(e){
  /* 첫 번째 무료 답이 화면 위로 지나간 뒤 나타나고, 본문 속 결제 버튼이 보이는 동안에는 숨는다 */
  var answer=root.querySelector('.love-letter,.route-stop,.ledger-row')||root.querySelector('.free-chapter,.ny-year'),passed=answer?answer.getBoundingClientRect().bottom<56:root.scrollTop>420;
  var buying=$all('.report-stage-buy',gate).some(function(b){var r=b.getBoundingClientRect();return r.height>0&&r.bottom>56&&r.top<window.innerHeight;});
- var show=passed&&!buying;
+ /* 결제 칸이 화면 절반을 넘게 올라오면 목차를 가리지 않게 숨긴다 */
+ var gr=gate.getBoundingClientRect(),inGate=gr.top<window.innerHeight*.5&&gr.bottom>56;
+ var show=passed&&!buying&&!inGate;
  if(show&&!bar){bar=document.createElement('div');bar.className='reader-cta';bar.innerHTML='<span><b>'+who+' 나머지 이야기</b><small>'+esc(readerLeftLine(root))+'</small></span><button type="button">전체 보기 '+krwFmt(readerPrice())+'원</button>';root.appendChild(bar);
-  bar.querySelector('button').addEventListener('click',function(){var g=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer');if(!g)return;/* 이미 결제 칸 안이면 결제 버튼으로 간다 */var b=g.querySelector('.report-stage-buy');if(b&&g.getBoundingClientRect().top<window.innerHeight*.5)b.scrollIntoView({behavior:'smooth',block:'center'});else g.scrollIntoView({behavior:'smooth',block:'start'});});
+  bar.querySelector('button').addEventListener('click',function(){var g=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer');if(!g)return;g.scrollIntoView({behavior:'smooth',block:'start'});});
   requestAnimationFrame(function(){bar.classList.add('on');});}
  else if(bar)bar.classList.toggle('on',show);
  root.classList.toggle('has-cta',!!(bar&&show));
@@ -6394,16 +6399,16 @@ function nySealImg(m){return '/assets/daon/m'+String(m).padStart(2,'0')+'.webp';
 /* 첫 화면 결과 카드: 좋은 달 3개 중 첫 1개만 이름을 보여 주고 나머지 2개는 ??월로 가린다(유료 문장은 응답에 없다). */
 function nyDalCardsHtml(free){
  var best=free.best||[],watch=free.watch,first=best[0],hidden=best.slice(1);
- var html='<div class="ny-dal is-best" style="--ny-i:0"><img src="'+nySealImg(first)+'" alt="" decoding="async"><small>좋은 달</small><b>'+first+'월</b><em>이유는 편지에</em></div>';
- hidden.forEach(function(m,i){html+='<div class="ny-dal is-best is-hidden" style="--ny-i:'+(i+1)+'"><img src="'+nySealImg(m)+'" alt="" aria-hidden="true" decoding="async"><small>좋은 달</small><b>??월</b><em>가려져 있어요</em></div>';});
- html+='<div class="ny-dal is-watch" style="--ny-i:'+best.length+'"><img src="'+nySealImg(watch)+'" alt="" decoding="async"><small>조심할 달</small><b>'+watch+'월</b><em>미리 챙겨 둬요</em></div>';
+ var html='<div class="ny-dal is-best" style="--ny-i:0"><img src="'+nySealImg(first)+'" alt="" decoding="async"><small>좋은 달</small><b>'+first+'월</b><em>편지 공개</em></div>';
+ hidden.forEach(function(m,i){html+='<div class="ny-dal is-best is-hidden" style="--ny-i:'+(i+1)+'"><img src="'+nySealImg(m)+'" alt="" aria-hidden="true" decoding="async"><small>좋은 달</small><b>??월</b><em>아직 비밀</em></div>';});
+ html+='<div class="ny-dal is-watch" style="--ny-i:'+best.length+'"><img src="'+nySealImg(watch)+'" alt="" decoding="async"><small>조심할 달</small><b>'+watch+'월</b><em>미리 준비</em></div>';
  return html;
 }
 function nyResultHtml(free,name){
  var best=free.best||[],watch=free.watch,hn=best.length>1?best.length-1:0,hw=hn===2?'두 개':hn+'개';
  return '<section class="ny-result" aria-label="2027년 흐름 요약"><p class="ny-kicker">2027년 · 내 사주 기준</p>'+
   '<h2 class="ny-answer">'+(name?name+'의 ':'')+'2027년,<br><b>'+best[0]+'월</b>에 흐름이 좋아요</h2>'+
-  '<p class="ny-answer-sub">좋은 달이 <b>'+hw+' 더</b> 있어요. 조심할 달은 한 번, <b>'+watch+'월</b>이에요.<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
+  '<p class="ny-answer-sub">좋은 달이 <b>'+hw+' 더</b> 있어요.<br>조심할 달은 한 번, <b>'+watch+'월</b>이에요.<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
   '<div class="ny-dals">'+nyDalCardsHtml(free)+'</div>'+
   '<p class="ny-dals-note">좋은 달 '+best.length+'개 중 '+hn+'개는 가려져 있어요. 나머지 좋은 달 '+hw+'는 유료 콘텐츠에서 볼 수 있어요.</p></section>';
 }
@@ -6799,8 +6804,9 @@ function openReportViewer(concept,stage){
     '<div class="report-page-topbar"><button type="button" class="report-page-back" id="report-page-back" aria-label="이야기 목록으로 돌아가기">'+uiIcon('back')+'</button>'+
     '<span class="report-page-topbar-title" id="reader-title">'+esc(concept.title)+'</span></div>'+
     '<h1 class="reader-sr-title">'+esc(concept.title)+'</h1>'+
-    '<div id="reader-steps"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju))+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
+    '<div id="reader-steps"></div><div id="reader-hero"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju))+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
   $('#report-page-back').addEventListener('click',closeReportSheet);$('#report-page-back').focus();
+  if(isLove(concept)&&!DEVICE.unlocked[reportStageKey(concept,'story')])mountLoveHero(concept);
   document.removeEventListener('keydown',readerKeydown);document.addEventListener('keydown',readerKeydown);
   /* 12초가 지나도 못 받았으면, 기다리는 중이라는 걸 알리고 다시 불러올 수 있게 한다 */
   setTimeout(function(){
@@ -7224,12 +7230,34 @@ function pickLine(v,i){if(!v)return '';return Array.isArray(v)?v[((i||1)-1)%v.le
 /* store를 넘기면 앞 구역(12개월)과 뒤 구역(해마다 월별)이 순서를 이어 쓰고, 같은 문장은 두 번까지만 나온다. */
 function lineRot(store){var n=store||{};var cap=function(t){if(!store||!t)return t||'';var k='#'+t;n[k]=(n[k]||0)+1;return n[k]>2?'':t;};return function(set,key,fb){var v=set&&set[key];if(!Array.isArray(v)||!v.length)return cap(fb);var c=n[key]||0;n[key]=c+1;var x=v[c%v.length];return cap(x==null?fb:x);};}
 function soonerYearHtml(rows,first,labelOf,tail){
- var near=rows.filter(function(r){return !r.top&&r.year<first.year&&r.score>=2;})[0];
- if(!near||first.year-rows[0].year<3)return '';
+ var near=soonerYear(rows,first);if(!near)return '';
  var label=labelOf(near);
  return '<p>그 전에도 <strong class="wolha-year">'+near.year+'년</strong>은 '+esc(label)+josaIeyo(label)+'. '+tail+'</p>';
 }
+function soonerYear(rows,first){return first.year-rows[0].year<3?null:rows.filter(function(r){return !r.top&&r.year<first.year&&r.score>=2;})[0]||null;}
 function loveSoonerHtml(rows,first){return soonerYearHtml(rows,first,loveYearLabel,'마음을 열어 두면 인연은 충분히 와요.');}
+/* 연애 첫 화면(견본, assets/love/love-hero.js)에 줄 값. 결론은 본문과 같은 '가장 가까운 좋은 해', 이유는 '이 해를 고른 이유'의 첫 줄이다.
+   불이 들어오는 글자도 그 이유가 실제로 쓴 내 글자다. */
+var LOVE_HERO_SCENE={src:HAERANG_ART+'scenes/cover.webp',video:'',alt:'꽃다발을 안고 웃는 해랑'};
+function loveHeroData(concept,result,rows){
+ var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];if(!first)return null;
+ var why=goodYearReasons('love',result,first)[0],label=loveYearLabel(first),stem=result.day.ganKr,near=soonerYear(rows,first),nearLabel=near?loveYearLabel(near):'';
+ var useGan=why.k==='tg'||why.k==='dae',key=why.k==='dohwa'&&DOHWA_OF[result.day.zhi]!==first.zhi?'year':'day';
+ var cells=[['time','시'],['day','일'],['month','월'],['year','년']].map(function(c){var p=c[0]==='time'&&result.unknownTime?null:result[c[0]];return {h:p?(useGan?p.gan:p.zhi):'',name:c[1],key:c[0]===key};});
+ return {who:result.name?result.name+'님의':'나의',year:first.year,label:label+josaIeyo(label),why:why.t,sooner:near?'그 전에도 '+near.year+'년은 '+nearLabel+josaIeyo(nearLabel)+'.':'',free:'연애 성향과 좋은 해 하나',price:DEEP_TOC.love.length+'개 항목 '+krwFmt(contentPrice(concept))+'원',
+  stem:stem,flower:LOVE_TITLE[stem]||'',own:(result.wxCount||{})[result.dayGanWx]||1,wood:(result.wxCount||{})['목']||0,seed:(result.day.gan+result.day.zhi).split('').reduce(function(n,c){return n+c.charCodeAt(0);},0),
+  cells:cells,keyName:useGan?'나':key==='year'?'태어난 해':'연인 자리',scene:LOVE_HERO_SCENE};
+}
+function mountLoveHero(concept){
+ var host=$('#reader-hero'),page=$('#report-page-root');if(!host||!page||!window.LOVE_HERO)return;
+ var result=STATE.mySaju,d=loveHeroData(concept,result,loveTimeline(result,marriageStartYear()));if(!d)return;
+ /* 같은 사주로 다시 온 사람은 연출 없이 본다 */
+ var KEY='love-hero-seen',sig=[result.year,result.month,result.day].map(function(p){return p?p.gan+p.zhi:'';}).join(''),seen='';try{seen=localStorage.getItem(KEY)||'';}catch(e){}
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;d.still=calm||seen===sig;
+ try{localStorage.setItem(KEY,sig);}catch(e){}
+ page.classList.toggle('has-love-hero',!d.still);
+ LOVE_HERO.mount(host,d,function(){$('#report-panel-list').scrollIntoView({behavior:'smooth',block:'start'});});
+}
 function lovePreviewHtml(concept,result,rows){
  var stem=result.day.ganKr,who=marriageCallName(result),dz=result.day.zhiKr+'('+result.day.zhi+')';
  var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];
@@ -7974,6 +8002,7 @@ function wireReviewForm(slot,id,dev){
 function renderReportPanels(concept,data,stage){
  var list=$('#report-panel-list');if(!list)return;
  REPORT_READER.stage=stage;$('#reader-steps').innerHTML='';
+ if(data.access.story&&$('#reader-hero')){$('#reader-hero').innerHTML='';$('#report-page-root').classList.remove('has-love-hero');}
  list.innerHTML=storyFlowHtml(concept,data,STATE.mySaju)+reviewSlot(concept.id);
  $all('.report-stage-buy',list).forEach(function(btn){btn.addEventListener('click',function(){startReportUnlock(concept,btn.dataset.stage);});});
  var share=$('#btn-share-report');if(share)share.addEventListener('click',function(){doShareReport(concept,data.rows,STATE.mySaju);});

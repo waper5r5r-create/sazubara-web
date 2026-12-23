@@ -114,3 +114,7 @@
 .ny-peek .lp-count{color:var(--tx-ink-2)}
 .ny-all-months{margin:0 0 14px}
 .ny-all-months .ny-teasers{margin:10px 0 0}
+/* 다온 입장 장면 글자도 공통 크기로 (다른 콘텐츠의 입장 장면은 그대로 둔다) */
+.se-daon .se-bubble b,.se-daon .se-k{font-size:var(--ds-fs-label)}
+.se-daon .se-tap,.se-daon .se-skip,.se-daon .se-sign{font-size:var(--ds-fs-cap)}
+.se-daon .se-paper h2{font-size:var(--ds-fs-h2)}
