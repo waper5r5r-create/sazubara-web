@@ -7504,26 +7504,27 @@ function marriageNearHtml(story,deep,result,rows){
    무료와 유료가 이 문장을 같이 써서, 같은 해를 두고 다른 말을 하지 않는다. */
 var WHY_TG={
  love:{siksang:'마음을 표현하는 기운',jaeseong:'끌림과 만남의 기운',gwanseong:'진지한 관계의 기운'},
- marriage:{jaeseong:'살림을 함께 꾸리는 기운',gwanseong:'약속과 책임의 기운'},
+ marriage:{jaeseong:'돈과 생활을 다루는 기운',gwanseong:'약속과 책임의 기운'},
  career:{gwanseong:'자리와 책임의 기운',jaeseong:'성과와 보상의 기운',siksang:'내 것을 만들어 내는 기운',inseong:'실력을 채우는 기운'},
  wealth:{jaeseong:'돈을 뜻하는 기운',siksang:'재주로 돈을 버는 기운',gwanseong:'자리와 책임의 기운'}
 };
-var WHY_REL={liuhe:'합이라 서로 끌어당겨요',sanhe:'삼합이라 힘을 모아요',chong:'충이라 멈춰 있던 일이 움직여요',same:'같은 글자라 그 자리의 힘이 또렷해져요'};
-var WHY_BAD={xing:'형이라 서로 긁히기 쉬워요',hai:'해라 조금씩 엇나가기 쉬워요',yuanjin:'원진이라 자꾸 엇갈리기 쉬워요',chong:'충이라 부딪히기 쉬워요'};
+/* [쉬운 말, 근거] 순서로 쓴다 */
+var WHY_REL={liuhe:['서로 끌어당기는 해예요','합이에요'],sanhe:['힘을 모아 주는 해예요','삼합의 짝이에요'],chong:['변화가 생기기 쉬운 해예요','충이에요'],same:['내 마음이 또렷해지는 해예요','같은 글자예요']};
+var WHY_BAD={xing:['서로 긁히기 쉬워요','형(刑)이에요'],hai:['조금씩 엇나가기 쉬워요','해(害)예요'],yuanjin:['자꾸 엇갈리기 쉬워요','원진이에요'],chong:['부딪히기 쉬워요','충이에요']};
 function whyRelScore(t,rel){return (t==='love'?LOVE_REL_SCORE:t==='career'?CAREER_REL_SCORE:t==='wealth'?WEALTH_REL_SCORE:MARRIAGE_REL_SCORE)[rel]||0;}
 function whyTgScore(t,result,tg){var sp=spouseStarOf(result);
  return t==='love'?(tg==='siksang'||tg===sp?2:tg==='jaeseong'||tg==='gwanseong'?1:0):t==='marriage'?(tg===sp?3:tg==='jaeseong'||tg==='gwanseong'?1:0):t==='career'?CAREER_TG_SCORE[tg]:WEALTH_TG_SCORE[tg];}
 function goodYearReasons(t,result,r){
  var c=NEAR_CFG[t],pz=c.palace(result),z=r.zhiKr+'('+r.zhi+')',out=[],ts=whyTgScore(t,result,r.tg),rs=whyRelScore(t,r.rel);
- var pair=z+jo(r.zhiKr,'과','와')+' '+c.name+' '+pz.zhiKr+'('+pz.zhi+')'+jo(pz.zhiKr,'은','는')+' ';
- if(t==='love'&&r.dohwa)out.push({k:'dohwa',w:3,t:z+jo(r.zhiKr,'이','가')+' 나에게 도화, 곧 이성의 눈길이 모이는 글자예요.'});
- if(t==='wealth'&&r.store)out.push({k:'store',w:2.5,t:z+jo(r.zhiKr,'이','가')+' 내 재물을 담아 두는 창고 글자예요.'});
- if(ts>0){var ss=SS_KR[LunarUtil.SHI_SHEN[result.day.gan+r.gan]]||'',mean=(t==='love'||t==='marriage')&&r.tg===spouseStarOf(result)?'인연을 뜻하는 기운':WHY_TG[t][r.tg];out.push({k:'tg',w:ts,t:'천간 '+r.ganKr+'('+r.gan+')'+jo(r.ganKr,'이','가')+' 나에게 '+ss+', 곧 '+mean+'이에요.'});}
- if(rs>0)out.push({k:'rel',w:rs,t:pair+WHY_REL[r.rel]+'.'});
- if(r.dae&&!out.length)out.push({k:'dae',w:1,t:'이 무렵 10년 대운도 같은 쪽으로 힘을 보태요.'});
+ var pair=z+jo(r.zhiKr,'과','와')+' '+c.name+' '+pz.zhiKr+'('+pz.zhi+')'+jo(pz.zhiKr,'이','가')+' ';
+ if(t==='love'&&r.dohwa)out.push({k:'dohwa',w:3,t:'이성의 눈길이 모이는 해예요. '+z+jo(r.zhiKr,'이','가')+' 나에게 도화예요.'});
+ if(t==='wealth'&&r.store)out.push({k:'store',w:2.5,t:'돈이 들어와 쌓이기 좋은 해예요. '+z+jo(r.zhiKr,'이','가')+' 내 재물 창고 글자예요.'});
+ if(ts>0){var ss=SS_KR[LunarUtil.SHI_SHEN[result.day.gan+r.gan]]||'',mean=(t==='love'||t==='marriage')&&r.tg===spouseStarOf(result)?'인연을 뜻하는 기운':WHY_TG[t][r.tg];out.push({k:'tg',w:ts,t:mean+'이 들어와요. 천간 '+r.ganKr+'('+r.gan+')'+jo(r.ganKr,'이','가')+' 나에게 '+ss+josaIeyo(ss)+'.'});}
+ if(rs>0)out.push({k:'rel',w:rs,t:(r.rel==='same'&&'辰午酉亥'.indexOf(r.zhi)>=0?'내 마음이 또렷해지는 만큼 예민해지기도 쉬운 해예요':WHY_REL[r.rel][0])+'. '+pair+WHY_REL[r.rel][1]+'.'});
+ if(r.dae&&!out.length)out.push({k:'dae',w:1,t:'10년 단위로 바뀌는 대운이 힘을 보태는 때예요.'});
  out.sort(function(a,b){return b.w-a.w;});out=out.slice(0,3);
- if(!out.length)out.push({k:'even',w:0,t:'크게 힘을 주는 글자는 없지만, 앞으로 10년을 견주면 앞쪽에 드는 해예요.'});
- if(rs<0)out.push({k:'rel',w:rs,t:'다만 '+pair+WHY_BAD[r.rel]+'.'});
+ if(!out.length)out.push({k:'even',w:0,t:'부딪히는 기운이 적어, 앞으로 10년 중에서는 차분하게 준비하기 좋은 해예요.'});
+ if(rs<0)out.push({k:'rel',w:rs,t:'다만 '+WHY_BAD[r.rel][0]+'. '+pair+WHY_BAD[r.rel][1]+'.'});
  return out;
 }
 function goodYearWhyHtml(t,result,r){return '<p class="year-why"><b>이 해를 고른 이유</b>'+esc(goodYearReasons(t,result,r).map(function(x){return x.t;}).join(' '))+'</p>';}
@@ -7543,11 +7544,11 @@ function yearMonthsFor(t,result,year){
  rows.slice().sort(function(a,b){return b.score-a.score||a.month-b.month;}).slice(0,3).forEach(function(r,i){r.top=i+1;});
  return rows;
 }
-var MONTH_REL_SHORT={liuhe:'합',sanhe:'삼합',chong:'충',xing:'형',hai:'해',yuanjin:'원진',same:'같은 글자',none:'부딪힘 없음'};
+var MONTH_REL_SHORT={liuhe:'합',sanhe:'삼합',chong:'충',xing:'형',hai:'해',yuanjin:'원진',same:'같은 글자'};
 /* 달마다 사주 근거 한 줄: 월의 간지, 내 자리와의 관계, 그달 천간의 십신(도화·재물 창고면 함께) */
 function monthBasisHtml(t,result,m){
  var ss=SS_KR[LunarUtil.SHI_SHEN[result.day.gan+m.gan]]||'',x=t==='love'&&(DOHWA_OF[result.day.zhi]===m.zhi||(result.year&&DOHWA_OF[result.year.zhi]===m.zhi))?' · 도화':t==='wealth'&&WX_STORE[WX_CONTROLS[result.dayGanWx]]===m.zhi?' · 재물 창고':'';
- return '<p class="month-basis">'+esc(m.ganKr+m.zhiKr+'월 · '+NEAR_CFG[t].name.replace('(일지)','')+' '+MONTH_REL_SHORT[m.rel]+(ss?' · '+ss:'')+x)+'</p>';
+ return '<p class="month-basis">'+esc(m.ganKr+m.zhiKr+'월 · '+(m.rel==='none'?'':NEAR_CFG[t].name.replace('(일지)','')+' '+MONTH_REL_SHORT[m.rel]+(ss?' · ':''))+ss+x)+'</p>';
 }
 function monthStore(rows){return rows?(rows._ml=rows._ml||{rel:{},adv:{},tg:{}}):{};}
 var NEAR_CFG={
