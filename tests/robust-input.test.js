@@ -44,7 +44,7 @@ test('the payment note promises no fixed delivery time on errors', () => {
   const legal = fs.readFileSync(path.join(__dirname, '..', 'legal.html'), 'utf8');
   assert.ok(!html.includes('1영업일'));
   assert.ok(!legal.includes('영업일 기준 1일'));
-  assert.ok(html.includes('제공 기간: 결제 즉시 제공<br>이용 기간: 결제일로부터 1년간 다시 보기'));
+  assert.ok(html.includes('제공 시점: 결제 즉시<br>이용 기간: 결제일로부터 1년간 다시 보기'));
 });
 
 test('a name is required everywhere a birth chart is entered, so partners never show up as "상대방"', () => {

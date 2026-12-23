@@ -3190,7 +3190,7 @@ function lockedCardHtml(priceKrw, title, desc, btnLabel, facts){
     offerFactsHtml(facts,'is-quiet')+
     '<button type="button" class="unlock-btn" data-price="'+priceKrw+'">'+esc(btnLabel)+'</button>'+
     '<span class="cost-badge">'+krwFmt(priceKrw)+'원 · 1회 결제</span>'+
-    '<span class="cost-term">제공 기간: 결제 즉시 제공<br>이용 기간: 결제일로부터 1년간 다시 보기</span>'+
+    '<span class="cost-term">제공 시점: 결제 즉시<br>이용 기간: 결제일로부터 1년간 다시 보기</span>'+
     '<span class="cost-note">결제가 끝나면 열리는 디지털 콘텐츠라 환불이 제한돼요(오류·중복 결제 제외).</span>'+
   '</div>';
 }
@@ -4136,7 +4136,7 @@ function offerFactsHtml(items,extraClass){
   return '<ul class="offer-facts'+(extraClass?' '+extraClass:'')+'" aria-label="결제하면 받는 것">'+list.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>';}).join('')+'</ul>';
 }
 /* 같은 7,900원 주제 사주(연애·직업·결혼·재물)는 본문이 같아 같은 수치를 쓴다 */
-var OFFER_FACTS_LIST=[['약 2만 자','내 사주로 쓴 글'],['18개 항목','심층 풀이'],['1년','다시 보기']];
+var OFFER_FACTS_LIST=[['18개 항목','심층 풀이'],['1년','다시 보기']];
 var OFFER_FACTS=offerFactsHtml(OFFER_FACTS_LIST);
 function lockedTocHtml(key){var list=DEEP_TOC[key];if(!list)return '';return '<details class="offer-toc"><summary class="offer-toc-k">'+uiIcon('lock')+'<span>심층 리포트 '+list.length+'개 항목 전체 보기</span></summary><ol>'+list.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol></details>';}
 /* 결제 전에 유료 리포트가 어떤 모습인지 보여 주는 미리보기. 본문은 결제 후에만 받으므로 실제 항목 이름만 보이고 글은 가린다. */
@@ -4637,7 +4637,7 @@ function yearPeekHtml(result){
  }).filter(Boolean);
  if(!picks.length)return '';
  var items=picks.map(function(o){var p=o.p,f=o.first;
-  return '<button type="button" class="year-peek-row" data-char-go="'+esc(p.id)+'"><span class="yp-name">'+p.name+'</span><span class="yp-main"><b>'+(f.year!==o.ms[0].year&&f.month===1?f.year+'년 ':'')+f.month+'월</b><small>'+esc(p.label(f)||'')+'</small></span><span class="yp-hidden" aria-label="나머지 좋은 달 두 개는 콘텐츠에서 볼 수 있어요"><i>??월</i><i>??월</i></span><span class="yp-go">'+esc(p.who)+uiIcon('arrow')+'</span></button>';
+  return '<button type="button" class="year-peek-row" data-char-go="'+esc(p.id)+'"><span class="yp-name">'+p.name+'</span><span class="yp-main"><b>'+(f.year!==o.ms[0].year&&f.month===1?f.year+'년 ':'')+f.month+'월</b><small>'+esc(p.label(f)||'')+'</small></span><span class="yp-hidden" aria-label="나머지 좋은 달 두 개는 유료 콘텐츠에서 볼 수 있어요"><i>??월</i><i>??월</i></span><span class="yp-go">'+esc(p.who)+uiIcon('arrow')+'</span></button>';
  }).join('');
  /* 세 주제의 가장 가까운 좋은 달이 모두 같으면, 같은 달이 겹친다는 점을 제목으로 알려 준다 */
  var f0=picks[0].first,same=picks.length===3&&picks.every(function(o){return o.first.year===f0.year&&o.first.month===f0.month;});
@@ -6393,7 +6393,7 @@ function nyResultHtml(free,name){
   '<h2 class="ny-answer">'+(name?name+'의 ':'')+'2027년,<br><b>'+best[0]+'월</b>에 흐름이 좋아요</h2>'+
   '<p class="ny-answer-sub">좋은 달이 <b>'+hw+' 더</b> 있어요. 조심할 달은 한 번, <b>'+watch+'월</b>이에요.<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
   '<div class="ny-dals">'+nyDalCardsHtml(free)+'</div>'+
-  '<p class="ny-dals-note">좋은 달 '+best.length+'개 중 '+hn+'개는 가려져 있어요. 나머지 좋은 달 '+hw+'는 콘텐츠에서 볼 수 있어요.</p></section>';
+  '<p class="ny-dals-note">좋은 달 '+best.length+'개 중 '+hn+'개는 가려져 있어요. 나머지 좋은 달 '+hw+'는 유료 콘텐츠에서 볼 수 있어요.</p></section>';
 }
 /* 결제 전 미리보기: 연애·재물·직업·결혼 사주와 같은 흐린 미리보기 블록을 다온 2~12월 구간에도 적용한다.
    앞의 세 달은 실제 제목을 보여 주고 다음 달은 실제 제목을 흐리게 가린다. 항목 수는 응답 구조로 센 값만 쓴다. */
