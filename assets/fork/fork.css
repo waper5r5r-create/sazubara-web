@@ -1,0 +1,87 @@
+/* 2027 갈림길. 새벽 눈길: 움직이는 쪽은 금빛, 지키는 쪽은 푸른빛. 사이트 다른 화면과 섞이지 않게 .fk 안에서만 쓴다. */
+.fk{--ink:#1e2433;--ink-2:#5a6275;--snow:#eef1f5;--paper:#fff;--line:#d6dce5;--act:#b5832f;--act-2:#f3e6cc;--hold:#3d6a9e;--hold-2:#dce7f4;--red:#b4463c;
+  --serif:'Noto Serif KR',serif;--sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  background:var(--snow);color:var(--ink);font-family:var(--sans);word-break:keep-all}
+.fk *{box-sizing:border-box}
+.fk-wrap{max-width:480px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.fk p{margin:0;line-height:1.75}
+
+/* 표지: 그림이 오기 전에는 두 갈래 빛만 그린다 */
+.fk-cover{position:relative;margin:0 -16px;aspect-ratio:9/12;background:
+  radial-gradient(120% 70% at 22% 30%,#f6e2b6 0,transparent 55%),radial-gradient(120% 70% at 80% 30%,#cfe0f3 0,transparent 55%),linear-gradient(180deg,#fdfaf3,#eef1f5);
+  background-size:cover;background-position:center;overflow:hidden}
+.fk-cover.has-img{background-color:#dfe5ee}
+.fk-cover::after{content:'';position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,transparent,var(--snow) 88%)}
+.fk-cover svg{position:absolute;left:50%;top:18%;width:62%;transform:translateX(-50%)}
+.fk-cover.has-img svg{display:none}
+.fk-title{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.fk-title h1{margin:0;font-family:var(--serif);font-weight:700;font-size:2rem;line-height:1.25;letter-spacing:-.01em}
+.fk-title p{margin-top:6px;color:var(--ink-2);font-size:.9375rem}
+
+/* 고민 고르기 */
+.fk-q{margin:22px 2px 10px;font-weight:700;font-size:1rem}
+.fk-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fk-chip{min-height:48px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 12px;font-size:.9375rem;font-family:inherit;cursor:pointer;text-align:center}
+.fk-chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.fk-chip:focus-visible,.fk-btn:focus-visible,.fk-ch summary:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+
+.fk-card{margin:16px 0 0;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.fk-kicker{display:block;font-size:.8125rem;color:var(--ink-2);font-weight:700;margin-bottom:6px}
+.fk-open{margin:22px 4px 0;font-family:var(--serif);font-size:1.125rem;line-height:1.7}
+
+/* 두 갈래: 이 콘텐츠에서 가장 눈에 띄는 자리 */
+.fk-fork{position:relative;margin:14px 0 0}
+.fk-stem{display:block;width:100%;height:46px}
+.fk-sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fk-side{position:relative;padding:16px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-top:4px solid}
+.fk-side.act{border-top-color:var(--act)}
+.fk-side.hold{border-top-color:var(--hold)}
+.fk-side h3{margin:0 0 8px;font-family:var(--serif);font-size:1.25rem}
+.fk-side.act h3{color:#8c6220}.fk-side.hold h3{color:var(--hold)}
+.fk-side p{font-size:.9375rem}
+.fk-side .tag{display:block;font-size:.75rem;color:var(--ink-2);margin:10px 0 4px;font-weight:700}
+.fk-side.win{box-shadow:0 0 0 2px currentColor inset}
+.fk-side.act.win{color:var(--act)}.fk-side.hold.win{color:var(--hold)}
+.fk-side.win>*{color:var(--ink)}
+.fk-side.win h3{color:inherit}
+.fk-side.act.win h3{color:#8c6220}.fk-side.hold.win h3{color:var(--hold)}
+.fk-badge{position:absolute;top:-13px;right:10px;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff}
+.fk-side.act .fk-badge{background:#9a6c22}.fk-side.hold .fk-badge{background:var(--hold)}
+.fk-hidden{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,var(--act-2),var(--hold-2));font-size:.9375rem}
+.fk-month{display:flex;align-items:center;gap:14px}
+.fk-month b{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--serif);font-size:1.375rem}
+
+/* 잠금 미리보기 */
+.fk-peek{position:relative;overflow:hidden}
+.fk-peek .ghost{filter:blur(5px);user-select:none;pointer-events:none}
+.fk-peek .ghost p{color:var(--ink-2)}
+.fk-peek em{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;text-align:center;font-style:normal;font-weight:700;font-size:.9375rem;background:linear-gradient(180deg,transparent,#fff 55%)}
+.fk-list{margin:4px 0 0;padding:0;list-style:none}
+.fk-list li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);line-height:1.6}
+.fk-list li:first-child{border-top:0}
+.fk-list b{flex:none;min-width:58px;font-family:var(--serif)}
+.fk-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.fk-facts li{padding:12px 6px;border-radius:12px;background:var(--snow);text-align:center}
+.fk-facts b{display:block;font-family:var(--serif);font-size:1.125rem}
+.fk-facts span{font-size:.75rem;color:var(--ink-2)}
+.fk-btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:700;cursor:pointer}
+.fk-btn.pay{background:linear-gradient(90deg,#9a6c22,#2f5585)}
+.fk-btn:disabled{opacity:.5}
+.fk-small{display:block;margin-top:8px;text-align:center;font-size:.8125rem;color:var(--ink-2)}
+.fk-err{margin-top:6px;font-size:.8125rem;color:var(--red);text-align:center}
+
+/* 유료: 고민 여섯 개 */
+.fk-ch{margin:14px 0 0;border-radius:18px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.fk-ch summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 18px;cursor:pointer;list-style:none;font-family:var(--serif);font-weight:700;font-size:1.0625rem}
+.fk-ch summary::-webkit-details-marker{display:none}
+.fk-ch summary small{margin-left:auto;font-family:var(--sans);font-weight:500;font-size:.8125rem;color:var(--ink-2)}
+.fk-ch summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+.fk-ch[open] summary::after{transform:rotate(-135deg)}
+.fk-ch-body{padding:0 14px 18px}
+.fk-why{margin-top:14px;padding:14px;border-radius:14px;background:var(--snow)}
+.fk-why p+p{margin-top:6px}
+.fk-qs{margin:14px 0 0;padding:0 0 0 20px}
+.fk-qs li{line-height:1.7;margin-top:4px}
+.fk-by{margin-top:14px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.fk-side,.fk-card{animation:fkIn .35s ease-out both}}
+@keyframes fkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

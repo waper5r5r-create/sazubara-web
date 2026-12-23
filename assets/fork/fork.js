@@ -1,0 +1,84 @@
+/* 2027 갈림길 화면 (시안). 문장은 서버(api/_fork-content.js)가 조합해 free/paid로 내려 준다.
+   여기서는 받은 데이터를 세 화면(무료 결과·잠금 미리보기·유료 결과)으로 그리기만 한다.
+   사이트에 연결하는 일(주소 ?fork=1, 등록표, 결제)은 등록 결재 뒤에 붙인다. */
+(function(G){
+'use strict';
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function named(t, name){ return esc(String(t).replace('{name}', name||'')); }
+
+/* 줄기에서 두 갈래로 갈라지는 길. 왼쪽 금빛(움직이는 쪽), 오른쪽 푸른빛(지키는 쪽). */
+var STEM='<svg class="fk-stem" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">'+
+  '<path d="M150 0 V14 C150 30 75 26 75 46" fill="none" stroke="#b5832f" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M150 0 V14 C150 30 225 26 225 46" fill="none" stroke="#3d6a9e" stroke-width="3" stroke-linecap="round"/></svg>';
+var COVER_MARK='<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M100 160 V90 C100 55 40 60 30 0" fill="none" stroke="#d9b46a" stroke-width="10" stroke-linecap="round" opacity=".55"/>'+
+  '<path d="M100 160 V90 C100 55 160 60 170 0" fill="none" stroke="#8fb0d6" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg>';
+
+function cover(img){
+  return '<div class="fk-cover'+(img?' has-img':'')+'"'+(img?' style="background-image:url('+esc(img)+')"':'')+'>'+COVER_MARK+
+    '<div class="fk-title"><h1>2027 갈림길</h1><p>둘 중 뭘 골라야 덜 후회할까</p></div></div>';
+}
+
+function chips(list, on){
+  return '<p class="fk-q" id="fk-q">올해 마음에 걸린 갈림길 하나를 골라 주세요</p><div class="fk-chips" role="group" aria-labelledby="fk-q">'+
+    list.map(function(c){ return '<button type="button" class="fk-chip" data-id="'+esc(c.id)+'" aria-pressed="'+(c.id===on)+'">'+esc(c.label)+'</button>'; }).join('')+'</div>';
+}
+
+function side(cls, s, body, win){
+  return '<div class="fk-side '+cls+(win?' win':'')+'">'+(win?'<span class="fk-badge">기운이 더 실리는 쪽</span>':'')+'<h3>'+esc(s.label)+'</h3>'+body+'</div>';
+}
+
+/* 무료 결과: 결정 성향, 고른 고민의 두 갈래 첫 문장, 정하기 좋은 달. 어느 쪽이 이기는지는 보이지 않는다. */
+function free(f, name, opt){
+  opt=opt||{};
+  return '<div class="fk-wrap">'+cover(opt.cover)+chips(f.concerns, f.concern)+
+    '<div class="fk-card"><span class="fk-kicker">'+esc(name)+'님이 결정하는 방식</span><p>'+esc(f.style)+'</p></div>'+
+    '<p class="fk-open">'+named(f.opening, name)+'</p>'+
+    '<div class="fk-fork">'+STEM+'<div class="fk-sides">'+
+      side('act', f.a, '<span class="tag">얻는 것</span><p>'+esc(f.a.first)+'</p>')+
+      side('hold', f.b, '<span class="tag">얻는 것</span><p>'+esc(f.b.first)+'</p>')+
+    '</div><p class="fk-hidden">두 쪽 모두 치르는 것도 있어요. 2027년에 어느 쪽에 기운이 더 실리는지는 결제 후에 보여요.</p></div>'+
+    '<div class="fk-card fk-month"><b>'+esc(f.month)+'월</b><p>이 고민은 <strong>'+esc(f.month)+'월 안에</strong> 정해 보면 좋아요. 그달에 어느 쪽에 힘이 실리는지도 결제 후에 알려 드려요.</p></div>'+
+    '<div style="margin-top:20px"><button type="button" class="fk-btn fk-next">어느 쪽에 기운이 실리는지 보기</button></div></div>';
+}
+
+/* 잠금 미리보기: 결제하면 열리는 것을 실제 개수 그대로 보여 준다(고민 6개, 갈래마다 얻는 것 2줄·치르는 것 2줄, 이유 3줄, 질문 3개, 정할 달). */
+function lock(f, opt){
+  opt=opt||{};
+  var n=f.concerns.length, mine=f.concerns.filter(function(c){ return c.id===f.concern; })[0]||f.concerns[0];
+  return '<div class="fk-wrap" style="padding-top:18px">'+
+    '<div class="fk-card fk-peek"><span class="fk-kicker">'+esc(mine.label)+' — 결제 후 이어지는 내용</span><div class="ghost" aria-hidden="true">'+
+      '<p><b>'+esc(f.a.label)+'</b> 치르는 것 — 처음 몇 달은 ○○ ○○ ○○○.</p><p><b>'+esc(f.b.label)+'</b> 치르는 것 — ○○○ ○○○ ○○ ○○○.</p>'+
+      '<p>2027년의 丁은 ○○○ ○○○○, ○○○ ○○ ○○○○.</p><p>올해는 ○○○ 쪽에 기운이 조금 더 실려요.</p></div>'+
+      '<em>결제하면 이어서 볼 수 있어요</em></div>'+
+    '<div class="fk-card"><span class="fk-kicker">결제하면 열리는 것</span><ul class="fk-list">'+
+      '<li><b>고민 '+n+'개</b><span>고른 고민만이 아니라 '+n+'개 갈림길을 모두 풀어 드려요.</span></li>'+
+      '<li><b>두 갈래</b><span>갈래마다 얻는 것 2줄과 치르는 것 2줄을 적어요.</span></li>'+
+      '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유 3줄을 알려 드려요.</span></li>'+
+      '<li><b>질문 3개</b><span>정하기 전에 스스로 물어볼 질문이에요.</span></li>'+
+      '<li><b>정할 달</b><span>고민마다 몇 월 안에 정하면 좋은지 알려 드려요.</span></li></ul></div>'+
+    '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
+      '<button type="button" class="fk-btn pay fk-pay">4,900원 결제하기</button>'+
+      '<small class="fk-small">결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small>'+
+      '<small class="fk-small">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="fk-err" role="status"></p></div></div>';
+}
+
+/* 유료 결과: 고른 고민을 펼쳐 두고, 나머지 다섯 개는 접어 둔다. */
+function chapterHtml(ch, open){
+  var win=ch.lean.side;
+  function body(s){ return '<span class="tag">얻는 것</span>'+s.gain.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+
+    '<span class="tag">치르는 것</span>'+s.cost.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join(''); }
+  return '<details class="fk-ch"'+(open?' open':'')+'><summary>'+esc(ch.label)+'<small>'+esc(ch.by.month)+'월까지</small></summary><div class="fk-ch-body">'+
+    '<div class="fk-fork">'+STEM+'<div class="fk-sides">'+side('act', ch.a, body(ch.a), win==='act')+side('hold', ch.b, body(ch.b), win==='hold')+'</div></div>'+
+    '<div class="fk-why"><span class="fk-kicker">'+esc(ch.lean.label)+' 쪽에 기운이 실리는 이유</span>'+ch.lean.why.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('')+'</div>'+
+    '<span class="fk-kicker" style="margin-top:14px">정하기 전에 물어볼 것</span><ol class="fk-qs">'+ch.questions.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol>'+
+    '<p class="fk-by">'+esc(ch.by.text)+'</p></div></details>';
+}
+function paid(p, name, opt){
+  opt=opt||{};
+  return '<div class="fk-wrap">'+cover(opt.cover)+
+    '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 다만 기운이 실리는 쪽을 알고 고르면 덜 후회해요.</p>'+
+    p.chapters.map(function(ch, i){ return chapterHtml(ch, i===0); }).join('')+'</div>';
+}
+
+G.FORK_VIEW={free:free, lock:lock, paid:paid, esc:esc};
+})(typeof globalThis!=='undefined'?globalThis:window);

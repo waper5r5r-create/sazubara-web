@@ -210,6 +210,14 @@ function decideMonth(c, side, gan, zhi) {
   return best;
 }
 
+// 두 이유 중 하나가 반대쪽을 가리키면 결론 앞에 그 사실을 먼저 말한다(이유와 결론이 따로 놀지 않게).
+function against(c, side, yearSs, yearRel) {
+  const sign = side === 'act' ? 1 : -1;
+  if (REL_LEAN[yearRel] * sign < 0) return '未는 다른 쪽으로 이끌지만, ';
+  if (c.lean[yearSs] * sign < 0) return '丁의 기운은 다른 쪽을 가리키지만, ';
+  return '';
+}
+
 function chapter(c, gan, zhi, yearSs, yearRel) {
   const group = GROUP[yearSs];
   const score = c.lean[yearSs] + REL_LEAN[yearRel];
@@ -221,7 +229,7 @@ function chapter(c, gan, zhi, yearSs, yearRel) {
   return {
     id: c.id, label: c.label,
     a: card('act'), b: card('hold'),
-    lean: { side, label: c[side], why: [WHY_SS[yearSs], WHY_REL[yearRel], '두 가지를 함께 보면 올해는 ' + doing + ' 쪽에 기운이 조금 더 실려요.'] },
+    lean: { side, label: c[side], why: [WHY_SS[yearSs], WHY_REL[yearRel], against(c, side, yearSs, yearRel) + '두 가지를 함께 보면 올해는 ' + doing + ' 쪽에 기운이 조금 더 실려요.'] },
     questions: QUESTIONS[c.id].slice(),
     by: { month, text: month + '월 안에 정해 보세요. ' + (m.push ? '이 달은 ' + doing + ' 쪽에 힘이 실리는 달이에요.' : '이 달은 두 쪽을 차분히 견주어 보기 좋은 달이에요.') }
   };
