@@ -97,6 +97,7 @@ Vercel 환경변수의 `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`(service_role
 | 2027 신년운세 | 4,900원 | `api/_newyear-content.js` |
 | 연서(여우의 인연 장부) | 9,900원 | `api/_yeonseo-content.js` |
 | 2027 상반기 이직·합격 타이밍 | 7,900원 | `api/_jobtiming-content.js` |
+| 2027 갈림길 | 4,900원 | `api/_fork-content.js` |
 | 기본사주 심층(전체) | 4,900원 | `api/unlock.js` |
 | 기본사주 심층(카테고리 하나) | 990원 | `api/unlock.js` |
 | 오늘의 운세 프리미엄 | 990원 | `api/unlock.js` |

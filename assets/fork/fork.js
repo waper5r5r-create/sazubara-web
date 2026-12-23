@@ -50,7 +50,7 @@ function lock(f, opt){
   return '<div class="fk-wrap" style="padding-top:18px">'+
     '<div class="fk-card fk-peek"><span class="fk-kicker">'+esc(mine.label)+' — 결제 후 이어지는 내용</span><div class="ghost" aria-hidden="true">'+
       '<p><b>'+esc(f.a.label)+'</b> 치르는 것 — 처음 몇 달은 ○○ ○○ ○○○.</p><p><b>'+esc(f.b.label)+'</b> 치르는 것 — ○○○ ○○○ ○○ ○○○.</p>'+
-      '<p>2027년의 丁은 ○○○ ○○○○, ○○○ ○○ ○○○○.</p><p>올해는 ○○○ 쪽에 기운이 조금 더 실려요.</p></div>'+
+      '<p>2027년의 丁은 ○○○ ○○○○, ○○○ ○○ ○○○○.</p><p>2027년에는 ○○○ 쪽에 기운이 조금 더 실려요.</p></div>'+
       '<em>결제하면 이어서 볼 수 있어요</em></div>'+
     '<div class="fk-card"><span class="fk-kicker">결제하면 열리는 것</span><ul class="fk-list">'+
       '<li><b>고민 '+n+'개</b><span>고른 고민 하나만이 아니라 갈림길 '+n+'개를 모두 풀어 드려요.</span></li>'+
@@ -78,9 +78,9 @@ function chapterHtml(ch, open){
 function paid(p, name, opt){
   opt=opt||{};
   return '<div class="fk-wrap">'+cover(opt.cover||COVER_IMG)+
-    '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 다만 기운이 실리는 쪽을 알고 고르면 후회가 줄어요.</p>'+
+    '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 기운이 실리는 쪽은 고를 때 참고해 주세요.</p>'+
     p.chapters.map(function(ch, i){ return chapterHtml(ch, i===0); }).join('')+'</div>';
 }
 
-G.FORK_VIEW={free:free, lock:lock, paid:paid, esc:esc};
+G.FORK_VIEW={cover:function(){ return cover(COVER_IMG); }, free:free, lock:lock, paid:paid, esc:esc};
 })(typeof globalThis!=='undefined'?globalThis:window);

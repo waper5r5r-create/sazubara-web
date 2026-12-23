@@ -5925,6 +5925,7 @@ function reportCoverSource(c,result){
 }
 /* 콘텐츠 허브 카드의 분량·구성 태그: 실제로 내려가는 구성에서 센 값만 쓴다 */
 var HUB_FACTS={love:'18개 항목 · 약 2만 자',wealth:'18개 항목 · 약 2만 자',pocha:'18개 항목 · 약 2만 자',marriage:'18개 항목 · 약 2만 자',ian:'7장 중 2장 무료',yeonseo:'장부 7장 · 90일 달력',newyear:'편지 12통 · 4개 주제',jobtiming:'추천서 7장'};
+HUB_FACTS.fork='고민 6개 · 첫 문장 무료';
 function hubFactsHtml(c){var k=storyCategory(c),t=HUB_FACTS[k];return t?'<span class="rc-facts">'+esc(t)+'</span>':'';}
 function reportCardHtml(c){
   var unlocked = reportStageOwned(c,'story'),available=storyCategory(c)!=='unsupported';
@@ -6172,6 +6173,8 @@ var YS_CONCEPT={id:'20271201-7a3e-4f1b-9c62-5d8e0b4a1f73',title:'여우의 인�
 function isYeonseo(concept){return !!concept&&String(concept.id)===YS_CONCEPT.id;}
 /* 2027 상반기 이직·합격 타이밍: 시우(사주 보는 헤드헌터)가 쓰는 추천서. 문장은 서버(api/_jobtiming-content.js)가 조합하고, 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp',active:true,price_krw:7900};
+/* 2027 갈림길: 고민 여섯 개의 두 갈래. 문장은 서버(api/_fork-content.js)가 조합하고, 화면 코드는 주소에 ?fork=1 이 있을 때만 불러온다. */
+var FK_CONCEPT={id:'b8cfda29-592e-473f-be61-cd75e5ffe536',title:'2027 갈림길',tagline:'둘 중 뭘 골라야 덜 후회할까',category:'신년운세',cover_img_url:'/assets/fork/cover-thumb.webp',active:true,price_krw:4900};
 /* 콘텐츠 등록표. 새 콘텐츠는 여기에 한 칸을 더하면 콘텐츠 탭 카드·묶음, 홈 배너와 풀이꾼, 바로가기 주소(?c=slug),
    결제 이름, 결제 후 돌아오기, 이미 산 경우 다시 열기가 모두 따라온다. (결제 취소 화면 fail.html, 약관 가격표, 서버 등록표는 테스트가 맞는지 확인한다)
    kind 화면 종류 · group 콘텐츠 탭 묶음(year 2027년 준비 / story 이야기로 읽는 사주 / topic 주제별) · who 홈 풀이꾼 이름
@@ -6196,6 +6199,10 @@ var CONTENTS=[
   intro:['좋은 두 달과 조심할 한 달','서류 내기·면접 보기 좋은 날짜','추천서 첫 줄은 무료예요'],
   open:function(){location.href='/?siwoo=1';},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.JT_ON_OWNED==='function')globalThis.JT_ON_OWNED();}},
+ {id:FK_CONCEPT.id,concept:FK_CONCEPT,slug:'fork',letter:'갈림길',ask:'의 2027년, 어느 쪽을 골라야 덜 후회할까?',kind:'fork',group:'year',who:'등불 안내인',single:true,thumb:'/assets/fork/cover-thumb.webp',
+  intro:['버틸까 나갈까, 고백할까 기다릴까 등 고민 6개','갈래마다 얻는 것과 치르는 것','두 갈래의 첫 문장은 무료예요'],
+  open:function(){location.href='/?fork=1';},afterPay:function(){location.replace('/?fork=1&resume=1');},
+  onOwned:function(){if(typeof globalThis.FK_ON_OWNED==='function')globalThis.FK_ON_OWNED();}},
  {id:'운명의-사람은-언제-올까-fyq1z',slug:'love',letter:'연애 사주',ask:'은 언제, 어떤 사람과 이어질까?',kind:'love',group:'topic',who:'해랑',card:'나는 어떤 사람에게 끌릴까?',
   banner:{img:'/assets/banners/love-v2.webp',kicker:'연애 사주',title:'언제, 어떤 사람과<br>이어질까?',note:'앞으로 10년, 연애운 좋은 해'},
   intro:['내가 끌리는 사람과 연애하는 방식','앞으로 10년 중 연애운이 좋은 세 해','썸·다툼·재회, 상황별 대응']},
@@ -10167,6 +10174,12 @@ globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},''
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=9';document.head.appendChild(jtCss);
   var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=12';jtJs.defer=true;document.head.appendChild(jtJs);
+}
+/* 2027 갈림길이 쓰는 사주 계산과 결제 */
+globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
+if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
+  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=1';document.head.appendChild(fkCss);
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=1';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
