@@ -19,7 +19,7 @@ function cover(img){
 }
 
 function chips(list, on){
-  return '<p class="fk-q" id="fk-q">올해 마음에 걸린 갈림길 하나를 골라 주세요</p><div class="fk-chips" role="group" aria-labelledby="fk-q">'+
+  return '<p class="fk-q" id="fk-q">요즘 마음에 걸린 갈림길 하나를 골라 주세요</p><div class="fk-chips" role="group" aria-labelledby="fk-q">'+
     list.map(function(c){ return '<button type="button" class="fk-chip" data-id="'+esc(c.id)+'" aria-pressed="'+(c.id===on)+'">'+esc(c.label)+'</button>'; }).join('')+'</div>';
 }
 
@@ -36,8 +36,8 @@ function free(f, name, opt){
     '<div class="fk-fork">'+STEM+'<div class="fk-sides">'+
       side('act', f.a, '<span class="tag">얻는 것</span><p>'+esc(f.a.first)+'</p>')+
       side('hold', f.b, '<span class="tag">얻는 것</span><p>'+esc(f.b.first)+'</p>')+
-    '</div><p class="fk-hidden">두 쪽 모두 치르는 것도 있어요. 2027년에 어느 쪽에 기운이 더 실리는지는 결제 후에 보여요.</p></div>'+
-    '<div class="fk-card fk-month"><b>'+esc(f.month)+'월</b><p>이 고민은 <strong>'+esc(f.month)+'월 안에</strong> 정해 보면 좋아요. 그달에 어느 쪽에 힘이 실리는지도 결제 후에 알려 드려요.</p></div>'+
+    '</div><p class="fk-hidden">어느 쪽이든 치를 것이 있어요. 2027년에 어느 쪽에 기운이 더 실리는지는 결제하면 볼 수 있어요.</p></div>'+
+    '<div class="fk-card fk-month"><b>'+esc(f.month)+'월</b><p>이 고민은 <strong>'+esc(f.month)+'월까지</strong> 정해 보면 좋아요. '+esc(f.month)+'월에 어느 쪽에 기운이 실리는지도 결제하면 알려 드려요.</p></div>'+
     '<div style="margin-top:20px"><button type="button" class="fk-btn fk-next">어느 쪽에 기운이 실리는지 보기</button></div></div>';
 }
 
@@ -51,8 +51,8 @@ function lock(f, opt){
       '<p>2027년의 丁은 ○○○ ○○○○, ○○○ ○○ ○○○○.</p><p>올해는 ○○○ 쪽에 기운이 조금 더 실려요.</p></div>'+
       '<em>결제하면 이어서 볼 수 있어요</em></div>'+
     '<div class="fk-card"><span class="fk-kicker">결제하면 열리는 것</span><ul class="fk-list">'+
-      '<li><b>고민 '+n+'개</b><span>고른 고민만이 아니라 '+n+'개 갈림길을 모두 풀어 드려요.</span></li>'+
-      '<li><b>두 갈래</b><span>갈래마다 얻는 것 2줄과 치르는 것 2줄을 적어요.</span></li>'+
+      '<li><b>고민 '+n+'개</b><span>고른 고민 하나만이 아니라 갈림길 '+n+'개를 모두 풀어 드려요.</span></li>'+
+      '<li><b>두 갈래</b><span>갈래마다 얻는 것 2줄, 치르는 것 2줄로 정리해 드려요.</span></li>'+
       '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유 3줄을 알려 드려요.</span></li>'+
       '<li><b>질문 3개</b><span>정하기 전에 스스로 물어볼 질문이에요.</span></li>'+
       '<li><b>정할 달</b><span>고민마다 몇 월 안에 정하면 좋은지 알려 드려요.</span></li></ul></div>'+
@@ -76,7 +76,7 @@ function chapterHtml(ch, open){
 function paid(p, name, opt){
   opt=opt||{};
   return '<div class="fk-wrap">'+cover(opt.cover)+
-    '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 다만 기운이 실리는 쪽을 알고 고르면 덜 후회해요.</p>'+
+    '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 다만 기운이 실리는 쪽을 알고 고르면 후회가 줄어요.</p>'+
     p.chapters.map(function(ch, i){ return chapterHtml(ch, i===0); }).join('')+'</div>';
 }
 
