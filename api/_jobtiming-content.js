@@ -19,7 +19,7 @@ const concept = {
   title: '2027 상반기 이직·합격 타이밍',
   tagline: '사주 보는 헤드헌터 시우의 추천서',
   category: '일·진로',
-  cover_img_url: '/assets/siwoo/cover-thumb.webp',
+  cover_img_url: '/assets/siwoo/cover-thumb.webp?v=2',
   active: true,
   price_krw: 7900
 };

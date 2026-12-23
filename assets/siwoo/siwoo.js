@@ -56,8 +56,8 @@ function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'au
 var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4',Q1:'vq1',Q2:'vq2',Q3:'vq3',Q4:'vq4',Q5:'vq5'}, sound=false;
 function artHtml(img, short){
   var v=VID[img], src=ART+'video/'+v;
-  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp)">'+
-    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=3" src="'+src+'.mp4?v=3" aria-hidden="true"></video>'+
+  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v=2)">'+
+    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=4" src="'+src+'.mp4?v=4" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
     '<button type="button" class="jt-pause" aria-pressed="false" aria-label="영상 멈춤">❚❚</button>':'')+'</figure>';
 }
@@ -76,7 +76,7 @@ function scene(img, lines, short){
 /* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
 var PANEL={F1:'F1',F2:'F2',F3:'F3'};
 function panel(img, lines, fx, up){
-  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=2" alt="" loading="lazy" decoding="async">'+(fx?'<span class="fx" aria-hidden="true">'+fx+'</span>':'')+
+  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=3" alt="" loading="lazy" decoding="async">'+(fx?'<span class="fx" aria-hidden="true">'+fx+'</span>':'')+
     '<figcaption class="bubble'+(up?' up':'')+'">'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
 }
 function wirePanels(){
@@ -189,8 +189,8 @@ function entryStart(){
   var SE=G.StoryEntry; if (!SE||!SE.wanted('se-siwoo')) return null;
   var nm=S.name?S.name+'님':'';
   return SE.start(root,{key:'se-siwoo',theme:'siwoo',fx:'dust',label:'시우가 추천서 첫 장을 보여 주는 장면',who:'시우',tap:'화면을 누르면 추천서를 펼쳐요',
-    shots:[{src:ART+'S3.webp',alt:'추천서 폴더를 펼쳐 든 시우',pos:'50% 40%'},{src:ART+'S2.webp',alt:'달력에 동그라미를 치는 시우',pos:'50% 40%'}],
-    faces:[{src:ART+'S3.webp',size:'108px auto',pos:'-36px -56px'},{src:ART+'F1.webp',size:'106px auto',pos:'-34px -41px'}],
+    shots:[{src:ART+'S3.webp?v=2',alt:'추천서 폴더를 펼쳐 든 시우',pos:'50% 40%'},{src:ART+'S2.webp?v=2',alt:'달력에 동그라미를 치는 시우',pos:'50% 40%'}],
+    faces:[{src:ART+'S3.webp?v=2',size:'108px auto',pos:'-36px -56px'},{src:ART+'F1.webp?v=2',size:'106px auto',pos:'-34px -41px'}],
     lines:[(nm?nm+', ':'')+'추천서를 쓰기 시작했어요.','어디 보자… 사주를 펼쳐 보니 첫 줄이 떠올랐어요.'],
     paper:{seal:{text:'推'},kicker:(S.name?S.name+'님 추천서':'내 추천서')+' · 2027 상반기',head:['내 추천서'],sign:'헤드헌터 시우'},
     fill:function(f){ var st=f.style||{},th=f.theme||{}; return {head:st.image?['「'+st.image+'」']:null,kw:th.title||'',title:f.firstLine||''}; },
@@ -211,7 +211,7 @@ async function showFree(){
     '<div class="jt-card jt-chars"><span class="jt-kicker">태어난 날의 두 글자</span>'+
       '<div class="pair"><div><b>'+esc(c.gan)+'</b><small>'+esc(c.ganKr)+' · 나 자신</small></div><div><b>'+esc(c.zhi)+'</b><small>'+esc(c.zhiKr)+' · 내 바탕</small></div></div>'+
       '<h3>「'+esc(f.style.image)+'」</h3>'+paras(f.style.line)+'<p class="sub">바탕에는 '+esc(c.base)+'이 있어요.</p></div>'+
-    panel('F2',['올해 흐름도 같이 볼게요.','2027년 상반기, '+nm+'님에게 오는 기운은…'],'',true)+
+    panel('F2',['2027년 상반기 흐름도 같이 볼게요.',nm+'님에게 오는 기운은…'],'',true)+
     '<div class="jt-card"><span class="jt-kicker">2027 상반기 주제</span><h3>'+esc(f.theme.title)+'</h3>'+paras(f.theme.body)+'</div>'+
     '<div class="jt-card jt-cal"><span class="jt-kicker">2027 상반기 여섯 달</span><div class="months">'+
       cal.map(function(x){ return x.open?'<div class="m open"><span>'+x.month+'월</span><i aria-hidden="true">★</i><small>좋은 달</small></div>':x.past?'<div class="m past"><span>'+x.month+'월</span><i aria-hidden="true">·</i><small>지나간 달</small></div>':'<div class="m"><span>'+x.month+'월</span><i aria-hidden="true">?</i><small>봉투 안에</small></div>'; }).join('')+
@@ -275,7 +275,7 @@ function blockHtml(b){
 function openScene(done){
   if (reduce){ done(); return; }
   var src=ART+'video/vopen', fin=false;
-  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=1)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=1" src="'+src+'.mp4?v=1" aria-hidden="true"></video></figure>'+
+  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=2)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=2" src="'+src+'.mp4?v=2" aria-hidden="true"></video></figure>'+
     '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉인을 열어 볼게요.</p></div>'+
     '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
   top();

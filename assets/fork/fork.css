@@ -47,7 +47,7 @@
 .fk-side.win>.fk-badge{color:#fff}
 .fk-side.win h3{color:inherit}
 .fk-side.act.win h3{color:#8c6220}.fk-side.hold.win h3{color:var(--hold)}
-.fk-badge{position:absolute;top:-13px;right:10px;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff}
+.fk-badge{display:inline-block;margin:0 0 4px;padding:3px 9px;line-height:1.35;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff}
 .fk-side.act .fk-badge{background:#9a6c22}.fk-side.hold .fk-badge{background:var(--hold)}
 .fk .fk-hidden{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,var(--act-2),var(--hold-2));font-size:1rem}
 .fk-month{display:flex;align-items:center;gap:14px}

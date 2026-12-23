@@ -6183,7 +6183,7 @@ function isIan(concept){return !!concept&&String(concept.id)===IAN_CONCEPT.id;}
 var YS_CONCEPT={id:'20271201-7a3e-4f1b-9c62-5d8e0b4a1f73',title:'여우의 인연 장부',tagline:'끊긴 줄, 아직 이어져 있을까',category:'연애',cover_img_url:'/assets/yeonseo/cover-thumb.webp?v=2',active:true,price_krw:9900};
 function isYeonseo(concept){return !!concept&&String(concept.id)===YS_CONCEPT.id;}
 /* 2027 상반기 이직·합격 타이밍: 시우(사주 보는 헤드헌터)가 쓰는 추천서. 문장은 서버(api/_jobtiming-content.js)가 조합하고, 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
-var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp',active:true,price_krw:7900};
+var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp?v=2',active:true,price_krw:7900};
 /* 2027 갈림길: 고민 여섯 개의 두 갈래. 문장은 서버(api/_fork-content.js)가 조합하고, 화면 코드는 주소에 ?fork=1 이 있을 때만 불러온다. */
 var FK_CONCEPT={id:'b8cfda29-592e-473f-be61-cd75e5ffe536',title:'2027 갈림길',tagline:'둘 중 뭘 골라야 덜 후회할까',category:'신년운세',cover_img_url:'/assets/fork/cover-thumb.webp',active:true,price_krw:4900};
 /* 콘텐츠 등록표. 새 콘텐츠는 여기에 한 칸을 더하면 콘텐츠 탭 카드·묶음, 홈 배너와 풀이꾼, 바로가기 주소(?c=slug),
@@ -6206,7 +6206,7 @@ var CONTENTS=[
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
   open:function(){location.href='/?yeonseo=1';},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.YS_ON_OWNED==='function')globalThis.YS_ON_OWNED();}},
- {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp',
+ {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp?v=2',
   intro:['좋은 두 달과 조심할 한 달','서류 내기·면접 보기 좋은 날짜','추천서 첫 줄은 무료예요'],
   open:function(){location.href='/?siwoo=1';},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.JT_ON_OWNED==='function')globalThis.JT_ON_OWNED();}},
@@ -6417,9 +6417,9 @@ function nyResultHtml(free,name){
  var sp=nySplit(free),best=sp.left,watch=free.watch,hn=best.length>1?best.length-1:0,hw=hn===2?'두 개':hn+'개',late=sp.past.length||sp.watchPast;
  if(late)return '<section class="ny-result" aria-label="2027년 흐름 요약"><p class="ny-kicker">2027년 · 내 사주 기준</p>'+
   '<h2 class="ny-answer">'+(name?name+'의 ':'')+'2027년,<br>'+(best.length?'<b>'+best[0]+'월</b>에 흐름이 좋아요':'좋은 달은 모두 지나갔어요')+'</h2>'+
-  '<p class="ny-answer-sub">'+(hn?'남은 좋은 달이 <b>'+hw+' 더</b> 있어요.<br>':best.length?'올해 남은 좋은 달은 이 달이에요.<br>':'')+(sp.watchPast?'조심할 달이던 '+watch+'월은 지나갔어요.':'조심할 달은 한 번, <b>'+watch+'월</b>이에요.')+'<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
+  '<p class="ny-answer-sub">'+(hn?best[0]+'월 말고도 좋은 달이 <b>'+hw+' 더</b> 있어요.<br>':best.length?'올해 남은 좋은 달은 이 달이에요.<br>':'')+(sp.watchPast?'조심할 달이던 '+watch+'월은 지나갔어요.':'조심할 달은 한 번, <b>'+watch+'월</b>이에요.')+'<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
   '<div class="ny-dals">'+nyDalCardsHtml(free)+'</div>'+
-  (hn?'<p class="ny-dals-note">남은 좋은 달 '+best.length+'개 중 '+hn+'개는 가려져 있어요. 나머지는 유료 콘텐츠에서 볼 수 있어요.</p>':'')+'</section>';
+  (hn?'<p class="ny-dals-note">'+best[0]+'월을 뺀 나머지 좋은 달은 유료 콘텐츠에서 볼 수 있어요.</p>':'')+'</section>';
  return '<section class="ny-result" aria-label="2027년 흐름 요약"><p class="ny-kicker">2027년 · 내 사주 기준</p>'+
   '<h2 class="ny-answer">'+(name?name+'의 ':'')+'2027년,<br><b>'+best[0]+'월</b>에 흐름이 좋아요</h2>'+
   '<p class="ny-answer-sub">좋은 달이 <b>'+hw+' 더</b> 있어요.<br>조심할 달은 한 번, <b>'+watch+'월</b>이에요.<br>이유는 그 달 편지에 적어 뒀어요.</p>'+
