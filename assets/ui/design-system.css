@@ -1061,7 +1061,13 @@ html:not([data-theme="dark"]) .zhirel-chip.rel-liuhe span,html:not([data-theme="
 html:not([data-theme="dark"]) .zhirel-chip.rel-chong span,html:not([data-theme="dark"]) .zhirel-chip.rel-xing span{color:#9a4f57}
 html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .saju-hero-cta:focus-visible,.today-peek:focus-visible,.year-peek-row:focus-visible{outline-color:#f0d38c}
-.header-actions .header-icon-btn{width:44px;height:44px}
+.header-actions .header-icon-btn{position:relative;width:44px;height:44px;padding:10px}
+.header-actions .header-icon-btn::before{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--ds-ink);opacity:.06}
+.header-actions .header-icon-btn svg{position:relative;width:24px;height:24px}
+.app-header .mark{font-weight:700}
+/* 하단 탭: 켜진 표시는 아이콘 면 색과 글자 굵기만 (금색 줄은 뺌) */
+.tab-btn.active::before{display:none}
+.tab-btn.active>span:last-child{font-weight:700}
 .report-chips button{min-height:44px}
 .btn-link{min-height:44px}
 .sl-links a{padding:12px 0}
@@ -1084,14 +1090,15 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 /* 콘텐츠 탭 맨 위 돌아가는 배너 (신년운세 + 이안·연서·서림) */
 .rf-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rf-track::-webkit-scrollbar{display:none}
-.rf-track>.report-feature{flex:0 0 100%;scroll-snap-align:start}
+.rf-track>.report-feature{flex:0 0 100%;scroll-snap-align:start;box-shadow:none} /* 가로로 넘기는 틀이 그림자를 잘라 모서리에 회색 네모가 생기던 것 */
 .rf-dots{margin:4px 0 0}
 .report-feature.is-rot .rf-title{font-size:1.6rem;line-height:1.2}
 .report-feature.is-rot .rf-text{max-width:54%}
 .rf-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px}
 .rf-ctrl .rf-dots{margin:0}
+html[data-theme="dark"] .rf-dots i:not(.on){background:#ffffff59}
 .rf-pause{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#6b6f82;cursor:pointer}
-.rf-pause span{font-size:.75rem;line-height:1;letter-spacing:-1px}
+.rf-pause svg{width:22px;height:22px}
 .rf-pause:focus-visible{outline:2px solid #c9a24e;outline-offset:-4px}
 
 /* 2027 한 줄: 무료풀이 결과 맨 위. 밤하늘 판 위에 키워드 한 단어만 크게, 결제는 안쪽 판에 가격 → 버튼 순서 */
