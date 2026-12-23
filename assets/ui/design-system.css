@@ -1222,3 +1222,25 @@ html[data-theme="dark"] .field label,html[data-theme="dark"] .field .check-row,h
 .check-row{min-height:44px;cursor:pointer}.check-row input{width:22px;height:22px;flex:none}
 .ny-nav button{min-height:44px;min-width:44px}
 .reader-cta small{font-size:var(--ds-fs-label)}
+
+/* 어두운 화면: 크림색으로 튀던 잠금 칸·알약·대운 칸을 밤 바탕에 맞춘다 */
+.pc-side{display:contents}
+.pc-toc{display:none}
+.everyday-saju .y27-line{margin-top:24px}
+.lock-peek+.saju-bridge{margin-top:0}
+html[data-theme="dark"] .lock-peek,.report-page .lock-peek{border-color:#ffffff1f;background:linear-gradient(160deg,#1f2449,#171b3a)}
+html[data-theme="dark"] .lock-peek .lp-k,.report-page .lock-peek .lp-k,html[data-theme="dark"] .lock-peek li::marker,.report-page .lock-peek li::marker,.report-page .ny-peek .lp-list li b{color:var(--tx-on-gold)}
+html[data-theme="dark"] .lock-peek .lp-list,.report-page .lock-peek .lp-list,html[data-theme="dark"] .lock-peek .lp-count,.report-page .lock-peek .lp-count{color:var(--tx-on-2)}
+html:not([data-theme="dark"]) .app .lock-peek .lp-list li::marker{color:var(--tx-gold)}
+html[data-theme="dark"] .rc-facts{background:#ffffff14;color:var(--tx-on-2)}
+html[data-theme="dark"] #view-today .locked-card{background:radial-gradient(120% 80% at 50% 0%,#2b3568 0%,#151c3d 60%,#0b1024 100%);border-color:#e0ad5544;color:var(--tx-on)}
+html[data-theme="dark"] #view-today .locked-card :is(h3,h4,.locked-title,.section-title,strong,b){color:var(--tx-on)!important}
+html[data-theme="dark"] #view-today .locked-card :is(.section-desc,small,span:not(.lock-ic),.cost-badge,.cost-term,.cost-note){color:var(--tx-on-2)!important}
+html[data-theme="dark"] #view-today .locked-card .lock-ic{color:var(--tx-on-gold)}
+html[data-theme="dark"] .toast{background:#f3ead6;color:var(--tx-ink)}
+html[data-theme="dark"] .couple-today-badge{color:color-mix(in srgb,var(--tier-color) 45%,#fff)}
+html[data-theme="dark"] .daeun-chip{border-color:#ffffff1f;background:#1f2449}
+html[data-theme="dark"] .daeun-chip.current{border-color:var(--ds-gold);background:#2a3060;box-shadow:none}
+html[data-theme="dark"] .daeun-chip .gz{color:var(--tx-on)}
+html[data-theme="dark"] .daeun-chip .age,html[data-theme="dark"] .daeun-chip .ss,html[data-theme="dark"] .daeun-chip.is-same .ss{color:var(--tx-on-2)}
+#compat-result>.card+.card,#compat-result>.card~.card{margin-top:24px}
