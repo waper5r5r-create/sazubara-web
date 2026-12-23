@@ -199,12 +199,19 @@ const DOING = { quit: ['나가는', '버티는'], confess: ['고백하는', '기
 
 const pickSide = (score, gan) => (score > 0 ? 'act' : score < 0 ? 'hold' : (GAN.indexOf(gan) % 2 === 0 ? 'act' : 'hold'));
 
+// 고를 수 있는 첫 달: 기준 날짜(한국 시각)가 든 달의 다음 달부터. 2027년 전이면 1월부터, 남은 달이 없으면 13.
+function firstMonth(date) {
+  const k = new Date(date.getTime() + 9 * 3600000), y = k.getUTCFullYear();
+  return y < 2027 ? 1 : y > 2027 ? 13 : k.getUTCMonth() + 2;
+}
+
 // 결론 내기 좋은 달: 그 달의 십성이 이긴 쪽에 힘을 싣고, 그 달 지지가 내 일지와 잘 맞는 달.
 // 그 달 십성이 이긴 쪽을 미는 달을 먼저 고르고, 그 안에서 지지가 잘 맞는 달. 미는 달이 없으면 지지만 본다(문구도 중립).
-function decideMonth(c, side, gan, zhi) {
+function decideMonth(c, side, gan, zhi, from) {
   const sign = side === 'act' ? 1 : -1;
   let best = null;
   MONTHS.forEach(([mg, mz], i) => {
+    if (i + 1 < from) return;
     const dir = sign * c.lean[shishen(gan, mg)], rel = ZHI_SCORE[zhiRelation(zhi, mz)];
     const key = [dir > 0 ? 1 : 0, dir + rel];
     if (!best || key[0] > best.key[0] || (key[0] === best.key[0] && key[1] > best.key[1])) best = { month: i + 1, key, push: dir > 0 };
@@ -220,11 +227,11 @@ function against(c, side, yearSs, yearRel) {
   return '';
 }
 
-function chapter(c, gan, zhi, yearSs, yearRel) {
+function chapter(c, gan, zhi, yearSs, yearRel, from) {
   const group = GROUP[yearSs];
   const score = c.lean[yearSs] + REL_LEAN[yearRel];
   const side = pickSide(score, gan);
-  const m = decideMonth(c, side, gan, zhi), month = m.month;
+  const m = decideMonth(c, side, gan, zhi, from), month = m && m.month;
   const doing = DOING[c.id][side === 'act' ? 0 : 1];
   // 모듈 상수를 그대로 내보내지 않는다(받은 쪽이 고쳐도 다음 사람 결과가 바뀌지 않게)
   const card = s => ({ side: s, label: c[s], gain: T[c.id][s][group].gain.slice(), cost: T[c.id][s][group].cost.slice() });
@@ -234,17 +241,19 @@ function chapter(c, gan, zhi, yearSs, yearRel) {
     lean: { side, label: c[side], why: [WHY_SS[yearSs], WHY_REL[yearRel], against(c, side, yearSs, yearRel) + '두 기운을 함께 보면 2027년에는 ' + doing + ' 쪽에 기운이 조금 더 실려요.'] },
     questions: QUESTIONS[c.id].slice(),
     branch: branch(c.id, group, zhi),
-    by: { month, text: month + '월까지 정해 보세요. ' + (m.push ? '이달은 ' + doing + ' 쪽에 기운이 실리는 달이에요.' : '이달은 두 쪽을 차분히 견주어 보기 좋은 달이에요.') }
+    by: m && { month, text: month + '월까지 정해 보세요. ' + (m.push ? '이달은 ' + doing + ' 쪽에 기운이 실리는 달이에요.' : '이달은 두 쪽을 차분히 견주어 보기 좋은 달이에요.') }
   };
 }
 
+// from: 고를 수 있는 첫 달(firstMonth). 남은 달이 없으면 by와 month가 null이다.
 // 내 사주로 조합한 갈림길. 잘못된 입력이면 null. concern이 없으면 첫 고민(quit)을 무료로 보여 준다.
 function compose(input) {
   const { gan, zhi } = input || {};
   if (typeof gan !== 'string' || gan.length !== 1 || !GAN.includes(gan) || typeof zhi !== 'string' || zhi.length !== 1 || !ZHI.includes(zhi) || GAN.indexOf(gan) % 2 !== ZHI.indexOf(zhi) % 2) return null;
   const pick = CONCERNS.find(c => c.id === input.concern) || CONCERNS[0];
   const yearSs = shishen(gan, YEAR.gan), yearRel = zhiRelation(zhi, YEAR.zhi);
-  const chapters = CONCERNS.map(c => chapter(c, gan, zhi, yearSs, yearRel));
+  const from = input.from || 1;
+  const chapters = CONCERNS.map(c => chapter(c, gan, zhi, yearSs, yearRel, from));
   const mine = chapters.find(ch => ch.id === pick.id);
   return {
     free: {
@@ -254,11 +263,25 @@ function compose(input) {
       style: STYLE[gan],
       a: { label: mine.a.label, first: mine.a.gain[0] },
       b: { label: mine.b.label, first: mine.b.gain[0] },
-      month: mine.by.month,
+      month: mine.by && mine.by.month,
       ss: SS_NAME[yearSs]
     },
     paid: { first: pick.id, chapters: [mine].concat(chapters.filter(ch => ch !== mine)) }
   };
 }
 
-module.exports = { concept, compose, CONCERNS, T, STYLE, QUESTIONS, WHY_SS, WHY_REL, OPENING };
+// 화면에 보낼 유료 본문. 새 문장과 뜻이 겹치는 기존 문장은 여기서 빼고,
+// 여섯 고민에 똑같은 2027년 설명 두 줄은 year로 한 번만 보낸다.
+function deliver(paid) {
+  const keep = (list, skip) => list.filter((_, i) => !skip.includes(i));
+  return {
+    first: paid.first,
+    year: paid.chapters[0].lean.why.slice(0, 2),
+    chapters: paid.chapters.map(ch => {
+      const { skip, ...branch } = ch.branch, side = s => ({ ...s, gain: keep(s.gain, skip[s.side].gain), cost: keep(s.cost, skip[s.side].cost) });
+      return { ...ch, a: side(ch.a), b: side(ch.b), lean: { ...ch.lean, why: ch.lean.why.slice(2) }, questions: keep(ch.questions, skip.questions), branch };
+    })
+  };
+}
+
+module.exports = { concept, compose, deliver, firstMonth, CONCERNS, T, STYLE, QUESTIONS, WHY_SS, WHY_REL, OPENING };

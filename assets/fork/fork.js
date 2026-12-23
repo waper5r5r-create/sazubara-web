@@ -30,7 +30,7 @@ function side(cls, s, body, win){
 }
 
 /* 헤어질까 / 더 볼까를 고른 모두에게, 무료와 유료 양쪽에 보인다 */
-var SAFE='<p class="fk-safe">두려움이나 위협을 느낀다면 풀이와 상관없이 내 안전부터 챙기세요.</p>';
+var SAFE='<p class="fk-safe">두려움이나 위협을 느낀다면 풀이와 상관없이 내 안전부터 챙기세요. 급하면 112, 상담은 여성긴급전화 1366(24시간)이에요.</p>';
 function safe(id){ return id==='breakup'?SAFE:''; }
 
 /* 무료 결과: 결정 성향, 고른 고민의 두 갈래 첫 문장, 정하기 좋은 달. 어느 쪽이 이기는지는 보이지 않는다. */
@@ -43,7 +43,7 @@ function free(f, name, opt){
       side('act', f.a, '<span class="tag">얻는 것</span><p>'+esc(f.a.first)+'</p>')+
       side('hold', f.b, '<span class="tag">얻는 것</span><p>'+esc(f.b.first)+'</p>')+
     '</div><p class="fk-hidden">어느 쪽이든 치를 것이 있어요. 2027년에 어느 쪽에 기운이 더 실리는지는 결제하면 볼 수 있어요.</p></div>'+
-    '<div class="fk-card fk-month"><b>'+esc(f.month)+'월</b><p>이 고민은 <strong>'+esc(f.month)+'월까지</strong> 정해 보면 좋아요. '+esc(f.month)+'월에 어느 쪽에 기운이 실리는지도 결제하면 알려 드려요.</p></div>'+
+    (f.month?'<div class="fk-card fk-month"><b>'+esc(f.month)+'월</b><p>이 고민은 <strong>'+esc(f.month)+'월까지</strong> 정해 보면 좋아요. '+esc(f.month)+'월에 어느 쪽에 기운이 실리는지도 결제하면 알려 드려요.</p></div>':'')+
     '<div style="margin-top:20px"><button type="button" class="fk-btn fk-next">어느 쪽에 기운이 실리는지 보기</button></div></div>';
 }
 
@@ -62,7 +62,7 @@ function lock(f, opt){
       '<li><b>두 갈래</b><span>갈래마다 얻는 것과 치르는 것을 두세 가지씩 알려 드려요.</span></li>'+
       '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유를 알려 드려요.</span></li>'+
       '<li><b>확인할 것</b><span>정하기 전에 물어볼 질문과, 내 글자에 맞춘 확인할 것 하나를 드려요.</span></li>'+
-      '<li><b>정할 달</b><span>고민마다 몇 월 안에 정하면 좋은지 알려 드려요.</span></li></ul></div>'+
+      (f.month?'<li><b>정할 달</b><span>고민마다 몇 월 안에 정하면 좋은지 알려 드려요.</span></li>':'')+'</ul></div>'+
     '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
       '<button type="button" class="fk-btn pay fk-pay">4,900원 결제하기</button>'+
       '<small class="fk-small">결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small>'+
@@ -70,28 +70,27 @@ function lock(f, opt){
 }
 
 /* 유료 결과: 고른 고민을 펼쳐 두고, 나머지 다섯 개는 접어 둔다.
-   branch는 태어난 날 아래 글자로 갈리는 문장. skip에 적힌 기존 문장은 뜻이 겹쳐 그리지 않는다. */
-function keep(list, skip){ return list.filter(function(t, i){ return !skip||skip.indexOf(i)<0; }); }
+   branch는 태어난 날 아래 글자로 갈리는 문장. 2027년에 남은 달이 없으면 by가 비어 있다. */
 function ps(list){ return list.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join(''); }
 function chapterHtml(ch, open){
-  var win=ch.lean.side, br=ch.branch, sk=(br&&br.skip)||{};
-  function body(s){ var k=sk[s.side]||{}; return '<span class="tag">얻는 것</span>'+ps(keep(s.gain, k.gain))+'<span class="tag">치르는 것</span>'+ps(keep(s.cost, k.cost)); }
+  var win=ch.lean.side, br=ch.branch, why=ch.lean.why;
+  function body(s){ return '<span class="tag">얻는 것</span>'+ps(s.gain)+'<span class="tag">치르는 것</span>'+ps(s.cost); }
   function deep(s){ return '<div class="fk-deep-side '+s.side+'"><h4>'+esc(s.label)+'</h4><p>'+esc(br[s.side])+'</p></div>'; }
-  return '<details class="fk-ch"'+(open?' open':'')+'><summary>'+esc(ch.label)+'<small>'+esc(ch.by.month)+'월까지</small></summary><div class="fk-ch-body">'+safe(ch.id)+
+  return '<details class="fk-ch"'+(open?' open':'')+'><summary>'+esc(ch.label)+(ch.by?'<small>'+esc(ch.by.month)+'월까지</small>':'')+'</summary><div class="fk-ch-body">'+safe(ch.id)+
     (br?'<div class="fk-now"><span class="fk-kicker">지금 내 마음</span><p>'+esc(br.now)+'</p></div>':'')+
     '<div class="fk-fork">'+STEM+'<div class="fk-sides">'+side('act', ch.a, body(ch.a), win==='act')+side('hold', ch.b, body(ch.b), win==='hold')+'</div></div>'+
     (br?'<div class="fk-deep"><span class="fk-kicker">내가 태어난 날 글자로 더 보면</span>'+deep(ch.a)+deep(ch.b)+'</div>':'')+
-    '<div class="fk-why"><span class="fk-kicker">2027년에 기운이 더 실리는 쪽</span><p>'+esc(ch.lean.why[2])+'</p></div>'+
-    '<span class="fk-kicker fk-ask">정하기 전에 물어볼 것</span><ol class="fk-qs">'+keep(ch.questions, sk.questions).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol>'+
+    '<div class="fk-why"><span class="fk-kicker">2027년에 기운이 더 실리는 쪽</span><p>'+esc(why[why.length-1])+'</p></div>'+
+    '<span class="fk-kicker fk-ask">정하기 전에 물어볼 것</span><ol class="fk-qs">'+ch.questions.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ol>'+
     (br?'<div class="fk-check"><span class="fk-kicker">그리고 하나만 확인해 보세요</span><p>'+esc(br.check)+'</p></div>':'')+
-    '<p class="fk-by">'+esc(ch.by.text)+'</p></div></details>';
+    (ch.by?'<p class="fk-by">'+esc(ch.by.text)+'</p>':'')+'</div></details>';
 }
 /* 2027년 두 글자의 뜻은 여섯 고민에 똑같으므로 맨 위에서 한 번만 말한다 */
 function paid(p, name, opt){
   opt=opt||{};
   return '<div class="fk-wrap">'+cover(opt.cover||COVER_IMG)+
     '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 기운이 실리는 쪽은 고를 때 참고해 주세요.</p>'+
-    '<div class="fk-card fk-year"><span class="fk-kicker">2027년과 나</span>'+ps(p.chapters[0].lean.why.slice(0,2))+'</div>'+
+    (p.year?'<div class="fk-card fk-year"><span class="fk-kicker">2027년과 나</span>'+ps(p.year)+'</div>':'')+
     p.chapters.map(function(ch, i){ return chapterHtml(ch, i===0); }).join('')+'</div>';
 }
 

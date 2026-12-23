@@ -4,6 +4,7 @@
 //   place    전체 목록에 보이는 자리: 'front' DB 콘텐츠 앞, 'back' DB 콘텐츠 뒤, null 이면 DB(report_concepts)에 있는 콘텐츠라 여기서 넣지 않는다
 //   sold     DB 없이 이 표만으로 결제할 수 있는 콘텐츠
 //   ownPrice 단계 공통 값(STAGE_PRICE) 대신 concept.price_krw로 파는 콘텐츠
+//   dated    구매한 날이 필요한 콘텐츠. read의 셋째 값으로 그날(모르면 null)이 온다
 //   read(q, access) 콘텐츠 하나를 열 때 내려줄 본문. 내 사주가 필요한데 없으면 null(→ 400 MISSING_SAJU)
 const career = require('./_career-content');
 const marriage = require('./_marriage-content');
@@ -29,8 +30,13 @@ const CONTENTS = [
   { concept: jobtiming.concept, place: 'front', sold: true, ownPrice: true,
     read(q, access) { const r = jobtiming.compose({ gan: q.gan, zhi: q.zhi, weak: q.weak, branch: q.branch, field: q.field, stage: q.stage, why: q.why, want: q.want }); return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? r.paid : null }; } },
   // 2027 갈림길: 내 일간·일지와 고른 고민(concern)으로 두 갈래를 조합한다.
-  { concept: fork.concept, place: 'front', sold: true, ownPrice: true,
-    read(q, access) { const r = fork.compose({ gan: q.gan, zhi: q.zhi, concern: q.concern }); return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? r.paid : null }; } },
+  // 정할 달은 지난 달이 나오지 않게 무료는 오늘, 유료는 구매한 날 다음 달부터 고른다(다시 열어도 그대로). 구매한 날을 모르면 달을 뺀다.
+  { concept: fork.concept, place: 'front', sold: true, ownPrice: true, dated: true,
+    read(q, access, boughtAt) {
+      const from = access.story ? (boughtAt ? fork.firstMonth(boughtAt) : 13) : fork.firstMonth(new Date());
+      const r = fork.compose({ gan: q.gan, zhi: q.zhi, concern: q.concern, from });
+      return r && { rows: [], access, preview: !access.story, free: r.free, paid: access.story ? fork.deliver(r.paid) : null };
+    } },
   { concept: love.concept, place: null, sold: false, read: storyAndDetail(love) },
   { concept: wealth.concept, place: null, sold: false, read: storyAndDetail(wealth) },
   { concept: career.concept, place: 'back', sold: true, read: storyAndDetail(career) },

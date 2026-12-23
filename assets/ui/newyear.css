@@ -51,7 +51,7 @@
 .ny-offer .ny-price-note{margin:9px 0 0;color:var(--tx-ink-2);font-size:var(--ds-fs-label)}
 .ny-end{text-align:center}
 .ny-share{width:100%;min-height:46px;background:#fff8e614;color:var(--tx-on);border-color:#d9a95766}
-.ny-disclaimer{color:var(--tx-on-2);font-size:var(--ds-fs-label);line-height:1.7;margin:0}
+.disclaimer.ny-disclaimer{color:var(--tx-on-2);font-size:var(--ds-fs-label);line-height:1.7;margin:0}
 /* 홈·콘텐츠 탭 배너: 왼쪽 하늘에 글자, 오른쪽에 다온 */
 .ny-banner{position:relative;display:block;flex:0 0 100%;width:100%;aspect-ratio:16/9;padding:0;border:1px solid #d9a95766;border-radius:18px;overflow:hidden;background:#0d1430;text-align:left;cursor:pointer;scroll-snap-align:center;scroll-snap-stop:always}
 .ny-banner img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:right center}

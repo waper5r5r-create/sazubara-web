@@ -273,6 +273,7 @@ body{background:var(--ds-paper)}
 .compat-ledger{display:flex;gap:14px;align-items:flex-start}
 .compat-ledger img{flex:0 0 84px;width:84px;height:112px;object-fit:cover;border-radius:10px}
 .compat-ledger-kicker{margin:0 0 4px;font-size:var(--ds-fs-label);font-weight:700;color:var(--tx-gold)}
+[data-theme="dark"] .compat-ledger-kicker{color:var(--tx-on-gold)}
 .compat-ledger-title{margin:0 0 6px;font-size:var(--ds-fs-body);font-weight:700;color:var(--ds-ink)}
 .compat-ledger-sub{margin:0 0 12px;font-size:var(--ds-fs-cap);line-height:1.7;color:var(--ds-ink-2)}
 .compat-ledger-go{min-height:44px;padding:0 16px;border-radius:14px;border:0;background:#1b2140;color:var(--tx-on);font-weight:700}
@@ -621,7 +622,7 @@ html:not([data-theme="dark"]) .site-menu .sheet-close,html:not([data-theme="dark
 .saju-sal li:first-child{border-top:0;padding-top:4px}
 .saju-sal li p{margin:10px 0 0;font-size:var(--ds-fs-body);line-height:1.7;color:var(--ds-ink);word-break:keep-all}
 .saju-sal li p.sal-good{margin-top:6px;color:var(--ds-ink-2)}
-[data-theme="dark"] .saju-sal .shinsal-badge{background:#ffffff12;color:var(--tx-on-gold)}
+[data-theme="dark"] .shinsal-badges .shinsal-badge,[data-theme="dark"] .saju-sal .shinsal-badge{background:#ffffff12;color:var(--tx-on-gold)}
 .saju-sal li::before{content:none!important;display:none!important}
 .saju-sal li,.saju-sal li:first-child{padding-left:0!important}
 /* 살 이름표: 위 .saju-hook li span(위 여백 6px·작은 알약)이 이름표와 그 안의 한자에까지 겹쳐 글자가 아래로 밀리던 것을 되돌린다 */

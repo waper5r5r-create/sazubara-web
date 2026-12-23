@@ -3,6 +3,7 @@ const { presentConcept } = require('../_report-presentation');
 const contents = require('../_contents');
 const { sbFetch, getQuery, checkAdminSecret } = require('../_supabase');
 const { STAGE_PRICE, rowsAt, reportAccess } = require('../_report-access');
+const { purchasedAt } = require('../_purchased-at');
 
 function shortSentences(text) {
   return String(text).match(/[^.!?]+[.!?]?/g)?.slice(0, 2).join('').trim() || '';
@@ -26,7 +27,8 @@ module.exports = async (req, res) => {
     if (registered) {
       if (!registered.read(q, { story: false, detail: false })) return res.status(400).json({ok:false, error:'MISSING_SAJU'});
       const access = await reportAccess(q.device_id || '', conceptId);
-      return res.status(200).json({ok:true, ...registered.read(q, access)});
+      const boughtAt = registered.dated && access.story ? await purchasedAt(q.device_id || '', conceptId) : null;
+      return res.status(200).json({ok:true, ...registered.read(q, access, boughtAt)});
     }
     if (conceptId) {
       const concepts = await rowsAt('/report_concepts?id=eq.' + encodeURIComponent(conceptId) + '&select=id,active');
