@@ -1149,3 +1149,76 @@ html body .char-me.has-char:not(.is-invite){min-height:590px}
 /* 결제 칸 위 실제 숫자 (api/stats.js): 산 사람 수·구매자 후기 별점 */
 .offer-proof{margin:10px 0 0;text-align:center;font-size:var(--ds-fs-cap);line-height:1.5;color:#dfe2f0}
 .ny-offer .offer-proof,.ian-offer .offer-proof{color:#3f4456}
+
+/* ===== 3차: 공통 값 하나로 (전면 개선 2026-12) =====
+   글자 12·14·16·18·22·28·34 / 줄간격 제목 1.35 · 짧은 글 1.5 · 긴 글 1.7 / 간격 4·8·12·16·24·32·48
+   모서리 카드 20 · 버튼 14 · 알약 / 버튼 기본 52(금색, 한 화면에 하나) · 보조 48(테두리) · 작은 버튼 44 */
+:root{
+ --ds-fs-label:.75rem;--ds-fs-cap:.875rem;--ds-fs-body:1rem;--ds-fs-h3:1.125rem;--ds-fs-h2:1.375rem;--ds-fs-h1:1.75rem;--ds-fs-hero:2.125rem;
+ --ds-lh-title:1.35;--ds-lh-short:1.5;--ds-lh-long:1.7;--ds-ls-title:-.02em;
+ --ds-sp-1:4px;--ds-sp-2:8px;--ds-sp-3:12px;--ds-sp-4:16px;--ds-sp-5:24px;--ds-sp-6:32px;--ds-sp-7:48px;
+ --ds-btn-1:52px;--ds-btn-2:48px;--ds-btn-3:44px;
+ --ds-gutter:16px;--ds-pad:16px;--ds-gap:16px;
+ /* 오행 다섯 색: 원국 점·오행 막대·별자리가 모두 이 값을 쓴다 */
+ --el-wood:#3f9a7c;--el-fire:#d4573a;--el-earth:#bd8a2c;--el-metal:#8f98ad;--el-water:#4f73c4;
+}
+body{letter-spacing:0}
+.section-title,.card>.section-title,.tab-intro h1,.saju-result-head h1,.home-contents>h2,.report-list-title,.next-steps h2,.star-gift h2,.album-heading{line-height:var(--ds-lh-title);letter-spacing:var(--ds-ls-title)}
+.section-desc,.fortune-tile .body,.portrait-text,.saju-hook li p{line-height:var(--ds-lh-long);letter-spacing:0}
+.hint,.disclaimer,.report-card .tagline{line-height:var(--ds-lh-short)}
+.home-contents{margin-top:var(--ds-sp-7)}
+/* 버튼 세 가지와 네 상태 */
+.btn-primary{min-height:var(--ds-btn-1);font-size:var(--ds-fs-body)}
+.btn-secondary,.share-btn{min-height:var(--ds-btn-2);font-size:var(--ds-fs-body)}
+.chip-btn,.today-peek-go,.tile-go,.reader-cta button{min-height:var(--ds-btn-3)}
+.btn-primary,.btn-secondary,.share-btn,.chip-btn{transition:transform .12s ease-out,background-color .16s ease-out,filter .16s ease-out}
+.btn-primary:active:not(:disabled),.btn-secondary:active:not(:disabled),.share-btn:active:not(:disabled),.chip-btn:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.btn-primary:hover:not(:disabled){filter:brightness(1.05)}.btn-secondary:hover:not(:disabled),.share-btn:hover:not(:disabled){border-color:var(--ds-gold)}}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.share-btn:focus-visible,.chip-btn:focus-visible{outline:2px solid var(--ds-gold-ink);outline-offset:3px}
+.btn-primary[aria-busy="true"],.btn-secondary[aria-busy="true"]{opacity:.72;cursor:progress}
+@media(prefers-reduced-motion:reduce){.btn-primary,.btn-secondary,.share-btn,.chip-btn{transition:none}.btn-primary:active,.btn-secondary:active,.share-btn:active,.chip-btn:active{transform:none!important}}
+/* 헤더: 아이콘 뒤 회색 원을 없앤다 */
+.header-actions .header-icon-btn::before{display:none}
+.report-page .report-page-back{width:44px;height:44px;min-width:44px;min-height:44px}
+.site-legal a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
+.offer-refund a{display:inline-flex;align-items:center;min-height:44px}
+.offer-toc-k{min-height:44px;display:flex;align-items:center}
+/* 읽기 화면: 큰 그림 바로 위에 같은 그림이 작게 한 번 더 나오던 칸은 화면에서 빼고 제목만 읽어 주기용으로 둔다 */
+.report-page>.reader-cover,.report-page>.pocha-cover{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);border:0!important}
+/* 가격 바 높이만큼 아래를 비워 글을 가리지 않는다 */
+.report-page.has-cta{padding-bottom:96px}
+/* 달 카드: 휴대폰에서는 한 줄에 하나 */
+@media(max-width:767px){.deep-months{grid-template-columns:minmax(0,1fr)}.deep-months li{padding:16px;border-radius:14px}}
+.deep-months p{font-size:var(--ds-fs-body)!important;line-height:var(--ds-lh-long)!important}
+.near-months p{font-size:var(--ds-fs-body);line-height:var(--ds-lh-long)}
+/* 고른 이유: 어두운 말풍선 안에서는 어두운 판으로 */
+.wolha-say .year-why,.near-months .year-why{background:#ffffff12;color:#eceef6}
+.wolha-say .year-why b,.near-months .year-why b{color:#f0d38c}
+
+/* --- 대비 4.5:1 --- */
+html:not([data-theme="dark"]) .shinsal-badge,html:not([data-theme="dark"]) .shinsal-badge .hj{color:#17617f;opacity:1}
+.rc-facts{color:#5a5e74}
+html[data-theme="dark"] .saju-hook .saju-hook-kicker{color:var(--ds-gold-ink)}
+html[data-theme="dark"] .daeun-chip .ss,html[data-theme="dark"] .daeun-chip.is-same .ss{color:#4a5068;opacity:1}
+html[data-theme="dark"] .tabs-bar .tab-btn:not(.active){color:#a3a8c0}
+html[data-theme="dark"] .report-card[data-cat] .report-format{color:var(--ds-gold-ink)}
+.report-page .wolha-bubble .hint{color:#b7bbcc}
+.report-page .love-steps .love-a-to{color:#b9c4f5}
+.report-page .wolha-name{color:#f09aa0}
+.deep-report .deep-no,.seorim-deep .deep-no,.haerang-deep .deep-no,.gumbi-deep .deep-no{color:#7d550c!important}
+.dviz-force li:not(.on) span,.dviz-force em,.dviz-row small,.dviz-cap{color:#5f6375!important}
+.dviz-force li.on em,.dviz-row.is-dom small{color:#7d550c!important}.dviz-row.is-weak small{color:#3f5f8a!important}
+.gumbi-scale .gumbi-scale-kicker,.gumbi-scale .scale-verdict strong,.gumbi-talk .ledger-row .wolha-year,.gumbi-deep .wolha-year{color:#7d550c}
+.deep-report .wolha-months span,.gumbi-deep .wolha-months span{background:#f3e6c4;color:#6a4a10}
+.deep-stars i{color:#6b6f82}
+.deep-report .wolha-name{color:#a8323c}
+.route-note .route-basis{color:#4d615e}
+html:not([data-theme="dark"]) .home-content-card small{color:#5d6075}
+.sl-links a{display:inline-flex;align-items:center;min-height:44px}
+html:not([data-theme="dark"]){--ds-ink-3:#62667a}
+html:not([data-theme="dark"]) .fortune-tile .tile-go{color:#80570f}
+html[data-theme="dark"] .field label,html[data-theme="dark"] .field .check-row,html[data-theme="dark"] .birth-time-label{color:var(--ds-ink-2)}
+/* 체크 줄은 줄 전체를 누를 수 있게 44px, 편지 달 버튼도 44px */
+.check-row{min-height:44px;cursor:pointer}.check-row input{width:22px;height:22px;flex:none}
+.ny-nav button{min-height:44px;min-width:44px}
+.reader-cta small{font-size:var(--ds-fs-label)}

@@ -1916,7 +1916,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
-<link rel="stylesheet" href="/assets/ui/design-system.css?v=76">
+<link rel="stylesheet" href="/assets/ui/design-system.css?v=77">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>try{if(localStorage.getItem('byeolcheop_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -4742,7 +4742,7 @@ function albumFirstPageHtml(result,list){
    방향 = 상대 일간 오행의 방위(목 동·화 남·금 서·수 북·토 사이), 거리 = 궁합(가까울수록 깊은 인연), 밝기 = 궁합.
    별을 누르면 별첩이 펼쳐져 그 사람의 수호수와 "OO님과 나"를 읽는다. 등급 글자는 쓰지 않는다. ---- */
 var SKY_DIR={목:0,화:90,금:180,수:-90};
-var SKY_TINT={목:'#3f9a82',화:'#c8603f',토:'#b8903f',금:'#b9b4c8',수:'#4566b8'};
+var SKY_TINT={목:'var(--el-wood)',화:'var(--el-fire)',토:'var(--el-earth)',금:'var(--el-metal)',수:'var(--el-water)'};
 var NEBULA_ART='/assets/album/deep-space-v3.webp'; /* 위아래 흐림을 그림에 미리 넣어 CSS 마스크 없이 움직인다 */
 /* 대부분의 궁합 점수가 50~69점이라 점수 구간만 쓰면 모두 같은 말이 된다. 일지 관계(7가지) → 일간 관계(5가지) 순으로 말을 고른다. */
 var SKY_ZHI_WORD={sanhe:'함께하면 힘이 나는 인연',liuhe:'편안하게 스며드는 인연',same:'닮은 점이 많은 인연',hai:'작은 오해만 조심하면 되는 인연',yuanjin:'표현이 엇갈리기 쉬운 인연',xing:'맞춰 가며 단단해지는 인연',chong:'서로에게 자극이 되는 인연'};
@@ -6146,6 +6146,7 @@ document.addEventListener('scroll',function(e){
   bar.querySelector('button').addEventListener('click',function(){var g=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});});
   requestAnimationFrame(function(){bar.classList.add('on');});}
  else if(bar)bar.classList.toggle('on',show);
+ root.classList.toggle('has-cta',!!(bar&&show));
 },true);
 /* 사주 없이 리포트를 고르면 기억해뒀다가, 입력이 끝나는 즉시 이어서 연다. */
 var PENDING_REPORT=null;
@@ -7640,7 +7641,7 @@ function zhiRamyeon(z){return /[축인진신술]/.test(ZHI_KR[z])?'이라면':'�
 /* 심층 리포트 그림: 오행 막대와 다섯 가지 힘 칩. 글만 이어지던 섹션 맨 위에 한눈에 보는 그림을 둔다. */
 function deepWxBars(result,dom,weak){var c=result.wxCount||{},tot=0,max=1;WX_ORDER_D.forEach(function(w){tot+=c[w]||0;if((c[w]||0)>max)max=c[w];});
  return '<div class="dviz-wx" role="img" aria-label="오행 분포 '+WX_ORDER_D.map(function(w){return w+' '+(c[w]||0)+'개';}).join(', ')+'">'+WX_ORDER_D.map(function(w){var v=c[w]||0;return '<div class="dviz-row'+(w===dom?' is-dom':'')+(w===weak?' is-weak':'')+'"><b>'+w+'</b><span class="dviz-track"><i style="width:'+(v?Math.max(8,Math.round(v/max*100)):0)+'%;background:'+WX_TONE_D[w]+'"></i></span><em>'+v+'</em>'+(w===dom?'<small>가장 강함</small>':w===weak?'<small>채울 기운</small>':'<small></small>')+'</div>';}).join('')+'<p class="dviz-cap">태어난 '+(result.time?'여덟':'여섯')+' 글자 중 각 기운의 수예요.</p></div>';}
-var WX_ORDER_D=['목','화','토','금','수'],WX_TONE_D={목:'#6f9a7a',화:'#d0806b',토:'#c9a46a',금:'#9aa3b5',수:'#5f7fa8'};
+var WX_ORDER_D=['목','화','토','금','수'],WX_TONE_D=SKY_TINT;
 function deepForceChips(keys,gods,deep){return '<ul class="dviz-force">'+keys.map(function(k){var t=deep.tenGodPresence[k]||{},has=!!gods[k];return '<li class="'+(has?'on':'')+'"><i></i><span>'+esc(t.title||'')+'</span><em>'+(has?'있음':'비어 있음')+'</em></li>';}).join('')+'</ul>';}
 /* 10년 단위 흐름에서 바로 앞 시기와 같은 결의 기운이 이어질 때: 같은 문단을 되풀이하지 않고 이어지는 흐름으로 읽어 준다. */
 var DAEUN_SAME='앞의 10년과 같은 결의 기운이 한 번 더 이어지는 시기예요. 새로 방향을 바꾸기보다, 앞 시기에 시작한 것을 깊고 단단하게 다지는 10년으로 쓰면 같은 기운이 두 배의 힘을 내요.';
