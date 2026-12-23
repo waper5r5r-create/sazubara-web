@@ -10,7 +10,8 @@
 // PAID_UNLOCK_PRICE_BY_KEY(또는 compat- 접두사는 고정가)에 대조해서 검증합니다.
 // 같은 orderId로 다시 호출돼도 DB의 unique 제약 때문에 중복 지급되지 않습니다.
 
-const { ensureDevice, sbFetch, getQuery, readJsonBody } = require('./_supabase');
+const { sbFetch, getQuery, readJsonBody } = require('./_supabase');
+const { saveUnlock, SAVE_RETRY_BODY } = require('./_save-unlock');
 const { linkedDeviceIds, deviceFilter } = require('./_account');
 const { newOrderId } = require('./_payment-quote');
 const { createTossPay, finishTossPay, siteOrigin } = require('./_tosspay');
@@ -129,7 +130,15 @@ async function handlePost(req, res) {
     });
     data = await tossRes.json();
 
-    if (!tossRes.ok) {
+    // 저장 실패 뒤 다시 열었을 때: 이미 승인된 결제는 다시 승인하지 않고 조회만 해서 이어 간다.
+    if (!tossRes.ok && ['ALREADY_PROCESSED_PAYMENT', 'DUPLICATED_REQUEST'].includes(data.code)) {
+      const lookup = await fetch('https://api.tosspayments.com/v1/payments/' + encodeURIComponent(paymentKey), { headers: { Authorization: 'Basic ' + basicAuth } });
+      if (!lookup.ok) {
+        res.status(502).json({ ok: false, error: 'PAYMENT_LOOKUP_FAILED' });
+        return;
+      }
+      data = await lookup.json();
+    } else if (!tossRes.ok) {
       res.status(tossRes.status).json({ ok: false, error: data.code || 'CONFIRM_FAILED', message: data.message || '결제 승인에 실패했습니다.' });
       return;
     }
@@ -141,26 +150,20 @@ async function handlePost(req, res) {
       return;
     }
 
-    await ensureDevice(deviceId);
-    const insertRes = await sbFetch('/paid_unlocks', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify({
-        device_id: deviceId,
-        unlock_key: unlockKey,
-        order_id: data.orderId,
-        amount: data.totalAmount
-      })
+    // 승인 뒤 저장: 잠깐 실패하면 다시 시도하고, 끝내 안 되면 기록을 남기고 "다시 열어 주세요"(503)로 돌려준다.
+    const saved = await saveUnlock({
+      table: 'paid_unlocks',
+      payload: { device_id: deviceId, unlock_key: unlockKey, order_id: data.orderId, amount: data.totalAmount },
+      matches,
+      item: 'unlock:' + unlockKey
     });
-    if (!insertRes.ok) {
-      if (insertRes.status !== 409) throw new Error('UNLOCK_INSERT_FAILED');
-      const conflict = await sbFetch('/paid_unlocks?order_id=eq.' + encodeURIComponent(orderId) + '&select=device_id,unlock_key,amount');
-      if (!conflict.ok) throw new Error('ORDER_LOOKUP_FAILED');
-      const saved = await conflict.json();
-      if (!saved.some(matches)) {
-        res.status(409).json({ok:false,error:'ORDER_CONFLICT'});
-        return;
-      }
+    if (saved.conflict) {
+      res.status(409).json({ok:false,error:'ORDER_CONFLICT'});
+      return;
+    }
+    if (!saved.ok) {
+      res.status(503).json(SAVE_RETRY_BODY);
+      return;
     }
 
     res.status(200).json({ ok: true, unlockKey: unlockKey, orderId: data.orderId, approvedAt: data.approvedAt });
