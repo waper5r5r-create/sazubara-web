@@ -68,7 +68,7 @@ const T = {
     hold: {
       peer: { gain: ['쌓아 둔 자리를 지키며 내 편을 늘릴 수 있어요.', '함께 버틴 사람들과 더 단단해져요.'], cost: ['비슷한 사람과 계속 비교되는 피로가 남아요.', '내 몫을 주장해야 할 순간이 자주 와요.'] },
       output: { gain: ['지금 자리에서 내 재주를 새로 보여 줄 판이 생겨요.', '익숙한 곳이라 시도에 드는 힘이 적어요.'], cost: ['하고 싶은 말을 삼키는 날이 늘어요.', '답답함이 쌓이면 엉뚱한 데서 터질 수 있어요.'] },
-      wealth: { gain: ['안정된 수입 위에서 다음을 차분히 준비해요.', '버틴 시간이 경력과 돈으로 남아요.'], cost: ['더 나은 조건을 놓쳤다는 생각이 들 수 있어요.', '일은 늘고 보상은 그대로인 달이 있어요.'] },
+      wealth: { gain: ['안정된 수입 위에서 다음을 차분히 준비해요.', '쌓은 경력이 다음 조건을 이야기할 때 힘이 돼요.'], cost: ['더 나은 조건을 놓쳤다는 생각이 들 수 있어요.', '일은 늘고 보상은 그대로인 달이 있어요.'] },
       officer: { gain: ['버틴 만큼 인정과 자리가 따라와요.', '맡은 일을 끝까지 해낸 사람이라는 평이 남아요.'], cost: ['책임이 늘어 쉬는 시간이 줄어요.', '윗사람과의 긴장이 한동안 이어져요.'] },
       resource: { gain: ['일하면서 자격과 공부를 함께 챙길 수 있어요.', '도와주는 사람이 곁에 있어 덜 외로워요.'], cost: ['변화 없이 하루가 흘러가는 느낌이 들어요.', '준비만 하다 때를 넘길 수 있어요.'] }
     }
@@ -125,23 +125,23 @@ const T = {
     act: {
       peer: { gain: ['함께하는 자리에 쓰며 사람을 얻어요.', '내 몫을 당당히 챙기는 경험이 돼요.'], cost: ['남과 비교해 더 쓰게 될 수 있어요.', '빌려주거나 나눠 낸 돈이 돌아오지 않을 수 있어요.'] },
       output: { gain: ['나를 키우는 데 쓴 돈이 재주로 돌아와요.', '좋아하는 일에 쓰며 기운이 살아나요.'], cost: ['기분 따라 쓰는 돈이 늘어요.', '작은 지출이 모여 크게 느껴져요.'] },
-      wealth: { gain: ['돈이 돈을 부르는 곳에 써 볼 기회가 와요.', '큰 물건을 살 때 좋은 조건을 만날 수 있어요.'], cost: ['한 번에 크게 나가 마음이 불안할 수 있어요.', '욕심을 내면 계획보다 커져요.'] },
+      wealth: { gain: ['쓴 만큼 나에게 남는 곳을 골라 써 볼 수 있어요.', '큰 물건을 살 때 좋은 조건을 만날 수 있어요.'], cost: ['한 번에 크게 나가 마음이 불안할 수 있어요.', '욕심을 내면 계획보다 커져요.'] },
       officer: { gain: ['필요한 자격과 장비에 쓰면 일에 힘이 붙어요.', '체면을 지킬 자리에 제대로 쓸 수 있어요.'], cost: ['보여 주기 위한 지출이 생겨요.', '갚아야 할 돈이 늘면 부담이 커져요.'] },
       resource: { gain: ['배움과 건강에 쓴 돈이 오래 남아요.', '집이나 문서에 쓰는 돈이 안정감을 줘요.'], cost: ['당장 눈에 보이는 결과가 늦어요.', '쓸지 말지 오래 고민하느라 지쳐요.'] }
     },
     hold: {
       peer: { gain: ['남과 비교하는 지출을 줄여 통장이 단단해져요.', '모은 돈이 내 힘이 돼요.'], cost: ['모임에서 빠지는 날이 늘 수 있어요.', '아끼는 모습이 인색해 보일까 신경 쓰여요.'] },
       output: { gain: ['쓰고 싶은 마음을 다스리는 힘이 생겨요.', '모은 돈으로 나중에 크게 시도할 수 있어요.'], cost: ['좋아하는 걸 참느라 기운이 빠져요.', '참은 만큼 한 번에 터질 수 있어요.'] },
-      wealth: { gain: ['목표한 돈이 숫자로 쌓이는 걸 봐요.', '불안한 때를 버틸 여유가 생겨요.'], cost: ['돈이 들어올 기회를 지나칠 수 있어요.', '아끼는 데만 마음이 가 피곤해져요.'] },
+      wealth: { gain: ['목표한 금액에 얼마나 가까워졌는지 눈으로 확인해요.', '불안한 때를 버틸 여유가 생겨요.'], cost: ['돈이 들어올 기회를 지나칠 수 있어요.', '아끼는 데만 마음이 가 피곤해져요.'] },
       officer: { gain: ['빚과 고정비를 정리해 마음이 가벼워져요.', '계획대로 지키는 습관이 남아요.'], cost: ['꼭 필요한 데까지 아끼다 손해를 볼 수 있어요.', '규칙이 너무 빡빡하면 오래 못 가요.'] },
-      resource: { gain: ['미래를 위한 준비금이 생겨 마음이 놓여요.', '돈 공부를 하며 다음 선택을 준비해요.'], cost: ['나를 돌보는 데 쓰는 돈까지 줄일 수 있어요.', '준비만 하다 쓸 때를 놓칠 수 있어요.'] }
+      resource: { gain: ['미래를 위한 준비금을 차근차근 마련해요.', '돈 공부를 하며 다음 선택을 준비해요.'], cost: ['나를 돌보는 데 쓰는 돈까지 줄일 수 있어요.', '준비만 하다 쓸 때를 놓칠 수 있어요.'] }
     }
   },
   move: {
     act: {
       peer: { gain: ['새 곳에서 내 자리를 처음부터 만들 수 있어요.', '나와 맞는 사람들을 새로 만나요.'], cost: ['익숙한 사람들과 멀어지는 쓸쓸함이 있어요.', '처음 몇 달은 혼자 해결할 일이 많아요.'] },
       output: { gain: ['새 환경이 새로운 생각을 불러와요.', '내가 원하는 생활을 그려 볼 수 있어요.'], cost: ['적응하는 데 생각보다 힘이 들어요.', '들뜬 마음에 준비를 건너뛸 수 있어요.'] },
-      wealth: { gain: ['일이나 돈의 기회가 있는 곳으로 옮겨요.', '생활비 구조를 새로 짤 기회예요.'], cost: ['옮기는 데 드는 돈이 커요.', '집과 계약 문제로 신경 쓸 일이 많아요.'] },
+      wealth: { gain: ['일과 생활비 조건을 새로 견주어 볼 수 있어요.', '생활비 구조를 새로 짤 기회예요.'], cost: ['옮기는 데 드는 돈이 커요.', '집과 계약 문제로 신경 쓸 일이 많아요.'] },
       officer: { gain: ['나를 누르던 환경에서 벗어나요.', '새 자리에서 더 큰 역할을 맡을 수 있어요.'], cost: ['새 곳의 규칙에 다시 맞춰야 해요.', '떠나는 이유를 주변에 설명해야 해요.'] },
       resource: { gain: ['배우고 싶던 곳, 쉬고 싶던 곳으로 갈 수 있어요.', '나를 돌볼 여유가 생겨요.'], cost: ['돕던 사람들과 거리가 생겨요.', '돌아올 길을 자꾸 떠올리게 돼요.'] }
     },
@@ -157,16 +157,16 @@ const T = {
 
 // 기운이 더 실리는 쪽의 이유: 올해 천간 丁이 내 일간에게 어떤 십성인가
 const WHY_SS = {
-  bigyeon: '2027년의 丁은 나와 같은 기운이라, 내 뜻대로 움직이려는 힘이 커져요.',
-  geopjae: '2027년의 丁은 나와 겨루는 기운이라, 가만히 있기보다 뭔가 바꾸고 싶어져요.',
-  siksin: '2027년의 丁은 내가 만들어 내는 기운이라, 해 보고 싶은 걸 행동으로 옮기기 좋아요.',
-  sanggwan: '2027년의 丁은 틀을 깨는 기운이라, 참아 온 것을 바꾸려는 마음이 강해져요.',
-  pyeonjae: '2027년의 丁은 기회를 잡는 기운이라, 움직이는 쪽에 결과가 따라오기 쉬워요.',
-  jeongjae: '2027년의 丁은 차곡차곡 쌓는 기운이라, 지키는 쪽에 결과가 남기 쉬워요.',
-  pyeongwan: '2027년의 丁은 나를 시험하는 기운이라, 부딪혀 넘어서는 쪽에 힘이 실려요.',
-  jeonggwan: '2027년의 丁은 자리와 인정의 기운이라, 지금 자리를 지키는 쪽에 힘이 실려요.',
-  pyeonin: '2027년의 丁은 새로 배우는 기운이라, 다른 길을 살펴보는 쪽에 마음이 끌려요.',
-  jeongin: '2027년의 丁은 나를 돕는 기운이라, 곁에 있는 것을 지키는 쪽이 편안해요.'
+  bigyeon: '2027년의 丁은 나와 같은 기운이라, 내 뜻대로 정하려는 힘이 커져요.',
+  geopjae: '2027년의 丁은 나와 겨루는 기운이라, 마음이 쉽게 가만있지 않아요.',
+  siksin: '2027년의 丁은 내가 만들어 내는 기운이라, 생각을 행동으로 옮기기 쉬워요.',
+  sanggwan: '2027년의 丁은 틀을 깨는 기운이라, 참아 온 것을 그대로 두기 어려워요.',
+  pyeonjae: '2027년의 丁은 기회를 잡는 기운이라, 눈앞의 선택지가 넓어 보여요.',
+  jeongjae: '2027년의 丁은 차곡차곡 쌓는 기운이라, 손에 쥔 것을 꼼꼼히 따지게 돼요.',
+  pyeongwan: '2027년의 丁은 나를 시험하는 기운이라, 부담스러운 일과 마주하기 쉬워요.',
+  jeonggwan: '2027년의 丁은 자리와 인정의 기운이라, 책임과 약속을 무겁게 여기게 돼요.',
+  pyeonin: '2027년의 丁은 새로 배우는 기운이라, 다른 길도 한 번쯤 살펴보고 싶어져요.',
+  jeongin: '2027년의 丁은 나를 돕는 기운이라, 곁에 있는 것들이 더 소중하게 느껴져요.'
 };
 const WHY_REL = {
   chong: '2027년의 未가 내 날 글자와 부딪혀요. 그대로 있으려 해도 바뀌는 일이 생기기 쉬운 해예요.',
@@ -189,10 +189,8 @@ const QUESTIONS = {
   move: ['떠나고 싶은 게 장소인가요, 지금의 나인가요?', '옮긴 곳에서 첫 달을 어떻게 보낼지 그려지나요?', '여기 남는다면 무엇을 바꿔 보고 싶나요?']
 };
 
-const OPENING = {
-  act: '2027년의 {name}님은 이 결정을 미룰수록 마음이 더 쓰이는 해예요.',
-  hold: '2027년의 {name}님은 서두르지 않을수록 답이 또렷해지는 해예요.'
-};
+// 무료 첫 줄. 어느 쪽이 이기는지 드러내지 않는다(그건 유료).
+const OPENING = '2027년의 {name}님에게 이 갈림길은 어느 쪽을 골라도 얻는 것과 치르는 것이 함께 있어요.';
 
 // '…는 쪽' 꼴
 const DOING = { quit: ['나가는', '버티는'], confess: ['고백하는', '기다리는'], breakup: ['헤어지는', '더 지켜보는'], start: ['시작하는', '미루는'], spend: ['쓰는', '모으는'], move: ['떠나는', '머무는'] };
@@ -200,35 +198,39 @@ const DOING = { quit: ['나가는', '버티는'], confess: ['고백하는', '기
 const pickSide = (score, gan) => (score > 0 ? 'act' : score < 0 ? 'hold' : (GAN.indexOf(gan) % 2 === 0 ? 'act' : 'hold'));
 
 // 결론 내기 좋은 달: 그 달의 십성이 이긴 쪽에 힘을 싣고, 그 달 지지가 내 일지와 잘 맞는 달.
+// 그 달 십성이 이긴 쪽을 미는 달을 먼저 고르고, 그 안에서 지지가 잘 맞는 달. 미는 달이 없으면 지지만 본다(문구도 중립).
 function decideMonth(c, side, gan, zhi) {
   const sign = side === 'act' ? 1 : -1;
   let best = null;
   MONTHS.forEach(([mg, mz], i) => {
-    const s = sign * c.lean[shishen(gan, mg)] + ZHI_SCORE[zhiRelation(zhi, mz)];
-    if (!best || s > best.s) best = { month: i + 1, s };
+    const dir = sign * c.lean[shishen(gan, mg)], rel = ZHI_SCORE[zhiRelation(zhi, mz)];
+    const key = [dir > 0 ? 1 : 0, dir + rel];
+    if (!best || key[0] > best.key[0] || (key[0] === best.key[0] && key[1] > best.key[1])) best = { month: i + 1, key, push: dir > 0 };
   });
-  return best.month;
+  return best;
 }
 
 function chapter(c, gan, zhi, yearSs, yearRel) {
   const group = GROUP[yearSs];
   const score = c.lean[yearSs] + REL_LEAN[yearRel];
   const side = pickSide(score, gan);
-  const month = decideMonth(c, side, gan, zhi);
-  const card = s => ({ side: s, label: c[s], gain: T[c.id][s][group].gain, cost: T[c.id][s][group].cost });
+  const m = decideMonth(c, side, gan, zhi), month = m.month;
+  const doing = DOING[c.id][side === 'act' ? 0 : 1];
+  // 모듈 상수를 그대로 내보내지 않는다(받은 쪽이 고쳐도 다음 사람 결과가 바뀌지 않게)
+  const card = s => ({ side: s, label: c[s], gain: T[c.id][s][group].gain.slice(), cost: T[c.id][s][group].cost.slice() });
   return {
     id: c.id, label: c.label,
     a: card('act'), b: card('hold'),
-    lean: { side, label: c[side], why: [WHY_SS[yearSs], WHY_REL[yearRel]] },
-    questions: QUESTIONS[c.id],
-    by: { month, text: month + '월 안에 정해 보세요. 이 달은 ' + DOING[c.id][side === 'act' ? 0 : 1] + ' 쪽에 힘이 실리는 달이에요.' }
+    lean: { side, label: c[side], why: [WHY_SS[yearSs], WHY_REL[yearRel], '두 가지를 함께 보면 올해는 ' + doing + ' 쪽에 기운이 조금 더 실려요.'] },
+    questions: QUESTIONS[c.id].slice(),
+    by: { month, text: month + '월 안에 정해 보세요. ' + (m.push ? '이 달은 ' + doing + ' 쪽에 힘이 실리는 달이에요.' : '이 달은 두 쪽을 차분히 견주어 보기 좋은 달이에요.') }
   };
 }
 
 // 내 사주로 조합한 갈림길. 잘못된 입력이면 null. concern이 없으면 첫 고민(quit)을 무료로 보여 준다.
 function compose(input) {
   const { gan, zhi } = input || {};
-  if (typeof gan !== 'string' || gan.length !== 1 || !GAN.includes(gan) || typeof zhi !== 'string' || zhi.length !== 1 || !ZHI.includes(zhi)) return null;
+  if (typeof gan !== 'string' || gan.length !== 1 || !GAN.includes(gan) || typeof zhi !== 'string' || zhi.length !== 1 || !ZHI.includes(zhi) || GAN.indexOf(gan) % 2 !== ZHI.indexOf(zhi) % 2) return null;
   const pick = CONCERNS.find(c => c.id === input.concern) || CONCERNS[0];
   const yearSs = shishen(gan, YEAR.gan), yearRel = zhiRelation(zhi, YEAR.zhi);
   const chapters = CONCERNS.map(c => chapter(c, gan, zhi, yearSs, yearRel));
@@ -237,7 +239,7 @@ function compose(input) {
     free: {
       concern: pick.id,
       concerns: CONCERNS.map(c => ({ id: c.id, label: c.label })),
-      opening: OPENING[mine.lean.side],
+      opening: OPENING,
       style: STYLE[gan],
       a: { label: mine.a.label, first: mine.a.gain[0] },
       b: { label: mine.b.label, first: mine.b.gain[0] },
@@ -248,4 +250,4 @@ function compose(input) {
   };
 }
 
-module.exports = { concept, compose, CONCERNS, T, STYLE, QUESTIONS, WHY_SS, WHY_REL };
+module.exports = { concept, compose, CONCERNS, T, STYLE, QUESTIONS, WHY_SS, WHY_REL, OPENING };
