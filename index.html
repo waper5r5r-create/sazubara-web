@@ -6498,7 +6498,7 @@ var StoryEntry=(function(){
   var kind=FX[cfg.fx]||FX.snow,cv=q('.se-fx'),cx=cv.getContext&&cv.getContext('2d'),dpr=window.devicePixelRatio||1,parts=[];
   function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
   for(var i=0;i<kind.n;i++)parts.push(kind.make());
-  function frame(t){if(!wrap.isConnected)return;cx.clearRect(0,0,cv.width,cv.height);parts.forEach(function(p){kind.draw(cx,p,cv.width,cv.height,t,dpr);});raf=requestAnimationFrame(frame);}
+  function frame(t){if(!wrap.isConnected){drop();return;}cx.clearRect(0,0,cv.width,cv.height);parts.forEach(function(p){kind.draw(cx,p,cv.width,cv.height,t,dpr);});raf=requestAnimationFrame(frame);}
   if(cx){size();addEventListener('resize',size);raf=requestAnimationFrame(frame);}
   /* 주인공 말: 얼굴이 먼저 바뀌고, 잠깐 뒤에 글자가 한 글자씩 */
   function say(text,face,wait){
@@ -6541,11 +6541,17 @@ var StoryEntry=(function(){
    later(finish,3200);
   }
   /* 끝: 장면을 걷고 본문을 넣는다. 결과가 아직이면 받는 대로 넣는다 */
+  /* 화면째 닫혀 연출이 떨어져 나가면 타이머·리스너만 거둔다(본문은 그리지 않는다) */
+  function drop(){if(done)return;done=true;step=4;stopTimers();removeEventListener('resize',size);if(rm&&rm.removeEventListener)rm.removeEventListener('change',onRm);if(current===api)current=null;}
+  /* 연출 도중 '움직임 줄이기'를 켜면 바로 끝낸다 */
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function onRm(e){if(e.matches)finish();}
+  if(rm&&rm.addEventListener)rm.addEventListener('change',onRm);
   function finish(){
-   if(done)return;done=true;step=4;stopTimers();
-   wrap.classList.add('is-done');removeEventListener('resize',size);
-   if(current===api)current=null;
-   if(show)show();
+   if(done)return;drop();
+   wrap.classList.add('is-done');
+   /* 본문을 그리다 오류가 나도 연출은 걷는다 */
+   if(show)try{show();}catch(err){if(typeof console!=='undefined')console.error(err);}
    var back=typeof cfg.after==='function'?cfg.after():cfg.after;if(back&&back.isConnected)try{back.focus({preventScroll:true});}catch(e){}
    var out=wrap.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});
    /* 다 걷히면 지운다. 탭이 뒤로 가서 애니메이션이 멈춰도 0.6초 뒤에는 지운다 */
@@ -6566,13 +6572,14 @@ var StoryEntry=(function(){
   var api={
    active:alive,
    end:finish,
+   focus:function(){var b=wrap.querySelector('.se-skip');if(b)b.focus();},
    ready:function(d,fn){data=d;got=true;show=fn;if(done){fn();return;}if(waiting)scene3();}
   };
   current=api;
   return api;
  }
- /* Esc: 연출이 떠 있으면 연출만 끝낸다(뒤의 화면은 닫지 않는다). 다른 화면의 Esc보다 먼저 받는다 */
- if(typeof addEventListener==='function')addEventListener('keydown',function(e){if(e.key==='Escape'&&current&&current.active()){e.preventDefault();e.stopPropagation();current.end();}},true);
+ /* Esc: 연출이 떠 있으면 연출만 끝낸다(뒤의 화면은 닫지 않는다). Tab은 건너뛰기 버튼에 머문다. 다른 화면의 키보다 먼저 받는다 */
+ if(typeof addEventListener==='function')addEventListener('keydown',function(e){if(!current||!current.active())return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();current.end();}else if(e.key==='Tab'){e.preventDefault();e.stopPropagation();current.focus();}},true);
  return {wanted:wanted,start:start,active:function(){return !!(current&&current.active());}};
 })();
 if(typeof window!=='undefined')window.StoryEntry=StoryEntry;

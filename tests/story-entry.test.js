@@ -34,7 +34,13 @@ test('entry has a 44px skip button, and Escape ends only the scene', () => {
   assert.match(css, /\.se-skip\{[^}]*min-height:44px/);
   assert.match(css, /\.se-skip:focus-visible\{outline/);
   // Esc is caught before the reader/overlay handlers (capture phase) and stops there
-  assert.match(engine, /addEventListener\('keydown',function\(e\)\{if\(e\.key==='Escape'&&current&&current\.active\(\)\)\{e\.preventDefault\(\);e\.stopPropagation\(\);current\.end\(\);\}\},true\)/);
+  assert.match(engine, /if\(e\.key==='Escape'\)\{e\.preventDefault\(\);e\.stopPropagation\(\);current\.end\(\);\}/);
+  // Tab stays on the skip button while the scene plays; the whole listener is capture-phase
+  assert.match(engine, /else if\(e\.key==='Tab'\)\{e\.preventDefault\(\);e\.stopPropagation\(\);current\.focus\(\);\}\},true\)/);
+  // a detached stage (sheet closed mid-scene) drops its timers and resize listener
+  assert.match(engine, /if\(!wrap\.isConnected\)\{drop\(\);return;\}/);
+  // turning on reduced motion mid-scene ends it
+  assert.match(engine, /function onRm\(e\)\{if\(e\.matches\)finish\(\);\}/);
   assert.match(html, /if\(e\.key==='Escape'\)\{e\.preventDefault\(\);closeReportSheet\(\);return;\}/);
 });
 
@@ -48,7 +54,7 @@ test('the character changes face before the bubble text starts', () => {
 });
 
 test('each body is filled after the scene ends, and load errors end the scene', () => {
-  assert.match(engine, /function finish\(\)\{[^]*if\(show\)show\(\);/);
+  assert.match(engine, /function finish\(\)\{[^]*if\(show\)try\{show\(\);\}catch/);
   assert.match(nyViewer, /entry=StoryEntry\.wanted\('ny-entry'\)\?StoryEntry\.start\(/);
   assert.match(nyViewer, /if\(entry\)entry\.ready\(data\.free\.year,show\);else show\(\);/);
   assert.match(nyViewer, /if\(entry\)entry\.end\(\);/);
