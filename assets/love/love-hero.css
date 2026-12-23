@@ -7,18 +7,16 @@
 .lh-words{position:relative;z-index:2;padding:0 20px}
 .love-hero:not(.is-still) .lh-words{margin-top:-84px}
 .lh-kicker{margin:0;font-size:var(--ds-fs-cap);font-weight:700;line-height:1.5;color:var(--tx-on-gold)}
-.lh-title{margin:4px 0 0;font-family:var(--font-serif-heading);font-size:var(--ds-fs-h2);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#fff;text-wrap:balance}
-.lh-title b{display:block;font-size:var(--ds-fs-hero);line-height:1.35;color:var(--tx-on-gold)}
+.lh-title{margin:4px 0 0;font-family:var(--font-serif-heading);font-size:var(--ds-fs-h1);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .lh-why{margin:8px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on)}
 .lh-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
 .lh-facts b{color:var(--tx-on-gold)}
 .lh-garden{position:relative;padding:0 20px;margin-top:4px}
 .lh-grow{position:relative;width:50%}
 .lh-flower{display:block;height:clamp(150px,23.5svh,220px);width:auto;max-width:none;overflow:visible;position:relative;left:75%;transform:translateX(-50%)}
-.lh-note{position:absolute;right:20px;top:50%;width:38%;margin:0;transform:translateY(-60%);font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
+.lh-note{position:absolute;right:20px;top:50%;width:41%;margin:0;transform:translateY(-60%);font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
 .lh-note span{display:block;text-wrap:balance}
-.at-year .lh-grow{margin-left:50%}.at-year .lh-note{right:auto;left:20px}
-.lh-note b{display:block;margin-bottom:4px;color:var(--tx-on)}
+.lh-note b{display:block;margin-bottom:4px;text-wrap:balance;color:var(--tx-on)}
 .lh-cells{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none;border-top:1px solid #f0d38c40}
 .lh-cells li{position:relative;padding:8px 0;text-align:center;color:var(--tx-on-2)}
 .lh-cells b{position:relative;display:block;font-family:'Noto Serif KR',serif;font-size:var(--ds-fs-h2);line-height:1.35}
@@ -37,7 +35,7 @@
 .lh-bloom{stroke-width:.7}
 .lh-p{transform-origin:0 0}
 /* 인스타 안처럼 낮은 화면: 이어서 읽기까지 한 화면에 */
-@media (max-height:740px) and (max-width:767px){.lh-scene{height:clamp(196px,33svh,240px)}.lh-scene::after{background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 32px,#0e1220c7 60px,transparent 118px)}.love-hero:not(.is-still) .lh-words{margin-top:-58px}.love-hero:not(.is-still) .lh-garden .lh-flower{height:clamp(108px,17svh,140px)}.lh-note{transform:translateY(-68%)}.lh-title b{font-size:var(--ds-fs-h1)}.lh-why{margin-top:4px}.lh-facts{margin-top:4px}.lh-cells li{padding:4px 0}.lh-next{margin-bottom:12px}}
+@media (max-height:740px) and (max-width:767px){.lh-scene{height:clamp(196px,33svh,240px)}.lh-scene::after{background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 32px,#0e1220c7 60px,transparent 118px)}.love-hero:not(.is-still) .lh-words{margin-top:-58px}.love-hero:not(.is-still) .lh-garden .lh-flower{height:clamp(120px,20svh,150px)}.lh-note{transform:translateY(-68%)}.lh-title{font-size:var(--ds-fs-h2)}.lh-why{margin-top:4px}.lh-facts{margin-top:4px}.lh-cells li{padding:4px 0}.lh-next{margin-bottom:12px}}
 /* 움직임: 0.45초 글자에 불 → 1초 줄기 → 1.6초 꽃 → 2.9초 안에 끝. 되풀이하지 않는다 */
 .is-play .is-key::before{animation:lh-fade .5s .45s var(--lh-out) backwards}
 .is-play .is-key b,.is-play .is-key small{animation:lh-lit .5s .45s ease backwards}
@@ -46,7 +44,6 @@
 .is-play .lh-twig,.is-play .lh-line{animation:lh-fade .4s 1.6s var(--lh-out) backwards}
 .is-play .lh-halo{animation:lh-fade .9s 1.7s var(--lh-out) backwards}
 .is-play .lh-p{animation:lh-open .75s calc(1.65s + var(--d)) var(--lh-out) backwards}
-.is-play .lh-note{animation:lh-fade .4s 2.4s var(--lh-out) backwards}
 @keyframes lh-fade{from{opacity:0}}
 @keyframes lh-lit{from{color:#8a90a8}}
 @keyframes lh-draw{0%{stroke-dashoffset:1;opacity:0}8%{opacity:1}}
@@ -54,7 +51,6 @@
 /* 다시 온 사람, 움직임 줄이기: 결론만 짧게 두고 바로 본문 */
 .love-hero.is-still{display:flex;align-items:center;gap:12px;padding:16px;cursor:auto}
 .is-still .lh-words{flex:1;min-width:0;padding:0}
-.is-still .lh-title b{font-size:var(--ds-fs-h2)}
 .is-still .lh-title{font-size:var(--ds-fs-h3)}
 .lh-mini{flex:none;width:96px;text-align:center}
 .lh-mini .lh-flower{left:0;transform:none;width:96px;height:auto}
@@ -63,4 +59,3 @@
 .has-love-hero .haerang-talk>.wolha-scene:first-child,.has-love-hero .skel-cover{display:none}
 @media(prefers-reduced-motion:reduce){.love-hero *{animation:none!important}}
 .has-love-hero #report-panel-list{scroll-margin-top:72px}
-.lh-sooner{display:block;color:var(--tx-on-2)}

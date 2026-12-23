@@ -7080,7 +7080,7 @@ function careerPreviewHtml(concept,result,rows){
   '<figure class="love-free-card career-free-card">'+careerCardArt(stem)+'<figcaption>당신 일의 지도 · <strong>'+esc(CAREER_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   seorimSay('explain','<p>여기서부터 풀이를 시작할게요. 당신 일하는 스타일을 한 단어로 하면 <strong>「'+esc(CAREER_TITLE[stem]||'')+'」</strong>이에요.</p>')+
   '<ol class="route">'+routeStop(1,'출발점','지금 서 있는 곳','intro','빈 두루마리에 붓으로 첫 선을 그으려는 서림','<p>'+esc(CAREER_FREE[stem]||'')+'</p>','타고난 성향 · 일터 자리')+
-  (first?routeStop(2,'가장 가까운 이정표','길이 열리는 첫 번째 해','','','<p><strong class="wolha-year">'+first.year+'년</strong> '+esc(first.ganKr+first.zhiKr)+'년은 <strong>'+esc(careerYearLabel(first))+'</strong>'+josaIeyo(careerYearLabel(first))+'. 앞으로 10년 중 특히 좋은 해는 세 번이에요.</p>'+goodYearWhyHtml('career',result,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('career',result)+'</ol>'+
+  (first?routeStop(2,'첫 번째 이정표','좋은 세 해 가운데 먼저 오는 해','','','<p><strong class="wolha-year">'+first.year+'년</strong> '+esc(first.ganKr+first.zhiKr)+'년은 <strong>'+esc(careerYearLabel(first))+'</strong>'+josaIeyo(careerYearLabel(first))+'. 앞으로 10년 중 특히 좋은 해는 세 번이에요.</p>'+goodYearWhyHtml('career',result,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('career',result)+'</ol>'+
   lockedPeekHtml('<section class="spouse-card career-card">'+careerCardArt(stem)+'<p class="reader-kicker">일의 지도 카드</p><h2>'+esc(CAREER_TITLE[stem]||'')+'</h2><h3>나는 어떤 일꾼일까</h3><p>'+esc(CAREER_FREE[stem]||'')+'</p></section>'+careerTimelineHtml(rows,function(r){return esc(careerYearLabel(r));}))+
  '</section>';
 }
@@ -7230,23 +7230,24 @@ function pickLine(v,i){if(!v)return '';return Array.isArray(v)?v[((i||1)-1)%v.le
 /* store를 넘기면 앞 구역(12개월)과 뒤 구역(해마다 월별)이 순서를 이어 쓰고, 같은 문장은 두 번까지만 나온다. */
 function lineRot(store){var n=store||{};var cap=function(t){if(!store||!t)return t||'';var k='#'+t;n[k]=(n[k]||0)+1;return n[k]>2?'':t;};return function(set,key,fb){var v=set&&set[key];if(!Array.isArray(v)||!v.length)return cap(fb);var c=n[key]||0;n[key]=c+1;var x=v[c%v.length];return cap(x==null?fb:x);};}
 function soonerYearHtml(rows,first,labelOf,tail){
- var near=soonerYear(rows,first);if(!near)return '';
+ var near=rows.filter(function(r){return !r.top&&r.year<first.year&&r.score>=2;})[0];
+ if(!near||first.year-rows[0].year<3)return '';
  var label=labelOf(near);
  return '<p>그 전에도 <strong class="wolha-year">'+near.year+'년</strong>은 '+esc(label)+josaIeyo(label)+'. '+tail+'</p>';
 }
-function soonerYear(rows,first){return first.year-rows[0].year<3?null:rows.filter(function(r){return !r.top&&r.year<first.year&&r.score>=2;})[0]||null;}
-function loveSoonerHtml(rows,first){return soonerYearHtml(rows,first,loveYearLabel,'마음을 열어 두면 인연은 충분히 와요.');}
-/* 연애 첫 화면(견본, assets/love/love-hero.js)에 줄 값. 결론은 본문과 같은 '가장 가까운 좋은 해', 이유는 '이 해를 고른 이유'의 첫 줄이다.
-   불이 들어오는 글자도 그 이유가 실제로 쓴 내 글자다. */
+/* 고른 세 해와 같은 이름으로 부르면 '가장 먼저 오는 해'와 어긋나므로, 세 해가 아닌 해는 다른 말로 부른다 */
+function soonerLabel(){return '세 해에는 들지 않아도 흐름이 괜찮은 해';}
+function loveSoonerHtml(rows,first){return soonerYearHtml(rows,first,soonerLabel,'마음을 열어 두면 인연은 충분히 와요.');}
+/* 연애 첫 화면(견본, assets/love/love-hero.js)에 줄 값. 결론은 해가 아니라 지금의 나: 무료 특징 첫 줄(HOOK_LOVE.stem)을 짧게 줄인 말이다.
+   그 문장은 태어난 날의 천간으로 고르므로 불도 그 글자에 켠다. 해는 꽃 옆에 작게 적는다. */
+var LOVE_ME={갑:'좋아하면 데이트 코스부터 짜는 사람',을:'상대 기분부터 살피는 사람',병:'좋으면 표정에 다 드러나는 사람',정:'서운해도 웃고 혼자 곱씹는 사람',무:'좋아한다는 말보다 밥부터 챙기는 사람',기:'무심코 한 말도 기억해 챙겨 주는 사람',경:'애매한 썸은 답답해서 먼저 묻는 사람',신:'말투 하나에 마음이 식기도 하는 사람',임:'연애해도 혼자만의 시간이 필요한 사람',계:'메시지 하나도 몇\u00a0번씩 고쳐 쓰는 사람'};
 var LOVE_HERO_SCENE={src:HAERANG_ART+'scenes/cover.webp',video:'',alt:'꽃다발을 안고 웃는 해랑'};
 function loveHeroData(concept,result,rows){
- var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];if(!first)return null;
- var why=goodYearReasons('love',result,first)[0],label=loveYearLabel(first),stem=result.day.ganKr,near=soonerYear(rows,first),nearLabel=near?loveYearLabel(near):'';
- var useGan=why.k==='tg'||why.k==='dae',key=why.k==='dohwa'&&DOHWA_OF[result.day.zhi]!==first.zhi?'year':'day';
- var cells=[['time','시'],['day','일'],['month','월'],['year','년']].map(function(c){var p=c[0]==='time'&&result.unknownTime?null:result[c[0]];return {h:p?(useGan?p.gan:p.zhi):'',name:c[1],key:c[0]===key};});
- return {who:result.name?result.name+'님의':'나의',year:first.year,label:label+josaIeyo(label),why:why.t,sooner:near?'그 전에도 '+near.year+'년은 '+nearLabel+josaIeyo(nearLabel)+'.':'',free:'연애 성향과 좋은 해 하나',price:DEEP_TOC.love.length+'개 항목 '+krwFmt(contentPrice(concept))+'원',
-  stem:stem,flower:LOVE_TITLE[stem]||'',own:(result.wxCount||{})[result.dayGanWx]||1,wood:(result.wxCount||{})['목']||0,seed:(result.day.gan+result.day.zhi).split('').reduce(function(n,c){return n+c.charCodeAt(0);},0),
-  cells:cells,keyName:useGan?'나':key==='year'?'태어난 해':'연인 자리',scene:LOVE_HERO_SCENE};
+ var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0],stem=result.day.ganKr;if(!first||!LOVE_ME[stem])return null;
+ var label=loveYearLabel(first),wx=result.wxCount||{};
+ var cells=[['time','시'],['day','나'],['month','월'],['year','년']].map(function(c){var p=c[0]==='time'&&result.unknownTime?null:result[c[0]];return {h:p?p.gan:'',name:c[1],key:c[0]==='day'};});
+ return {who:result.name?result.name+'님의':'나의',me:LOVE_ME[stem],why:'태어난 날의 글자 '+result.day.gan+'('+stem+')에서 읽은 타고난 성향이에요.',bloom:'활짝 핀 꽃은 '+first.year+'년, '+label+josaIeyo(label)+'.',free:'연애 성향과 좋은 해 하나',price:DEEP_TOC.love.length+'개 항목 '+krwFmt(contentPrice(concept))+'원',
+  stem:stem,flower:LOVE_TITLE[stem]||'',own:wx[result.dayGanWx]||1,wood:wx['목']||0,seed:(result.day.gan+result.day.zhi).split('').reduce(function(n,c){return n+c.charCodeAt(0);},0),cells:cells,scene:LOVE_HERO_SCENE};
 }
 function mountLoveHero(concept){
  var host=$('#reader-hero'),page=$('#report-page-root');if(!host||!page||!window.LOVE_HERO)return;
@@ -7267,7 +7268,7 @@ function lovePreviewHtml(concept,result,rows){
   sajuHookHtml('love',result,'해랑이 사주에서 먼저 본 것')+freeChapterHtml('love',result)+
   '<figure class="love-free-card">'+loveCardArt(stem)+'<figcaption>당신 마음의 꽃 · <strong>'+esc(LOVE_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   haerangSay('wink','<p>맞죠? 이제 연애하면서 자주 하는 고민들에 하나씩 답해볼게요.</p>')+
-  (first?loveLetter('나 언제쯤 연애할 수 있을까?','listen','찻잔을 들고 이야기를 듣는 해랑','<p>앞으로 10년 중 연애운이 특히 좋은 해가 세 번 있어요. 제일 가까운 건 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(loveYearLabel(first))+'</strong>'+josaIeyo(loveYearLabel(first))+'.</p>'+goodYearWhyHtml('love',result,first)+loveSoonerHtml(rows,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','연인 자리 · 타고난 성향'):'')+nearTeaseHtml('love',result)+
+  (first?loveLetter('나 언제쯤 연애할 수 있을까?','listen','찻잔을 들고 이야기를 듣는 해랑','<p>앞으로 10년 중 연애운이 특히 좋은 해가 세 번 있어요. 그 가운데 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(loveYearLabel(first))+'</strong>'+josaIeyo(loveYearLabel(first))+'.</p>'+goodYearWhyHtml('love',result,first)+loveSoonerHtml(rows,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','연인 자리 · 타고난 성향'):'')+nearTeaseHtml('love',result)+
   lockedPeekHtml('<section class="spouse-card love-card">'+loveCardArt(stem)+'<p class="reader-kicker">마음의 꽃 카드</p><h2>'+esc(LOVE_TITLE[stem]||'')+'</h2><h3>나는 어떤 연인일까</h3><p>'+esc(LOVE_FREE[stem]||'')+'</p></section>'+loveTimelineHtml(rows,function(r){return esc(loveYearLabel(r));}))+
  '</section>';
 }
@@ -7488,7 +7489,7 @@ function marriagePreviewHtml(concept,result,rows){
   sajuHookHtml('marriage',result,'월하가 사주에서 먼저 본 것')+freeChapterHtml('marriage',result)+
   wolhaScene('intro','엉킨 붉은 실타래를 살펴보는 월하')+
   wolhaSay('thinking','<p>'+esc(SPOUSE_FREE[zhi]||'')+'</p><p class="wolha-basis">내 사주의 배우자 자리 기준</p>')+
-  (first?wolhaSay('smile','<p>앞으로 10년 중 결혼운이 가장 먼저 좋아지는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(marriageYearLabel(first))+'</strong>'+josaIeyo(marriageYearLabel(first))+'.</p>'+goodYearWhyHtml('marriage',result,first)+soonerYearHtml(rows,first,marriageYearLabel,'그해에도 좋은 인연을 만날 수 있어요.')+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div><p class="hint">앞으로 10년 중 특히 좋은 해는 세 번이에요.</p>'):'')+
+  (first?wolhaSay('smile','<p>앞으로 10년 중 결혼운이 특히 좋은 해가 세 번 있어요. 그 가운데 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(marriageYearLabel(first))+'</strong>'+josaIeyo(marriageYearLabel(first))+'.</p>'+goodYearWhyHtml('marriage',result,first)+soonerYearHtml(rows,first,soonerLabel,'그해에도 좋은 인연을 만날 수 있어요.')+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>'):'')+
   /* 10년 뒤보다 가까운 이야기: 앞으로 12개월 중 좋은 달이 언제인지는 결제 후에 보여 준다 */
   (function(){var ms=marriageNextMonths(result),f=ms[0],l=ms[ms.length-1];return wolhaSay('thinking','<p>그보다 가까운 이야기도 있어요. '+f.year+'년 '+f.month+'월부터 '+l.year+'년 '+l.month+'월까지, 앞으로 12개월 중 인연이 가까이 오는 달이 세 번 있어요.</p><div class="marriage-locked-years" aria-hidden="true"><span>??월</span><span>??월</span><span>??월</span></div><p class="hint">달마다 배우자 자리에 닿는 기운과 그달 해볼 일까지 이어서 읽어 드려요.</p>');})()+
   wolhaSay('surprised','<p>당신과 잘 맞는 배우자 유형은 <strong>「'+esc(SPOUSE_STAR[zhi]||'')+'」</strong>이에요. 구체적으로 어떤 사람인지는 이어서 말씀드릴게요.</p>')+
@@ -7822,7 +7823,7 @@ function wealthPreviewHtml(concept,result,rows){
   wealthScaleHtml(pf,'')+
   '<figure class="love-free-card wealth-free-card">'+wealthCardArt(stem)+'<figcaption>내 재물 장부 카드 · <strong>'+esc(WEALTH_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   gumbiSay('wink','<p>봐요, 맞죠? 이제 장부 펼쳐볼게요.</p>')+
-  (first?ledgerRow(1,'10년 흐름','flow','그래서 나 언제 돈 들어와?','','<p>앞으로 10년 중 돈 흐름이 특히 좋은 해가 세 번 있어요. 제일 가까운 건 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(wealthYearLabel(first))+'</strong>'+josaIeyo(wealthYearLabel(first))+'.</p>'+goodYearWhyHtml('wealth',result,first)+soonerYearHtml(rows,first,wealthYearLabel,'그때부터 차근차근 모아 두면 좋은 해에 힘이 돼요.')+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('wealth',result)+
+  (first?ledgerRow(1,'10년 흐름','flow','그래서 나 언제 돈 들어와?','','<p>앞으로 10년 중 돈 흐름이 특히 좋은 해가 세 번 있어요. 그 가운데 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(wealthYearLabel(first))+'</strong>'+josaIeyo(wealthYearLabel(first))+'.</p>'+goodYearWhyHtml('wealth',result,first)+soonerYearHtml(rows,first,soonerLabel,'그때부터 차근차근 모아 두면 좋은 해에 힘이 돼요.')+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('wealth',result)+
   lockedPeekHtml('<section class="ledger-peek"><p class="ledger-q">내 장부</p><ul><li><b>수입</b><span>어떻게 버는 타입인지</span></li><li><b>지출</b><span>새는 구멍과 막는 법</span></li><li><b>저축</b><span>모으는 힘과 재물 창고</span></li><li><b>투자</b><span>맞는 성향과 원칙</span></li><li><b>빌려주기·동업</b><span>사람과 얽힌 돈</span></li></ul></section>'+wealthYearsHtml(rows,function(r){return esc(wealthYearLabel(r));}))+
  '</section>';
 }

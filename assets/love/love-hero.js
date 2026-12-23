@@ -48,16 +48,16 @@ function scene(m){
  if(m.video)return '<video class="lh-media" src="'+esc(m.video)+'" poster="'+esc(m.src)+'" muted playsinline autoplay preload="metadata" aria-label="'+esc(m.alt)+'"></video>';
  return '<img class="lh-media" src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" decoding="async" fetchpriority="high">';
 }
-/* d: {who,year,label,why,free,price,stem,flower,own,wood,seed,cells:[{h,k,name,key}],keyName,scene,still} */
+/* d: {who,me,why,bloom,free,price,stem,flower,own,wood,seed,cells:[{h,name,key}],scene,still} */
 function html(d){
  var facts='<p class="lh-facts"><span><b>무료</b> '+esc(d.free)+'</span><span><b>전체</b> '+esc(d.price)+'</span></p>';
- var words='<p class="lh-kicker">'+esc(d.who)+' 가장 가까운 좋은 해</p><h2 class="lh-title"><b>'+esc(d.year)+'년</b> '+esc(d.label)+'</h2><p class="lh-why">'+esc(d.why)+(d.sooner?' <span class="lh-sooner">'+esc(d.sooner)+'</span>':'')+'</p>'+facts;
+ var words='<p class="lh-kicker">'+esc(d.who)+' 꽃, '+esc(d.flower)+'</p><h2 class="lh-title">'+esc(d.me)+'</h2><p class="lh-why">'+esc(d.why)+'</p>'+facts;
  if(d.still)return '<section class="love-hero is-still" aria-label="연애 사주 결론"><div class="lh-mini">'+flower(d)+'<p>'+esc(d.flower)+'</p></div><div class="lh-words">'+words+'</div></section>';
  return '<section class="love-hero" aria-label="연애 사주 첫 화면"><div class="lh-scene">'+scene(d.scene)+'</div>'+
   '<button type="button" class="lh-sound" aria-pressed="false">소리 켜기</button>'+
   '<div class="lh-words">'+words+'</div>'+
-  '<div class="lh-garden'+(d.cells[3].key?' at-year':'')+'"><div class="lh-grow">'+flower(d)+'</div><p class="lh-note"><b>'+esc(d.who)+' 꽃, '+esc(d.flower)+'</b><span>활짝 핀 꽃은 '+d.year+'년, 봉오리 둘은 전체 풀이에서 열려요</span></p>'+
-  '<ol class="lh-cells" aria-label="내 사주 네 글자">'+d.cells.map(function(c){return '<li class="'+(c.key?'is-key':'')+(c.h?'':' is-empty')+'"><b lang="zh-Hant">'+esc(c.h||'?')+'</b><small>'+esc(c.key?d.keyName:c.name)+'</small></li>';}).join('')+'</ol></div>'+
+  '<div class="lh-garden"><div class="lh-grow">'+flower(d)+'</div><p class="lh-note"><b>'+esc(d.bloom)+'</b><span>나머지 두 해는 전체 풀이에서 열려요.</span></p>'+
+  '<ol class="lh-cells" aria-label="내 사주 네 글자">'+d.cells.map(function(c){return '<li class="'+(c.key?'is-key':'')+(c.h?'':' is-empty')+'"><b lang="zh-Hant">'+esc(c.h||'?')+'</b><small>'+esc(c.name)+'</small></li>';}).join('')+'</ol></div>'+
   '<button type="button" class="lh-next">무료로 이어서 읽기</button></section>';
 }
 
