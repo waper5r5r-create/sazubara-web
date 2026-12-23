@@ -2,7 +2,8 @@
 const contents = require('../_contents');
 const STATIC_CONCEPTS = contents.SOLD;
 // Two independent purchases; historic report_unlocks still grants both stages.
-const { ensureDevice, sbFetch, getQuery, readJsonBody } = require('../_supabase');
+const { getQuery, readJsonBody } = require('../_supabase');
+const { saveUnlock, SAVE_RETRY_BODY } = require('../_save-unlock');
 const { STAGE_PRICE, STAGES, stageKey, rowsAt, reportAccess } = require('../_report-access');
 const { signQuote, verifyQuote, newOrderId } = require('../_payment-quote');
 const { linkedDeviceIds, deviceFilter } = require('../_account');
@@ -111,18 +112,16 @@ async function handlePost(req, res) {
   if (data.totalAmount !== price || data.orderId !== orderId || data.status !== 'DONE' || data.currency !== 'KRW') {
     return res.status(400).json({ ok: false, error: 'PAYMENT_MISMATCH' });
   }
-  await ensureDevice(deviceId);
   const payload = { device_id: deviceId, order_id: orderId, amount: data.totalAmount };
   if (legacy) payload.concept_id = conceptId; else payload.unlock_key = key;
-  const insert = await sbFetch('/' + table, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(payload) });
-  if (!insert.ok) {
-    if (insert.status === 409) {
-      const after = await rowsAt('/' + table + '?order_id=eq.' + encodeURIComponent(orderId) + '&select=*');
-      if (!after.some(r => r.device_id === deviceId && r.amount === amount && (legacy ? r.concept_id === conceptId : r.unlock_key === key))) {
-        return res.status(409).json({ ok: false, error: 'UNLOCK_CONFLICT', message: '구매 내역을 확인하지 못했어요. 같은 결제 확인 주소에서 다시 시도해주세요.' });
-      }
-    } else return res.status(500).json({ ok: false, error: 'UNLOCK_INSERT_FAILED' });
-  }
+  // 승인 뒤 저장: 잠깐 실패하면 다시 시도하고, 끝내 안 되면 기록을 남기고 "다시 열어 주세요"(503)로 돌려준다.
+  const saved = await saveUnlock({
+    table, payload,
+    matches: r => r.device_id === deviceId && r.amount === amount && (legacy ? r.concept_id === conceptId : r.unlock_key === key),
+    item: 'report:' + conceptId + ':' + (legacy ? 'legacy' : stage)
+  });
+  if (saved.conflict) return res.status(409).json({ ok: false, error: 'UNLOCK_CONFLICT', message: '구매 내역을 확인하지 못했어요. 같은 결제 확인 주소에서 다시 시도해주세요.' });
+  if (!saved.ok) return res.status(503).json(SAVE_RETRY_BODY);
   res.status(200).json({ ok: true, conceptId, stage: legacy ? 'legacy' : stage, orderId, approvedAt: data.approvedAt });
 }
 module.exports = async (req, res) => {
