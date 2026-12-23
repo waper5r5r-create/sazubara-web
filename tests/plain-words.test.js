@@ -140,8 +140,8 @@ test('every paid offer states when it is delivered and how long it can be used (
  const page=require('node:fs').readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
  const legal=require('node:fs').readFileSync(require('node:path').join(__dirname,'../legal.html'),'utf8');
  assert.ok(!page.includes('기간 제한 없이'));assert.ok(!page.includes('평생 매일'));
- assert.ok(page.includes('제공 기간: 결제 즉시 제공'));assert.ok(page.includes('이용 기간: 결제일로부터 1년간 다시 보기'));
+ assert.ok(page.includes('제공 시점: 결제 즉시<br>'));assert.ok(page.includes('이용 기간: 결제일로부터 1년간 다시 보기'));
  assert.equal((page.match(/한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기/g)||[]).length,5);
  assert.ok(page.includes('ny-price-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간'));assert.ok(page.includes('ian-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간'));
- assert.ok(legal.includes('이용(열람) 기간: 결제일로부터 1년'));assert.ok(legal.includes('결제일로부터 1년간 다시 볼 수 있어요(제공 기간: 결제 즉시, 이용 기간: 1년)'));
+ assert.ok(legal.includes('이용(열람) 기간: 결제일로부터 1년'));assert.ok(legal.includes('결제일로부터 1년간 다시 볼 수 있어요(제공 시점: 결제 즉시, 이용 기간: 1년)'));
 });

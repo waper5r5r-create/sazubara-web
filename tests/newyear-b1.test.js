@@ -44,7 +44,7 @@ test('B-1 ①: 첫 화면 결과 카드가 좋은 달 첫 번째와 조심할 �
   assert.equal((free.match(/class="ny-dal /g)||[]).length,4);
   assert.equal((free.match(/<b>\?\?월<\/b>/g)||[]).length,2);
   assert.ok(free.includes('좋은 달 3개 중 2개는 가려져 있어요'));
-  assert.ok(free.includes('나머지 좋은 달 두 개는 콘텐츠에서 볼 수 있어요'));
+  assert.ok(free.includes('나머지 좋은 달 두 개는 유료 콘텐츠에서 볼 수 있어요'));
   assert.ok(free.includes('class="ny-dal is-watch"'));
   /* 실제 좋은 달 번호 두 번째·세 번째는 달 카드 이름으로 노출하지 않는다 */
   const hidden=c.free.best.slice(1);
