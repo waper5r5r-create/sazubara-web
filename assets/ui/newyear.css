@@ -114,33 +114,3 @@
 .ny-peek .lp-count{color:#6d6656}
 .ny-all-months{margin:0 0 14px}
 .ny-all-months .ny-teasers{margin:10px 0 0}
-/* 진입 연출: 다온이 편지를 내밀고 → 편지를 열고 → 접힌 편지지가 펼쳐진다. 끝나면 걷히고 본문이 나온다 */
-.nye{position:fixed;inset:0;z-index:60;overflow:hidden;background:radial-gradient(120% 80% at 50% 10%,#1d2654 0%,#0d1430 60%);color:#f6ecd6;font-family:var(--font-body);word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.nye.is-done{pointer-events:none}
-.nye-shot{position:absolute;inset:0;opacity:0}
-.nye-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.nye-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0d143000 45%,#0d1430d9 88%)}
-.nye-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.nye-glow{position:absolute;left:64%;top:63%;width:10px;height:10px;margin:-5px;border-radius:50%;z-index:2;background:radial-gradient(circle,#fff6d6 0%,#ffd27a 35%,#ffb84d00 70%);opacity:0;pointer-events:none}
-.nye-spark{position:absolute;left:64%;top:63%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffe3a3;z-index:3;opacity:0;box-shadow:0 0 8px #ffd27a;pointer-events:none}
-.nye-bubble{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:12px;align-items:flex-start;margin:0;padding:14px 16px;border-radius:18px 18px 18px 4px;background:#fffaf0;color:#2a2016;font-size:1rem;line-height:1.6;font-weight:600;box-shadow:0 10px 30px #0006;opacity:0;transform-origin:0 100%}
-.nye-face{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#f3e3c0;border:2px solid #e0ad55}
-.nye-bubble b{display:block;font-size:.78rem;color:#6b4a0c;margin-bottom:1px}
-.nye-say{display:block;min-height:3.2em}
-.nye-say::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:#2a2016;animation:nye-caret .8s steps(1) infinite}
-@keyframes nye-caret{50%{opacity:0}}
-.nye-tap{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));z-index:4;margin:0;text-align:center;font-size:.85rem;color:#f6ecd6cc;opacity:0}
-.nye-skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:6;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff40;background:#0d143099;color:#f6ecd6;font:inherit;font-size:.85rem;cursor:pointer}
-.nye-skip:focus-visible{outline:2px solid #f1d896;outline-offset:2px}
-.nye-paper{position:absolute;left:16px;right:16px;top:50%;z-index:5;perspective:900px;opacity:0;max-width:440px;margin:0 auto}
-.nye-paper>div{background:#fbf3e2;color:#2a2016;padding:22px 22px 18px;box-shadow:0 18px 40px #0008;text-align:center}
-.nye-top{border-radius:14px 14px 0 0}
-.nye-bot{border-radius:0 0 14px 14px;transform-origin:50% 0;border-top:1px dashed #c9b48a}
-.nye-seal{position:absolute;left:50%;top:-34px;width:68px;height:68px;margin-left:-34px;z-index:2;opacity:0;filter:drop-shadow(0 4px 8px #0006)}
-.nye-k{margin:18px 0 4px;font-size:.8rem;font-weight:700;color:#6b4a0c}
-.nye-paper h2{margin:0;font-family:var(--font-serif-heading);font-size:1.5rem;line-height:1.35;letter-spacing:-.02em;color:#2a2016}
-.nye-kw{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;background:#2a2016;color:#fbe7b8;font-size:1rem;font-weight:700;opacity:0}
-.nye-title{margin:0;font-size:1rem;line-height:1.6;font-weight:700}
-.nye-sign{margin:10px 0 0;text-align:right;font-size:.85rem;color:#6b5a3c}
-.nye-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.nye{display:none}}

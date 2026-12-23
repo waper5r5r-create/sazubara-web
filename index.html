@@ -1909,7 +1909,8 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/celestial.css?v=6">
 <link rel="stylesheet" href="/assets/ui/night.css?v=3">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=11">
-<link rel="stylesheet" href="/assets/ui/newyear.css?v=6">
+<link rel="stylesheet" href="/assets/ui/newyear.css?v=5">
+<link rel="stylesheet" href="/assets/ui/entry.css?v=1">
 <link rel="stylesheet" href="/assets/ui/ian.css?v=3">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=2">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=2">
@@ -6110,7 +6111,7 @@ function loadReportReader(concept){
 function readerStepsHtml(){return '';}
 function readerKeydown(e){
   var root=$('#report-page-root');if(!root)return;
-  if(e.key==='Escape'){e.preventDefault();if(NY_ENTRY&&NY_ENTRY.active()){NY_ENTRY.end();return;}closeReportSheet();return;}
+  if(e.key==='Escape'){e.preventDefault();closeReportSheet();return;}
   if(e.key!=='Tab')return;
   var focusable=$all('button:not(:disabled),a[href]',root).filter(function(el){return el.offsetParent!==null;});
   var first=focusable[0],last=focusable[focusable.length-1];
@@ -6451,105 +6452,151 @@ function wireNewYear(root,concept){
  var buy=$('[data-ny-buy]',root);if(buy)buy.addEventListener('click',function(){startReportUnlock(concept,'story');});
  var share=$('[data-ny-share]',root);if(share)share.addEventListener('click',function(){var url=location.origin+'/?newyear=1';kakaoShare('생년월일만 넣으면 2027년 한 해 총평과 1월 편지를 무료로 받아요.',url,'내 편지 받기','2027년이 보낸 편지가 도착했어요',location.origin+'/assets/daon/kakao-v1.jpg').catch(function(){if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){showToast('링크를 복사했어요.');});else showToast('공유하지 못했어요.');});});
 }
-/* 신년운세 진입 연출. 다온이 편지를 내밀고(장면 1) → 컷이 바뀌어 편지를 열고(장면 2) → 접힌 편지지가 펼쳐지며 내 총평 제목·키워드가 보인다(장면 3).
-   편지 데이터를 받는 동안 장면 1·2가 흐르고, 장면 3은 데이터가 온 뒤에 연다. 본문은 연출이 끝난 뒤에 넣어서 평소처럼 스크롤하며 떠오르게 한다.
-   한 번 연 기기는 같은 탭(세션)에서 다시 보지 않는다. '움직임 줄이기'면 연출 없이 바로 본문. 누르면 다음 장면, 건너뛰기·Esc는 바로 본문.
-   다온 얼굴은 말풍선보다 먼저 바뀐다(웃음 → 윙크, 그 뒤에 글자). 라이브러리 없이 Web Animations API만 쓴다. */
-var NY_ENTRY=null;
-function nyEntryWanted(){
- try{if(sessionStorage.getItem('ny-entry'))return false;}catch(e){}
- var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
- return !(rm&&rm.matches)&&typeof document.body.animate==='function';
-}
-function nyEntryStart(page,name){
- try{sessionStorage.setItem('ny-entry','1');}catch(e){}
- var who=name?name+'님':'';
- var wrap=document.createElement('div');wrap.className='nye';wrap.setAttribute('role','group');wrap.setAttribute('aria-label','다온이 2027년 편지를 전해 주는 장면');
- wrap.innerHTML='<div class="nye-shot" data-nye-shot="1"><img src="/assets/daon/cover.webp" alt="눈 오는 밤, 편지를 내미는 다온" decoding="async"></div>'+
-  '<div class="nye-shot" data-nye-shot="2"><img src="/assets/daon/open.webp" alt="빛나는 편지를 여는 다온" decoding="async"></div>'+
-  '<div class="nye-glow"></div><canvas class="nye-snow" aria-hidden="true"></canvas>'+
-  '<p class="nye-bubble"><img class="nye-face" src="/assets/daon/f-smile.webp" alt="" decoding="async"><span><b>다온</b><span class="nye-say" aria-hidden="true"></span><span class="nye-sr" aria-live="polite"></span></span></p>'+
-  '<p class="nye-tap" aria-hidden="true">화면을 누르면 편지를 열어요</p>'+
-  '<div class="nye-paper" aria-hidden="true"><img class="nye-seal" src="/assets/daon/m01.webp" alt="" decoding="async"><div class="nye-top"><p class="nye-k">2027년 한 해 총평</p><h2>'+(who?esc(who)+'께<br>':'')+'편지 왔어요</h2><span class="nye-kw"></span></div><div class="nye-bot"><p class="nye-title"></p><p class="nye-sign">편지 배달부 다온</p></div></div>'+
-  '<button type="button" class="nye-skip">건너뛰기</button>';
- page.appendChild(wrap);
- var q=function(s){return wrap.querySelector(s);},step=0,timers=[],done=false,raf=0,year=null,show=null,waiting=false;
- function alive(){return !done&&wrap.isConnected;}
- function later(fn,ms){timers.push(setTimeout(function(){if(alive())fn();},ms));}
- function anim(el,k,o){return el.animate(k,Object.assign({fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)'},o));}
- /* 눈: 캔버스 입자 60개. 연출이 끝나거나 화면이 닫히면 멈춘다 */
- var cv=q('.nye-snow'),cx=cv.getContext&&cv.getContext('2d'),dpr=window.devicePixelRatio||1,flakes=[];
- function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
- for(var i=0;i<60;i++)flakes.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.0006+Math.random()*.0016,d:Math.random()*6});
- function snow(t){if(!wrap.isConnected)return;cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#ffffffcc';
-  flakes.forEach(function(f){f.y+=f.v;if(f.y>1.02){f.y=-.02;f.x=Math.random();}cx.beginPath();cx.arc((f.x+Math.sin(t/1400+f.d)*.012)*cv.width,f.y*cv.height,f.r*dpr,0,7);cx.fill();});
-  raf=requestAnimationFrame(snow);}
- if(cx){size();addEventListener('resize',size);raf=requestAnimationFrame(snow);}
- /* 다온 말: 얼굴이 먼저 바뀌고, 잠깐 뒤에 글자가 한 글자씩 */
- function say(text,face,wait){
-  var f=q('.nye-face');
-  if(face&&f.getAttribute('src').indexOf(face)<0){f.src='/assets/daon/'+face+'.webp';anim(f,[{transform:'scale(.7) rotate(-10deg)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.6,.5,1)'});}
-  var el=q('.nye-say'),n=0;el.textContent='';q('.nye-sr').textContent=text;
-  later(function tick(){el.textContent=text.slice(0,++n);if(n<text.length)later(tick,42);},wait);
+/* 콘텐츠 진입 연출(공용 틀). 주인공이 말을 걸고(장면 1) → 컷이 바뀌어 무언가를 열고(장면 2) → 접힌 종이가 펼쳐지며 내 결과 한 줄이 보인다(장면 3).
+   결과를 받는 동안 장면 1·2가 흐르고, 장면 3은 결과가 온 뒤에 연다. 본문은 연출이 끝난 뒤에 넣는다(ready에 넘긴 show).
+   콘텐츠마다 같은 탭(세션)에서는 한 번만. '움직임 줄이기'면 연출 없이 바로 본문. 누르면 다음 장면, 건너뛰기·Esc는 바로 본문.
+   주인공 얼굴은 말풍선 글자보다 먼저 바뀐다(얼굴 → 잠깐 뒤 글자). 라이브러리 없이 Web Animations API만 쓴다.
+   연서·시우 화면(별도 파일)도 window.StoryEntry로 같은 틀을 쓴다. 결제 칸·가격·링크는 이 틀에 넣지 않는다. */
+var StoryEntry=(function(){
+ var current=null;
+ function wanted(key){
+  try{if(sessionStorage.getItem(key))return false;}catch(e){}
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  return !(rm&&rm.matches)&&typeof document.body.animate==='function';
  }
- function scene1(){
-  step=1;
-  anim(q('[data-nye-shot="1"]'),[{opacity:0,transform:'translateY(6%)'},{opacity:1,transform:'none'}],{duration:900});
-  anim(q('.nye-bubble'),[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,delay:700,easing:'cubic-bezier(.3,1.5,.5,1)'});
-  later(function(){say((who?who+'! ':'')+'2027년이 보낸 편지가 도착했어요.','f-smile',350);},800);
-  anim(q('.nye-tap'),[{opacity:0},{opacity:1}],{duration:400,delay:2600});
-  later(function(){if(step===1)scene2();},4600);
- }
- function scene2(){
-  step=2;
-  anim(q('.nye-tap'),[{opacity:1},{opacity:0}],{duration:200});
-  anim(q('[data-nye-shot="2"]'),[{opacity:0},{opacity:1}],{duration:500});
-  anim(q('[data-nye-shot="1"]'),[{opacity:1},{opacity:0}],{duration:500});
-  anim(q('.nye-glow'),[{opacity:0,transform:'scale(1)'},{opacity:.95,transform:'scale(30)'},{opacity:.45,transform:'scale(46)'}],{duration:1100,delay:300,easing:'ease-out'});
-  for(var i=0;i<14;i++){var s=document.createElement('i');s.className='nye-spark';wrap.appendChild(s);var a=Math.random()*Math.PI*2,d=60+Math.random()*120;
-   anim(s,[{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.2},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-40)+'px)'}],{duration:900+Math.random()*500,delay:350+Math.random()*250,easing:'ease-out'});}
-  say('어디 보자… '+(who?who+' 이름이 적힌':'내 앞으로 온')+' 편지예요.','f-wink',380);
-  later(toScene3,2300);
- }
- function toScene3(){if(step!==2)return;if(year)scene3();else waiting=true;}
- function scene3(){
-  step=3;waiting=false;
-  q('.nye-kw').textContent=year.keyword?'올해의 키워드 · '+year.keyword:'';if(!year.keyword)q('.nye-kw').hidden=true;
-  q('.nye-title').textContent=year.title||'';
-  anim(q('.nye-bubble'),[{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:250});
-  var p=q('.nye-paper');
-  anim(p,[{opacity:0,transform:'translateY(-30%) scale(.6)'},{opacity:1,transform:'translateY(-50%) scale(1)'}],{duration:600});
-  anim(q('.nye-bot'),[{transform:'rotateX(-178deg)'},{transform:'rotateX(0)'}],{duration:700,delay:450,easing:'cubic-bezier(.3,.9,.3,1)'});
-  anim(q('.nye-seal'),[{opacity:0,transform:'scale(2) rotate(-14deg)'},{opacity:1,transform:'none'}],{duration:450,delay:1000,easing:'cubic-bezier(.3,1.6,.5,1)'});
-  anim(q('.nye-kw'),[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400,delay:1300});
-  later(finish,3200);
- }
- /* 끝: 장면을 걷고 본문을 넣는다. 데이터가 아직이면 받는 대로 넣는다 */
- function finish(){
-  if(done)return;done=true;step=4;timers.forEach(clearTimeout);timers=[];
-  wrap.classList.add('is-done');removeEventListener('resize',size);
-  if(show)show();
-  var back=$('#report-page-back');if(back&&wrap.isConnected)back.focus();
-  var out=wrap.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});
-  out.onfinish=function(){cancelAnimationFrame(raf);wrap.remove();};
- }
- wrap.addEventListener('click',function(e){
-  if(e.target.closest('.nye-skip')){finish();return;}
-  if(step===1){timers.forEach(clearTimeout);timers=[];scene2();}
-  else if(step===2){timers.forEach(clearTimeout);timers=[];if(year)scene3();else waiting=true;}
-  else if(step===3)finish();
- });
- q('.nye-skip').focus();
- /* 두 장면 그림이 준비된 뒤 시작한다. 1.5초 넘게 걸리면 그냥 시작 */
- var pre=new Image();pre.src='/assets/daon/f-wink.webp';
- var imgs=Array.prototype.map.call(wrap.querySelectorAll('.nye-shot img'),function(im){return im.decode?im.decode().catch(function(){}):0;});
- Promise.race([Promise.all(imgs),new Promise(function(r){setTimeout(r,1500);})]).then(function(){if(alive()&&!step)requestAnimationFrame(function(){if(alive()&&!step)scene1();});});
- NY_ENTRY={
-  active:alive,
-  end:finish,
-  ready:function(y,fn){year=y||{};show=fn;if(done){fn();return;}if(waiting)scene3();}
+ function faceCss(f){return 'background-image:url('+f.src+');background-size:'+(f.size||'cover')+';background-position:'+(f.pos||'50% 30%');}
+ /* 입자: 눈(다온) · 비(이안) · 여우불(연서) · 금빛 먼지(시우) */
+ var FX={
+  snow:{n:60,make:function(){return {x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.0006+Math.random()*.0016,d:Math.random()*6};},
+   draw:function(cx,p,w,h,t,dpr){p.y+=p.v;if(p.y>1.02){p.y=-.02;p.x=Math.random();}cx.fillStyle='#ffffffcc';cx.beginPath();cx.arc((p.x+Math.sin(t/1400+p.d)*.012)*w,p.y*h,p.r*dpr,0,7);cx.fill();}},
+  rain:{n:80,make:function(){return {x:Math.random()*1.2,y:Math.random(),l:.018+Math.random()*.03,v:.012+Math.random()*.01};},
+   draw:function(cx,p,w,h,t,dpr){p.y+=p.v;p.x-=p.v*.18;if(p.y>1.05){p.y=-.05;p.x=Math.random()*1.2;}cx.strokeStyle='#cfd6ff59';cx.lineWidth=dpr;cx.beginPath();cx.moveTo(p.x*w,p.y*h);cx.lineTo((p.x-p.l*.18)*w,(p.y+p.l)*h);cx.stroke();}},
+  fox:{n:16,make:function(){return {x:Math.random(),y:Math.random(),r:1.6+Math.random()*3,v:.0007+Math.random()*.0013,d:Math.random()*6};},
+   draw:function(cx,p,w,h,t,dpr){p.y-=p.v;if(p.y<-.03){p.y=1.03;p.x=Math.random();}var a=.45+Math.sin(t/500+p.d)*.3;cx.fillStyle='rgba(134,216,255,'+a.toFixed(2)+')';cx.shadowColor='#86d8ff';cx.shadowBlur=12*dpr;cx.beginPath();cx.arc((p.x+Math.sin(t/1700+p.d)*.02)*w,p.y*h,p.r*dpr,0,7);cx.fill();cx.shadowBlur=0;}},
+  dust:{n:40,make:function(){return {x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,v:.0003+Math.random()*.0007,d:Math.random()*6};},
+   draw:function(cx,p,w,h,t,dpr){p.y-=p.v;if(p.y<-.02){p.y=1.02;p.x=Math.random();}var a=.35+Math.sin(t/700+p.d)*.3;cx.fillStyle='rgba(255,231,168,'+a.toFixed(2)+')';cx.beginPath();cx.arc((p.x+Math.sin(t/2300+p.d)*.025)*w,p.y*h,p.r*dpr,0,7);cx.fill();}}
  };
- return NY_ENTRY;
+ /* cfg: key 세션 기록 이름 · theme 색 테마 · label 장면 이름 · fx 입자 · shots [{src,alt,pos}]×2 · who 주인공 이름 · faces [{src,size,pos}]×2
+    lines [장면1 말, 장면2 말] · tap 누르기 안내 · paper {seal:{src}|{text}, kicker, head:[줄], sign} · fill(data)→{head?,kw,title} · after 끝나고 초점 줄 요소 */
+ function start(host,cfg){
+  try{sessionStorage.setItem(cfg.key,'1');}catch(e){}
+  var wrap=document.createElement('div');wrap.className='se se-'+cfg.theme;wrap.setAttribute('role','group');wrap.setAttribute('aria-label',cfg.label);
+  var seal=cfg.paper.seal.src?'<img class="se-seal" src="'+esc(cfg.paper.seal.src)+'" alt="" decoding="async">':'<span class="se-seal is-text">'+esc(cfg.paper.seal.text)+'</span>';
+  wrap.innerHTML=cfg.shots.map(function(s,i){return '<div class="se-shot" data-se-shot="'+(i+1)+'"'+(s.pos?' style="--se-pos:'+esc(s.pos)+'"':'')+'><img src="'+esc(s.src)+'" alt="'+esc(s.alt)+'" decoding="async"></div>';}).join('')+
+   '<div class="se-glow"></div><canvas class="se-fx" aria-hidden="true"></canvas>'+
+   '<p class="se-bubble"><i class="se-face" data-face="0" style="'+esc(faceCss(cfg.faces[0]))+'"></i><span><b>'+esc(cfg.who)+'</b><span class="se-say" aria-hidden="true"></span><span class="se-sr" aria-live="polite"></span></span></p>'+
+   '<p class="se-tap" aria-hidden="true">'+esc(cfg.tap)+'</p>'+
+   '<div class="se-paper" aria-hidden="true">'+seal+'<div class="se-top"><p class="se-k">'+esc(cfg.paper.kicker)+'</p><h2>'+cfg.paper.head.map(esc).join('<br>')+'</h2><span class="se-kw"></span></div><div class="se-bot"><p class="se-title"></p><p class="se-sign">'+esc(cfg.paper.sign)+'</p></div></div>'+
+   '<button type="button" class="se-skip">건너뛰기</button>';
+  host.appendChild(wrap);
+  var q=function(s){return wrap.querySelector(s);},step=0,timers=[],done=false,raf=0,data=null,got=false,show=null,waiting=false;
+  function alive(){return !done&&wrap.isConnected;}
+  function later(fn,ms){timers.push(setTimeout(function(){if(alive())fn();},ms));}
+  function stopTimers(){timers.forEach(clearTimeout);timers=[];}
+  function anim(el,k,o){return el.animate(k,Object.assign({fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)'},o));}
+  /* 입자: 캔버스 하나. 연출이 끝나거나 화면이 닫히면 멈춘다 */
+  var kind=FX[cfg.fx]||FX.snow,cv=q('.se-fx'),cx=cv.getContext&&cv.getContext('2d'),dpr=window.devicePixelRatio||1,parts=[];
+  function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+  for(var i=0;i<kind.n;i++)parts.push(kind.make());
+  function frame(t){if(!wrap.isConnected)return;cx.clearRect(0,0,cv.width,cv.height);parts.forEach(function(p){kind.draw(cx,p,cv.width,cv.height,t,dpr);});raf=requestAnimationFrame(frame);}
+  if(cx){size();addEventListener('resize',size);raf=requestAnimationFrame(frame);}
+  /* 주인공 말: 얼굴이 먼저 바뀌고, 잠깐 뒤에 글자가 한 글자씩 */
+  function say(text,face,wait){
+   var f=q('.se-face');
+   if(String(face)!==f.dataset.face){f.dataset.face=String(face);f.setAttribute('style',faceCss(cfg.faces[face]));anim(f,[{transform:'scale(.7) rotate(-10deg)'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.6,.5,1)'});}
+   var el=q('.se-say'),n=0;el.textContent='';q('.se-sr').textContent=text;
+   later(function tick(){el.textContent=text.slice(0,++n);if(n<text.length)later(tick,42);},wait);
+  }
+  function scene1(){
+   step=1;
+   anim(q('[data-se-shot="1"]'),[{opacity:0,transform:'translateY(6%)'},{opacity:1,transform:'none'}],{duration:900});
+   anim(q('.se-bubble'),[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:420,delay:700,easing:'cubic-bezier(.3,1.5,.5,1)'});
+   later(function(){say(cfg.lines[0],0,350);},800);
+   anim(q('.se-tap'),[{opacity:0},{opacity:1}],{duration:400,delay:2600});
+   later(function(){if(step===1)scene2();},4600);
+  }
+  function scene2(){
+   step=2;
+   anim(q('.se-tap'),[{opacity:1},{opacity:0}],{duration:200});
+   anim(q('[data-se-shot="2"]'),[{opacity:0},{opacity:1}],{duration:500});
+   anim(q('[data-se-shot="1"]'),[{opacity:1},{opacity:0}],{duration:500});
+   anim(q('.se-glow'),[{opacity:0,transform:'scale(1)'},{opacity:.95,transform:'scale(30)'},{opacity:.45,transform:'scale(46)'}],{duration:1100,delay:300,easing:'ease-out'});
+   for(var i=0;i<14;i++){var s=document.createElement('i');s.className='se-spark';wrap.appendChild(s);var a=Math.random()*Math.PI*2,d=60+Math.random()*120;
+    anim(s,[{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.2},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-40)+'px)'}],{duration:900+Math.random()*500,delay:350+Math.random()*250,easing:'ease-out'});}
+   say(cfg.lines[1],1,380);
+   later(toScene3,2300);
+  }
+  function toScene3(){if(step!==2)return;if(got)scene3();else waiting=true;}
+  function scene3(){
+   step=3;waiting=false;
+   var v=cfg.fill(data)||{},kw=q('.se-kw');
+   kw.textContent=v.kw||'';if(!v.kw)kw.hidden=true;
+   q('.se-title').textContent=v.title||'';
+   if(v.head){var h=q('.se-paper h2');h.textContent='';v.head.forEach(function(t,i){if(i)h.appendChild(document.createElement('br'));h.appendChild(document.createTextNode(t));});}
+   anim(q('.se-bubble'),[{opacity:1},{opacity:0,transform:'translateY(10px)'}],{duration:250});
+   anim(q('.se-paper'),[{opacity:0,transform:'translateY(-30%) scale(.6)'},{opacity:1,transform:'translateY(-50%) scale(1)'}],{duration:600});
+   anim(q('.se-bot'),[{transform:'rotateX(-178deg)'},{transform:'rotateX(0)'}],{duration:700,delay:450,easing:'cubic-bezier(.3,.9,.3,1)'});
+   anim(q('.se-seal'),[{opacity:0,transform:'scale(2) rotate(-14deg)'},{opacity:1,transform:'none'}],{duration:450,delay:1000,easing:'cubic-bezier(.3,1.6,.5,1)'});
+   anim(kw,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400,delay:1300});
+   later(finish,3200);
+  }
+  /* 끝: 장면을 걷고 본문을 넣는다. 결과가 아직이면 받는 대로 넣는다 */
+  function finish(){
+   if(done)return;done=true;step=4;stopTimers();
+   wrap.classList.add('is-done');removeEventListener('resize',size);
+   if(current===api)current=null;
+   if(show)show();
+   var back=typeof cfg.after==='function'?cfg.after():cfg.after;if(back&&back.isConnected)try{back.focus({preventScroll:true});}catch(e){}
+   var out=wrap.animate([{opacity:1},{opacity:0}],{duration:450,fill:'forwards'});
+   /* 다 걷히면 지운다. 탭이 뒤로 가서 애니메이션이 멈춰도 0.6초 뒤에는 지운다 */
+   function gone(){cancelAnimationFrame(raf);wrap.remove();}
+   out.onfinish=gone;setTimeout(gone,600);
+  }
+  wrap.addEventListener('click',function(e){
+   if(e.target.closest('.se-skip')){finish();return;}
+   if(step===1){stopTimers();scene2();}
+   else if(step===2){stopTimers();if(got)scene3();else waiting=true;}
+   else if(step===3)finish();
+  });
+  q('.se-skip').focus();
+  /* 두 장면 그림이 준비된 뒤 시작한다. 1.5초 넘게 걸리면 그냥 시작 */
+  var imgs=Array.prototype.map.call(wrap.querySelectorAll('.se-shot img'),function(im){return im.decode?im.decode().catch(function(){}):0;});
+  var pre=new Image();pre.src=cfg.faces[1].src;
+  Promise.race([Promise.all(imgs),new Promise(function(r){setTimeout(r,1500);})]).then(function(){if(alive()&&!step)requestAnimationFrame(function(){if(alive()&&!step)scene1();});});
+  var api={
+   active:alive,
+   end:finish,
+   ready:function(d,fn){data=d;got=true;show=fn;if(done){fn();return;}if(waiting)scene3();}
+  };
+  current=api;
+  return api;
+ }
+ /* Esc: 연출이 떠 있으면 연출만 끝낸다(뒤의 화면은 닫지 않는다). 다른 화면의 Esc보다 먼저 받는다 */
+ if(typeof addEventListener==='function')addEventListener('keydown',function(e){if(e.key==='Escape'&&current&&current.active()){e.preventDefault();e.stopPropagation();current.end();}},true);
+ return {wanted:wanted,start:start,active:function(){return !!(current&&current.active());}};
+})();
+if(typeof window!=='undefined')window.StoryEntry=StoryEntry;
+/* 다온(신년운세) · 이안 진입 연출 설정. 장면 3에는 무료로 받은 결과만 넣는다 */
+function nyEntryConfig(name){
+ var who=name?name+'님':'';
+ return {key:'ny-entry',theme:'daon',fx:'snow',label:'다온이 2027년 편지를 전해 주는 장면',who:'다온',tap:'화면을 누르면 편지를 열어요',
+  shots:[{src:'/assets/daon/cover.webp',alt:'눈 오는 밤, 편지를 내미는 다온'},{src:'/assets/daon/open.webp',alt:'빛나는 편지를 여는 다온'}],
+  faces:[{src:'/assets/daon/f-smile.webp'},{src:'/assets/daon/f-wink.webp'}],
+  lines:[(who?who+'! ':'')+'2027년이 보낸 편지가 도착했어요.','어디 보자… '+(who?who+' 이름이 적힌':'내 앞으로 온')+' 편지예요.'],
+  paper:{seal:{src:'/assets/daon/m01.webp'},kicker:'2027년 한 해 총평',head:who?[who+'께','편지 왔어요']:['편지 왔어요'],sign:'편지 배달부 다온'},
+  fill:function(year){year=year||{};return {kw:year.keyword?'올해의 키워드 · '+year.keyword:'',title:year.title||''};},
+  after:function(){return $('#report-page-back');}};
+}
+function ianEntryConfig(name){
+ var who=name?name+' 님':'';
+ return {key:'se-ian',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
+  shots:[{src:'/assets/ian/w-alley.webp',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
+  faces:[{src:'/assets/ian/f-side.webp',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp',pos:'45% 40%'}],
+  lines:[(who?'왔네요, '+who+'. ':'왔네요. ')+'비 맞기 전에 들어와요.','향을 맡아 보면 알아요. 당신 사주가 어떤 향인지.'],
+  paper:{seal:{text:'香'},kicker:who?who+'의 시향지':'내 시향지',head:['내 향'],sign:'조향사 이안'},
+  fill:function(free){var s=(free&&free.sections)||[],c1=(s[1]||[])[0]||{},c2=(s[2]||[])[0]||{};
+   return {head:c1.basis?[c1.basis]:null,kw:c2.basis||'',title:c1.title?'첫 향은 「'+c1.title+'」이에요.':''};},
+  after:function(){return $('#report-page-back');}};
 }
 function openNewYearViewer(concept){
  var root=$('#report-sheet-root');if(!root)return;
@@ -6561,7 +6608,7 @@ function openNewYearViewer(concept){
  root.innerHTML='<div class="report-page ny-page" id="report-page-root" role="dialog" aria-modal="true" aria-labelledby="reader-title"><div class="report-page-topbar"><button type="button" class="report-page-back" id="report-page-back" aria-label="돌아가기">'+uiIcon('back')+'</button><span class="report-page-topbar-title" id="reader-title">'+esc(concept.title)+'</span></div><div class="report-page-body ny" id="report-panel-list"><p class="section-desc" role="status">편지를 가져오는 중이에요...</p></div></div>';
  $('#report-page-back').addEventListener('click',closeReportSheet);$('#report-page-back').focus();
  document.removeEventListener('keydown',readerKeydown);document.addEventListener('keydown',readerKeydown);
- var list=$('#report-panel-list'),entry=nyEntryWanted()?nyEntryStart($('#report-page-root'),my.name):null;
+ var list=$('#report-panel-list'),entry=StoryEntry.wanted('ny-entry')?StoryEntry.start($('#report-page-root'),nyEntryConfig(my.name)):null;
  apiGet('/api/reports/list?conceptId='+encodeURIComponent(concept.id)+'&device_id='+encodeURIComponent(DEVICE.shareCode||'')+'&gan='+encodeURIComponent(my.day.gan)+'&zhi='+encodeURIComponent(my.day.zhi)+'&weak='+encodeURIComponent(fillWx(my)||''))
   .then(function(r){if(!r.ok)throw new Error('READER_FAILED');return r.json();})
   .then(function(data){
@@ -6701,7 +6748,7 @@ function openIanViewer(concept,justPaid){
  root.innerHTML='<div class="report-page ian-page" id="report-page-root" role="dialog" aria-modal="true" aria-labelledby="reader-title"><div class="report-page-topbar"><button type="button" class="report-page-back" id="report-page-back" aria-label="돌아가기">'+uiIcon('back')+'</button><span class="report-page-topbar-title" id="reader-title">'+esc(concept.title)+'</span></div><div class="report-page-body ian" id="report-panel-list"><p class="section-desc" role="status">불러오는 중이에요...</p></div><div class="ian-smoke" aria-hidden="true"></div></div>';
  $('#report-page-back').addEventListener('click',closeReportSheet);$('#report-page-back').focus();
  document.removeEventListener('keydown',readerKeydown);document.addEventListener('keydown',readerKeydown);
- var list=$('#report-panel-list');
+ var list=$('#report-panel-list'),entry=!justPaid&&StoryEntry.wanted('se-ian')?StoryEntry.start($('#report-page-root'),ianEntryConfig(my.name)):null;
  function gz(p){return p?p.gan+p.zhi:'';}
  var params={conceptId:concept.id,device_id:DEVICE.shareCode||'',year:gz(my.year),month:gz(my.month),day:gz(my.day),time:gz(my.time),gender:(my.gender==='m'||my.gender==='male')?'m':'f',strength:my.strength||'',wx:[w.목||0,w.화||0,w.토||0,w.금||0,w.수||0].join(',')};
  apiGet('/api/reports/list?'+new URLSearchParams(params).toString())
@@ -6711,9 +6758,11 @@ function openIanViewer(concept,justPaid){
    if(!data.ok||!data.free)throw new Error('READER_FAILED');
    REPORT_READER.data=data;
    if(data.access&&data.access.story){DEVICE.unlocked[reportStageKey(concept,'story')]=true;saveDevice();}
-   list.innerHTML=ianPageHtml(my,data)+reviewSlot(concept.id);wireIan(list,concept,justPaid);
+   var show=function(){list.innerHTML=ianPageHtml(my,data)+reviewSlot(concept.id);wireIan(list,concept,justPaid);};
+   if(entry)entry.ready(data.free,show);else show();
   }).catch(function(){
    if(requestId!==reportViewerRequest)return;
+   if(entry)entry.end();
    list.innerHTML='<p class="section-desc">불러오지 못했어요.</p><button type="button" class="share-btn" id="reader-retry">다시 불러오기</button>';
    $('#reader-retry').addEventListener('click',function(){openIanViewer(concept);});
   });
@@ -10104,13 +10153,13 @@ function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
   var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=4';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=5';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=6';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=9';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=11';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=12';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 
 if (document.readyState==='loading'){

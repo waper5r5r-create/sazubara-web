@@ -1,0 +1,57 @@
+/* 콘텐츠 진입 연출(공용): 주인공이 말을 걸고 → 컷이 바뀌어 무언가를 열고 → 접힌 종이가 펼쳐지며 내 결과 한 줄이 보인다.
+   콘텐츠마다 색·종이·입자만 테마로 바꾼다 (.se-daon 다온 편지 · .se-ian 이안 시향지 · .se-yeonseo 연서 장부 · .se-siwoo 시우 추천서) */
+.se{--se-bg:radial-gradient(120% 80% at 50% 10%,#1d2654 0%,#0d1430 60%);--se-fade:#0d1430;--se-ink:#f6ecd6;
+ --se-bubble:#fffaf0;--se-bubble-ink:#2a2016;--se-name:#6b4a0c;--se-face-bg:#f3e3c0;--se-face-ring:#e0ad55;
+ --se-paper:#fbf3e2;--se-paper-ink:#2a2016;--se-fold:#c9b48a;--se-kicker:#6b4a0c;--se-kw-bg:#2a2016;--se-kw-ink:#fbe7b8;--se-sign:#6b5a3c;
+ --se-glow:radial-gradient(circle,#fff6d6 0%,#ffd27a 35%,#ffb84d00 70%);--se-spark:#ffe3a3;--se-spark-glow:#ffd27a;--se-focus:#f1d896;
+ --se-head-font:var(--font-serif-heading);--se-gx:64%;--se-gy:63%;
+ position:fixed;inset:0;z-index:60;overflow:hidden;background:var(--se-bg);color:var(--se-ink);font-family:var(--font-body,'Noto Sans KR',system-ui,sans-serif);word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;letter-spacing:normal}
+.se.is-done{pointer-events:none}
+.se-shot{position:absolute;inset:0;opacity:0}
+.se-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--se-pos,50% 30%)}
+.se-shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--se-fade) 85%,transparent) 88%)}
+.se-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.se-glow{position:absolute;left:var(--se-gx);top:var(--se-gy);width:10px;height:10px;margin:-5px;border-radius:50%;z-index:2;background:var(--se-glow);opacity:0;pointer-events:none}
+.se-spark{position:absolute;left:var(--se-gx);top:var(--se-gy);width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--se-spark);z-index:3;opacity:0;box-shadow:0 0 8px var(--se-spark-glow);pointer-events:none}
+.se-bubble{position:absolute;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:12px;align-items:flex-start;max-width:520px;margin:0 auto;padding:14px 16px;border-radius:18px 18px 18px 4px;background:var(--se-bubble);color:var(--se-bubble-ink);font-size:1rem;line-height:1.6;font-weight:600;box-shadow:0 10px 30px #0006;opacity:0;transform-origin:0 100%}
+.se-face{flex:none;display:block;width:48px;height:48px;border-radius:50%;background-color:var(--se-face-bg);background-repeat:no-repeat;border:2px solid var(--se-face-ring)}
+.se-bubble b{display:block;font-size:.78rem;color:var(--se-name);margin-bottom:1px}
+.se-say{display:block;min-height:3.2em}
+.se-say::after{content:'';display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:se-caret .8s steps(1) infinite}
+@keyframes se-caret{50%{opacity:0}}
+.se-tap{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));z-index:4;margin:0;text-align:center;font-size:.85rem;color:color-mix(in srgb,var(--se-ink) 80%,transparent);opacity:0}
+.se-skip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:6;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff40;background:color-mix(in srgb,var(--se-fade) 60%,transparent);color:var(--se-ink);font:inherit;font-size:.85rem;cursor:pointer}
+.se-skip:focus-visible{outline:2px solid var(--se-focus);outline-offset:2px}
+.se-paper{position:absolute;left:16px;right:16px;top:50%;z-index:5;perspective:900px;opacity:0;max-width:440px;margin:0 auto}
+.se-paper>div{background:var(--se-paper);color:var(--se-paper-ink);padding:22px 22px 18px;box-shadow:0 18px 40px #0008;text-align:center}
+.se-top{border-radius:14px 14px 0 0}
+.se-bot{border-radius:0 0 14px 14px;transform-origin:50% 0;border-top:1px dashed var(--se-fold)}
+.se-seal{position:absolute;left:50%;top:-34px;width:68px;height:68px;margin-left:-34px;z-index:2;opacity:0;filter:drop-shadow(0 4px 8px #0006)}
+.se-seal.is-text{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--se-kw-bg);color:var(--se-kw-ink);font-family:'Noto Serif KR',serif;font-size:1.9rem;font-weight:700;line-height:1}
+.se-k{margin:18px 0 4px;font-size:.8rem;font-weight:700;color:var(--se-kicker)}
+.se-paper h2{margin:0;font-family:var(--se-head-font);font-size:1.5rem;line-height:1.35;letter-spacing:-.02em;color:var(--se-paper-ink)}
+.se-kw{display:inline-block;max-width:100%;margin-top:10px;padding:4px 14px;border-radius:16px;background:var(--se-kw-bg);color:var(--se-kw-ink);font-size:1rem;line-height:1.5;font-weight:700;opacity:0}
+.se-title{margin:0;font-size:1rem;line-height:1.6;font-weight:700}
+.se-sign{margin:10px 0 0;text-align:right;font-size:.85rem;color:var(--se-sign)}
+.se-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 이안: 비 오는 네온 골목 → 시향지를 맡는 이안 → 길쭉한 시향지에 내 향 */
+.se-ian{--se-bg:#0c0d18;--se-fade:#0b0c18;--se-ink:#f1ecff;--se-bubble:#16182a;--se-bubble-ink:#f4efff;--se-name:#b9a7ff;--se-face-bg:#2a2c44;--se-face-ring:#8f7cff;
+ --se-paper:#fdfcf8;--se-paper-ink:#1c1b26;--se-fold:#d5d0e6;--se-kicker:#6b54c9;--se-kw-bg:#2b2350;--se-kw-ink:#efe6ff;--se-sign:#6d6880;
+ --se-glow:radial-gradient(circle,#ffffff 0%,#d8ccff 35%,#8f7cff00 70%);--se-spark:#e6dcff;--se-spark-glow:#a993ff;--se-focus:#b9a7ff;--se-gx:17%;--se-gy:23%}
+.se-ian .se-paper{max-width:300px}
+.se-ian .se-paper>div{padding-left:26px;padding-right:26px}
+.se-ian .se-seal.is-text{background:#2b2350;color:#efe6ff;border:2px solid #b9a7ff}
+/* 연서: 장부를 든 여우 → 여우불 아래 펼친 장부 → 붉은 낙관이 찍힌 장부 한 장 */
+.se-yeonseo{--se-bg:#0d0f14;--se-fade:#0d0f14;--se-ink:#ece8df;--se-bubble:#f3ecdd;--se-bubble-ink:#1c1a17;--se-name:#8c2b20;--se-face-bg:#16213a;--se-face-ring:#c9a45c;
+ --se-paper:#f3ecdd;--se-paper-ink:#1c1a17;--se-fold:#c8b99a;--se-kicker:#8c2b20;--se-kw-bg:#8c2b20;--se-kw-ink:#fff3e6;--se-sign:#6b5d4a;
+ --se-glow:radial-gradient(circle,#ffffff 0%,#86d8ff 35%,#3a7bff00 70%);--se-spark:#bfe9ff;--se-spark-glow:#86d8ff;--se-focus:#86d8ff;--se-head-font:'Noto Serif KR',serif;--se-gx:52%;--se-gy:28%}
+.se-yeonseo .se-seal.is-text{border-radius:8px;background:#a3271b;color:#fff0e0;transform:rotate(-6deg)}
+/* 시우: 추천서를 펼친 시우 → 동그라미 친 달력 → 금빛 봉인이 찍힌 추천서 */
+.se-siwoo{--se-bg:#1b2140;--se-fade:#1b2140;--se-ink:#fdf7ea;--se-bubble:#fffdf7;--se-bubble-ink:#1f2433;--se-name:#9a7630;--se-face-bg:#e8e2f4;--se-face-ring:#c9a45c;
+ --se-paper:#fffdf7;--se-paper-ink:#1f2433;--se-fold:#d9cfb6;--se-kicker:#9a7630;--se-kw-bg:#1f2a4d;--se-kw-ink:#f3dfa8;--se-sign:#5d6170;
+ --se-glow:radial-gradient(circle,#fffbe8 0%,#ffe08a 35%,#ffc94d00 70%);--se-spark:#ffe9a8;--se-spark-glow:#f1c75a;--se-focus:#f1d896;--se-head-font:'Noto Serif KR',serif;--se-gx:65%;--se-gy:75%}
+.se-siwoo .se-paper>div{border-left:4px double #1f2a4d;border-right:4px double #1f2a4d}
+.se-siwoo .se-top{border-top:4px double #1f2a4d}
+.se-siwoo .se-bot{border-bottom:4px double #1f2a4d}
+.se-siwoo .se-seal.is-text{background:radial-gradient(circle at 35% 30%,#e9c46a,#b8862c 70%);color:#fff8e1;border:2px solid #f3dfa8}
+@media(prefers-reduced-motion:reduce){.se{display:none}}

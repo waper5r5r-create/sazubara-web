@@ -270,6 +270,24 @@ function comic(panels, endLabel){
 }
 
 /* ---- 흐름 (기획서 3장 콘티 순서) ---- */
+/* 결과 직전 진입 연출: 장부를 든 연서(웃음) → 여우불 아래 펼친 장부(놀람) → 붉은 낙관이 찍힌 장부 한 장에 둘 사이 줄.
+   사이트 공용 틀(window.StoryEntry)을 쓴다. 같은 탭에서는 한 번만, '움직임 줄이기'면 건너뛴다. 결제 안내는 넣지 않는다. */
+var LINE_NAME={tied:'이어진 줄',cut:'끊긴 줄',tangled:'얽힌 줄',plain:'느슨한 줄',unknown:'내 쪽 장부'};
+var FACE='/assets/yeonseo/expressions.webp';
+function fxEntry(P){
+  var SE=G.StoryEntry; if (!SE||!SE.wanted('se-yeonseo')) return Promise.resolve();
+  var them=S.them?(S.themName||'그 사람'):'';
+  return new Promise(function(res){
+    var fx=SE.start(root,{key:'se-yeonseo',theme:'yeonseo',fx:'fox',label:'연서가 장부 한 장을 펼쳐 주는 장면',who:'연서',tap:'화면을 누르면 장부를 넘겨요',
+      shots:[{src:'/assets/yeonseo/T3.webp',alt:'달밤, 장부를 내미는 여우 연서',pos:'50% 35%'},{src:'/assets/yeonseo/video/v2-ink-bloom.webp',alt:'여우불 아래 펼쳐진 장부',pos:'50% 30%'}],
+      faces:[{src:FACE,size:'367px auto',pos:'-112px -38px'},{src:FACE,size:'367px auto',pos:'-294px -38px'}],
+      lines:[S.name+josa(S.name,'아','야')+', 네 장부 한 장을 펼쳐 볼게.', them?'어디 보자… '+them+josa(them,'이랑','랑')+' 너 사이에 줄이 하나 있어.':'어디 보자… 네 쪽 장부부터 읽어 줄게.'],
+      paper:{seal:{text:'緣'},kicker:S.name+'의 장부 · 한 장',head:them?[S.name+' ─ '+them]:[S.name+'의 장부'],sign:'여우 연서'},
+      fill:function(p){ return {kw:LINE_NAME[p.line]||'',title:LINE_TEXT[p.line]||''}; },
+      after:function(){ return root.querySelector('.ys-back'); }});
+    fx.ready(P,res);
+  });
+}
 function ymdKr(v){ return (+v.slice(0,4))+'년 '+(+v.slice(4,6))+'월 '+(+v.slice(6,8))+'일'; }
 async function reopen(fromPay){
   var P=pair(S.me,S.them), D=days(S.me,S.them);
@@ -370,6 +388,7 @@ async function run(){
   S.answers.letter = await askLetter(); if (S.answers.letter) me(S.answers.letter);
   var D = days(S.me, S.them);
   await fxFire(D.lights.length);                                       /* 15 연출: 여우불 */
+  await fxEntry(P);                                                    /* 16 연출: 장부 한 장 펼침(공용 진입 연출) */
   scene('T1','result');
   showResult(P, D);                                   /* 16~20 웹툰 컷 + 결제 */
 }

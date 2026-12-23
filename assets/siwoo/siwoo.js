@@ -183,12 +183,26 @@ async function run(){
   await showFree();
 }
 
+/* 추천서를 받아 오는 동안 진입 연출: 추천서를 펼친 시우(미소) → 동그라미 친 달력(놀람) → 금빛 봉인이 찍힌 추천서에 내 한 줄.
+   사이트 공용 틀(window.StoryEntry)을 쓴다. 같은 탭에서는 한 번만, '움직임 줄이기'면 건너뛴다. 결제 안내는 넣지 않는다. */
+function entryStart(){
+  var SE=G.StoryEntry; if (!SE||!SE.wanted('se-siwoo')) return null;
+  var nm=S.name?S.name+'님':'';
+  return SE.start(root,{key:'se-siwoo',theme:'siwoo',fx:'dust',label:'시우가 추천서 첫 장을 보여 주는 장면',who:'시우',tap:'화면을 누르면 추천서를 펼쳐요',
+    shots:[{src:ART+'S3.webp',alt:'추천서 폴더를 펼쳐 든 시우',pos:'50% 40%'},{src:ART+'S2.webp',alt:'달력에 동그라미를 치는 시우',pos:'50% 40%'}],
+    faces:[{src:ART+'S3.webp',size:'108px auto',pos:'-36px -56px'},{src:ART+'F1.webp',size:'106px auto',pos:'-34px -41px'}],
+    lines:[(nm?nm+', ':'')+'추천서를 쓰기 시작했어요.','어디 보자… 사주를 펼쳐 보니 첫 줄이 떠올랐어요.'],
+    paper:{seal:{text:'推'},kicker:(S.name?S.name+'님 추천서':'내 추천서')+' · 2027 상반기',head:['내 추천서'],sign:'헤드헌터 시우'},
+    fill:function(f){ var st=f.style||{},th=f.theme||{}; return {head:st.image?['「'+st.image+'」']:null,kw:th.title||'',title:f.firstLine||''}; },
+    after:function(){ return root.querySelector('.jt-x'); }});
+}
 async function showFree(){
   step(3);
-  var box=scene('S3',['잠시만요. 사주를 펼쳐 볼게요…'],true), data=null;
+  var box=scene('S3',['잠시만요. 사주를 펼쳐 볼게요…'],true), data=null, fx=entryStart();
   try{ data=await fetchReport(); }catch(e){}
-  if (!data||!data.ok||!data.free){ box.innerHTML='<p class="jt-err">추천서를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
-  if (data.paid){ render(data); return; }
+  if (!data||!data.ok||!data.free){ if(fx) fx.end(); box.innerHTML='<p class="jt-err">추천서를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+  if (data.paid){ if(fx) fx.end(); render(data); return; }
+  if (fx) await new Promise(function(res){ fx.ready(data.free,res); });
   var f=data.free, nm=esc(S.name), c=f.chars||{}, cal=f.calendar||[], open=cal.filter(function(x){ return x.open; })[0];
   /* 무료 결과는 웹툰처럼: 시우 컷(말풍선) → 내 두 글자 → 올해 흐름 → 여섯 달 달력(한 달만 공개) → 추천서 첫 줄 → 가려 둔 다음 장 */
   body.innerHTML=
