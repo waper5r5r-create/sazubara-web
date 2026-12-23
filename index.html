@@ -7081,7 +7081,7 @@ function careerPreviewHtml(concept,result,rows){
   '<figure class="love-free-card career-free-card">'+careerCardArt(stem)+'<figcaption>당신 일의 지도 · <strong>'+esc(CAREER_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   seorimSay('explain','<p>여기서부터 풀이를 시작할게요. 당신 일하는 스타일을 한 단어로 하면 <strong>「'+esc(CAREER_TITLE[stem]||'')+'」</strong>이에요.</p>')+
   '<ol class="route">'+routeStop(1,'출발점','지금 서 있는 곳','intro','빈 두루마리에 붓으로 첫 선을 그으려는 서림','<p>'+esc(CAREER_FREE[stem]||'')+'</p>','타고난 성향 · 일터 자리')+
-  (first?routeStop(2,'첫 번째 이정표','좋은 세 해 가운데 먼저 오는 해','','','<p><strong class="wolha-year">'+first.year+'년</strong> '+esc(first.ganKr+first.zhiKr)+'년은 <strong>'+esc(careerYearLabel(first))+'</strong>'+josaIeyo(careerYearLabel(first))+'. 앞으로 10년 가운데 일의 길이 열리기 좋은 세 해를 골랐어요.</p>'+goodYearWhyHtml('career',result,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('career',result)+'</ol>'+
+  (first?routeStop(2,'첫 번째 이정표','좋은 세 해 가운데 먼저 오는 해','','','<p><strong class="wolha-year">'+first.year+'년</strong> '+esc(first.ganKr+first.zhiKr)+'년은 <strong>'+esc(careerYearLabel(first))+'</strong>'+josaIeyo(careerYearLabel(first))+'. 앞으로 10년 가운데 일에서 기회를 잡기 좋은 세 해를 골랐어요.</p>'+goodYearWhyHtml('career',result,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('career',result)+'</ol>'+
   lockedPeekHtml('<section class="spouse-card career-card">'+careerCardArt(stem)+'<p class="reader-kicker">일의 지도 카드</p><h2>'+esc(CAREER_TITLE[stem]||'')+'</h2><h3>나는 어떤 일꾼일까</h3><p>'+esc(CAREER_FREE[stem]||'')+'</p></section>'+careerTimelineHtml(rows,function(r){return esc(careerYearLabel(r));}))+
  '</section>';
 }
