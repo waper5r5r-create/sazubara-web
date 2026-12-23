@@ -6,7 +6,13 @@
 const BASE = 'https://pay.toss.im/api/v2/';
 const SITE = 'https://www.byeolcheop.com';
 
-function tosspayKey() { return process.env.TOSSPAY_API_KEY || ''; }
+// 실사이트(Vercel Production)에서는 테스트 키(sk_test_)를 쓰지 않는다.
+// 테스트 키가 남아 있으면 ?tptest=1 로 돈 없이 테스트 결제를 하고 유료 콘텐츠가 열리기 때문에, 토스페이를 꺼 둔다.
+function tosspayKey() {
+  const k = process.env.TOSSPAY_API_KEY || '';
+  if (process.env.VERCEL_ENV === 'production' && k.indexOf('sk_test_') === 0) return '';
+  return k;
+}
 function tosspayMode() { const k = tosspayKey(); return !k ? '' : k.indexOf('sk_test_') === 0 ? 'test' : 'live'; }
 
 async function post(path, body) {
