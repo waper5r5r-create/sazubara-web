@@ -10,6 +10,8 @@ function named(t, name){ return esc(String(t).replace('{name}', name||'')); }
 var STEM='<svg class="fk-stem" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">'+
   '<path d="M150 0 V14 C150 30 75 26 75 46" fill="none" stroke="#b5832f" stroke-width="3" stroke-linecap="round"/>'+
   '<path d="M150 0 V14 C150 30 225 26 225 46" fill="none" stroke="#3d6a9e" stroke-width="3" stroke-linecap="round"/></svg>';
+/* 표지 A 등불 안내인 (2026-12-23 대표님 선택) */
+var COVER_IMG="/assets/fork/cover.webp";
 var COVER_MARK='<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M100 160 V90 C100 55 40 60 30 0" fill="none" stroke="#d9b46a" stroke-width="10" stroke-linecap="round" opacity=".55"/>'+
   '<path d="M100 160 V90 C100 55 160 60 170 0" fill="none" stroke="#8fb0d6" stroke-width="10" stroke-linecap="round" opacity=".55"/></svg>';
 
@@ -30,7 +32,7 @@ function side(cls, s, body, win){
 /* 무료 결과: 결정 성향, 고른 고민의 두 갈래 첫 문장, 정하기 좋은 달. 어느 쪽이 이기는지는 보이지 않는다. */
 function free(f, name, opt){
   opt=opt||{};
-  return '<div class="fk-wrap">'+cover(opt.cover)+chips(f.concerns, f.concern)+
+  return '<div class="fk-wrap">'+cover(opt.cover||COVER_IMG)+chips(f.concerns, f.concern)+
     '<div class="fk-card"><span class="fk-kicker">'+esc(name)+'님이 결정하는 방식</span><p>'+esc(f.style)+'</p></div>'+
     '<p class="fk-open">'+named(f.opening, name)+'</p>'+
     '<div class="fk-fork">'+STEM+'<div class="fk-sides">'+
@@ -75,7 +77,7 @@ function chapterHtml(ch, open){
 }
 function paid(p, name, opt){
   opt=opt||{};
-  return '<div class="fk-wrap">'+cover(opt.cover)+
+  return '<div class="fk-wrap">'+cover(opt.cover||COVER_IMG)+
     '<p class="fk-open">'+esc(name)+'님의 2027년 갈림길 '+p.chapters.length+'개예요. 어느 쪽을 골라도 괜찮아요. 다만 기운이 실리는 쪽을 알고 고르면 후회가 줄어요.</p>'+
     p.chapters.map(function(ch, i){ return chapterHtml(ch, i===0); }).join('')+'</div>';
 }

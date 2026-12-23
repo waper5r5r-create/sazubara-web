@@ -3,6 +3,7 @@ assets/**/*.md
 card-album-preview.html
 ian-preview.html
 story-design-preview.html
+fork-preview.html
 README.md
 tests/
 database/
