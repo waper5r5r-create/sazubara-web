@@ -9,8 +9,8 @@
 .sky-stage .sky-enter{z-index:4;background:linear-gradient(transparent,#030714b3 80%)}
 .star-stage.rv{background:#030714}.star-stage.rv .rv-sky{inset:auto;left:-32.5%;top:50%;width:165%;height:auto;translate:0 -50%;object-fit:contain;opacity:.85;animation:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .sky-stage.is-focus .sky-star:not(.is-cur){animation:none;opacity:.1}.sky-focus{z-index:5;background:linear-gradient(transparent 50%,#03071499)}
-.sky-fcard{top:30%;width:48%;max-width:218px}.sky-panel{bottom:16px;max-height:35%;background:#101a30ed;border:1px solid #dfc58a40;color:#fff4dc;box-shadow:0 12px 30px #0005;backdrop-filter:blur(12px)}
-.sky-panel h3{color:#fff0d0}.sky-panel p{color:#d3d8e5}.sky-panel .sky-panel-kicker{color:#e7c98b}.sky-panel-nav button{background:#ffffff10;border-color:#dfc58a40;color:#f6e5c0}
+.sky-fcard{top:30%;width:48%;max-width:218px}.sky-panel{bottom:16px;max-height:35%;background:#101a30ed;border:1px solid #dfc58a40;color:var(--tx-on);box-shadow:0 12px 30px #0005;backdrop-filter:blur(12px)}
+.sky-panel h3{color:var(--tx-on)}.sky-panel p{color:var(--tx-on-2)}.sky-panel .sky-panel-kicker{color:var(--tx-on-gold)}.sky-panel-nav button{background:#ffffff10;border-color:#dfc58a40;color:var(--tx-on)}
 .sky-focus.in .sky-fcard{animation:skyCardIn .7s cubic-bezier(.16,1,.3,1) forwards}.sky-focus.in .sky-fcard-inner{animation:skyCardFlip .85s cubic-bezier(.4,0,.2,1) .5s both}.sky-focus.in .sky-panel{animation:skyPanelIn .65s ease-out 1.15s forwards}
 @keyframes rv-flip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 .rv-card{transition:filter .8s}.p4 .rv-card{filter:drop-shadow(0 0 18px #e7c98b30)}
@@ -30,7 +30,7 @@
 
 /* Vertical swipes scroll the page even over the sky; sideways swipes pan the sky. */
 .sky-stage,.sky-stage.is-open,.sky-stage.is-focus{touch-action:pan-y}
-.sky-panel-close{display:block;width:100%;margin-top:8px;padding:8px;border:0;background:none;color:#cfc6b0;font-size:.8125rem;text-decoration:underline;text-underline-offset:3px}
+.sky-panel-close{display:block;width:100%;margin-top:8px;padding:8px;border:0;background:none;color:var(--tx-on);font-size:var(--ds-fs-cap);text-decoration:underline;text-underline-offset:3px}
 /* Flicker test switches (?skyoff=neb,depth,anim,round) */
 .sky-stage.off-neb .sky-nebula-art,.sky-stage.off-neb .sky-tint{display:none}
 .sky-stage.off-depth .sky-depth{display:none}
