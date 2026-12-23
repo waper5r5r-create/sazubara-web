@@ -391,17 +391,19 @@ body{background:var(--ds-paper)}
 :root{
  --ds-paper:#fbfaf8;--ds-card:#ffffff;--ds-inset:#f4f2ee;--ds-line:#ebe7df;
  --ds-ink:#15172e;--ds-ink-2:#565a70;--ds-ink-3:#868a9c;--ds-gold-ink:#8a6420;
- --ds-header-bg:#fbfaf8eb;--ds-tabs-bg:#fffffff5;
+ --ds-header-bg:#fbfaf8;--ds-tabs-bg:#fffffff5;
  --ds-shadow:0 1px 2px rgba(21,23,46,.04),0 8px 24px rgba(21,23,46,.05);
 }
 body,.app{background:var(--ds-paper)}
-.app-header{background:var(--ds-header-bg)}
+.app-header{background:var(--ds-header-bg);border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 스크롤한 글이 헤더 선에서 뚝 잘리지 않게 짧게 흐려진다 */
+.app-header::after{content:'';position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,var(--ds-header-bg),transparent);pointer-events:none}
 .tabs-bar{background:var(--ds-tabs-bg)!important}
 /* --- 밤 모드: 헤더의 달 버튼으로 켬. 읽기 화면과 같은 남색 --- */
 html[data-theme="dark"]{color-scheme:dark;
  --ds-paper:#0d1024;--ds-card:#171b3a;--ds-inset:#1f2449;--ds-line:#ffffff1f;
  --ds-ink:#f4efe6;--ds-ink-2:#c3c7da;--ds-ink-3:#9499b3;--ds-gold-ink:#e7c27a;
- --ds-header-bg:#0d1024eb;--ds-tabs-bg:#0d1024f5;--ds-blush:#2a2147;--ds-rose:#f0a9b0;
+ --ds-header-bg:#0d1024;--ds-tabs-bg:#0d1024f5;--ds-blush:#2a2147;--ds-rose:#f0a9b0;
  --ds-shadow:0 1px 2px #0003,0 10px 26px #0000004d;
  --fg:var(--ds-ink);--fg-muted:var(--ds-ink-2);--fg-faint:var(--ds-ink-3);--surface:var(--ds-card);--surface-2:var(--ds-inset);--surface-3:#262b55;--border:#ffffff1f;--border-strong:#ffffff33;--accent:#e7c27a;--accent-ink:#15172e}
 html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .unlock-btn{background:var(--ds-gold)!important;color:#15172e!important;box-shadow:none}
@@ -917,18 +919,18 @@ html body .report-grid:not(.is-small) .report-card .report-card-footer{margin-to
 .ci-learn .ci-list li{animation-delay:.15s}.ci-learn .ci-list li:nth-child(2){animation-delay:.27s}.ci-learn .ci-list li:nth-child(3){animation-delay:.39s}
 
 /* 청월당 비교 2) 카드 그림 위 제목 글씨 */
-.rc-letter{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px 8px 9px;background:linear-gradient(180deg,transparent,#0b1024d9);font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:1.25rem;line-height:1.15;color:#fff7e4;text-align:center;text-shadow:0 0 10px #e0ad5599,0 1px 2px #000;word-break:keep-all;pointer-events:none}
+.rc-letter{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px 8px 9px;background:linear-gradient(180deg,transparent,#0b1024d9);font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:1.25rem;line-height:1.15;color:#fff7e4;text-align:center;word-break:keep-all;pointer-events:none}
 #view-reports .report-grid.is-small .rc-letter{font-size:1.5rem;padding-bottom:11px}
 
 /* 청월당 비교 3) 콘텐츠 탭 맨 위 큰 대표 카드 */
 .report-feature{position:relative;display:block;width:100%;height:250px;margin:14px 0 4px;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0b1024;text-align:left;color:#fff;cursor:pointer;box-shadow:0 0 0 1px #e0ad5555,0 14px 30px #0b102440;animation:ds-rise .6s cubic-bezier(.2,.7,.3,1) both;transition:transform .16s ease}
 .report-feature:active{transform:scale(.98)}
 .report-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;animation:rcDrift 18s ease-in-out infinite alternate}
-.report-feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1024f2 0%,#0b1024b3 42%,transparent 70%),linear-gradient(0deg,#0b1024cc,transparent 45%)}
+.report-feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1024f2 0%,#0b1024d9 44%,#0b102480 60%,transparent 80%),linear-gradient(0deg,#0b1024cc,transparent 45%)}
 .rf-text{position:absolute;left:18px;top:20px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:58%}
 .rf-kicker{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#f1d08a}
 .rf-kicker i{padding:1px 6px;border-radius:4px;background:#e0ad55;color:#1a1408;font-style:normal;font-size:.625rem;letter-spacing:.06em}
-.rf-title{font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:2.1rem;line-height:1.12;color:#fff7e4;text-shadow:0 0 14px #e0ad5577,0 2px 4px #000a;word-break:keep-all}
+.rf-title{font-family:'Song Myung','Noto Serif KR',serif;font-weight:400;font-size:2.1rem;line-height:1.12;color:#fff7e4;word-break:keep-all}
 .rf-note{font-size:.8125rem;line-height:1.45;color:#d5d8e6}
 .rf-go{margin-top:auto;display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:8px 14px;border-radius:99px;background:#f1d08a;color:#1a1408;font-size:.8125rem;font-weight:700}
 .rf-go svg{width:14px;height:14px}
@@ -1030,10 +1032,10 @@ html[data-theme="dark"] .report-chips button[aria-pressed="true"]{background:var
 #view-reports .report-grid.is-small .report-card[hidden]{display:none}
 #view-reports .report-grid.is-small .report-cover{display:block;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden}
 #view-reports .report-grid.is-small .report-cover img{width:100%;height:100%;object-fit:cover}
-#view-reports .report-grid.is-small .report-text{padding:10px 2px 0}
+#view-reports .report-grid.is-small .report-text{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:10px 2px 0}
 #view-reports .report-grid.is-small .nm{display:block;font-size:var(--ds-fs-body);font-weight:700;color:var(--ds-ink)}
 #view-reports .report-grid.is-small .tagline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--ds-ink-3)}
-#view-reports .report-grid.is-small .report-card-footer{margin-top:6px}
+#view-reports .report-grid.is-small .report-card-footer{margin-top:auto;padding-top:6px}
 #view-reports .report-grid.is-small .report-discover{font-size:var(--ds-fs-cap);color:var(--ds-gold-ink)}
 #view-reports .report-group.has-feature{margin-top:8px}
 /* ===== 무료 풀이: 장마다 한 줄 다리, 10년 흐름 (2026-12) ===== */
@@ -1065,10 +1067,8 @@ html:not([data-theme="dark"]) .daeun-chip .ss{color:#5f6580}
 .sl-links a{padding:12px 0}
 .eyebrow,.editorial-tag,.quick-heading,.next-steps-k,.report-format{font-size:.75rem!important}
 .rf-kicker i{font-size:.6875rem}
-/* 그림 위 글자: 그림자·그라데이션을 조금 더 진하게 */
-.rc-letter{background:linear-gradient(180deg,transparent,#0b102480 35%,#0b1024f2);text-shadow:0 1px 3px #000000b3}
-.rf-kicker{text-shadow:0 1px 3px #000000cc}
-.rf-note,.rf-go{text-shadow:0 1px 3px #000000b3}
+/* 그림 위 글자: 그림자 없이 뒤 그라데이션으로만 읽히게 한다 (공통 디자인 규칙 1) */
+.rc-letter{padding-top:52px;background:linear-gradient(180deg,transparent,#0b1024cc 52px,#0b1024f2)}
 /* 결제 버튼 아래 환불 정책 링크 */
 .offer-refund{margin:6px 0 0;text-align:center;font-size:.75rem;line-height:1.6;color:#c9cfe0}
 .offer-refund a{color:inherit;text-decoration:underline;text-underline-offset:2px}
