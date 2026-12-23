@@ -71,7 +71,7 @@ test('value block: every paid paywall shows the same 분량·구성 chips right 
   assert.equal(api.offerFactsHtml(null),'');
 
   /* 7,900원 주제 사주 4종 + 이야기 게이트 */
-  assert.ok(html.includes("var OFFER_FACTS_LIST=[['약 2만 자','내 사주로 쓴 글'],['18개 항목','심층 풀이'],['1년','다시 보기']]"));
+  assert.ok(html.includes("var OFFER_FACTS_LIST=[['18개 항목','심층 풀이'],['1년','다시 보기']]"));
   assert.ok((html.match(/\+OFFER_FACTS\+/g)||[]).length>=5,'주제 사주·이야기 게이트 결제부에 같은 블록');
   /* 이안·신년운세·시우·연여·990원·2,900원 결제부 */
   assert.match(html,/offerFactsHtml\(\[\['5장','남은 이야기'\]/);
