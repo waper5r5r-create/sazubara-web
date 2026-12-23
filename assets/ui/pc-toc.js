@@ -1,7 +1,7 @@
 /* PC(1024 이상) 오른쪽 바로가기 목차. 화면에 이미 있는 제목만 모아 만들고, 휴대폰에서는 아무것도 하지 않는다. */
 (function(){
  var wide=window.matchMedia('(min-width:1024px)'),timer=0;
- var SAJU=[['.saju-hook-self','나는 이런 사람'],['.y27-line:not(.y27-pay)','2027년 키워드'],['.saju-hook-love','사랑할 때'],['.saju-hook-career','일할 때'],['.saju-hook-wealth','돈을 대할 때'],['.daeun-chapter','10년마다 바뀌는 흐름'],['.saju-sal','내 사주의 살'],['.year-peek','앞으로 12개월'],['.technical-details','자세한 사주 정보']];
+ var SAJU=[['.saju-hook-self','나는 이런 사람'],['.y27-line:not(.y27-pay)','2027년 키워드'],['.saju-hook-love','사랑할 때'],['.saju-hook-career','일할 때'],['.saju-hook-wealth','돈을 대할 때'],['.daeun-chapter','10년마다 바뀌는 흐름'],['.saju-sal','내 사주의 특별한 기운'],['.year-peek','앞으로 12개월'],['.technical-details','자세한 사주 정보']];
  var READ='.saju-hook-kicker,.free-chapter h2,.near-months,.love-q p,.ledger-q,.route-stop h3,.wolha-topic h3,.spouse-card h2,.prescription-card h3,.gumbi-receipt h3,.deep-sec h3,.ny-result h2,.ny-year h2,.ny-letter,.reader-offer h2,.ny-offer h2';
  function shown(e){return e.getClientRects().length&&!e.closest('.lock-peek,[aria-hidden="true"]');}
  function label(e){

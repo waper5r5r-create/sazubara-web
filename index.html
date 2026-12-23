@@ -4330,7 +4330,7 @@ function salNextHtml(keys,result){
 }
 function shinsalPeekHtml(result){
  var keys=(result.shinsal||[]).filter(function(k){return SHINSAL_TEXT[k];});if(!keys.length)return '';
- return '<section class="saju-hook saju-sal"><p class="saju-hook-kicker">'+(result.name?esc(result.name)+'님':'내')+' 사주에 있는 살</p><ul>'+keys.map(function(k){var t=SHINSAL_TEXT[k];return '<li><span class="shinsal-badge" style="--sal-color:'+t.color+';--sal-soft:'+t.soft+'">'+t.label+' <span class="hj">'+t.hanja+'</span></span><p>'+esc(t.trait)+'</p><p class="sal-good">'+esc(t.good)+'</p></li>';}).join('')+'</ul><p class="saju-hook-foot">일지를 기준으로 네 기둥의 지지를 대조해 본 결과예요.</p>'+salNextHtml(keys,result)+'</section>';
+ return '<section class="saju-hook saju-sal"><p class="saju-hook-kicker">'+(result.name?esc(result.name)+'님':'내')+' 사주의 특별한 기운</p><ul>'+keys.map(function(k){var t=SHINSAL_TEXT[k];return '<li><span class="shinsal-badge" style="--sal-color:'+t.color+';--sal-soft:'+t.soft+'">'+t.label+' <span class="hj">'+t.hanja+'</span></span><p>'+esc(t.trait)+'</p><p class="sal-good">'+esc(t.good)+'</p></li>';}).join('')+'</ul><p class="saju-hook-foot">일지를 기준으로 네 기둥의 지지를 대조해 본 결과예요.</p>'+salNextHtml(keys,result)+'</section>';
 }
 /* 무료 풀이 장 끝에 붙는 한 줄 다리: 그 주제의 이야기로 이어 준다(캐릭터 그림 없이 글 한 줄) */
 /* 잠금 미리보기: 유료 목차 키(이야기 종류 → DEEP_TOC 키) */
@@ -10230,8 +10230,8 @@ if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
-  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=2';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=1';s.async=false;document.head.appendChild(s);});
+  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=3';document.head.appendChild(fkCss);
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=2';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
