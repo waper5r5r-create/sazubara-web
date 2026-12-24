@@ -56,6 +56,24 @@
 .lh-mini .lh-flower{left:0;transform:none;width:96px;height:auto}
 .lh-mini p{margin:4px 0 0;font-size:var(--ds-fs-label);color:var(--tx-on-2)}
 /* 첫 화면에 같은 가게 장면이 이미 있으므로 본문의 인사 장면과 불러오는 그림은 숨긴다 */
-.has-love-hero .haerang-talk>.wolha-scene:first-child,.has-love-hero .skel-cover{display:none}
+.has-love-hero .wolha-talk>.wolha-scene:first-child,.has-love-hero .skel-cover{display:none}
 @media(prefers-reduced-motion:reduce){.love-hero *{animation:none!important}}
 .has-love-hero #report-panel-list{scroll-margin-top:72px}
+/* 재물 저울 · 직업 지도 · 결혼 붉은 실 (그림: assets/ui/topic-hero.js) */
+.th-cord{fill:none;stroke:#e6c47a;stroke-width:1.2}
+.th-beam,.th-hang{transform-origin:0 0;transform:rotate(var(--a))}
+.lh-line.th-post,.lh-line.th-sheet,.lh-line.th-sky{stroke-width:.8}
+.th-ink{fill:none;stroke:#7a5a34;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.th-ink .f{fill:#b08a4c55}
+.lh-stem.th-road{stroke:#d9b25f}
+.lh-stem.th-road.is-map{stroke:#b23a2e;stroke-width:3.4}
+.lh-twig.th-rest{stroke:#7a5a34;stroke-width:2;stroke-dasharray:1 5}
+.lh-stem.th-red{stroke:#ee4f60;stroke-width:3}
+.lh-stem.th-red.is-far{stroke-width:2.2}
+.th-knot{fill:#ee4f6033;stroke:#ff6574;stroke-width:3;stroke-linejoin:round}
+.th-knot circle{fill:#ff6574;stroke:#ffd3d3;stroke-width:1}
+.is-play .th-post,.is-play .th-sheet{animation:lh-fade .6s 1s var(--lh-out) backwards}
+.is-play .th-beam,.is-play .th-hang{animation:th-tilt 1s 1.75s var(--lh-move) backwards}
+.is-play .th-road.is-map{animation-delay:1.3s;animation-duration:.8s}
+.is-play .th-red.is-far{animation-delay:1.5s;animation-duration:.9s}
+@keyframes th-tilt{from{transform:rotate(0)}}

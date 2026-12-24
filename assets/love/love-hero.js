@@ -48,15 +48,17 @@ function scene(m){
  if(m.video)return '<video class="lh-media" src="'+esc(m.video)+'" poster="'+esc(m.src)+'" muted playsinline autoplay preload="metadata" aria-label="'+esc(m.alt)+'"></video>';
  return '<img class="lh-media" src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" decoding="async" fetchpriority="high">';
 }
-/* d: {who,me,why,bloom,free,price,stem,flower,own,wood,seed,cells:[{h,name,key}],scene,still} */
+/* d.kind가 있으면(재물·직업·결혼) 그림과 이름만 바뀐다: {kind,topic,kicker,name}
+   d: {who,me,why,bloom,free,price,stem,flower,own,wood,seed,cells:[{h,name,key}],scene,still} */
 function html(d){
+ var art=d.kind?G.TOPIC_HERO_ART[d.kind](d):flower(d),name=d.kind?d.name:d.flower,kick=d.kind?d.kicker:d.who+' 꽃, '+d.flower,topic=d.topic||'연애 사주';
  var facts='<p class="lh-facts"><span><b>무료</b> '+esc(d.free)+'</span><span><b>전체</b> '+esc(d.price)+'</span></p>';
- var words='<p class="lh-kicker">'+esc(d.who)+' 꽃, '+esc(d.flower)+'</p><h2 class="lh-title">'+esc(d.me)+'</h2><p class="lh-why">'+esc(d.why)+'</p>'+facts;
- if(d.still)return '<section class="love-hero is-still" aria-label="연애 사주 결론"><div class="lh-mini">'+flower(d)+'<p>'+esc(d.flower)+'</p></div><div class="lh-words">'+words+'</div></section>';
- return '<section class="love-hero" aria-label="연애 사주 첫 화면"><div class="lh-scene">'+scene(d.scene)+'</div>'+
+ var words='<p class="lh-kicker">'+esc(kick)+'</p><h2 class="lh-title">'+esc(d.me)+'</h2><p class="lh-why">'+esc(d.why)+'</p>'+facts;
+ if(d.still)return '<section class="love-hero is-still" aria-label="'+esc(topic)+' 결론"><div class="lh-mini">'+art+'<p>'+esc(name)+'</p></div><div class="lh-words">'+words+'</div></section>';
+ return '<section class="love-hero" aria-label="'+esc(topic)+' 첫 화면"><div class="lh-scene">'+scene(d.scene)+'</div>'+
   '<button type="button" class="lh-sound" aria-pressed="false">소리 켜기</button>'+
   '<div class="lh-words">'+words+'</div>'+
-  '<div class="lh-garden"><div class="lh-grow">'+flower(d)+'</div><p class="lh-note"><b>'+esc(d.bloom)+'</b><span>나머지 두 해는 전체 풀이에서 열려요.</span></p>'+
+  '<div class="lh-garden"><div class="lh-grow">'+art+'</div><p class="lh-note"><b>'+esc(d.bloom)+'</b><span>'+esc(d.rest||'나머지 두 해는 전체 풀이에서 열려요.')+'</span></p>'+
   '<ol class="lh-cells" aria-label="내 사주 네 글자">'+d.cells.map(function(c){return '<li class="'+(c.key?'is-key':'')+(c.h?'':' is-empty')+'"><b lang="zh-Hant">'+esc(c.h||'?')+'</b><small>'+esc(c.name)+'</small></li>';}).join('')+'</ol></div>'+
   '<button type="button" class="lh-next">무료로 이어서 읽기</button></section>';
 }
