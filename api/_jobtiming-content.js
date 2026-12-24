@@ -570,5 +570,6 @@ function compose(input) {
   return {free, paid:{chapters:[c1, c2, c3, c4, c5, c6, c7], gold:gold.map(g => g.month), trap:tm || null}};
 }
 
-module.exports = {concept, compose, base, firstMonth, dayPillar, pickDays, MONTHS, STYLE, THEME, MONTH};
+module.exports = {concept, compose, base, firstMonth, dayPillar, pickDays, MONTHS, STYLE, THEME, MONTH,
+  rules: {shishen, zhiRelation, ganWx, GAN_KR, ZHI_KR, ZHI_WX, SS_SCORE, ZHI_SCORE}};
 
