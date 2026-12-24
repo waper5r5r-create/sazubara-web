@@ -250,11 +250,11 @@ const TRAP_AVOID = {
 
 const BRANCH_NAME = {stay:'재직 중', prep:'준비 중'};
 
-function month(gan, dayZhi, weak, i, branch) {
-  const [mg, mz] = MONTHS[i], ss = shishen(gan, mg), rel = zhiRelation(dayZhi, mz), t = MONTH[ss];
+function month(gan, dayZhi, weak, i, branch, H) {
+  const [mg, mz] = H.months[i], ss = shishen(gan, mg), rel = zhiRelation(dayZhi, mz), t = MONTH[ss];
   const helped = !!weak && (ganWx(mg) === weak || ZHI_WX[mz] === weak);
   return {
-    month: i + 1, pillar: GAN_KR[mg] + ZHI_KR[mz], title: t.title,
+    month: i + H.first, pillar: GAN_KR[mg] + ZHI_KR[mz], title: t.title,
     open: OPEN[i], flow: more5.REASON[ss] + ' ' + t.flow, note: [helped ? WEAK_LINE[weak] : ''].filter(Boolean), rel,
     action: t[branch], doc: t.doc, pay: more4.TALK[ss].pay[branch], ss,
     word: more5.WORD[ss][branch], question: more4.TALK[ss].q[branch], say: more4.TALK[ss].say[branch],
@@ -273,11 +273,11 @@ function firstMonth(date) {
 }
 
 // 재직 중: "지금 나가도 될까" 신호
-function stayVerdict(gold, months, from) {
+function stayVerdict(gold, months, from, H) {
   // gold는 점수 순서(가장 좋은 달이 먼저)로 들어온다
-  const first = gold[0].month, soon = first <= 3 || (from > 1 && first <= from + 1), change = months.filter(m => m.change && m.month >= from).map(m => m.month + '월');
+  const first = gold[0].month, early = first < H.first + 3, soon = early || (from > H.first && first <= from + 1), change = months.filter(m => m.change && m.month >= from).map(m => m.month + '월');
   const base = soon
-    ? (first <= 3 ? '상반기 앞쪽에 좋은 흐름이 와요.' : '좋은 달이 가까이 와 있어요.') + ' 지금부터 이력서를 다듬어 ' + first + '월에 움직일 준비를 하세요.'
+    ? (early ? H.name + ' 앞쪽에 좋은 흐름이 와요.' : '좋은 달이 가까이 와 있어요.') + ' 지금부터 이력서를 다듬어 ' + first + '월에 움직일 준비를 하세요.'
     : '서두를 때는 아니에요. ' + first + '월을 목표로 차근차근 준비하면 더 좋은 자리를 고를 수 있어요.';
   return {
     title: soon ? '움직일 준비를 시작할 때' : '준비하며 때를 기다릴 때',
@@ -294,24 +294,24 @@ function prepVerdict(gold) {
   };
 }
 
-function base(input) {
+function base(input, H = HALF1) {
   const {gan, zhi} = input || {};
   if (typeof gan !== 'string' || !GAN.includes(gan) || gan.length !== 1 || typeof zhi !== 'string' || !ZHI_KR[zhi]) return null;
-  const branch = input.branch === 'prep' ? 'prep' : 'stay', from = input.from >= 1 && input.from <= 6 ? input.from : 1;
+  const branch = input.branch === 'prep' ? 'prep' : 'stay', from = input.from >= H.first && input.from <= H.last ? input.from : H.first;
   const weak = WX_ORDER.includes(input.weak) ? input.weak : '';
-  const months = MONTHS.map((_, i) => month(gan, zhi, weak, i, branch));
+  const months = H.months.map((_, i) => month(gan, zhi, weak, i, branch, H));
   let weakSeen = 0;
   months.forEach(m => { if (m.note.length) { weakSeen++; if (weakSeen === 2) m.note = ['이달에도 부족한 기운이 채워져 한결 가볍게 움직일 수 있어요.']; else if (weakSeen > 2) m.note = []; } });
   // 같은 관계가 여러 달 나오면 다음 문단을 써서 연속으로 겹치지 않게 한다
   const seen = {};
   months.forEach(m => { const n = seen[m.rel] || 0; seen[m.rel] = n + 1; const v = more4.REL_DEEP[m.rel][branch]; m.deep = v[n % v.length]; });
-  // 점수가 같으면 채용이 몰리는 봄(3·4월)부터 고른다
-  const TIE = [3, 4, 2, 5, 1, 6];
-  const ranked = months.filter(m => m.month >= from).sort((a, b) => b.score - a.score || TIE.indexOf(a.month) - TIE.indexOf(b.month));
+  // 하반기 편만: 상반기 편 '하반기 맛보기'가 알려 준 달은 지나지 않았으면 반드시 좋은 달에 넣는다
+  const told = H.told ? H.told(gan, zhi) : 0;
+  const ranked = months.filter(m => m.month >= from).sort((a, b) => (b.month === told) - (a.month === told) || b.score - a.score || H.tie.indexOf(a.month) - H.tie.indexOf(b.month));
   // 남은 달이 셋 이상이면 좋은 달 둘·조심할 달 하나, 둘이면 하나씩, 하나면 좋은 달만
   const gold = ranked.slice(0, ranked.length >= 3 ? 2 : 1);
   const trap = ranked.slice(gold.length).sort((a, b) => a.score - b.score || b.month - a.month)[0];
-  const yearSs = shishen(gan, YEAR.gan), style = STYLE[gan], theme = THEME[yearSs], deep = more.DEEP[gan], td = more.THEME_DEEP[yearSs];
+  const yearSs = shishen(gan, YEAR.gan), style = STYLE[gan], theme = H.theme[yearSs], deep = more.DEEP[gan], td = more.THEME_DEEP[yearSs];
   const best = gold[0].month;
   // 하반기 맛보기: 7~12월 중 점수가 가장 높은 달 하나(같으면 이른 달)
   const h2 = more.H2_MONTHS.map(([mg, mz], i) => { const ss = shishen(gan, mg), rel = zhiRelation(zhi, mz); return {month: i + 7, title: MONTH[ss].title, score: SS_SCORE[ss] + ZHI_SCORE[rel]}; })
@@ -324,11 +324,11 @@ function base(input) {
   // 앞 흐름과 결이 다른 바탕 문단은 '다만'으로 이어 붙인다
   months.forEach(m => { if (!m.mark && more5.NEG_REL.includes(m.rel)) m.deep = '다만 ' + m.deep; });
   months.forEach(m => { delete m.ss; delete m.rel; });
-  const goldOut = gold.slice().sort((a, b) => a.month - b.month).map(g => ({month: g.month, title: g.title, why: g.why, ss: shishen(gan, MONTHS[g.month - 1][0])}));
+  const goldOut = gold.slice().sort((a, b) => a.month - b.month).map(g => ({month: g.month, title: g.title, why: g.why, ss: shishen(gan, H.months[g.month - H.first][0])}));
   const trapOut = trap && {month: trap.month, title: trap.title, why: trap.why};
   months.forEach(m => { delete m.why; });
   const tp = branch === 'prep' ? (more4.THEME_PREP[yearSs] || {}) : {}, gp = branch === 'prep' ? (more4.GAN_PREP[gan] || {}) : {};
-  const verdict = branch === 'stay' ? stayVerdict(gold, months, from) : prepVerdict(gold);
+  const verdict = branch === 'stay' ? stayVerdict(gold, months, from, H) : prepVerdict(gold);
   verdict.body.unshift(more2.VERDICT_WHY[yearSs][branch]);
   const job = more2.JOB[gan];
   return {
@@ -336,7 +336,7 @@ function base(input) {
       branch: BRANCH_NAME[branch],
       style: {image: style.image, line: style.line + ' ' + more4.MISS[gan]},
       theme: {title: theme.title, body: theme.body},
-      summary: {gold: gold.length, trap: trap ? 1 : 0, from, tease: gold.length < 2 ? '' : '가장 좋은 달은 ' + (best <= 2 ? '겨울이 끝나기 전' : best <= 5 ? '봄' : '초여름') + '에 있어요. 정확한 두 달과 그달에 할 일, 조심할 한 달은 추천서 나머지 장에서 짚어 드릴게요.'},
+      summary: {gold: gold.length, trap: trap ? 1 : 0, from, tease: gold.length < 2 ? '' : '가장 좋은 달은 ' + H.season(best) + '에 있어요. 정확한 두 달과 그달에 할 일, 조심할 한 달은 추천서 나머지 장에서 짚어 드릴게요.'},
       teasers: months.map(m => ({month: m.month}))
     },
     paid: {
@@ -384,9 +384,9 @@ function relText(zhi, z) {
   return '아래 글자 ' + jEun(ZHI_KR[z]) + ' 내 바탕 글자 ' + ZHI_KR[zhi] + '(' + zhi + ')' + (hasB(ZHI_KR[zhi]) ? '과 ' : '와 ') + more12.REL_NAME[rel] + (rel === 'sanhe' ? '(' + more12.SANHE_GROUP[z] + ' 세 글자가 한 무리)' : '') + '예요.';
 }
 // 그달의 이름. 내 바탕과 어떻게 만나는지는 새 원고(ZHI_TEXT)의 why가 이어서 말한다
-function monthSaju(i) {
-  const [g, z] = MONTHS[i];
-  return (i + 1) + "월은 '" + GAN_KR[g] + ZHI_KR[z] + '(' + g + z + ")'의 달이에요. ";
+function monthSaju(i, H) {
+  const [g, z] = H.months[i];
+  return (i + H.first) + "월은 '" + GAN_KR[g] + ZHI_KR[z] + '(' + g + z + ")'의 달이에요. ";
 }
 
 // ── 5차: 날짜 짚기와 7장 구성 ──
@@ -408,13 +408,13 @@ const KIND_SCORE = {
 };
 const BAD_REL = ['chong', 'xing', 'hai', 'yuanjin'];
 // 그달의 기운이 자리 잡은 7일 이후 평일 가운데서 고른다
-function pickDays(gan, zhi, m, seen) {
+function pickDays(gan, zhi, m, seen, H = HALF1) {
   seen = seen || new Set();
   const once = (k, a, b) => { if (seen.has(k + '#2')) return ''; if (seen.has(k)) { seen.add(k + '#2'); return b; } seen.add(k); return a; };
   const last = new Date(Date.UTC(2027, m, 0)).getUTCDate(), list = [];
-  for (let d = 7; d <= last; d++) {
+  for (let d = H.day0; d <= last; d++) {
     const wd = new Date(Date.UTC(2027, m - 1, d)).getUTCDay();
-    if (wd === 0 || wd === 6 || HOLIDAY.has(m + '-' + d)) continue;
+    if (wd === 0 || wd === 6 || H.holiday.has(m + '-' + d)) continue;
     const [dg, dz] = dayPillar(m, d);
     list.push({d, ss: shishen(gan, dg), rel: zhiRelation(zhi, dz)});
   }
@@ -450,8 +450,14 @@ const SECOND_GOLD = {
 // 달 목록 위 한 줄: 무엇을 보고 골랐는지. 점수는 윗글자·아랫글자(와 모자란 기운)를 함께 보고, 그달의 장면은 아랫글자로 쓴다(하반기 편도 같이 쓴다).
 const whyLine = weak => '좋은 달과 조심할 달은 태어난 날의 두 글자' + (weak ? '와 부족한 기운을' : '를') + ' 함께 보고 골랐어요. 그달에 겪기 쉬운 일은 주로 아랫글자로 풀었어요.';
 
-function compose(input) {
-  const b = base(input);
+// 편마다 다른 것(달, 원고, 공휴일). 하반기 편은 api/_jobtiming2-content.js가 같은 모양으로 넘긴다. 안 넘기면 상반기 편.
+// day0: 그달의 기운이 자리 잡은 뒤 날짜를 고르기 시작하는 날. tie: 점수가 같으면 채용이 몰리는 달(상반기는 3·4월)부터.
+const HALF1 = {name: '상반기', first: 1, last: 6, months: MONTHS, tie: [3, 4, 2, 5, 1, 6], day0: 7, holiday: HOLIDAY,
+  zhi: ZHI_TEXT, theme: THEME, field: more11.FIELD_MONTH, want: more11.WANT_MONTH,
+  season: m => m <= 2 ? '겨울이 끝나기 전' : m <= 5 ? '봄' : '초여름'};
+
+function compose(input, H = HALF1) {
+  const b = base(input, H);
   if (!b) return null;
   const branch = input.branch === 'prep' ? 'prep' : 'stay', gan = input.gan, zhi = input.zhi, p = b.paid;
   const field = more6.FIELD[input.field] ? input.field : 'office';
@@ -460,20 +466,20 @@ function compose(input) {
   const want = more6.WANT[input.want] ? input.want : 'growth';
   const F = more6.FIELD[field], S = stageSet[stage], W = whySet[why], N = more6.WANT[want], SAY = more6.SAY, style = STYLE[gan];
   const months = p.months.map((m, i) => {
-    const ss = shishen(gan, MONTHS[i][0]), kind = m.mark, own = ZHI_TEXT[zhi].months[i];
-    const o = {month: m.month, pillar: m.pillar, title: m.title, mark: m.mark || null, change: m.change, saju: monthSaju(i) + own.why,
+    const ss = shishen(gan, H.months[i][0]), kind = m.mark, own = H.zhi[zhi].months[i];
+    const o = {month: m.month, pillar: m.pillar, title: m.title, mark: m.mark || null, change: m.change, saju: monthSaju(i, H) + own.why,
       story: [own.scene, m.mark ? ST3.MONTH3[ss][branch][kind] : ''].filter(Boolean).join('\n\n'),
       word: m.mark ? m.word : '', todo: [own.todo]};
     if (m.mark) o.care = m.care;
     return o;
   });
-  const shown = months.filter(m => m.month >= Math.max(1, b.free.summary.from - 1));
-  const gold = p.gold, g1 = gold[0].month, wx = ganWx(gan), daySeen = new Set(MONTHS.map(([, z]) => 'R:' + relText(zhi, z)).concat('R:' + relText(zhi, '未'))), weak = WX_ORDER.includes(input.weak) ? input.weak : '';
+  const shown = months.filter(m => m.month >= Math.max(H.first, b.free.summary.from - 1));
+  const gold = p.gold, g1 = gold[0].month, wx = ganWx(gan), daySeen = new Set(H.months.map(([, z]) => 'R:' + relText(zhi, z)).concat('R:' + relText(zhi, '未'))), weak = WX_ORDER.includes(input.weak) ? input.weak : '';
 
   const R = more17, recLines = [];
   const rec = (line, memo) => { recLines.push(line); return {t:'rec', line, memo}; };
-  const oneDay = gold.length < 2, goldNames = gold.map(g => g.month + '월').join('과 '), show = Math.max(1, b.free.summary.from - 1), left = 7 - show;
-  const NUM_MONTH = ['', '한', '두', '세', '네', '다섯', '여섯'][left] + ' 달', openMonths = t => t.replace('1월부터 6월까지', show === 1 ? '1월부터 6월까지' : show === 6 ? '6월' : show + '월부터 6월까지').replace('6월를', '6월을'), oneMonth = t => oneDay ? t.replace('좋은 두 달', '좋은 달').replace('가장 중요한 두 달', '가장 중요한 달') : t;
+  const oneDay = gold.length < 2, goldNames = gold.map(g => g.month + '월').join('과 '), show = Math.max(H.first, b.free.summary.from - 1), left = H.last + 1 - show;
+  const NUM_MONTH = ['', '한', '두', '세', '네', '다섯', '여섯'][left] + ' 달', openMonths = t => t.replace('1월부터 6월까지', show === H.last ? show + '월' : show + '월부터 ' + H.last + '월까지').replace(H.last + '월를', H.last + '월을'), oneMonth = t => oneDay ? t.replace('좋은 두 달', '좋은 달').replace('가장 중요한 두 달', '가장 중요한 달') : t;
   const c1 = {no:1, title:R.TITLE.c1, blocks:[
     {t:'say', text:R.OPEN.c1[branch]},
     {t:'box', text:"태어난 날의 두 글자는 '" + GAN_KR[gan] + ZHI_KR[zhi] + '(' + gan + zhi + ")'예요. 위 글자 " + GAN_KR[gan] + '(' + gan + ')' + (hasB(GAN_KR[gan]) ? '이' : '가') + ' 나 자신이고, 아래 글자 ' + ZHI_KR[zhi] + '(' + zhi + ')' + (hasB(ZHI_KR[zhi]) ? '이' : '가') + ' 내 바탕이에요. 이 추천서의 날짜와 달은 모두 이 두 글자에 대 보고 골랐어요.'},
@@ -492,23 +498,23 @@ function compose(input) {
     rec(R.WHY_LINE[why].line, R.WHY_LINE[why].memo),
     {t:'sec', head:'올해 기운이 나에게 주는 것', text:"2027년은 '정미(丁未)'의 해예요. 위 글자 정(丁)은 불 기운이고, " + more12.WX_NAME[ganWx(gan)] + ' 기운인 나에게 불은 ' + more12.SS_PLAIN[shishen(gan, '丁')] + '. ' + relText(zhi, '未') + '\n\n' + p.theme.join(' ')},
     {t:'sec', head:(branch === 'stay' ? '지금 나가도 될까 · ' : '언제 힘을 쏟을까 · ') + p.verdict.title, text:p.verdict.body.join(' ')},
-    {t:'say', text:more13.WHY_SHORT[why] + ' 지금, ' + more13.WANT_SHORT[want] + '을 가장 중요하게 본다면 올해 ' + (branch === 'stay' ? '움직일 때는 ' : '힘을 쏟을 때는 ') + goldNames + '이에요. ' + (oneDay ? '왜 그 달인지 ' : '왜 그 두 달인지 ') + (left === 1 ? '6월을' : NUM_MONTH + '을') + ' 펼쳐 볼게요.'}
+    {t:'say', text:more13.WHY_SHORT[why] + ' 지금, ' + more13.WANT_SHORT[want] + '을 가장 중요하게 본다면 올해 ' + (branch === 'stay' ? '움직일 때는 ' : '힘을 쏟을 때는 ') + goldNames + '이에요. ' + (oneDay ? '왜 그 달인지 ' : '왜 그 두 달인지 ') + (left === 1 ? H.last + '월을' : NUM_MONTH + '을') + ' 펼쳐 볼게요.'}
   ]};
 
   const [ga, gb = ga] = gold.map(g => g.month), tm = p.trap ? p.trap.month : 0, NUM = ['', '한', '두', '세', '네'];
-  let pattern = oneDay ? '올해 상반기에 남은 좋은 달은 ' + ga + '월이에요. 지원과 면접 준비를 이달에 모아 두세요.' : gb - ga === 1
+  let pattern = oneDay ? '올해 ' + H.name + '에 남은 좋은 달은 ' + ga + '월이에요. 지원과 면접 준비를 이달에 모아 두세요.' : gb - ga === 1
     ? '두 좋은 달이 ' + ga + '월과 ' + gb + '월로 붙어 있어요. 한 번의 큰 흐름으로 보고, ' + ga + '월에 지원을 몰아서 내고 ' + gb + '월에 면접과 결정을 마무리하면 좋아요.'
     : '두 좋은 달이 ' + ga + '월과 ' + gb + '월로 떨어져 있어요. 그 사이 ' + NUM[gb - ga - 1] + ' 달은 ' + ga + '월에 낸 지원의 결과를 보고 다음 지원을 다듬는 시간으로 쓰면 돼요.';
   pattern += !tm ? '' : tm < ga ? ' 조심할 달 ' + tm + '월이 좋은 달보다 먼저 와요. 그달에는 서두르지 말고 준비에 힘을 쓰세요.'
     : tm > gb ? ' 조심할 달 ' + tm + '월은 좋은 달이 지난 뒤에 와요. 그 전에 중요한 결정을 마무리해 두면 마음이 편해요.'
     : ' 조심할 달 ' + tm + '월이 두 좋은 달 사이에 끼어 있어요. ' + ga + '월에 받은 제안은 그달에 서둘러 답하지 말고, ' + gb + '월까지 시간을 두고 보세요.';
-  const c3 = {no:3, title:show === 1 ? R.TITLE.c3 : '추천 시기 — 2027년 ' + (show === 6 ? '6월' : show + '월부터 6월까지'), blocks:[
+  const c3 = {no:3, title:show === H.first ? R.TITLE.c3 : '추천 시기 — 2027년 ' + (show === H.last ? show + '월' : show + '월부터 ' + H.last + '월까지'), blocks:[
     {t:'say', text:openMonths(more12.OPEN.c3[branch])},
     {t:'note', text:whyLine(weak)},
     {t:'months', items:shown},
     {t:'say', text:pattern},
     ...(tm ? [{t:'sec', head:'조심할 달 · ' + tm + '월 「' + p.trap.title + '」', text:p.trap.why}] : []),
-    {t:'sec', head:'하반기 맛보기 · ' + p.h2.month + '월 「' + p.h2.title + '」', text:p.h2.line},
+    ...(H === HALF1 ? [{t:'sec', head:'하반기 맛보기 · ' + p.h2.month + '월 「' + p.h2.title + '」', text:p.h2.line}] : []),
     rec(goldNames + ', 이 사람의 문이 가장 크게 열립니다.', tm ? '단, ' + tm + '월은 「' + p.trap.title + '」. 이달에 받은 제안은 한 주 묵혀서 볼 것.' : '이달 안에 지원과 면접 일정을 모아 둘 것.'),
     {t:'say', text:oneMonth(SAY.c3.close)}
   ]};
@@ -516,13 +522,13 @@ function compose(input) {
   const c4blocks = [{t:'say', text:oneMonth(more12.OPEN.c4[branch])}];
   gold.forEach((g, i) => {
     c4blocks.push({t:'sec', head:(oneDay ? '좋은 달 · ' : i ? '두 번째 좋은 달 · ' : '첫 번째 좋은 달 · ') + g.month + '월 「' + g.title + '」', text:g.why + (i ? ' ' + SECOND_GOLD[branch] : '')});
-    c4blocks.push({t:'days', month:g.month, ...pickDays(gan, zhi, g.month, daySeen)});
+    c4blocks.push({t:'days', month:g.month, ...pickDays(gan, zhi, g.month, daySeen, H)});
     c4blocks.push({t:'steps', head:g.month + '월, 열흘씩 나눠 할 일', items:more9.GOLD_PLAN[g.ss][branch]});
-    c4blocks.push({t:'sec', head:g.month + '월, 내 상황에 맞춰 보면', text:more11.FIELD_MONTH[field][g.month - 1] + ' ' + more11.WANT_MONTH[want][g.month - 1] + ' ' + more10.CALL[g.ss]});
-    const gm = p.months[g.month - 1];
+    c4blocks.push({t:'sec', head:g.month + '월, 내 상황에 맞춰 보면', text:H.field[field][g.month - H.first] + ' ' + H.want[want][g.month - H.first] + ' ' + more10.CALL[g.ss]});
+    const gm = p.months[g.month - H.first];
     c4blocks.push({t:'qa', head:g.month + '월 면접과 조건 이야기', items:[[gm.question.replace(/^"|"$/g, ''), gm.doc], [g.month + '월에 조건 이야기가 나오면 어떻게 말할까요?', (want === 'money' && (g.ss === 'pyeonin' || g.ss === 'pyeongwan') ? (g.ss === 'pyeonin' ? '연봉을 가장 중요하게 본다면 더더욱, 이달에는 숫자와 함께 배울 거리도 따져 보세요. 배울 거리가 많은 자리가 다음 숫자를 키워요.' : '연봉을 가장 중요하게 본다면, 이달에는 맡게 될 책임의 크기를 숫자의 근거로 쓰세요. 무거운 자리일수록 처우를 말할 이유도 분명해요.') : gm.pay) + ' 예를 들면 이렇게요. ' + gm.say]]});
   });
-  const th = tm ? pickDays(gan, zhi, tm, daySeen).hold : null;
+  const th = tm ? pickDays(gan, zhi, tm, daySeen, H).hold : null;
   if (tm) c4blocks.push({t:'sec', head:'조심할 달 · ' + tm + '월을 지나는 법', text:more7.TRAP_GUIDE[branch] + (th ? ' 특히 ' + th.md + '을 조심하세요. ' + th.why : '')});
   c4blocks.push({t:'note', text:SAY.c4.note});
   const firstDays = c4blocks.find(x => x.t === 'days'), meet = firstDays.items.find(x => x.kind === more6.DAY_KIND.meet.name) || firstDays.items[0], hold = firstDays.hold || th;
@@ -535,7 +541,7 @@ function compose(input) {
     {t:'sec', head:'첫 문장', text:p.intro},
     {t:'sec', head:'내 기운으로 쓰는 지원서', text:more14.DOC_WX[wx]},
     {t:'sec', head:F.name + ' 면접, 이렇게 준비하세요', text:ST56.FIELD5[field][branch]},
-    {t:'sec', head:'면접에서 조심할 내 버릇', text:ZHI_TEXT[zhi].interview},
+    {t:'sec', head:'면접에서 조심할 내 버릇', text:H.zhi[zhi].interview},
     {t:'sec', head:'면접에서 통하는 나의 이야기', text:p.answer},
     {t:'sec', head:'꼭 나오는 약점 질문', text:p.weakQ},
     ...(weak ? [{t:'sec', head:'면접 날 곁에 두면 좋은 색 · ' + more8.COLOR[weak].name, text:more8.COLOR[weak].text}] : []),
@@ -545,7 +551,7 @@ function compose(input) {
 
   const c6 = {no:6, title:R.TITLE.c6, blocks:[
     {t:'say', text:more15.OPEN2.c6[branch]},
-    {t:'sec', head:'조건 이야기, 나는 이렇게', text:ZHI_TEXT[zhi].offer},
+    {t:'sec', head:'조건 이야기, 나는 이렇게', text:H.zhi[zhi].offer},
     rec(R.PAY_LINE[want], R.MEMO_PAY[wx]),
     {t:'sec', head:N.head, text:ST56.WANT6[want][branch]},
     {t:'list', head:'조건 이야기에서 쓰면 좋은 문장', items:more10.PHRASE[want]},
@@ -559,7 +565,7 @@ function compose(input) {
     {t:'say', text:R.OPEN.c7seal},
     {t:'sec', head:'시우가 보내는 편지', text:ST7.LETTER7[why] + ' ' + more11.STAGE_LETTER[stage] + '\n\n' + goldNames + '을 기억해 두세요. ' + more7.LETTER_WANT[want]},
     {t:'sec', head:'마지막 한마디', text:p.closing + ' ' + more9.PS[gan]},
-    {t:'list', head:'시우의 상반기 한 장 요약', items:shown.map(x => x.month + '월 · ' + x.title + (x.mark === 'gold' ? ' (좋은 달)' : x.mark === 'trap' ? ' (조심할 달)' : ''))},
+    {t:'list', head:'시우의 ' + H.name + ' 한 장 요약', items:shown.map(x => x.month + '월 · ' + x.title + (x.mark === 'gold' ? ' (좋은 달)' : x.mark === 'trap' ? ' (조심할 달)' : ''))},
     {t:'card', month:p.card.month, label:'시우의 추천서', line:R.FIRST_LINE[gan].split('. ')[0], gold:gold.map(g => g.month)},
     {t:'say', text:R.OPEN.c7open}
   ]};
