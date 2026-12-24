@@ -65,7 +65,7 @@
 .fk-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;padding:0;list-style:none}
 .fk-facts li{padding:12px 6px;border-radius:14px;background:var(--snow);text-align:center}
 .fk-facts b{display:block;font-family:var(--serif);font-size:1.125rem}
-.fk-facts span{font-size:.75rem;color:var(--ink-2)}
+.fk-facts span{display:block;word-break:keep-all;text-wrap:balance;font-size:.75rem;color:var(--ink-2)}
 .fk-btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-family:inherit;font-size:1.125rem;font-weight:700;cursor:pointer}
 .fk-btn.pay{background:linear-gradient(90deg,#9a6c22,#2f5585)}
 .fk-btn:disabled{opacity:.5}

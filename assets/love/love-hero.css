@@ -1,12 +1,12 @@
 /* 연애 사주 첫 화면(견본). 글자 크기와 색은 design-system.css의 공통 값을 쓴다. */
 .love-hero{--lh-bg:#0e1220;--lh-out:cubic-bezier(.23,1,.32,1);--lh-move:cubic-bezier(.77,0,.175,1);position:relative;flex:none;overflow:hidden;background:var(--lh-bg);color:var(--tx-on);word-break:keep-all;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lh-scene{position:relative;height:clamp(220px,36svh,360px)}
-.lh-media{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.lh-media{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .lh-scene::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 48px,#0e1220c7 92px,transparent 190px)}
 .lh-sound{position:absolute;top:12px;right:12px;z-index:3;min-height:44px;padding:0 16px;border:1px solid #ffffff4d;border-radius:999px;background:#0e1220cc;color:var(--tx-on);font:inherit;font-size:var(--ds-fs-cap);font-weight:700;cursor:pointer}
 .lh-words{position:relative;z-index:2;padding:0 20px}
 .love-hero:not(.is-still) .lh-words{margin-top:-84px}
-.lh-kicker{margin:0;font-size:var(--ds-fs-cap);font-weight:700;line-height:1.5;color:var(--tx-on-gold)}
+.lh-kicker{margin:0;font-size:var(--ds-fs-cap);font-weight:700;line-height:1.5;text-wrap:balance;word-break:keep-all;color:var(--tx-on-gold)}
 .lh-title{margin:4px 0 0;font-family:var(--font-serif-heading);font-size:var(--ds-fs-h1);font-weight:700;line-height:1.35;letter-spacing:-.02em;color:#fff;text-wrap:balance}
 .lh-why{margin:8px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on)}
 .lh-facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:var(--ds-fs-cap);line-height:1.5;color:var(--tx-on-2)}
@@ -34,6 +34,8 @@
 .lh-leaf{fill:#5f8f63;stroke:#a9cba0;stroke-width:.6}
 .lh-bloom{stroke-width:.7}
 .lh-p{transform-origin:0 0}
+/* 넓은 화면: 머리 끝과 얼굴이 제목 위에 다 보이게 장면을 높이고, 낮은 창에서는 그림 폭을 줄인다 */
+@media (min-width:768px){.lh-scene{--lh-h:clamp(260px,calc(100svh - 480px),400px);height:var(--lh-h)}.lh-media{width:min(100%,calc(var(--lh-h)*1.62));margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
 /* 인스타 안처럼 낮은 화면: 이어서 읽기까지 한 화면에 */
 @media (max-height:740px) and (max-width:767px){.lh-scene{height:clamp(196px,33svh,240px)}.lh-scene::after{background:linear-gradient(0deg,var(--lh-bg) 4px,#0e1220e6 32px,#0e1220c7 60px,transparent 118px)}.love-hero:not(.is-still) .lh-words{margin-top:-58px}.love-hero:not(.is-still) .lh-garden .lh-flower{height:clamp(120px,20svh,150px)}.lh-note{transform:translateY(-68%)}.lh-title{font-size:var(--ds-fs-h2)}.lh-why{margin-top:4px}.lh-facts{margin-top:4px}.lh-cells li{padding:4px 0}.lh-next{margin-bottom:12px}}
 /* 움직임: 0.45초 글자에 불 → 1초 줄기 → 1.6초 꽃 → 2.9초 안에 끝. 되풀이하지 않는다 */

@@ -67,7 +67,7 @@ function lock(f, opt){
       '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유를 알려 드려요.</span></li>'+
       '<li><b>확인할 것</b><span>정하기 전에 물어볼 질문과, 내 글자에 맞춘 확인할 것 하나를 드려요.</span></li>'+
       (f.month?'<li><b>정할 달</b><span>나머지 고민 '+(n-1)+'개의 정할 달과 이유를 알려 드려요.</span></li>':'')+'</ul></div>'+
-    '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
+    '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·<wbr>치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
       '<button type="button" class="fk-btn pay fk-pay">4,900원 결제하기</button>'+
       '<small class="fk-small">결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small>'+
       '<small class="fk-small">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="fk-err" role="status"></p></div></div>';
