@@ -3,6 +3,7 @@
 // 켜는 순서는 다운로드\별첩_전면개선_1223\이직_하반기\설계.md 에 있다. 켜는 것은 대표님 결정 뒤.
 const first = require('./_jobtiming-content');
 const {H2_MONTHS} = require('./_jobtiming-more');
+const BRANCH_H1 = require('./_jobtiming-branch'), BRANCH_H2 = require('./_jobtiming2-branch');
 const {shishen, zhiRelation, ganWx, GAN_KR, ZHI_KR, ZHI_WX, SS_SCORE, ZHI_SCORE} = first.rules;
 
 const concept = {
@@ -39,6 +40,9 @@ function pick({gan, zhi, weak, from}) {
   return {from, months, gold: gold.map(m => m.month).sort((a, b) => a - b), trap: trap ? trap.month : null};
 }
 
+// 지금까지 들어온 원고. 일지 글은 하반기 달 + 상반기 편의 면접·조건 글. 주제(theme)·분야(field)·바라는 것(want)은 아직 없다.
+const draft = {branch: Object.fromEntries(Object.keys(BRANCH_H2).map(z => [z, {months: BRANCH_H2[z].months, interview: BRANCH_H1[z].interview, offer: BRANCH_H1[z].offer}]))};
+
 // 블로그팀 원고가 다 찼는지 본다. 빈 칸의 이름을 돌려준다([]이면 완성).
 // 모양: {branch: {子: {months: [7~12월 {scene, why, todo}], interview, offer}, …12}, theme: {십신: {title, body, stay, prep}, …10},
 //        field: {분야: [7~12월], …6}, want: {바라는 것: [7~12월], …4}}
@@ -55,4 +59,4 @@ function missing(draft) {
   return out;
 }
 
-module.exports = {concept, MONTHS, firstMonth, pick, missing};
+module.exports = {concept, MONTHS, WHY_LINE: first.whyLine, firstMonth, pick, draft, missing};

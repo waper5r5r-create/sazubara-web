@@ -447,6 +447,9 @@ const SECOND_GOLD = {
   prep:'첫 번째 좋은 달에 낸 지원의 결과가 이때쯤 오가기 시작해요. 면접이 몰릴 수 있으니 하루에 두 곳 이상 잡지 않도록 일정을 나누세요. 첫 달에 지원을 많이 내지 못했다면 이 달이 다시 오는 문이에요.'
 };
 
+// 달 목록 위 한 줄: 무엇을 보고 골랐는지. 점수는 윗글자·아랫글자(와 모자란 기운)를 함께 보고, 그달의 장면은 아랫글자로 쓴다(하반기 편도 같이 쓴다).
+const whyLine = weak => '좋은 달과 조심할 달은 태어난 날의 두 글자' + (weak ? '와 부족한 기운을' : '를') + ' 함께 보고 골랐어요. 그달에 겪기 쉬운 일은 주로 아랫글자로 풀었어요.';
+
 function compose(input) {
   const b = base(input);
   if (!b) return null;
@@ -501,6 +504,7 @@ function compose(input) {
     : ' 조심할 달 ' + tm + '월이 두 좋은 달 사이에 끼어 있어요. ' + ga + '월에 받은 제안은 그달에 서둘러 답하지 말고, ' + gb + '월까지 시간을 두고 보세요.';
   const c3 = {no:3, title:show === 1 ? R.TITLE.c3 : '추천 시기 — 2027년 ' + (show === 6 ? '6월' : show + '월부터 6월까지'), blocks:[
     {t:'say', text:openMonths(more12.OPEN.c3[branch])},
+    {t:'note', text:whyLine(weak)},
     {t:'months', items:shown},
     {t:'say', text:pattern},
     ...(tm ? [{t:'sec', head:'조심할 달 · ' + tm + '월 「' + p.trap.title + '」', text:p.trap.why}] : []),
@@ -570,6 +574,6 @@ function compose(input) {
   return {free, paid:{chapters:[c1, c2, c3, c4, c5, c6, c7], gold:gold.map(g => g.month), trap:tm || null}};
 }
 
-module.exports = {concept, compose, base, firstMonth, dayPillar, pickDays, MONTHS, STYLE, THEME, MONTH,
+module.exports = {concept, compose, base, firstMonth, dayPillar, pickDays, MONTHS, STYLE, THEME, MONTH, whyLine,
   rules: {shishen, zhiRelation, ganWx, GAN_KR, ZHI_KR, ZHI_WX, SS_SCORE, ZHI_SCORE}};
 
