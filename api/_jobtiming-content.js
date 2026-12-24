@@ -443,16 +443,18 @@ function pickDays(gan, zhi, m, seen, H = HALF1) {
 }
 
 // 두 좋은 달이 붙어 있을 때만 앞달 결과를 말한다. 석 달 넘게 떨어지면 결과는 벌써 나와 있다.
-const AFTER_FIRST = gap => gap <= 2 ? '첫 번째 좋은 달에 낸 지원의 결과가 이때쯤 오가기 쉬워요. ' : '앞서 지원한 곳에서 들은 이야기가 있다면 이번 지원에 살려 보세요. ';
+const AFTER_FIRST = gap => gap <= 2 ? '첫 번째 좋은 달에 지원한 곳에서 연락이 올 수 있는 때예요. ' : '앞서 지원하며 들은 조언이 있다면 이번 지원에 살려 보세요. ';
 // 좋은 달인데 아래 글자끼리는 부딪치거나 어긋날 때: 왜 그래도 좋은 달인지
-const GOLD_BUT = ss => '아래 글자끼리는 편하지 않은 달이지만, ' + (SS_SCORE[ss] > 0 ? '위 글자의 기운이 좋아서 함께 따졌을 때 좋은 달로 골랐어요.' : '남은 달을 함께 견주면 움직이기 나은 달이에요.');
+// 남은 달이 하나뿐이면(trap이 없음) 견준 것이 아니므로 고른 까닭 대신 조심할 점을 말한다
+const GOLD_BUT = (ss, only) => only ? '아래 글자끼리는 편하지 않은 달이라, 큰 결정은 조건을 한 번 더 살핀 뒤에 하세요.'
+  : '아래 글자끼리는 편하지 않은 달이지만, ' + (SS_SCORE[ss] > 0 ? '위 글자의 기운이 좋아서 함께 따졌을 때 좋은 달로 골랐어요.' : '남은 달 가운데서는 움직이기 나은 달이에요.');
 const SECOND_GOLD = {
-  stay:'면접과 조건 이야기가 겹치기 쉬운 달이니, 받은 제안은 표로 나란히 놓고 비교하세요. 첫 달에 움직이지 못했다면 이달이 다시 오는 기회예요.',
-  prep:'면접이 몰릴 수 있으니 하루에 두 곳 이상 잡지 않도록 일정을 나누세요. 첫 달에 지원을 많이 내지 못했다면 이달이 다시 오는 기회예요.'
+  stay:'여러 곳과 조건 이야기를 하게 된다면 표로 나란히 놓고 비교하세요. 첫 번째 좋은 달에 움직이지 못했다면 이달이 다시 오는 기회예요.',
+  prep:'면접이 여러 개 잡히면 하루에 두 곳 이상 겹치지 않게 일정을 나누세요. 첫 번째 좋은 달에 지원을 많이 내지 못했다면 이달이 다시 오는 기회예요.'
 };
 
 // 달 목록 위 한 줄: 무엇을 보고 골랐는지. 점수는 윗글자·아랫글자(와 모자란 기운)를 함께 보고, 그달의 장면은 아랫글자로 쓴다(하반기 편도 같이 쓴다).
-const whyLine = weak => '좋은 달과 조심할 달은 태어난 날의 두 글자' + (weak ? '와 부족한 기운을' : '를') + ' 함께 보고 골랐어요. 그달에 겪기 쉬운 일은 주로 아랫글자로 풀었어요. 달의 기운은 1일이 아니라 매달 4~8일쯤 바뀌어요.';
+const whyLine = weak => '좋은 달과 조심할 달은 태어난 날의 두 글자' + (weak ? '와 부족한 기운을' : '를') + ' 함께 보고 골랐어요. 그달에 겪기 쉬운 일은 주로 태어난 날과 그달의 아래 글자가 어떻게 만나는지 보고 풀었어요. 달의 기운은 1일이 아니라 매달 4~8일쯤 바뀌어요.';
 
 // 편마다 다른 것(달, 원고, 공휴일). 하반기 편은 api/_jobtiming2-content.js가 같은 모양으로 넘긴다. 안 넘기면 상반기 편.
 // day0: 그달의 기운이 자리 잡은 뒤 날짜를 고르기 시작하는 날. tie: 점수가 같으면 채용이 몰리는 달(상반기는 3·4월)부터.
@@ -472,7 +474,7 @@ function compose(input, H = HALF1) {
   const months = p.months.map((m, i) => {
     const ss = shishen(gan, H.months[i][0]), kind = m.mark, own = H.zhi[zhi].months[i];
     const o = {month: m.month, pillar: m.pillar, title: m.title, mark: m.mark || null, change: m.change, saju: monthSaju(i, H) + own.why,
-      story: [own.scene, kind === 'gold' && BAD_REL.includes(zhiRelation(zhi, H.months[i][1])) ? GOLD_BUT(ss) : '', m.mark ? ST3.MONTH3[ss][branch][kind] : ''].filter(Boolean).join('\n\n'),
+      story: [own.scene, kind === 'gold' && BAD_REL.includes(zhiRelation(zhi, H.months[i][1])) ? GOLD_BUT(ss, !p.trap) : '', m.mark ? ST3.MONTH3[ss][branch][kind] : ''].filter(Boolean).join('\n\n'),
       word: m.mark ? m.word : '', todo: [own.todo]};
     if (m.mark) o.care = m.care;
     return o;
@@ -511,7 +513,7 @@ function compose(input, H = HALF1) {
     : '두 좋은 달이 ' + ga + '월과 ' + gb + '월로 떨어져 있어요. 그 사이 ' + NUM[gb - ga - 1] + ' 달은 ' + ga + '월에 낸 지원의 결과를 보고 다음 지원을 다듬는 시간으로 쓰면 돼요.';
   pattern += !tm ? '' : tm < ga ? ' 조심할 달 ' + tm + '월이 좋은 달보다 먼저 와요. 그달에는 서두르지 말고 준비에 힘을 쓰세요.'
     : tm > gb ? ' 조심할 달 ' + tm + '월은 좋은 달이 지난 뒤에 와요. 그 전에 중요한 결정을 마무리해 두면 마음이 편해요.'
-    : ' 조심할 달 ' + tm + '월이 두 좋은 달 사이에 끼어 있어요. ' + '제안을 받으면 답할 기한부터 확인하세요. 더 생각할 시간이 필요하면 기한 안에 며칠 더 달라고 말하면 돼요.';
+    : ' 조심할 달 ' + tm + '월이 두 좋은 달 사이에 끼어 있어요. ' + '제안을 받으면 답할 기한부터 확인하세요. 더 생각할 시간이 필요하면 며칠 더 기다려 줄 수 있는지 먼저 물어보고, 어렵다고 하면 원래 기한 안에 정하세요.';
   const c3 = {no:3, title:show === H.first ? R.TITLE.c3 : '추천 시기 — 2027년 ' + (show === H.last ? show + '월' : show + '월부터 ' + H.last + '월까지'), blocks:[
     {t:'say', text:openMonths(more12.OPEN.c3[branch])},
     {t:'note', text:whyLine(weak)},
@@ -534,7 +536,7 @@ function compose(input, H = HALF1) {
   });
   const th = tm ? pickDays(gan, zhi, tm, daySeen, H).hold : null;
   if (tm) c4blocks.push({t:'sec', head:'조심할 달 · ' + tm + '월을 지나는 법', text:more7.TRAP_GUIDE[branch] + (th ? ' 특히 ' + th.md + '을 조심하세요. ' + th.why : '')});
-  c4blocks.push({t:'note', text:SAY.c4.note + ' 서류 날짜와 면접 날짜는 서로 다른 지원에 쓰면 돼요.'});
+  c4blocks.push({t:'note', text:SAY.c4.note + ' 서류에 좋은 날과 면접에 좋은 날은 따로 골랐어요. 실제 마감일과 면접 일정이 있다면 그쪽을 먼저 따르세요.'});
   const firstDays = c4blocks.find(x => x.t === 'days'), meet = firstDays.items.find(x => x.kind === more6.DAY_KIND.meet.name) || firstDays.items[0], hold = firstDays.hold || th;
   c4blocks.push(rec('추천 일자: ' + meet.md + '. 이날 만난다면 이 사람의 가장 좋은 모습이 전해집니다.', hold ? '단, ' + hold.md + '에는 중요한 답을 미룰 것.' : '날짜를 못 고르는 일이라면 그달 안이라는 것만으로 충분함.'));
   const talkDays = c4blocks.filter(x => x.t === 'days').flatMap(x => x.items.filter(i => i.kind === more6.DAY_KIND.talk.name).map(i => i.md));
