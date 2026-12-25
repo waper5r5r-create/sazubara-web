@@ -1244,7 +1244,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=40">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=41">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -5068,10 +5068,10 @@ function reportSectionsFrom(list){
    art 그림 · at 그림에서 보일 자리 · t 표지 제목 · q 한 줄 질문 · free 무료로 읽는 만큼 */
 var COVERS={
  '2027':{art:'/assets/shelf/2027.webp',c:'#3a3440',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
- ian:{art:'/assets/shelf/ian.webp',c:'#4a3f3a',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'1~2장 무료'},
+ ian:{art:'/assets/shelf/ian.webp',c:'#4a3f3a',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'7장 중 2장 무료'},
  yeonseo:{art:'/assets/shelf/yeonseo.webp',c:'#34385a',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
  fork:{art:'/assets/shelf/fork.webp',c:'#8f84a3',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
- siwoo:{art:'/assets/shelf/siwoo.webp',c:'#6f6157',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'앞부분 무료'},
+ siwoo:{art:'/assets/shelf/siwoo.webp',c:'#6f6157',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'추천서 첫 줄 무료'},
  love:{art:'/assets/shelf/love.webp',c:'#6b5a50',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'앞부분 무료'},
  money:{art:'/assets/shelf/money.webp',c:'#5a4436',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'앞부분 무료'},
  marriage:{art:'/assets/shelf/marriage.webp',c:'#4a2f45',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'앞부분 무료'},
@@ -5085,7 +5085,7 @@ function coverHtml(c,shape){
  var q=go?'그 사람과 나, 인연은 어디까지 닿을까?':v.q,title='<span class="cv-t">'+v.t+'</span>';
  return '<button type="button" class="cv is-'+shape+(slug?' cv-'+slug:'')+'" '+(go?'data-char-go':'data-report-id')+'="'+esc(String(c.id))+'"'+(open?'':' disabled')+'>'+
   '<span class="cv-art"'+(v.c?' style="background:'+v.c+'"':'')+'>'+(v.art?'<img src="'+esc(v.art)+'" alt="" style="object-position:'+v.at+'" loading="'+(slug==='2027'?'eager':'lazy')+'" decoding="async">':'')+title+'</span>'+
-  '<span class="cv-cap">'+'<span class="cv-q">'+q+'</span><span class="note">'+(open?'<span class="cv-f">'+v.free+'</span><b class="cv-p">'+krwFmt(c.price_krw)+'원</b>':'준비 중')+'</span></span></button>';
+  '<span class="cv-cap">'+'<span class="cv-q">'+q+'</span><span class="note">'+(open?'<span class="cv-f">'+v.free+'</span><b class="cv-p">전체 '+krwFmt(c.price_krw)+'원</b>':'준비 중')+'</span></span></button>';
 }
 /* 묶음 차례대로 놓는다. 고른 주제가 있으면 그 주제가 든 묶음을 맨 위 표지 바로 다음으로 올린다. 분류를 고르면 묶음 제목 없이 두 칸으로만 놓는다. */
 function coverRowsHtml(rows,plain){
@@ -8679,7 +8679,7 @@ var PAIR_ART='<img src="/assets/shelf/pair.webp" alt="" width="1050" height="760
 function compatHeroCardsHtml(){return '<div class="cp-pair is-art" aria-hidden="true">'+PAIR_ART+'</div>';}
 function compatHeroHtml(){
  return compatHeroCardsHtml()+'<div class="cp-intro"><h1>그 사람과 나,<br>얼마나 잘 맞을까요?</h1>'+
-  '<p class="td-p">생일만 넣으면 잘 맞는 점과 엇갈리는 점을 알려 드려요.</p>'+
+  '<p class="td-p">생일만 넣으면 잘 맞는 점과 엇갈리는 점을 봐요.</p>'+
   '<button type="button" class="rs-buy" data-compat-hero-go>'+(STATE.mySaju?'상대 생일 넣고 궁합 보기':'두 사람 생일 넣고 궁합 보기')+'</button>'+
   '<p class="note td-center">무료 · 가입 없이 볼 수 있어요</p>'+
   '<button type="button" class="rs-link" data-compat-hero-invite>상대 생일을 모르면 링크 보내기</button></div>';
