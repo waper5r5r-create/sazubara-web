@@ -1243,7 +1243,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=31">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=32">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2733,7 +2733,7 @@ function enhanceBirthTime(time,unknown,onChange){
  time._birthUi=ui;BIRTH_UIS.push(ui);ui.refresh();
 }
 
-/* 생년월일 입력 화면: 이름과 성별 → 생년월일 → 시간 → 궁금한 것을 한 장씩 답해요.
+/* 생년월일 입력 화면: 생년월일 → 이름과 성별 → 시간 → 궁금한 것을 한 장씩 답해요.
    다 고르면 숨겨 둔 원래 입력칸(#f-name, #f-date, #f-time …)에 값을 채우고 원래 제출 흐름으로 결과를 열어요. */
 var BF_SKIP_REVEAL=false,BF=null;
 function openBirthFlow(prefill,opt){
@@ -2748,18 +2748,18 @@ function openBirthFlow(prefill,opt){
  var cities=Object.keys(CITY_LON).map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
  root.innerHTML='<div class="bf-app"><div class="bf-top"><button type="button" class="bf-back" hidden>이전</button><span class="bf-brand">별첩사주</span><button type="button" class="bf-close" aria-label="닫기">닫기</button></div>'+
   '<div class="bf-pages">'+
-   /* 이름만 묻던 첫 장은 없앴다. 이름은 성별 장에서 함께(필수) 받는다. 자리 번호가 밀리지 않게 빈 장만 남겨 둔다. */
+   /* 첫 화면의 빈칸이 생일이라 생일부터 묻는다. 0번은 번호가 밀리지 않게 남겨 둔 빈 장이다. */
    '<section class="bf-page" data-page="0" hidden></section>'+
-   '<section class="bf-page" data-page="1"><p class="bf-kicker">첫째 장</p><h2 class="bf-q" data-bf="hello">이름과 성별을 알려 주세요</h2><p class="bf-sub">'+(opt.note?'「'+esc(opt.note)+'」'+(hasBatchim(String(opt.note).slice(-1))?'을':'를')+' 열기 전에, 세 가지만 알려 주세요.':'성별은 10년마다 바뀌는 큰 흐름을 계산할 때 써요.')+'</p>'+
-    '<input class="bf-line bf-name" data-bf="name" type="text" maxlength="12" placeholder="이름 또는 별명" autocomplete="off" enterkeyhint="next" aria-label="풀이에서 부를 이름" required>'+
-    '<div class="bf-pick" data-bf="gender"><button type="button" data-val="f">여성</button><button type="button" data-val="m">남성</button></div>'+
-    '<p class="bf-name-warn" data-bf="nameWarn" role="alert" hidden>풀이에서 부를 이름을 먼저 적어 주세요.</p>'+
-    '<div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="who" hidden>다음</button></div></section>'+
-   '<section class="bf-page" data-page="2"><p class="bf-kicker">둘째 장</p><h2 class="bf-q">언제 태어났나요?</h2>'+
+   '<section class="bf-page" data-page="1"><p class="bf-kicker">첫째 장</p><h2 class="bf-q">언제 태어났나요?</h2>'+(opt.note?'<p class="bf-sub">「'+esc(opt.note)+'」'+(hasBatchim(String(opt.note).slice(-1))?'을':'를')+' 열기 전에, 세 가지만 알려 주세요.</p>':'')+
     '<div class="bf-cal" data-bf="cal"><button type="button" class="on" data-val="solar">양력</button><button type="button" data-val="lunar">음력</button></div>'+
     '<div class="bf-ymd"><label><input class="y" data-bf="yy" inputmode="numeric" maxlength="4" placeholder="1994" autocomplete="off" aria-label="태어난 해">년</label><label><input class="m" data-bf="mm" inputmode="numeric" maxlength="2" placeholder="05" autocomplete="off" aria-label="태어난 달">월</label><label><input class="d" data-bf="dd" inputmode="numeric" maxlength="2" placeholder="12" autocomplete="off" aria-label="태어난 날">일</label></div>'+
     '<label class="bf-leap" data-bf="leapRow" hidden><input type="checkbox" data-bf="leap"> 윤달이에요</label>'+
     '<p class="bf-echo" data-bf="echo" aria-live="polite"></p><div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="date" hidden>다음</button></div></section>'+
+   '<section class="bf-page" data-page="2"><p class="bf-kicker">둘째 장</p><h2 class="bf-q" data-bf="hello">이름과 성별을 알려 주세요</h2><p class="bf-sub">성별은 10년마다 바뀌는 큰 흐름을 계산할 때 써요.</p>'+
+    '<input class="bf-line bf-name" data-bf="name" type="text" maxlength="12" placeholder="이름 또는 별명" autocomplete="off" enterkeyhint="next" aria-label="풀이에서 부를 이름" required>'+
+    '<div class="bf-pick" data-bf="gender"><button type="button" data-val="f">여성</button><button type="button" data-val="m">남성</button></div>'+
+    '<p class="bf-name-warn" data-bf="nameWarn" role="alert" hidden>풀이에서 부를 이름을 먼저 적어 주세요.</p>'+
+    '<div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="who" hidden>다음</button></div></section>'+
    '<section class="bf-page" data-page="3"><p class="bf-kicker">셋째 장</p><h2 class="bf-q">몇 시쯤 태어났나요?</h2>'+
     '<div class="bf-dial-wrap"><svg class="bf-dial" viewBox="-150 -150 300 300" role="slider" aria-label="태어난 시간대" tabindex="0"><g class="bf-secs">'+secs+'</g>'+
      '<circle class="bf-rim" r="138"/><circle class="bf-rim" r="96"/><text class="bf-mark" x="0" y="-80">낮 12시</text><text class="bf-mark" x="0" y="80">밤 12시</text><circle class="bf-orb" r="6"/></svg>'+
@@ -2788,22 +2788,23 @@ function openBirthFlow(prefill,opt){
   root.querySelector('.bf-back').hidden=n<=1||n===FINAL_PAGE;
   if(n===3)syncShift();
   if(n===FINAL_PAGE)finale();
-  if(n===2)setTimeout(function(){var e=(!yearOk()?$b('yy'):!monthOk()?$b('mm'):!dayOk()?$b('dd'):null);if(e)e.focus({preventScroll:true});},520);
+  /* 누른 순간에 바로 커서를 둬야 아이폰에서도 숫자판이 올라온다 */
+  var e=n===1?(!yearOk()?yy:!monthOk()?mm:!dayOk()?dd:null):n===2&&!$b('name').value.trim()?$b('name'):null;
+  if(e)e.focus({preventScroll:true});
  }
  root.querySelector('.bf-back').addEventListener('click',function(){go(Math.max(1,S.page-1));});
  root.querySelector('.bf-close').addEventListener('click',function(){closeBirthFlow();});
 
- /* 1. 이름(필수)과 성별: 이름이 비어 있으면 성별을 눌러도 다음 장으로 넘어가지 않는다.
+ /* 2. 이름(필수)과 성별: 이름이 비어 있으면 성별을 눌러도 다음 장으로 넘어가지 않는다.
     (성별부터 누르면 이름을 못 적고 넘어가 궁합·카드에 '상대방'으로 남던 문제) */
  var whoNext=root.querySelector('[data-bf-next="who"]');
  function syncWho(){var n=$b('name').value.trim();whoNext.hidden=!(n&&S.gender);if(n)$b('nameWarn').hidden=true;}
  function whoDone(){S.name=$b('name').value.trim();if(!S.name){$b('nameWarn').hidden=false;$b('name').focus();return false;}if(!S.gender)return false;$b('name').blur();return true;}
  $b('name').addEventListener('input',syncWho);
- $b('name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(S.gender&&whoDone())go(2);else if($b('name').value.trim())$b('name').blur();}});
- whoNext.addEventListener('click',function(){if(whoDone())go(2);});
- /* 2. 성별 */
- $b('gender').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$all('button',$b('gender')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});S.gender=b.dataset.val;syncWho();if(whoDone())setTimeout(function(){go(2);},420);});
- /* 3. 생년월일 */
+ $b('name').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(S.gender&&whoDone())go(3);else if($b('name').value.trim())$b('name').blur();}});
+ whoNext.addEventListener('click',function(){if(whoDone())go(3);});
+ $b('gender').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$all('button',$b('gender')).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});S.gender=b.dataset.val;syncWho();if(whoDone())setTimeout(function(){if(S.page===2)go(3);},420);});
+ /* 1. 생년월일 */
  var yy=$b('yy'),mm=$b('mm'),dd=$b('dd'),echo=$b('echo'),dateNext=root.querySelector('[data-bf-next="date"]'),timer=null,thisYear=new Date().getFullYear();
  function yearOk(){var v=+yy.value;return yy.value.length===4&&v>=1900&&v<=thisYear;}
  function monthOk(){var v=+mm.value;return mm.value.length===2&&v>=1&&v<=12;}
@@ -2816,7 +2817,7 @@ function openBirthFlow(prefill,opt){
    S.y=+yy.value;S.m=+mm.value;S.d=+dd.value;var info='';
    try{var r=computeSaju({year:S.y,month:S.m,day:S.d,hour:12,minute:0,isLunar:S.lunar,isLeapMonth:S.lunar&&S.leap,unknownTime:true,gender:'f',name:'',city:'서울',useCorrection:false});if(r&&r.year)info=' · '+r.year.ganKr+r.year.zhiKr+'년생 '+(BIRTH_ANIMAL[r.year.zhiKr]||'')+'띠';}catch(e){}
    echo.className='bf-echo on';echo.textContent=(S.lunar?'음력 ':'')+S.y+'년 '+S.m+'월 '+S.d+'일'+info;
-   if(auto){dd.blur();timer=setTimeout(function(){if(S.page===2)go(3);},1400);}
+   if(auto){dd.blur();timer=setTimeout(function(){if(S.page===1)go(2);},1400);}
   }else if(dd.value.length===2||(mm.value.length===2&&!monthOk())||(yy.value.length===4&&!yearOk())){echo.className='bf-echo on bad';echo.textContent='날짜를 다시 확인해 주세요';}
   else echo.className='bf-echo';
  }
@@ -2828,11 +2829,11 @@ function openBirthFlow(prefill,opt){
  yy.addEventListener('paste',function(e){var t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/[^0-9]/g,'');if(t.length>=8){e.preventDefault();yy.value=t.slice(0,4);mm.value=t.slice(4,6);dd.value=t.slice(6,8);refreshDate(true);}});
  [mm,dd].forEach(function(el){el.addEventListener('blur',function(){if(el.value.length===1&&el.value!=='0'){el.value='0'+el.value;refreshDate(false);}});});
  dd.addEventListener('focus',function(){if(mm.value.length===1&&mm.value!=='0'){mm.value='0'+mm.value;refreshDate(false);}});
- dateNext.addEventListener('click',function(){clearTimeout(timer);go(3);});
+ dateNext.addEventListener('click',function(){clearTimeout(timer);go(2);});
  function setCal(lunar){S.lunar=lunar;$all('button',$b('cal')).forEach(function(x){x.classList.toggle('on',(x.dataset.val==='lunar')===lunar);});$b('leapRow').hidden=!lunar;if(!lunar){S.leap=false;$b('leap').checked=false;}}
  $b('cal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setCal(b.dataset.val==='lunar');refreshDate(false);});
  $b('leap').addEventListener('change',function(){S.leap=this.checked;refreshDate(false);});
- /* 4. 시간 */
+ /* 3. 시간 */
  var dial=root.querySelector('.bf-dial'),okBtn=root.querySelector('[data-bf-next="time"]'),dragging=false;
  /* 그날 시계(서머타임 등)에 맞춘 시간대. 날짜가 바뀌면 다시 맞추고, 시간대로 고른 값은 같은 시진으로 옮겨 준다. */
  var bfBands=BIRTH_BANDS,bfShift=0,bfPicked=false;
@@ -2877,16 +2878,17 @@ function openBirthFlow(prefill,opt){
  if(askSkip)askSkip.addEventListener('click',function(){S.focus='';S.relation='';$all('.bf-ask button',root).forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false');});go(FINAL_PAGE);});
  var OPTS=null,autoGo=null;
  function finale(){
-  if(!(S.y&&S.m&&S.d)){setTimeout(function(){go(2);},0);return;}
+  if(!(S.y&&S.m&&S.d)){setTimeout(function(){go(1);},0);return;}
   OPTS={year:S.y,month:S.m,day:S.d,hour:S.unknown?12:+S.time.split(':')[0],minute:S.unknown?0:+S.time.split(':')[1],isLunar:S.lunar,isLeapMonth:S.lunar&&S.leap,unknownTime:S.unknown,gender:S.gender||'f',name:S.name,city:S.city,useCorrection:$('#f-correction')?$('#f-correction').checked:true};
   var r=null;try{r=computeSaju(OPTS);}catch(e){}
-  if(!r){OPTS=null;S.d=0;setTimeout(function(){go(2);refreshDate(false);},0);return;}
+  if(!r){OPTS=null;S.d=0;setTimeout(function(){go(1);refreshDate(false);},0);return;}
   $b('finalQ').textContent=(S.name?S.name+'님의':'나의')+(S.unknown?' 여섯':' 여덟')+' 글자가 모였어요';
   var cols=[['시',r&&r.time],['일',r&&r.day],['월',r&&r.month],['년',r&&r.year]];
   $b('glyphs').innerHTML=cols.map(function(c){var p=c[1];return '<div class="bf-gcol'+(p?'':' is-q')+'"><span>'+(p?esc(p.gan)+'<small>'+esc(p.ganKr)+'</small>':'?<small>모름</small>')+'</span><span>'+(p?esc(p.zhi)+'<small>'+esc(p.zhiKr)+'</small>':'?<small>모름</small>')+'</span><em>'+c[0]+'</em></div>';}).join('');
   $b('finalSub').textContent=S.unknown?'태어난 시간 없이 여섯 글자로 풀어 볼게요.':'이 여덟 글자로 풀이를 펼칠게요.';
-  /* 버튼을 누르지 않아도 글자가 다 나타나면 풀이를 연다 */
-  clearTimeout(autoGo);autoGo=setTimeout(function(){if(BF&&BF.root===root&&S.page===FINAL_PAGE&&OPTS)$b('go').click();},reduce?1200:2400);
+  /* 버튼을 누르지 않아도 1.5초 뒤 풀이를 연다. 움직임 줄이기를 켠 분은 이 장을 거치지 않는다 */
+  clearTimeout(autoGo);if(reduce){$b('go').click();return;}
+  autoGo=setTimeout(function(){if(BF&&BF.root===root&&S.page===FINAL_PAGE&&OPTS)$b('go').click();},1500);
  }
  $b('go').addEventListener('click',function(){
   var o=OPTS;if(!o)return;clearTimeout(autoGo);OPTS=null;
@@ -3775,7 +3777,7 @@ function starHeroHtml(){
   '<button type="button" class="home-go" data-open-birth>내 생일 넣고 우리 사이 보기</button>'+note+'</div></div>';
  return '<div class="home"><div class="home-art"><picture><source media="(max-width:767px)" srcset="/assets/daon/cover-m.webp"><img src="/assets/daon/cover.webp" alt="편지를 내미는 다온" width="900" height="1200" fetchpriority="high" decoding="async"></picture></div>'+
   '<div class="home-start"><h1>태어난 날에<br>적힌 나의 사주</h1>'+
-  '<button type="button" class="home-fill" data-open-birth aria-label="내 생년월일 넣기">나는 <i class="y"></i>년 <i></i>월 <i></i>일에 태어났어요</button>'+
+  '<button type="button" class="home-fill" data-open-birth aria-label="내 생년월일 넣기">나는 <i class="y">1994</i>년 <i>05</i>월 <i>12</i>일에 태어났어요</button>'+
   '<button type="button" class="home-go" data-open-birth>무료로 풀어 보기</button>'+note+'</div>'+
   sampleReadingHtml()+
   '<nav class="home-rows" aria-label="무료로 보기"><button type="button" data-tab-go="today"><b>오늘의 운세</b><span>무료</span></button><button type="button" data-tab-go="compat"><b>궁합</b><span>무료</span></button></nav>'+
