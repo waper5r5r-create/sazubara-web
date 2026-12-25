@@ -246,7 +246,7 @@ body,.app{background:var(--p-paper)}
 .my-star-copy{padding:24px 0}
 #saju-result .my-star-tags{padding:4px 0 16px;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
 #saju-result .my-star-card>.note{padding-top:16px}
-.next-steps h2{padding-bottom:16px!important}
+.next-steps{padding:40px 20px 64px}
 /* 짧은 질문 */
 #saju-result .rs-worry h2+p{padding:8px 0}
 .chip-row{display:flex;flex-wrap:wrap;gap:0 24px}

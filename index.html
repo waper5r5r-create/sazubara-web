@@ -1243,7 +1243,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=34">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=35">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -3672,7 +3672,7 @@ function focusFirst(list){
  return hit.length?hit.concat(list.filter(function(c){return hit.indexOf(c)<0;})):list;
 }
 function everydaySajuHtml(result){
- return '<section class="everyday-saju"><div class="rs-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="rs-link" id="btn-edit-saju">다시 입력</button></div><p class="rs-self">'+esc(HOOK_SELF.stem[result.day.ganKr]||'')+'</p>'+sajuQuickSummaryHtml(result,'title')+pillarHeroHtml(result)+sajuQuickSummaryHtml(result,'text')+focusLeadHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+y27LineHtml(result)+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+y27OfferHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+nextStepsHtml(result)+'</section>';
+ return '<section class="everyday-saju"><div class="rs-head"><h1>'+(result.name?esc(result.name)+'님의 사주':'나의 사주')+'</h1><button type="button" class="rs-link" id="btn-edit-saju">다시 입력</button></div><p class="rs-self">'+esc(HOOK_SELF.stem[result.day.ganKr]||'')+'</p>'+sajuQuickSummaryHtml(result,'title')+pillarHeroHtml(result)+sajuQuickSummaryHtml(result,'text')+focusLeadHtml(result)+sajuHookHtml('self',result,(result.name?result.name+'님은':'나는')+' 이런 사람이에요')+y27LineHtml(result)+sajuHookHtml('love',result,'사랑할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('연애 사주','언제, 어떤 사람과 이어질지 궁금하다면')+sajuHookHtml('career',result,'일할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('직업 사주','나에게 맞는 일이 궁금하다면')+sajuHookHtml('wealth',result,'돈을 대할 때의 '+(result.name?result.name+'님':'나'))+bridgeHtml('재물 사주','돈이 모이는 때가 궁금하다면')+daeunChapterHtml(result)+bridgeHtml('결혼 사주','결혼하기 좋은 때가 궁금하다면')+shinsalPeekHtml(result)+y27OfferHtml(result)+yearPeekHtml(result)+starGiftHtml(result)+'</section>';
 }
 var WORRY_PREVIEW_LENS={
  목:{연애:'서로의 가능성을 알아가고 함께 경험을 넓히는 관계',직장:'새로운 역할을 배우고 시도하며 방향을 만드는 과정',재물:'새로운 기회를 발견하고 자원을 활용하는 과정',건강:'활동과 회복 사이에 지속 가능한 리듬을 만드는 과정',인간관계:'새로운 만남과 기존 관계를 함께 넓혀가는 과정'},
@@ -3880,11 +3880,11 @@ function yearPeekHtml(result){
  return '<section class="year-peek'+(same?' is-same':'')+'" aria-label="내 사주로 미리 본 좋은 달"><p class="yp-k">앞으로 12개월 · 내 사주로 미리 본 좋은 달</p><h2>'+h2+'</h2><p class="yp-sub">'+sub+'</p>'+items+'<p class="yp-foot">나머지 두 달과 그달에 해볼 일은 각 이야기에서 이어져요 · 앞부분 무료</p></section>';
 }
 /* 사주 결과를 본 다음 어디로 가면 되는지 세 갈래로 알려 준다 */
-function nextStepsHtml(result){
- /* 주제별 콘텐츠는 바로 위 '좋은 해' 카드와 콘텐츠 줄에서 이미 보여 주므로, 여기서는 무료로 더 볼 것만 남긴다 */
- var rows=[['today','','오늘 운세 보기','오늘·이번 주·이번 달 흐름 · 무료'],['compat','','친구와 궁합 보기','링크를 보내면 친구가 생일을 넣어요']];
- return '<section class="next-steps" aria-label="다음으로 볼 것"><h2>'+(result.name?esc(result.name)+'님, ':'')+'이제 이렇게 보세요</h2>'+
-  rows.map(function(r,i){return '<button type="button" class="next-step rs-row" data-next-go="'+r[0]+'"><span><b>'+r[2]+'</b><small>'+r[3]+'</small></span></button>';}).join('')+'<button type="button" class="rs-row" data-tab-go="reports"><span><b>주제별 이야기 보기</b><small>더 깊이 읽고 싶다면</small></span></button></section>';
+/* 결과 맨 끝: 무료로 더 볼 두 가지 */
+function nextStepsHtml(){
+ var rows=[['today','','오늘의 운세 보기','오늘·이번 주·이번 달 흐름 · 무료'],['compat','','궁합 보기','링크를 보내면 친구가 생일을 넣어요 · 무료']];
+ return '<section class="next-steps" aria-label="다음으로 볼 것">'+
+  rows.map(function(r,i){return '<button type="button" class="next-step rs-row" data-next-go="'+r[0]+'"><span><b>'+r[2]+'</b><small>'+r[3]+'</small></span></button>';}).join('')+'</section>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-next-go]');if(!b)return;var go=b.dataset.nextGo;
  if(go==='contents'){var sec=$('section.home-contents');if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});return;}
@@ -4195,7 +4195,7 @@ function renderSajuResult(result){
       (ssRows.length?'<h3>십신으로 보는 각 기둥</h3>'+ssRows.map(function(r){return '<p><b>'+r[0]+' '+r[1]+'</b> '+esc(SHISHEN_TEXT[r[1]]||'')+'</p>';}).join(''):'')+
       '<p class="note">본 결과는 정통 명리 이론을 바탕으로 한 참고용 풀이이며, 대운·세운 등 정밀 분석은 전문가 상담을 권장해요.</p>'+
       '<button type="button" class="rs-link" id="btn-share-saju-summary">내 사주 요약 공유하기</button></section>'+
-    shinsalCardHtml(result.shinsal)+'</details>';
+    shinsalCardHtml(result.shinsal)+'</details>'+nextStepsHtml();
   var html='<section class="rs-worry"><h2>짧은 질문 상담</h2><p>한 가지 고민에 집중해 읽는 풀이예요. 위 주제별 콘텐츠에서는 성향과 장기 흐름을 함께 살펴봐요.</p>'+
       '<div class="chip-row" id="worry-chips">'+
         WORRY_CATEGORIES.map(function(cat){
