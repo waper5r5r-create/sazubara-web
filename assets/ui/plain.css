@@ -765,7 +765,8 @@ html.bf-open,html.bf-open body{overflow:hidden}
 .bf-sec.on{fill:var(--p-red);stroke:var(--p-red)}
 .bf-dial text{text-anchor:middle;dominant-baseline:central}
 .bf-zh{fill:var(--p-ink);font:500 18px 'Noto Serif KR',serif}
-.bf-zh.on{fill:#fff}
+.bf-hr{fill:var(--p-dim);font:400 12px var(--p-ui)}
+.bf-zh.on,.bf-zh.on .bf-hr{fill:#fff}
 .bf-mark{fill:var(--p-dim);font:400 13px var(--p-ui)}
 .bf-orb{fill:var(--p-red);opacity:0}
 .bf-dial:has(.bf-sec.on) .bf-orb{opacity:1}

@@ -1244,7 +1244,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=52">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=53">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2758,7 +2758,7 @@ function openBirthFlow(prefill,opt){
  var S={name:'',gender:'',lunar:false,leap:false,y:0,m:0,d:0,time:'',unknown:false,city:'서울',focus:'',relation:'',page:0};
  var root=document.createElement('div');root.id='birth-flow';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','생년월일 입력');
  function bfSecs(shift){var secs='';for(var i=0;i<12;i++){var a0=bfAng(1410+shift+i*120),a1=a0+30,p0=bfPt(a0,138),p1=bfPt(a1,138),q1=bfPt(a1,96),q0=bfPt(a0,96),mid=bfPt(a0+15,117);
-  secs+='<path class="bf-sec" data-z="'+i+'" d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A138 138 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+q1[0].toFixed(1)+' '+q1[1].toFixed(1)+'A96 96 0 0 0 '+q0[0].toFixed(1)+' '+q0[1].toFixed(1)+'Z"/><text class="bf-zh" data-zt="'+i+'" x="'+mid[0].toFixed(1)+'" y="'+mid[1].toFixed(1)+'">'+'子丑寅卯辰巳午未申酉戌亥'[i]+'</text>';}return secs;}
+  secs+='<path class="bf-sec" data-z="'+i+'" d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+'A138 138 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+'L'+q1[0].toFixed(1)+' '+q1[1].toFixed(1)+'A96 96 0 0 0 '+q0[0].toFixed(1)+' '+q0[1].toFixed(1)+'Z"/><text class="bf-zh" data-zt="'+i+'" x="'+mid[0].toFixed(1)+'" y="'+mid[1].toFixed(1)+'">'+'<tspan x="'+mid[0].toFixed(1)+'" dy="-8">'+'子丑寅卯辰巳午未申酉戌亥'[i]+'</tspan><tspan class="bf-hr" x="'+mid[0].toFixed(1)+'" dy="17">'+(i*2)+'시</tspan></text>';}return secs;}
  var secs=bfSecs(0);
  var cities=Object.keys(CITY_LON).map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
  root.innerHTML='<div class="bf-app"><div class="bf-top"><button type="button" class="bf-back" hidden>이전</button><span class="bf-brand">별첩사주</span><button type="button" class="bf-close" aria-label="닫기">닫기</button></div>'+
@@ -3652,7 +3652,7 @@ function y27LineHtml(result){
   '<div class="y27-art"><img src="/assets/daon/winter.webp" alt="" loading="lazy" decoding="async"><h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word">'+esc(y.keyword)+ieyo+'</span></h2></div>'+
   '<p class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b lang="zh">未</b></p>'+
   '<p class="y27-sub">2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
-  '<p class="y27-calc">내 일간 '+esc(y.gan)+', 일지 '+esc(y.zhi)+jo(ZHI_KR[y.zhi],'을','를')+' 2027년 丁未에 맞춰 계산했어요</p>'+
+  '<p class="y27-calc">태어난 날의 두 글자 '+esc(y.gan)+esc(y.zhi)+'에 2027년의 기운을 맞춰 계산했어요</p>'+
   (ny?'<button type="button" class="y27-taste rs-row" data-y27-go="'+esc(String(ny.id))+'"><b>무료 총평·1월 편지 읽어 보기</b></button>':'')+
  '</section>';
 }
