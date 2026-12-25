@@ -48,11 +48,16 @@ test('the payment note promises no fixed delivery time on errors', () => {
 });
 
 test('a name is required everywhere a birth chart is entered, so partners never show up as "상대방"', () => {
-  // 별자리 입력: 이름 칸이 성별보다 먼저 나오고, 이름이 비면 성별을 눌러도 넘어가지 않는다
-  const page1 = html.slice(html.indexOf('data-page="1"><p class="bf-kicker">'), html.indexOf('data-page="2"><p class="bf-kicker">'));
-  assert.ok(page1.indexOf('data-bf="name"') < page1.indexOf('data-bf="gender"'));
-  assert.ok(!page1.includes('비워 둬도'));
-  assert.match(html, /S\.gender=b\.dataset\.val;syncWho\(\);if\(whoDone\(\)\)setTimeout\(function\(\)\{go\(2\);\},420\);/);
+  // 생일을 먼저 묻고, 이름과 성별은 같은 장에 이름부터. 이름이 비면 어떤 길(성별·다음 단추·엔터)로도 다음 장으로 넘어가지 않는다
+  const flow = html.slice(html.indexOf('function openBirthFlow('), html.indexOf('data-page="5"><p class="bf-kicker">'));
+  const pages = flow.split(/<section class="bf-page" data-page="/).slice(1), who = pages.filter((p) => p.includes('data-bf="name"'));
+  assert.equal(who.length, 1);
+  assert.ok(who[0].indexOf('data-bf="name"') < who[0].indexOf('data-bf="gender"'));
+  assert.ok(!who[0].includes('비워 둬도'));
+  const next = Number(who[0][0]) + 1, start = html.indexOf('function whoDone()'), code = html.slice(start, html.indexOf('\n', html.indexOf("$b('gender').addEventListener('click'", start)));
+  const jumps = [...code.matchAll(new RegExp('.{0,60}go\\(' + next + '\\)', 'g'))].map((m) => m[0]);
+  assert.equal(jumps.length, 3, '이름 장을 떠나는 길: 엔터, 다음 단추, 성별');
+  for (const j of jumps) assert.match(j, /whoDone\(\)\)/, j);
   assert.match(html, /function whoDone\(\)\{S\.name=\$b\('name'\)\.value\.trim\(\);if\(!S\.name\)\{/);
   // 기본 입력폼
   assert.ok(html.includes('<label for="f-name">이름</label>'));

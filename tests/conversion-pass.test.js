@@ -26,18 +26,12 @@ test('bug 1: the back button sits above the full-screen effect layer, so it can 
 });
 
 test('bug 2: the 2027 new year paywall states the refund limit like every other product',()=>{
-  const at=html.indexOf('data-ny-buy');
-  assert.ok(at>0);
-  const block=html.slice(at,at+700);
-  assert.match(block,/ny-price-note">[\s\S]*?<\/p>/);
-  assert.match(block,/환불이 제한돼요\(오류·중복 결제 제외\)/, '신년운세 결제 화면에도 환불 제한 고지를 넣는다');
-  for(const key of ['data-ian-buy','data-stage=','unlock-btn']){
-    const i=html.indexOf(key);
-    assert.ok(i>0,key);
-  }
+  const all=require('./_page').payAreas(),refund=a=>require('./_page').text((a.after.match(/<p class="pay-refund">[\s\S]*?(?=<p class="pay-links">)/)||[''])[0]);
+  assert.match(refund(all['2027']),/환불이 제한돼요/,'신년운세 결제 화면에도 환불 제한 고지를 넣는다');
+  assert.match(refund(all['2027']),/중복 결제/);
   /* 모든 유료 결제 화면이 같은 문구를 쓴다 */
-  const refund=(html.match(/결제가 끝나면 환불이 제한돼요\(오류·중복 결제 제외\)/g)||[]).length;
-  assert.ok(refund>=6,'결제 화면마다 환불 고지: '+refund);
+  assert.equal(Object.keys(all).length,9);
+  assert.equal(new Set(Object.values(all).map(refund)).size,1,'결제 화면마다 같은 환불 고지');
 });
 
 test('bug 3: the calendar sentence has room under the blue progress bar',()=>{
@@ -70,18 +64,16 @@ test('value block: every paid paywall shows the same 분량·구성 chips right 
   assert.equal(api.offerFactsHtml([]),'','빈 목록은 아무것도 그리지 않는다');
   assert.equal(api.offerFactsHtml(null),'');
 
-  /* 7,900원 주제 사주 4종 + 이야기 게이트 */
-  assert.ok(html.includes("var OFFER_FACTS_LIST=[['18개 항목','심층 풀이'],['1년','다시 보기']]"));
-  assert.ok((html.match(/\+OFFER_FACTS\+/g)||[]).length>=5,'주제 사주·이야기 게이트 결제부에 같은 블록');
-  /* 이안·신년운세·시우·연여·990원·2,900원 결제부 */
-  assert.match(html,/offerFactsHtml\(\[\['5장','남은 이야기'\]/);
-  assert.match(html,/offerFactsHtml\(\[\['11통','남은 편지'\]/);
+  /* 콘텐츠 9개: 칩은 '~가 남아 있어요' 한 줄로 바뀌었다. 실제 남은 분량과 같은 수이고, 그 아래 단추 앞에 구성 목록이 있다 */
+  const {payAreas,text}=require('./_page'),areas=payAreas();
+  assert.equal(Object.keys(areas).length,9);
+  for(const [slug,a] of Object.entries(areas)){
+    const left=text(a.before).match(/(\d+)(?:개|장|통)[^.]{0,20}?남아 있어요/);assert.ok(left,slug+' 남은 분량');assert.equal(Number(left[1]),a.left,slug);
+    assert.ok((a.before.slice(a.before.search(/남아 있어요/)).match(/<li/g)||[]).length>=3,slug+' 구성 목록');
+  }
+  /* 990원·2,900원 결제부 */
   assert.ok(html.includes("[['4개 운','돈·연애·건강·사람']"),'오늘의 운세 프리미엄');
   assert.ok(html.includes("[['3가지','속마음·가까운 날·결혼']"),'궁합 깊이 보기');
-  assert.match(read('assets/siwoo/siwoo.js'),/class="jt-facts"/);
-  assert.match(read('assets/yeonseo/yeonseo.js'),/class="ys-facts"/);
-  assert.match(read('assets/yeonseo/yeonseo.css'),/\.ys-facts\{/);
-  assert.match(read('assets/siwoo/siwoo.css'),/\.jt-facts\{/);
 
   /* 가격 상한: 9,900원을 넘는 상품·패키지를 만들지 않는다 */
   for(const m of html.matchAll(/price_krw:(\d+)/g))assert.ok(Number(m[1])<=9900,'가격 상한 9,900원: '+m[1]);
