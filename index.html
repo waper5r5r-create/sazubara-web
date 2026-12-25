@@ -3306,6 +3306,11 @@ function bandClockShift(y,m,d,isLunar,leap){
   return Math.round((koreaClockOffset(y,m,d,12,0).off-540)/30)*30;
  }catch(e){return 0;}
 }
+/* 정말 있는 날이고 이미 지난 날인지. 양력 2월 31일은 계산기가 다음 달로 넘겨 버리고, 음력은 그달에 없는 30일과 없는 윤달을 만세력으로 거른다. */
+function birthDayExists(y,m,d,isLunar,leap){
+ if(isLunar){try{var s=Lunar.fromYmd(y,leap?-m:m,d).getSolar();y=s.getYear();m=s.getMonth();d=s.getDay();}catch(e){return false;}}
+ var dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d&&dt<=new Date();
+}
 /* 시간대 목록이 바뀌었을 때, 전에 고른 시간대(시진과 자정 앞뒤)를 새 목록에서 찾아요. 없으면 -1. */
 function sameBandIn(oldBand,bands){
  if(!oldBand)return -1;var am=oldBand.t<'12:00',hit=-1;
@@ -3329,7 +3334,7 @@ function birthDateIso(p,isLunar){
 var BIRTH_UIS=[];
 function refreshBirthInputs(){BIRTH_UIS.forEach(function(u){u.refresh();});}
 function lunarDayExists(p){
- return [false,true].some(function(leap){try{var r=computeSaju({year:p.y,month:p.m,day:p.d,hour:12,minute:0,isLunar:true,isLeapMonth:leap,unknownTime:true,gender:'f',name:'',city:'서울',useCorrection:false});return !!(r&&r.year&&r.day);}catch(e){return false;}});
+ return [false,true].some(function(leap){return birthDayExists(p.y,p.m,p.d,true,leap);});
 }
 function enhanceBirthDate(native,calendarSeg,onChange){
  if(!native||native._birthUi)return;
@@ -3528,7 +3533,7 @@ function openBirthFlow(prefill,opt){
  var yy=$b('yy'),mm=$b('mm'),dd=$b('dd'),echo=$b('echo'),dateNext=root.querySelector('[data-bf-next="date"]'),timer=null,thisYear=new Date().getFullYear();
  function yearOk(){var v=+yy.value;return yy.value.length===4&&v>=1900&&v<=thisYear;}
  function monthOk(){var v=+mm.value;return mm.value.length===2&&v>=1&&v<=12;}
- function dayOk(){var v=+dd.value;if(dd.value.length!==2||v<1)return false;if(S.lunar){if(v>30)return false;try{computeSaju({year:+yy.value,month:+mm.value,day:v,hour:12,minute:0,isLunar:true,isLeapMonth:S.leap,unknownTime:true,gender:'f',name:'',city:'서울',useCorrection:false});return true;}catch(e){return false;}}var dt=new Date(+yy.value,+mm.value-1,v);return dt.getMonth()===+mm.value-1&&dt.getDate()===v&&dt<=new Date();}
+ function dayOk(){var v=+dd.value;if(dd.value.length!==2||v<1)return false;return birthDayExists(+yy.value,+mm.value,v,S.lunar,S.leap);}
  function refreshDate(auto){
   var yo=yearOk(),mo=yo&&monthOk(),ok=mo&&dayOk();
   yy.classList.toggle('ok',yo);mm.classList.toggle('ok',monthOk());dd.classList.toggle('ok',dayOk());
@@ -6320,7 +6325,7 @@ function showContentIntro(concept,next){
  }
  function refresh(){
   syncBands();
-  var o=opts(),r=null;if(o){try{r=computeSaju(o);}catch(e){r=null;}}
+  var o=opts(),r=null;if(o&&birthDayExists(o.year,o.month,o.day,o.isLunar,o.isLeapMonth)){try{r=computeSaju(o);}catch(e){r=null;}}
   fillPillars(r);q('err').textContent='';
   if(!started){started=true;trackStep('birth_start',info.slug);}
   var nm=q('name').value.trim();
@@ -6340,7 +6345,7 @@ function showContentIntro(concept,next){
   e.preventDefault();var o=opts(),err=q('err');
   if(!st.gender){err.textContent='성별을 골라 주세요. 10년마다 바뀌는 흐름을 계산할 때 써요.';talk('think','성별도 알려 줄래요?');return;}
   if(!o){err.textContent='생년월일을 다시 확인해 주세요.';q('yy').focus();return;}
-  try{computeSaju(o);}catch(x){err.textContent='없는 날짜예요. 생년월일을 다시 확인해 주세요.';return;}
+  if(!birthDayExists(o.year,o.month,o.day,o.isLunar,o.isLeapMonth)){err.textContent='없는 날짜예요. 생일을 다시 확인해 주세요.';q('yy').focus();return;}
   if(!o.name){err.textContent='이름이나 별명을 적어 주세요.';q('name').focus();return;}
   talk('go','좋아요, 지금 펼쳐 볼게요!');trackStep('landing_submit',info.slug);
   var t=q('time').value;
