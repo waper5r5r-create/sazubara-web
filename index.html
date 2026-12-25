@@ -5341,11 +5341,11 @@ function contentIntroForm(){
  var bands=ciBandOptions(BIRTH_BANDS);
  var city=$('#f-city')?$('#f-city').innerHTML:'<option>서울</option>';
  return '<form class="ci-form" novalidate>'+
-   '<label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
-   '<div class="ci-f" role="group" aria-label="성별"><span>성별</span><div class="ci-seg" data-ci="gender"><button type="button" data-val="f" aria-pressed="false">여성</button><button type="button" data-val="m" aria-pressed="false">남성</button></div></div>'+
    '<div class="ci-f" role="group" aria-label="생년월일"><div class="ci-head"><span>생년월일</span><div class="ci-cal" data-ci="cal"><button type="button" data-val="solar" class="on" aria-pressed="true">양력</button><button type="button" data-val="lunar" aria-pressed="false">음력</button></div></div>'+
     '<div class="ci-date"><label><input class="y" inputmode="numeric" maxlength="4" data-ci="yy" placeholder="1995" autocomplete="off" aria-label="태어난 해">년</label><label><input inputmode="numeric" maxlength="2" data-ci="mm" placeholder="05" autocomplete="off" aria-label="태어난 달">월</label><label><input inputmode="numeric" maxlength="2" data-ci="dd" placeholder="12" autocomplete="off" aria-label="태어난 날">일</label></div>'+
     '<label class="ci-leap" data-ci="leapRow" hidden><input type="checkbox" data-ci="leap"> 윤달이에요</label></div>'+
+   '<label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
+   '<div class="ci-f" role="group" aria-label="성별"><span>성별</span><div class="ci-seg" data-ci="gender"><button type="button" data-val="f" aria-pressed="false">여성</button><button type="button" data-val="m" aria-pressed="false">남성</button></div></div>'+
    '<div class="ci-two"><label class="ci-f"><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label class="ci-f"><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="note" data-ci="shiftNote" hidden></p>'+
    '<p class="ci-err" data-ci="err" role="alert"></p>'+
    '<button type="submit" class="rs-buy ci-submit">앞부분 무료로 보기</button><p class="note">가입하지 않아도 볼 수 있어요.</p>'+
