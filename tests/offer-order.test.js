@@ -46,7 +46,7 @@ test('앱 안에서 열면 다시 보기 링크 안내가 단추 바로 위에 �
 test('990원·2,900원 작은 결제 칸도 가격·즉시 제공·1년·환불 제한과 예외를 보여 준다',()=>{
   const p=require('./_page').loadPage({expose:['lockedCardHtml','worryOfferHtml']});
   for(const h of [p.lockedCardHtml(2900,'제목','설명','보기',[['3가지','속마음']]),p.worryOfferHtml(990,'제목','설명','보기',[['4개 운','돈']])]){
-    const t=text(h);assert.match(t,/(?:2,900|990)원 · 1회 결제/);assert.match(t,/제공 시점: 결제 즉시/);assert.match(t,/이용 기간: 결제일로부터 1년간 다시 보기/);assert.match(t,/환불이 제한돼요\(오류·중복 결제 제외\)/);
+    const t=text(h);assert.match(t,/(?:2,900|990)원 · 1회 결제/);assert.match(t,/제공 시점: 결제 즉시/);assert.match(t,/자동결제 없음/);assert.match(h,/href="\/legal\.html#refund"/);assert.match(t,/이용 기간: 결제일로부터 1년간 다시 보기/);assert.match(t,/환불이 제한돼요\(오류·중복 결제 제외\)/);
   }
   assert.equal((page.match(/function (?:lockedCardHtml|worryOfferHtml)\(/g)||[]).length,2);
 });

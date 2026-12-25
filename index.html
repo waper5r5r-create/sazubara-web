@@ -2513,9 +2513,9 @@ function lockedCardHtml(priceKrw, title, desc, btnLabel, facts){
     '<p class="section-desc">'+desc+'</p>'+
     offerFactsHtml(facts,'is-quiet')+
     '<button type="button" class="unlock-btn" data-price="'+priceKrw+'">'+esc(btnLabel)+'</button>'+
-    '<span class="cost-badge">'+krwFmt(priceKrw)+'원 · 1회 결제</span>'+
+    '<span class="cost-badge">'+krwFmt(priceKrw)+'원 · 1회 결제 · 자동결제 없음</span>'+
     '<span class="cost-term">제공 시점: 결제 즉시<br>이용 기간: 결제일로부터 1년간 다시 보기</span>'+
-    '<span class="cost-note">결제가 끝나면 열리는 디지털 콘텐츠라 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</span>'+
+    '<span class="cost-note">결제가 끝나면 열리는 디지털 콘텐츠라 환불이 제한돼요(오류·중복 결제 제외). <a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책</a> '+PAY_LOGIN_NOTE+'</span>'+
   '</div>';
 }
 
@@ -4248,7 +4248,7 @@ var FEATURE_SAJU_DEEP_PRICE = 990;
 function worryOfferHtml(price,title,desc,btn,facts){
   return '<section class="worry-offer"><h3>'+title+'</h3><p>'+desc+'</p><p class="note">'+facts.map(function(f){return esc(f[0]+' · '+f[1]);}).join('<br>')+'</p>'+
     '<button type="button" class="rs-buy unlock-worry" data-price="'+price+'">'+esc(btn)+'</button>'+
-    '<p class="note">'+krwFmt(price)+'원 · 1회 결제<br>제공 시점: 결제 즉시<br>이용 기간: 결제일로부터 1년간 다시 보기<br>결제가 끝나면 열리는 디지털 콘텐츠라 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p></section>';
+    '<p class="note">'+krwFmt(price)+'원 · 1회 결제 · 자동결제 없음<br>제공 시점: 결제 즉시<br>이용 기간: 결제일로부터 1년간 다시 보기<br>결제가 끝나면 열리는 디지털 콘텐츠라 환불이 제한돼요(오류·중복 결제 제외). <a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책</a> '+PAY_LOGIN_NOTE+'</p></section>';
 }
 function showWorryCategory(my, cat){
   $all('#worry-chips .chip-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.cat===cat); });

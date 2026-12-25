@@ -59,20 +59,8 @@ test('가격: 콘텐츠 탭 표지와 결제 단추에 적힌 값이 서버가 �
     const at=tab.indexOf('data-report-id="'+e.id+'"'),cover=text(tab.slice(at,tab.indexOf('</button>',at)));
     assert.deepEqual(cover.match(/[\d,]+원/g),[won(price[e.slug])],e.slug+' 표지: '+cover);
   }
-<<<<<<< HEAD
-  /* 결제 단추. 자기 화면이 따로 있는 셋은 그 화면 코드에 적힌 값을 모두 본다 */
-  const me=p.computeSaju({year:1995,month:5,day:18,hour:12,minute:0,isLunar:false,isLeapMonth:false,unknownTime:true,gender:'f',name:'지은',city:'서울',useCorrection:true});p.STATE.mySaju=me;
-  const buy={},idOf=slug=>p.CONTENTS.filter(e=>e.slug===slug)[0].id,concept=slug=>server.byId(idOf(slug)).concept;
-  for(const slug of ['love','money','marriage','work']){p.REPORT_READER.concept=concept(slug);buy[slug]=p.stageOfferHtml(concept(slug),'story');}
-  const q={gan:me.day.gan,zhi:me.day.zhi,weak:'금',yg:me.year.gan,yz:me.year.zhi,mg:me.month.gan,mz:me.month.zhi,dg:me.day.gan,dz:me.day.zhi,gender:'f'};
-  buy['2027']=p.newYearPageHtml(me,server.byId(idOf('2027')).read(q,{story:false}));
-  const ian=html.slice(html.indexOf('function ianPageHtml('),html.indexOf('function openIanViewer('));
-  assert.match(ian,/data-ian-buy>[^<]*'\+krwFmt\(IAN_CONCEPT\.price_krw\)\+'원/);buy.ian='<button data-ian-buy>'+won(p.CONTENTS.filter(e=>e.slug==='ian')[0].concept.price_krw)+'</button>';
-  for(const [slug,f] of [['fork','assets/fork/fork.js'],['siwoo','assets/siwoo/siwoo.js'],['yeonseo','assets/yeonseo/yeonseo.js']])buy[slug]=read(f);
-=======
   /* 결제 단추: 아무것도 사지 않은 손님에게 실제로 그려지는 결제 칸 9개. 무료 화면 전체에서 다른 가격이 나오지 않는다 */
   const areas=payAreas();assert.deepEqual(Object.keys(areas).sort(),[...SLUGS].sort());
->>>>>>> 7ba5c2b5c476ff55ecf9947b90ae21fd7df53267
   for(const slug of SLUGS){
     assert.deepEqual(areas[slug].button.match(/\d[\d,]*원/g),[won(price[slug])],slug+' 결제 단추');
     for(const f of text(areas[slug].html).match(/\d[\d,]*원/g))assert.equal(f,won(price[slug]),slug+' 결제 화면');
