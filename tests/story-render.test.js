@@ -162,7 +162,10 @@ test('love report: 해랑 free view hides paid copy, owned stages render server 
  const story=api.storyFlowHtml(m.concept,{access:{story:true,detail:false},rows:[m.story],detailRows:[]},r);
  assert.ok(story.includes(card.who.slice(0,20)));assert.ok(story.includes('해랑의 처방전'));assert.ok(!story.includes('data-gate'));assert.ok(!story.includes('data-gate="story"'));assert.equal((story.match(/<li class="is-top">/g)||[]).length,3);assert.ok(!story.includes('undefined'));assert.ok(!story.includes('deep-report'));
  assert.ok(free.includes('saju-hook-love'));for(const [wx,k] of [['목','mok'],['화','hwa'],['토','to'],['금','geum'],['수','su']]){const v=api.storyFlowHtml(m.concept,{access:{story:true,detail:false},rows:[m.story]},{...r,dayGanWx:wx});for(const s of ['conflict','waiting','confession'])assert.ok(v.includes('/assets/love/scenes/var/'+s+'-'+k+'.webp'),s+k);}assert.ok(free.includes('/assets/love/cards/card-'));assert.ok(story.includes('/assets/love/cards/card-'));assert.equal((story.match(/class="love-letter"/g)||[]).length,10);assert.ok(!story.includes('route-stop'));
- for(const n of ['attraction','date','makeup','alone','anxious','everyday','future','flower-gift','prescription','farewell'])assert.ok(story.includes('/assets/love/scenes/'+n+'.webp'),n);
+ for(const n of ['attraction','date','makeup','alone','anxious','everyday','future','prescription','farewell'])assert.ok(story.includes('/assets/love/scenes/'+n+'.webp'),n);
+ // 꽃다발을 건네는 장면은 영상 칸으로 바뀌었다. 영상이 재생되지 않는 기기를 위해 그림과 설명도 함께 있어야 한다.
+ const gift=(story.match(/<figure class="wolha-scene"><span class="sv" data-vid="[^"]+"><img [^>]*꽃다발을 건네는 해랑[^>]*>/)||[''])[0];assert.ok(gift,'꽃다발 장면');
+ for(const p of ['/assets/scene/'+gift.match(/data-vid="([^"]+)"/)[1]+'.mp4',gift.match(/src="([^"?]+)/)[1]])assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',p)),p);
  const full=api.storyFlowHtml(m.concept,{access:{story:true,detail:true},rows:[m.story],detailRows:[m.detail]},r);
  assert.equal((full.match(/class="deep-sec"/g)||[]).length,18);assert.ok(!full.includes('data-gate'));assert.ok(!full.includes('undefined'));assert.ok(!full.includes('NaN'));
   // 같은 흐름의 해는 앞의 해를 가리키게 바꿔서(반복 문단 제거) 기준을 15,500자로 낮췄어요.

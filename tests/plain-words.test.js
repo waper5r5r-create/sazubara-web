@@ -47,7 +47,17 @@ test('free previews: when the nearest best year is far, the sooner good year is 
   const rows=[{year:2027,score:1},{year:2028,score:2,label:'사랑받는 해'},{year:2034,score:4,top:1,label:'설레는 인연이 오는 해'}];
   assert.match(ctx.soonerYearHtml(rows,rows[2],r=>r.label,'끝.'),/그 전에도 <strong class="wolha-year">2028년<\/strong>은 사랑받는 해예요\. 끝\./);
   assert.equal(ctx.soonerYearHtml(rows,{year:2028},r=>r.label,'끝.'),'');
-  assert.match(html,/hasBatchim\(dz\.charAt\(0\)\)\?'과':'와'/);
+  /* 좋은 해를 고른 이유: 태어난 날 글자 12가지와 해의 글자 12가지를 모두 넣어 조사가 맞는지 본다(예: 술(戌)과, 자(子)와) */
+  const {computeSaju,goodYearWhyHtml,loveTimeline,marriageTimeline,wealthTimeline,careerTimeline}=require('./_page').loadPage({expose:['computeSaju','goodYearWhyHtml','loveTimeline','marriageTimeline','wealthTimeline','careerTimeline']});
+  const lines={love:loveTimeline,marriage:marriageTimeline,wealth:wealthTimeline,career:careerTimeline},seen=new Set();let pairs=0;
+  for(let d=1;d<=12;d++){
+    const me=computeSaju({year:1995,month:5,day:d,hour:12,minute:0,isLunar:false,isLeapMonth:false,unknownTime:true,gender:'f',name:'지은',city:'서울',useCorrection:true});seen.add(me.day.zhiKr);
+    for(const t of Object.keys(lines))for(const r of lines[t](me,2027)){
+      const text=goodYearWhyHtml(t,me,r);assert.ok(!/undefined|NaN/.test(text),text);
+      for(const m of text.matchAll(/([자축인묘진사오미신유술해])\([子丑寅卯辰巳午未申酉戌亥]\)(과|와|이|가)(?= )/g)){pairs++;const batchim=(m[1].charCodeAt(0)-0xAC00)%28>0;assert.equal('과이'.includes(m[2]),batchim,m[0]);}
+    }
+  }
+  assert.equal(seen.size,12);assert.ok(pairs>100,'조사 '+pairs+'곳');
   assert.ok(!html.includes("<h3>만나기 쉬운 자리</h3><p>'+esc(SPOUSE_FREE[zhi]"));
 });
 
@@ -95,12 +105,18 @@ test('birth input: 8 digits or separated numbers become a real date, and every t
 test('birth flow: page-by-page input opens from the first screen, 다시 입력 and topic links, fills the hidden form and skips the cover',()=>{
   const fs=require('node:fs'),path=require('node:path');const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   const flow=html.slice(html.indexOf('function openBirthFlow('),html.indexOf('function closeBirthFlow('));
-  assert.match(html,/data-open-birth>생년월일 넣고 시작하기<\/button>/);
-  assert.match(html,/openBirthFlow\(STATE\.lastForm\);/);assert.match(html,/openBirthFlow\(null,\{note:concept\.title\}\)/);
+  /* 첫 화면(처음 온 손님, 초대받은 손님)에는 입력을 여는 큰 단추가 있고, 누르면 입력 화면이 열린다. 단추 글자와 장 순서는 바뀔 수 있다 */
+  const {loadPage}=require('./_page');
+  for(const set of ['','INVITE_LANDING=true']){const home=loadPage({expose:['starHeroHtml'],set}).starHeroHtml();assert.match(home,/<button type="button" class="home-go" data-open-birth[^>]*>[^<]{4,}<\/button>/);}
+  assert.match(html,/closest\('\[data-open-birth\]'\)\)\{e\.preventDefault\(\);openBirthFlow\(/);
+  assert.match(html,/openBirthFlow\(STATE\.lastForm[,)]/);assert.match(html,/openBirthFlow\(null,\{note:concept\.title\b/);
   for(const id of ['#f-name','#f-date','#f-time','#f-unknown-time','#f-city','#f-leap'])assert.ok(flow.includes("$('"+id+"')"),id);
   assert.match(flow,/BF_SKIP_REVEAL=true/);assert.match(flow,/requestSubmit/);
   assert.match(flow,/autocomplete="off"/);assert.ok(!/autocomplete="bday"/.test(flow));
-  for(const k of ['첫째 장','둘째 장','셋째 장','별자리 완성','윤달이에요','태어난 곳','시간을 몰라요'])assert.ok(flow.includes(k),k);
+  for(const k of ['윤달이에요','태어난 곳','시간을 몰라요','여성','남성','양력','음력'])assert.ok(flow.includes(k),k);
+  /* 칸마다 화면을 읽어 주는 이름표가 있고, 되돌아가기와 닫기가 있다 */
+  for(const k of ['name','yy','mm','dd'])assert.match(flow,new RegExp('data-bf="'+k+'"[^>]*aria-label="[^"]+"'),k+' 이름표');
+  assert.match(flow,/class="bf-back"/);assert.match(flow,/class="bf-close"/);
   assert.ok(!/faces|daon|\/ian\//.test(flow));
 });
 
@@ -113,10 +129,17 @@ test('no top-level name is declared twice with different values (ZHI_ANIMAL once
   assert.match(src,/'子':\{animal:'쥐', emoji:'🐭'/);
 });
 
-test('dark menu drawer uses light text, the star-page detail button stands out, no sound toggle',()=>{
+test('menu text is readable in dark and light, the star-page detail button stands out, no sound toggle',()=>{
   const fs=require('node:fs'),path=require('node:path');const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-  assert.match(html,/\.site-menu\{background:linear-gradient\(170deg,#15213a,#0e1629\);--fg:#f3ecdf;--fg-muted:#b3b9cf;/);
-  assert.match(html,/\.sky-page \.share-btn\{[^}]*background:linear-gradient\(110deg,#f0d38c,#d9a957\);color:#2a1f0c/);
+  /* 색 값이 아니라 대비를 본다: 메뉴의 제목 글자와 작은 설명 글자가 밤·밝은 화면 모두 4.5:1 이상 */
+  const {themeTokens,cssValue,contrast}=require('./_page'),theme=themeTokens();
+  for(const mode of ['dark','light'])for(const [sel,prop] of [['.site-menu','color'],['.menu-row small','color']]){
+    const bg=theme[mode](cssValue(theme.css,'.site-menu','background')),fg=theme[mode](cssValue(theme.css,sel,prop));
+    assert.match(bg+fg,/^(#[0-9a-f]{3,6}){2}$/i,mode+' '+sel);assert.ok(contrast(fg,bg)>=4.5,mode+' '+sel+' '+contrast(fg,bg).toFixed(2));
+  }
+  /* 별 페이지의 단추는 채운 색 단추로 두드러지고, 글자도 읽힌다 */
+  const star=html.match(/\.sky-page \.share-btn\{[^}]*background:linear-gradient\([^,]+,(#[0-9a-f]{6}),(#[0-9a-f]{6})\);color:(#[0-9a-f]{6})/);
+  assert.ok(star,'별 페이지 단추');for(const bg of [star[1],star[2]])assert.ok(contrast(star[3],bg)>=4.5,bg);
   assert.ok(!html.includes('id="btn-sound-toggle"'));assert.match(html,/function isSoundOn\(\)\{ return false; \}/);
   for(const c of ["color:'#ff6f91'","color:'#b39ddb'"])assert.ok(!html.slice(html.indexOf('dohwa:{'),html.indexOf('dohwa:{')+600).includes(c),c);
 });
@@ -130,7 +153,9 @@ test('UX pass: back closes layers before leaving, compat tab is called 궁합, r
   const fs=require('node:fs'),path=require('node:path');const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
   assert.match(html,/var NAV_LAYERS=\['#intro-sheet-root','#report-sheet-root','#myroom-sheet-root','#brief-sheet-root','#site-menu-root','#persona-sheet-root'\];/);
   assert.match(html,/initBackNav\(startTab\);/);assert.match(html,/if\(typeof BF!=='undefined'&&BF\)return;/);
-  assert.match(html,/<span class="ico" id="tab-ico-compat"><\/span><span>궁합<\/span>/);
+  /* 아래 탭 네 개의 이름. 그림이 바뀌어도 글자 이름은 남아야 한다 */
+  const bar=html.match(/<nav class="tabs-bar"[\s\S]*?<\/nav>/)[0],tabs=Object.fromEntries([...bar.matchAll(/<button[^>]*data-tab="(\w+)"[^>]*>([\s\S]*?)<\/button>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'').trim()]));
+  assert.deepEqual(tabs,{saju:'사주풀이',today:'오늘의 운세',compat:'궁합',reports:'콘텐츠'});
   assert.match(html,/SHOW_TODAY_PEEK=true;renderSajuResult\(STATE\.mySaju\);SHOW_TODAY_PEEK=false;/);
   assert.match(html,/아직 내 하늘에 별이 없어요/);assert.ok(html.includes('sky-nostar-btn\\" data-album-invite>링크 보내기')||html.includes('sky-nostar-btn" data-album-invite>링크 보내기'));
   assert.ok(!html.includes('<p class="hint">불러오는 중...</p>'));
