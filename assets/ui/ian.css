@@ -54,7 +54,6 @@
 .ian-page .ian-teasers li{padding:16px 0;border-top:1px solid var(--p-line)}
 .ian-page .ian-teasers :is(b,span){display:block}
 .ian-page .ian-teasers span{color:var(--p-dim)}
-.report-page.ian-page .offer-facts{flex-wrap:wrap;gap:4px 24px}
 .ian-page .ian-foot{padding:40px 20px 0}
 .ian-rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .ian-rv.is-in{opacity:1;transform:none}

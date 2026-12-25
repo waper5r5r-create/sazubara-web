@@ -65,7 +65,6 @@
 .ny-page .ny-teasers li{display:flex;gap:16px;padding:8px 0;border-top:1px solid var(--p-line)}
 .ny-page .ny-teasers span{flex:none;width:40px;color:var(--p-dim)}
 .ny-page .ny-teasers b{font-weight:400}
-.report-page.ny-page .offer-facts{flex-wrap:wrap;gap:4px 24px;padding-top:24px}
 .ny-page .ny-share{margin:40px 0 16px}
 @media(min-width:1024px){.ny-page .ny-cover{display:grid;grid-template-columns:400px minmax(0,1fr);align-items:end}.ny-page .ny-cover>div{padding:0 20px}.ny-page .ny-nav{justify-content:space-between;gap:0}}
 /* 다온 입장 장면 글자도 공통 크기로 (다른 콘텐츠의 입장 장면은 그대로 둔다) */

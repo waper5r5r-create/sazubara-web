@@ -227,10 +227,10 @@ async function showFree(){
 function showPay(){
   step(4);
   var box=scene('S4',['나머지 줄과 날짜는 이 봉투 안에 담아 두었어요.',(S.two===false?'좋은 달에 꺼내 보시면 좋겠어요.':'좋은 두 달에 꺼내 보시면 좋겠어요.')]);
-  box.innerHTML='<div class="jt-locked"><p>봉투 안에 든 것</p><ol>'+
+  box.innerHTML='<div class="jt-locked"><p>봉투 안 이야기 7장이 남아 있어요</p><ol>'+
     '<li><b>추천 대상자</b><span>위 글자와 아래 글자가 말하는 나</span></li><li><b>지원 동기</b><span>지금 마음이 움직이는 이유</span></li><li><b>추천 시기</b><span>'+(S.from>2?'2027년 '+(S.from===6?'5월과 6월':(S.from-1)+'월부터 6월까지'):'2027 상반기 여섯 달')+'</span></li>'+
     '<li><b>추천 일자</b><span>서류·면접·연락하기 좋은 날짜</span></li><li><b>면접관에게 전할 말</b><span>분야별 면접 준비</span></li><li><b>처우 의견</b><span>연봉과 조건</span></li><li><b>봉인</b><span>완성된 추천서와 시우의 편지</span></li></ol></div>'+
-    '<div class="jt-pay"><ul class="jt-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>봉투 안 이야기</span></li><li><b>추천 일자</b><span>서류·면접·연락</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+(G.PAY_LOGIN_NOTE||'')+'</small><p class="jt-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="jt-err" role="status"></p></div>';
+    '<div class="jt-pay">'+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="jt-btn gold jt-open">이직·합격 타이밍 전체 보기 · 7,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="jt-err" role="status"></p></div>';
   var btn=box.querySelector('.jt-open'), msg=box.querySelector('.jt-err');
   btn.addEventListener('click',function(){ openPaid({btn:btn,msg:msg}); });
 }

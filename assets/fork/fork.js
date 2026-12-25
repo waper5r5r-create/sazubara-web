@@ -52,17 +52,14 @@ function lock(f, opt){
   opt=opt||{};
   var n=f.concerns.length, mine=f.concerns.filter(function(c){ return c.id===f.concern; })[0]||f.concerns[0];
   return '<div class="fk-wrap">'+
-    '<div class="fk-card"><span class="fk-kicker">'+esc(mine.label)+'</span><h2>결제하면 열리는 것</h2><ul class="fk-list">'+
+    '<div class="fk-card"><span class="fk-kicker">'+esc(mine.label)+'</span><h2>갈림길 '+n+'개의 전체 풀이가 남아 있어요</h2><ul class="fk-list">'+
       '<li><b>고민 '+n+'개</b><span>고른 고민 하나만이 아니라 갈림길 '+n+'개를 모두 풀어 드려요.</span></li>'+
       '<li><b>지금 마음</b><span>태어난 날의 글자로 왜 지금 이 고민이 커졌는지 짚어 드려요.</span></li>'+
       '<li><b>두 갈래</b><span>갈래마다 얻는 것과 치르는 것을 두세 가지씩 알려 드려요.</span></li>'+
       '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유를 알려 드려요.</span></li>'+
       '<li><b>확인할 것</b><span>정하기 전에 물어볼 질문과, 내 글자에 맞춘 확인할 것 하나를 드려요.</span></li>'+
       (f.month?'<li><b>정할 달</b><span>나머지 고민 '+(n-1)+'개의 정할 달과 이유를 알려 드려요.</span></li>':'')+'</ul></div>'+
-    '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·<wbr>치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
-      '<button type="button" class="fk-btn pay fk-pay">4,900원 결제하기</button>'+
-      '<small class="fk-small">결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small>'+
-      '<small class="fk-small">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+(globalThis.PAY_LOGIN_NOTE||'')+'</small><p class="fk-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="fk-err" role="status"></p></div></div>';
+    '<div class="fk-card">'+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="fk-btn pay fk-pay">2027 갈림길 전체 보기 · 4,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="fk-err" role="status"></p></div></div>';
 }
 
 /* 유료 결과: 고른 고민을 펼쳐 두고, 나머지 다섯 개는 접어 둔다.

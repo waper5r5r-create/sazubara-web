@@ -1235,15 +1235,15 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/celestial.css?v=9">
 <link rel="stylesheet" href="/assets/ui/night.css?v=6">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=13">
-<link rel="stylesheet" href="/assets/ui/newyear.css?v=15">
+<link rel="stylesheet" href="/assets/ui/newyear.css?v=16">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=3">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=5">
-<link rel="stylesheet" href="/assets/ui/ian.css?v=8">
+<link rel="stylesheet" href="/assets/ui/ian.css?v=9">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=35">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=36">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2491,6 +2491,20 @@ function tryUnlock(unlockKey, priceKrw, label, onSuccess){
 }
 /* 결제 칸 안내 글 끝의 한 줄. 로그인한 분께는 html.is-member로 감춘다(updateAccountMenu). */
 var PAY_LOGIN_NOTE=globalThis.PAY_LOGIN_NOTE='<span class="pay-login">로그인하지 않으면 이 브라우저에만 저장돼요. 구매한 뒤 링크를 저장하면 다른 곳에서도 볼 수 있어요.</span>';
+/* 결제 칸 9개가 같이 쓰는 안내. 순서: 남은 풀이 한 줄 → 목록 → (앱 안 안내) → 단추 → 결제 방식 → 환불 → 문의.
+   환불의 뜻은 legal.html과 같고 말만 쉽게 나눴다. 뜻을 바꿀 때는 두 곳을 함께 고친다. */
+function payInappHtml(){
+  var app=typeof navigator==='undefined'?'':inAppBrowserName();
+  return app?'<p class="pay-inapp">'+app+' 안에서 보고 있어요. 구매한 뒤 ‘다시 보기 링크’를 저장해 두면 다른 곳에서도 볼 수 있어요.</p>':'';
+}
+function payTermsHtml(){
+  return '<div class="pay-terms"><p class="offer-assure">한 번 결제 · 자동결제 없음 · 1년 다시 보기<br>카드 · 간편결제 · 가입 없이</p>'+
+    '<p class="pay-refund"><b>환불</b>결제 즉시 제공 · 결제일로부터 1년간 다시 보기. 풀이가 열린 뒤에는 마음이 바뀌거나 기대와 달라도 환불이 어려워요.</p>'+
+    '<p>오류로 풀이가 열리지 않거나 제대로 보이지 않는데 고쳐 드리지 못한 경우, 풀이가 결제 화면의 안내와 다른 경우에는 전액 환불해요. 실수로 두 번 결제했다면 겹친 금액을 환불해요.</p>'+
+    '<p class="pay-links"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a><a href="mailto:ieumlab22@gmail.com?subject=%EA%B2%B0%EC%A0%9C%C2%B7%ED%99%98%EB%B6%88%20%EB%AC%B8%EC%9D%98">결제·환불 문의</a></p>'+
+    (typeof navigator!=='undefined'&&inAppBrowserName()?'':'<p>'+PAY_LOGIN_NOTE+'</p>')+'</div>';
+}
+globalThis.payInappHtml=payInappHtml;globalThis.payTermsHtml=payTermsHtml;
 function lockedCardHtml(priceKrw, title, desc, btnLabel, facts){
   return '<div class="locked-card">'+
     '<span class="lock-ic" aria-hidden="true">'+uiIcon('lock')+'</span>'+
@@ -3401,9 +3415,6 @@ function offerFactsHtml(items,extraClass){
   if(!list.length)return '';
   return '<ul class="offer-facts'+(extraClass?' '+extraClass:'')+'" aria-label="결제하면 받는 것">'+list.map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>';}).join('')+'</ul>';
 }
-/* 같은 7,900원 주제 사주(연애·직업·결혼·재물)는 본문이 같아 같은 수치를 쓴다 */
-var OFFER_FACTS_LIST=[['18개 항목','심층 풀이'],['1년','다시 보기']];
-var OFFER_FACTS=offerFactsHtml(OFFER_FACTS_LIST);
 function lockedTocHtml(key){var list=DEEP_TOC[key];if(!list)return '';return '<details class="offer-toc"><summary class="offer-toc-k">심층 리포트 '+list.length+'개 항목 보기</summary><ol>'+list.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol></details>';}
 function uiIcon(name){return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="'+(UI_ICON_PATHS[name]||UI_ICON_PATHS.spark)+'" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 WORRY_ICON={연애:uiIcon('heart'),직장:uiIcon('briefcase'),재물:uiIcon('wallet'),건강:uiIcon('leaf'),인간관계:uiIcon('people')};
@@ -5176,7 +5187,7 @@ function stageOfferHtml(concept,stage){
  if(isPocha(concept))return careerOffer(stage);
  var money=storyCategory(concept)==='wealth';
  var features=money?['돈을 쓰거나 새로운 기회를 고를 때의 습관','만족한 소비와 후회한 소비가 갈리는 기준','돈을 남기기 위해 점검할 나의 선택 방식']:['끌리는 사람의 특징과 마음을 표현하는 방식','편안한 관계의 속도와 서운함이 생기는 지점','반복되는 연애 고민에서 확인할 나의 기준'];
- return '<section class="story-gate reader-offer" data-gate="'+stage+'"><span class="story-lock" aria-hidden="true">'+uiIcon('lock')+'</span><p class="reader-kicker">내 사주를 더 읽어보면</p><h2>'+(money?'나는 왜 돈 앞에서<br>이런 선택을 할까요?':'내 마음은 어떤 관계에서<br>자연스럽게 움직일까요?')+'</h2><p>'+(money?'내가 돈을 쓰고 기회를 고르는 모습을 돌아보며<br><strong>기회와 소비를 대하는 습관</strong>을 살펴보세요.':'내가 끌리고 마음을 표현하는 모습을 돌아보며<br><strong>끌림·표현·관계의 속도</strong>를 살펴보세요.')+'</p><ul class="offer-benefits">'+features.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<p class="offer-outcome">'+(money?'읽고 나면: 최근 지출과 선택을 돌아보며 나에게 반복되는 이유를 찾아볼 수 있어요.':'읽고 나면: 내가 편안한 관계와 힘들어지는 순간을 구분하는 데 참고할 수 있어요.')+'</p><button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">'+(money?'재물 사주 전체 보기':'연애 사주 전체 보기')+' · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 이야기와 세부 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p></section>';
+ return '<section class="story-gate reader-offer" data-gate="'+stage+'"><span class="story-lock" aria-hidden="true">'+uiIcon('lock')+'</span><p class="reader-kicker">내 사주를 더 읽어보면</p><h2>'+(money?'나는 왜 돈 앞에서<br>이런 선택을 할까요?':'내 마음은 어떤 관계에서<br>자연스럽게 움직일까요?')+'</h2><p>'+(money?'내가 돈을 쓰고 기회를 고르는 모습을 돌아보며<br><strong>기회와 소비를 대하는 습관</strong>을 살펴보세요.':'내가 끌리고 마음을 표현하는 모습을 돌아보며<br><strong>끌림·표현·관계의 속도</strong>를 살펴보세요.')+'</p><ul class="offer-benefits">'+features.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul><p class="offer-outcome">'+(money?'읽고 나면: 최근 지출과 선택을 돌아보며 나에게 반복되는 이유를 찾아볼 수 있어요.':'읽고 나면: 내가 편안한 관계와 힘들어지는 순간을 구분하는 데 참고할 수 있어요.')+'</p>'+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">'+(money?'재물 사주 전체 보기':'연애 사주 전체 보기')+' · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function startReportUnlock(concept,stage,method){
   if(stage!=='story')return;
@@ -5537,11 +5548,10 @@ function newYearPageHtml(result,data){
  if(!owned){
   var nyLeft=nySplit(free).left,tease=nyLeft[0]!==1?nyLeft[0]||0:0,hn=nyLeft.length>1?nyLeft.length-1:0;
   html+='<p class="ny-bridge">1월은 여기까지예요. '+(tease?'<b>'+tease+'월</b>이 왜 좋은 달인지는 '+tease+'월 편지에 있어요.':!hn?'달마다의 이유는 그 달 편지에 적어 뒀어요.':'<b>남은 좋은 달 '+(hn===2?'두 개':hn+'개')+'</b>의 이유는 그 달 편지에 적어 뒀어요.')+'</p>';
-  html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지 11통도 받아 볼래요?</h2><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
+  html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
    nyOfferPeekHtml(free)+
    '<details class="ny-fold ny-all-months"><summary>2~12월 편지 제목</summary><ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul></details>'+
-   offerFactsHtml([['11통','남은 편지'],['4개 주제','돈·연애·일·건강'],['1년','다시 보기']],'is-quiet')+
-   '<button type="button" class="btn-primary report-stage-buy" data-ny-buy>'+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원에 11통 모두 받기</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="ny-price-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p></section>';
+   payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
  }else{
   var nyEnding=paid.ending;if(nyEnding)html+='<section class="ny-year ny-summary"><p class="ny-kicker">한 해 정리</p><h2>올해 달력에 적어 둘 것</h2>'+nyEnding.best.map(function(x){return '<p class="ny-summary-row"><b>'+x.month+'월 · '+esc(x.title)+'</b>'+esc(x.why)+'</p>';}).join('')+'<p class="ny-summary-row is-watch"><b>'+nyEnding.watch.month+'월 · 조심할 달</b>'+esc(nyEnding.watch.why)+'</p><p class="ny-tip"><b>올해 기억할 한 가지</b>'+esc(nyEnding.remember)+'</p></section>';
   html+='<section class="ny-end"><img src="/assets/daon/bye.webp" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
@@ -5696,7 +5706,7 @@ function nyEntryConfig(name){
   after:function(){return $('#report-page-back');}};
 }
 function ianEntryConfig(name){
- var who=name?name+' 님':'';
+ var who=name?name+'님':'';
  return {key:'se-ian',next:'/assets/scene/ian1.webp',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
   shots:[{src:'/assets/ian/w-alley.webp',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
   faces:[{src:'/assets/ian/f-side.webp',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp',pos:'45% 40%'}],
@@ -5738,7 +5748,7 @@ function openNewYearViewer(concept){
 function ianText(t){return esc(t).replace(/\n/g,'<br>');}
 function ianChartHtml(result,marks,noTime){
  var cols=[['시','time',result.time],['일','day',result.day],['월','month',result.month],['년','year',result.year]];
- return '<section class="ian-chart ian-rv"><p>'+(result.name?esc(result.name)+' 님의 사주팔자':'내 사주팔자')+'</p><div class="ian-pillars">'+cols.map(function(c){
+ return '<section class="ian-chart ian-rv"><p>'+(result.name?esc(result.name)+'님의 사주팔자':'내 사주팔자')+'</p><div class="ian-pillars">'+cols.map(function(c){
   if(!c[2])return '<div class="is-empty"><small>'+c[0]+'</small><b>모름</b><b>모름</b></div>';
   var m=(marks&&marks[c[1]])||[];
   return '<div'+(c[1]==='day'?' class="is-me"':'')+'><small>'+c[0]+'</small><b>'+esc(c[2].ganKr)+'</b><b'+(m.length?' class="is-hot"':'')+'>'+esc(c[2].zhiKr)+(m.length?'<em>'+esc(m.join('·'))+'</em>':'')+'</b></div>';
@@ -5753,7 +5763,7 @@ function ianBlockHtml(b,result){
  if(b.t==='chart')return ianChartHtml(result,b.marks,b.noTime);
  if(b.t==='hold')return '<section class="ian-hold" data-ian-hold><div class="ian-strip" role="button" tabindex="0" aria-label="'+esc(b.label)+' 맡아 보기"><i></i><b>'+esc(b.label)+'</b></div><p>시향지를 길게 눌러 주세요</p></section>';
  if(b.t==='real')return '<section class="ian-real ian-rv"><p class="ian-real-head">현실에선요.</p>'+b.rows.map(function(r){return '<div><h3>'+esc(r[0])+'</h3><p>'+esc(r[1])+'</p></div>';}).join('')+'</section>';
- if(b.t==='card')return '<section class="ian-card ian-rv"><h3>'+(result&&result.name?esc(result.name)+' 님':'당신')+'의 비밀</h3><dl class="ian-card-sum">'+(b.rows||[]).map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl><h4>당신의 향</h4><dl><div><dt>첫 향</dt><dd>'+esc(b.top)+'</dd></div><div><dt>중간 향</dt><dd>'+esc(b.mid)+'</dd></div><div><dt>끝 향</dt><dd>'+esc(b.base)+'</dd></div></dl><button type="button" class="rs-link ian-save" data-ian-save>카드 저장하기</button></section>';
+ if(b.t==='card')return '<section class="ian-card ian-rv"><h3>'+(result&&result.name?esc(result.name)+'님':'당신')+'의 비밀</h3><dl class="ian-card-sum">'+(b.rows||[]).map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('')+'</dl><h4>당신의 향</h4><dl><div><dt>첫 향</dt><dd>'+esc(b.top)+'</dd></div><div><dt>중간 향</dt><dd>'+esc(b.mid)+'</dd></div><div><dt>끝 향</dt><dd>'+esc(b.base)+'</dd></div></dl><button type="button" class="rs-link ian-save" data-ian-save>카드 저장하기</button></section>';
  return '';
 }
 function ianPageHtml(result,data){
@@ -5769,10 +5779,9 @@ function ianPageHtml(result,data){
  return html;
 }
 function ianOfferHtml(result,data){
- return '<section class="ian-offer"><span class="sv ian-offer-art" data-vid="ian2"><img src="/assets/scene/ian2.webp" alt="붉은 병과 푸른 병을 내미는 이안" loading="lazy" decoding="async"></span><h2>'+(result.name?esc(result.name)+' 님':'당신')+' 사주의 비밀은<br>아직 다섯 개 남았어요</h2><p>여기부터는 남들이 모르는 쪽이에요.<br>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.<br>마지막엔 내 사주 요약 카드도 드려요.</p>'+
+ return '<section class="ian-offer"><span class="sv ian-offer-art" data-vid="ian2"><img src="/assets/scene/ian2.webp" alt="붉은 병과 푸른 병을 내미는 이안" loading="lazy" decoding="async"></span><h2>여기부터는<br>남들이 모르는 쪽이에요</h2><p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
   '<ul class="ian-teasers">'+data.teasers.map(function(t){return '<li><b>'+esc(t.title)+'</b><span>'+esc(t.note)+'</span></li>';}).join('')+'</ul>'+
-  offerFactsHtml([['5장','남은 이야기'],['사주 카드','한 장 요약'],['1년','다시 보기']],'is-quiet')+
-  '<button type="button" class="btn-primary report-stage-buy" data-ian-buy>'+krwFmt(IAN_CONCEPT.price_krw)+'원에 끝까지 보기</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="ian-note">1회 결제 · 결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p></section>';
+  payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
 }
 function ianCardBlock(){var data=REPORT_READER.data,found=null;((data&&data.paid&&data.paid.sections)||[]).forEach(function(s){s.forEach(function(b){if(b.t==='card')found=b;});});return found;}
 /* 요약 카드 저장 이미지 (1080×1350). 그림은 노출 없는 c13만 쓴다. */
@@ -5783,7 +5792,7 @@ function buildIanCard(card,name){
   ctx.fillStyle='#160c05';ctx.fillRect(0,0,W,H);
   var artH=430,sh=img.width*artH/W;ctx.drawImage(img,0,img.height*.27,img.width,sh,0,0,W,artH);
   var fade=ctx.createLinearGradient(0,artH-70,0,artH);fade.addColorStop(0,'rgba(22,12,5,0)');fade.addColorStop(1,'#160c05');ctx.fillStyle=fade;ctx.fillRect(0,artH-70,W,70);
-  ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#fff6e8';ctx.font='700 52px "Noto Serif KR",serif';ctx.fillText((name?name+' 님':'당신')+'의 비밀',W/2,470);
+  ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#fff6e8';ctx.font='700 52px "Noto Serif KR",serif';ctx.fillText((name?name+'님':'당신')+'의 비밀',W/2,470);
   var rows=card.rows.concat([['당신의 향',card.top+' · '+card.mid+' · '+card.base]]),top=540,gap=100;
   rows.forEach(function(row,i){
    var y=top+gap*i+gap/2,size=42;
@@ -6171,7 +6180,7 @@ function careerPreviewHtml(concept,result,rows){
 }
 function careerOffer(stage){
  var benefits=['일의 지도 카드와 10가지 일 상황으로 보는 나의 일하는 방식','앞으로 12개월, 달마다 일터 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 커리어 흐름, 길이 크게 열리는 세 해, 서림의 처방전','18개 항목 직업 심층 리포트: 적성과 추천 직무, 이직 판단, 연봉 협상, 번아웃, 커리어 로드맵'];
- return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'"><p class="reader-kicker">직업 사주 · 서림</p><h2>나머지 풀이는<br>여기서 이어져요</h2><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">직업 사주 전체 보기 · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 이야기와 18개 항목 직업 심층 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p>'+lockedTocHtml('career')+'</section>';
+ return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'"><p class="reader-kicker">직업 사주 · 서림</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">직업 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('career')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">직업 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function careerStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,strong=result.strength==='strong',who=marriageCallName(result);
@@ -6356,7 +6365,7 @@ function lovePreviewHtml(concept,result,rows){
 }
 function loveOffer(stage){
  var benefits=['마음의 꽃 카드와 10가지 연애 상황으로 보는 나의 연애 방식','앞으로 12개월, 달마다 연인 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 인연 흐름, 꽃 피는 세 해, 해랑의 처방전','18개 항목 연애 심층 리포트: 연인 자리, 궁합, 상황별 대응법, 나 사용설명서, 이별과 회복'];
- return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'"><p class="reader-kicker">연애 사주 · 해랑</p><h2>나머지 풀이는<br>여기서 이어져요</h2><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">연애 사주 전체 보기 · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 이야기와 18개 항목 연애 심층 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p>'+lockedTocHtml('love')+'</section>';
+ return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'"><p class="reader-kicker">연애 사주 · 해랑</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">연애 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('love')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">연애 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function loveStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,strong=result.strength==='strong',who=marriageCallName(result);
@@ -6735,7 +6744,7 @@ function marriageStoryHtml(story,result,rows,deep){
 }
 function marriageOffer(stage){
  var benefits=['배우자 별 카드와 앞으로 12개월, 달마다 배우자 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년의 큰 그림, 가장 크게 빛나는 세 해','함께 살 때의 모습: 다툼, 돈, 양가 가족, 바로 쓸 대화, 체크리스트','18개 항목 결혼 심층 리포트: 배우자 자리, 궁합, 갈등 대응법, 결혼 준비 로드맵과 함께 나눌 질문'];
- return '<section class="reader-offer marriage-offer" data-gate="'+stage+'"><p class="reader-kicker">결혼 사주 · 월하</p><h2>나머지 풀이는<br>여기서 이어져요</h2><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">결혼 사주 전체 보기 · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 이야기와 18개 항목 결혼 심층 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p>'+lockedTocHtml('marriage')+'</section>';
+ return '<section class="reader-offer marriage-offer" data-gate="'+stage+'"><p class="reader-kicker">결혼 사주 · 월하</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">결혼 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('marriage')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">결혼 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 /* 결혼 사주 계산 보조: 월별 흐름, 궁합 짝, 십신 묶음 */
 var ZHI_ORDER='子丑寅卯辰巳午未申酉戌亥';
@@ -6911,7 +6920,7 @@ function wealthPreviewHtml(concept,result,rows){
 }
 function wealthOffer(stage){
  var benefits=['재물 장부 카드와 장부 11칸: 수입, 지출, 충동구매, 저축, 가계부, 투자, 빌려주기, 동업, 부업, 큰돈, 10년 흐름','앞으로 12개월, 달마다 돈의 흐름과 그달 해볼 일','3년 안의 흐름, 돈이 들어오는 세 해와 그해 좋은 달, 금비의 영수증(이번 달 할 일)','18개 항목 재물 심층 리포트: 저울, 재물 창고, 10년 흐름, 상황별 대응법, 나에게 맞는 돈 관리 방식'];
- return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>새는 구멍,<br>장부에서 같이 찾아요</h2><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 장부 풀이와 18개 항목 재물 심층 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p>'+lockedTocHtml('wealth')+'</section>';
+ return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>새는 구멍,<br>장부에서 같이 찾아요</h2><p class="pay-left">재물 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('wealth')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function wealthStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,pf=wealthProfile(result),who=marriageCallName(result);
@@ -8928,7 +8937,7 @@ function renderMenuArchive(){
     if(isUnlocked('feature-today-premium'))small.push(['today','이번 달 더 자세히 보기']);
     target.innerHTML='<h3>보유 콘텐츠</h3>'+(list.length?'<div class="report-grid">'+list.map(reportCardHtml).join('')+'</div>':'')+
       (small.length?'<div class="archive-rows">'+small.map(function(r){return '<button type="button" class="archive-row" data-archive-go="'+esc(r[0])+'">'+esc(r[1])+'<span>보기</span></button>';}).join('')+'</div>':'')+
-      (list.length||small.length?(AUTH.user?'':'<button type="button" class="rs-link" data-restore-share>다른 브라우저에서도 보게 링크 저장하기</button>'):'<p class="section-desc">아직 구매한 콘텐츠가 없어요. 콘텐츠 탭에서 둘러보세요.</p><button type="button" class="rs-link" data-archive-go="reports">콘텐츠 둘러보기</button>')+
+      (list.length||small.length?(AUTH.user?'':'<button type="button" class="rs-link" data-restore-share>다시 보기 링크 저장하기</button>'):'<p class="section-desc">아직 구매한 콘텐츠가 없어요. 콘텐츠 탭에서 둘러보세요.</p><button type="button" class="rs-link" data-archive-go="reports">콘텐츠 둘러보기</button>')+
       restoreOrderHtml(!(list.length||small.length));
     $all('[data-archive-go]',target).forEach(function(b){b.addEventListener('click',function(){var go=b.dataset.archiveGo;closeSiteMenu();
       if(go.indexOf('worry:')===0){var cat=go.slice(6);switchTab('saju');setTimeout(function(){var chip=$('#worry-chips .chip-btn[data-cat="'+cat+'"]');if(chip){chip.click();chip.scrollIntoView({block:'center'});}},120);return;}
@@ -9004,7 +9013,7 @@ function showSaveNudge(kind){
  if(AUTH.user||$('.save-nudge'))return;
  var app=inAppBrowserName(),el=document.createElement('div');el.className='save-nudge';el.setAttribute('role','dialog');el.setAttribute('aria-label','구매 내역 지키기');
  el.innerHTML='<b>'+(kind==='paid'?'구매한 콘텐츠, 다른 곳에서도 보려면':'구매한 콘텐츠를 지키려면')+'</b><p>'+(app?'지금은 '+app+' 안에서 열린 화면이에요. ':'')+'로그인하지 않으면 다른 앱이나 브라우저로 들어왔을 때 구매 내역이 안 보여요. 카카오로 로그인해 두면 어디서든 다시 볼 수 있어요.</p>'+
-  '<div class="save-nudge-btns"><button type="button" class="login-provider login-kakao" data-nudge-login>'+KAKAO_ICON+'<span>카카오로 로그인</span></button>'+(kind==='paid'?'<button type="button" class="share-btn" data-restore-share>로그인 없이 링크로 저장하기</button>':'')+(app==='카카오톡'?'<button type="button" class="rs-link" data-nudge-open>다른 브라우저로 열기</button>':'')+'<button type="button" class="rs-link" data-nudge-later>나중에</button></div>';
+  '<div class="save-nudge-btns"><button type="button" class="login-provider login-kakao" data-nudge-login>'+KAKAO_ICON+'<span>카카오로 로그인</span></button>'+(kind==='paid'?'<button type="button" class="share-btn" data-restore-share>로그인 없이 다시 보기 링크 저장하기</button>':'')+(app==='카카오톡'?'<button type="button" class="rs-link" data-nudge-open>다른 브라우저로 열기</button>':'')+'<button type="button" class="rs-link" data-nudge-later>나중에</button></div>';
  document.body.appendChild(el);requestAnimationFrame(function(){el.classList.add('on');});
  var close=function(){el.remove();try{sessionStorage.setItem('save-nudge-off','1');}catch(e){}};
  $('[data-nudge-login]',el).addEventListener('click',function(){close();openLoginPanel();});
@@ -9217,20 +9226,20 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=31';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=34';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=32';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=35';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
-  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=37';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=40';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=38';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=41';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
-  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=8';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=5';s.async=false;document.head.appendChild(s);});
+  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=9';document.head.appendChild(fkCss);
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=6';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){

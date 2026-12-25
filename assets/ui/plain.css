@@ -572,18 +572,24 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .dviz-row em{font-style:normal}.dviz-row small{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
 .dviz-force li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--p-line)}
 .dviz-force em{flex:none;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}.dviz-force .on em{color:var(--p-mark)}
-/* 결제 칸 */
-.report-page.is-plain :is(.offer-assure,.offer-refund){color:var(--p-dim)}
+/* 결제 칸. 안내 글(.pay-*)은 9개가 같이 쓴다 */
+.pay-left{margin:0;font:700 20px/1.5 var(--p-title);letter-spacing:-.03em;word-break:keep-all}
+.pay-terms{color:var(--p-dim);font:400 14px/1.6 var(--p-ui);word-break:keep-all}
+.pay-terms p{margin:0;padding:0;color:inherit;font:inherit}
+.pay-terms .offer-assure{color:var(--p-ink)}
+.pay-terms .pay-refund{padding:16px 0 8px}
+.pay-refund b{display:block;color:var(--p-ink);font-weight:700}
+.pay-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.pay-links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.pay-inapp{margin:0;padding:0 0 16px;font:400 14px/1.6 var(--p-ui);word-break:keep-all}
+.report-page.is-plain .pay-inapp{padding:16px 0}
 .reader-offer{padding-top:40px}
 .locked-peek{padding-top:0!important}
 .offer-benefits{padding:16px 0!important}
 .offer-benefits li+li{margin-top:16px}
-.is-plain .offer-facts{display:flex;gap:24px;padding:0 0 24px;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
-.is-plain .offer-facts b{margin-right:4px;color:var(--p-ink);font-weight:700}
 .is-plain .report-stage-buy,.is-plain .reader-cta button{display:block;min-height:64px;border:0;border-radius:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui);cursor:pointer}
 .report-page.is-plain .report-stage-buy{width:calc(100% + 40px);margin:0 -20px 16px;background:var(--p-red)!important;color:#fff!important;box-shadow:none}
-.is-plain .offer-refund a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:500 14px/1.6 var(--p-ui);text-underline-offset:4px}
-.offer-toc{margin-top:24px;border-top:1px solid var(--p-line)}
+.offer-toc{margin-bottom:24px;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line)}
 .offer-toc-k{min-height:44px;padding:16px 0;font:500 16px/1.5 var(--p-ui);cursor:pointer}
 .is-plain .offer-toc ol{padding-top:0!important}
 .is-plain .reader-cta{position:fixed;left:0;right:0;bottom:0;z-index:5;transform:translateY(100%);visibility:hidden;transition:transform .2s ease-out,visibility .2s}

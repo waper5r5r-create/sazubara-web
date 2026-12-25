@@ -39,13 +39,10 @@
 /* 결제 칸 */
 .fk-list{padding-top:16px!important}
 .fk-list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--p-line)}
-.fk-facts{display:flex;flex-wrap:wrap;gap:4px 24px}
-.fk-facts li{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
-.fk-facts b{margin-right:4px;color:var(--p-ink)}
 .fk .fk-btn{display:block;width:calc(100% + 40px);min-height:64px;margin:24px -20px 16px;padding:8px 20px;border:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui)}
 .fk .fk-btn:disabled{opacity:.5}
 .fk .fk-btn:focus-visible{outline-color:#fff;outline-offset:-6px}
-.fk-policy a,.fk .fk-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 14px/1.6 var(--p-ui);text-decoration:underline;text-underline-offset:4px}
+.fk .fk-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 14px/1.6 var(--p-ui);text-decoration:underline;text-underline-offset:4px}
 .fk .fk-link{display:flex;margin-top:16px}
 .fk .fk-err{color:var(--p-mark);font:400 14px/1.6 var(--p-ui)}
 /* 유료: 고민 여섯 개 */
