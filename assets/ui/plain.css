@@ -632,7 +632,7 @@ html:not([data-theme="dark"]) .td section:has(.td-lucky){margin-bottom:64px;padd
 .cv.is-home .cv-q{font:700 48px/1.15 var(--p-title);letter-spacing:-.055em}
 .cv.is-home .note{margin-top:16px}
 .covers>.cv.is-big{display:grid;grid-template-columns:1fr 1fr;align-items:end}.covers>.cv.is-big .cv-art{height:620px}.covers>.cv.is-big .cv-cap{padding:0 0 24px 40px}
-.covers .cv-two{grid-template-columns:repeat(4,1fr);gap:24px 16px}.covers .cv-two .cv-cap{padding-left:0}.cv-group>h2{padding:48px 0 16px}
+.covers .cv-two{grid-template-columns:repeat(4,1fr);gap:24px 16px;padding:0}.covers .cv-two .cv-cap{padding-left:0}.cv-group>h2{padding:48px 0 16px}
 .rs-head{padding-bottom:40px}
 #saju-result:not([hidden]){display:grid;grid-template-columns:640px minmax(0,1fr);column-gap:40px;align-items:start}
 #saju-result>.everyday-saju{display:contents}
