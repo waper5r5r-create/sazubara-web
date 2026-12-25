@@ -96,13 +96,13 @@ body,.app{background:var(--p-paper)}
 .is-two .cv-art{height:auto;aspect-ratio:3/4}
 .is-two .cv-cap{display:flex;flex:1;flex-direction:column;padding:12px 12px 40px}
 .is-two .cv-q{min-height:3em;font-size:17px;line-height:1.5;text-wrap:balance}
-.cv-cap .cv-f{color:var(--p-dim)}.cv-cap .cv-p{margin-left:8px;color:var(--p-ink);font-weight:700}
-.is-two .cv-f{display:block}.is-two .cv-p{display:block;margin-left:0}
-.cv-group>h2{padding:24px 20px 16px;color:var(--p-ink);font:700 26px/1.35 var(--p-title);letter-spacing:-.045em}
+.cv-cap .cv-f{display:block;color:var(--p-ink);font-weight:700}.cv-cap .cv-p{display:block;color:var(--p-dim);font-weight:400}
+.cv-group>h2{padding:24px 20px 16px;color:var(--p-ink);font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.is-art{display:block!important}.is-art img{display:block;width:100%;height:auto!important;aspect-ratio:1050/760;object-fit:cover!important}
 .cv-two>.is-two:nth-child(odd) :is(.cv-t,.cv-cap){--g:20px}.is-two .cv-cap{padding-left:var(--g,12px)}
 
 .cv-cap .note{color:var(--p-ink)}
-.is-two .cv-art .cv-t{left:var(--g,12px);right:8px;bottom:12px;font-size:33px;line-height:1.18}
+.is-two .cv-art .cv-t{left:var(--g,12px);right:8px;bottom:12px;font-size:30px;line-height:1.2}
 .is-side{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:end;margin-bottom:64px}
 .is-side .cv-art{grid-column:2;grid-row:1;height:400px}
 .is-side .cv-cap{grid-column:1;grid-row:1;padding:0 0 0 20px}
