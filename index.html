@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="무료 사주풀이, 2027 신년운세, 오늘의 운세, 궁합을 한 곳에서. 생년월일만 넣으면 볼 수 있어요.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14110f">
+<script>/* 밤 화면이 기본. 손님이 직접 고른 '밝음'만 지킨다 */try{if(localStorage.getItem('byeolcheop_theme')==='light'){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
+<style>html{background:#fff}html[data-theme="dark"]{background:#14110f}</style>
 <link rel="canonical" href="https://www.byeolcheop.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
@@ -1241,9 +1243,8 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=30">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=31">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
-<script>try{if(localStorage.getItem('byeolcheop_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.querySelector('meta[name=theme-color]').content='#14110f';}}catch(e){}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -5038,8 +5039,8 @@ function wireReadingResume(concept){
 }
 /* 이야기를 열 때 초점은 '뒤로'에 두되, 키보드로 연 사람에게만 테두리를 보인다 */
 var KEY_NAV=false;
-document.addEventListener('keydown',function(){KEY_NAV=true;var q=document.querySelector('.is-quiet');if(q)q.classList.remove('is-quiet');},true);
-document.addEventListener('pointerdown',function(){KEY_NAV=false;},true);
+document.addEventListener('keydown',function(){KEY_NAV=window.byKeyboard=true;var q=document.querySelector('.is-quiet');if(q)q.classList.remove('is-quiet');},true);
+document.addEventListener('pointerdown',function(){KEY_NAV=window.byKeyboard=false;},true);
 function focusReaderBack(){var b=$('#report-page-back');if(!b)return;if(!KEY_NAV)b.classList.add('is-quiet');b.focus();}
 function closeReportSheet(){reportViewerRequest++;var r=$('#report-sheet-root');if(r)r.innerHTML='';$('.app').inert=false;document.body.style.overflow=REPORT_READER.previousOverflow||'';document.removeEventListener('keydown',readerKeydown);var focus=REPORT_READER.previousFocus;if(focus&&focus.isConnected)focus.focus();}
 function wireReportGridClicks(grid, list){
@@ -9210,7 +9211,7 @@ function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
   var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=31';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=32';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=33';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};

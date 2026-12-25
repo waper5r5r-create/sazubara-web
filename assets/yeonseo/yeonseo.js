@@ -206,10 +206,11 @@ function chart(s, gender, name, t, city){ var known=!!t; return eng().computeSaj
 
 /* ---- 연출 모드 ---- */
 function layer(cls, html){ var l=document.createElement('div'); l.className='ys-layer '+cls; l.innerHTML=html; stage.appendChild(l); return l; }
+/* 손가락으로 온 손님에게는 저절로 옮긴 초점의 네모를 숨긴다(키보드를 쓰면 index.html이 is-quiet를 뗀다). */
 function tapToGo(l, label){
   return new Promise(function(res){
     var b=document.createElement('button'); b.type='button'; b.className='ys-go'; b.textContent=label||'계속';
-    l.appendChild(b); setTimeout(function(){ b.classList.add('in'); b.focus(); }, reduce?0:400);
+    l.appendChild(b); setTimeout(function(){ b.classList.add('in'); if(!window.byKeyboard)b.classList.add('is-quiet'); b.focus(); }, reduce?0:400);
     b.addEventListener('click',function(){ l.classList.add('out'); setTimeout(function(){ l.remove(); res(); }, reduce?0:450); });
   });
 }

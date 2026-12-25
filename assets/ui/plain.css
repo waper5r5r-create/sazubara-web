@@ -586,7 +586,7 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .is-plain .reader-cta span{display:none}
 .is-plain .reader-cta button{width:100%}
 .is-plain :is(button,a,summary):focus-visible{outline:2px solid var(--p-mark);outline-offset:4px}
-.is-plain .is-quiet:focus-visible,.site-menu .is-quiet:focus-visible{outline:0}
+.is-plain .is-quiet:focus-visible,.ys-go.is-quiet:focus-visible,.site-menu .is-quiet:focus-visible{outline:0}
 .is-plain :is(.report-stage-buy,.reader-cta button):focus-visible{outline-color:#fff;outline-offset:-6px}
 
 @media(min-width:1024px){

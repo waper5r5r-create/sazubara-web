@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14110f">
+<script>/* 밤 화면이 기본. 손님이 직접 고른 '밝음'만 지킨다 */try{if(localStorage.getItem('byeolcheop_theme')==='light'){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
 <meta name="robots" content="noindex">
 <title>페이지를 찾을 수 없어요 · 별첩사주</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
-  body{max-width:520px;margin:0 auto;padding:0 20px;background:#fff;color:#17130f;font:400 16px/1.75 'Noto Sans KR',sans-serif;word-break:keep-all}
+  :root{--paper:#fff;--ink:#17130f;--red:#b3202c}
+  html[data-theme="dark"]{color-scheme:dark;--paper:#14110f;--ink:#ece6dc;--red:#c2303b}
+  body{max-width:520px;margin:0 auto;padding:0 20px;background:var(--paper);color:var(--ink);font:400 16px/1.75 'Noto Sans KR',sans-serif;word-break:keep-all}
   h1{margin:0;padding-top:120px;font:700 48px/1.15 'Noto Serif KR',serif;letter-spacing:-.055em}
   p{margin:16px 0 40px}
   a{display:flex;align-items:center}
-  .go{justify-content:center;min-height:64px;margin:0 -20px 16px;background:#b3202c;color:#fff;font-weight:700;text-decoration:none}
+  .go{justify-content:center;min-height:64px;margin:0 -20px 16px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
   .sub{display:inline-flex;min-height:44px;color:inherit;font-size:14px;text-underline-offset:4px}
-  :focus-visible{outline:2px solid #b3202c;outline-offset:4px}.go:focus-visible{outline-color:#fff;outline-offset:-6px}
+  :focus-visible{outline:2px solid var(--red);outline-offset:4px}.go:focus-visible{outline-color:#fff;outline-offset:-6px}
 </style>
 </head>
 <body>

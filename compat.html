@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,12 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="그 사람과 나, 얼마나 잘 맞을까? · 별첩사주 궁합">
 <meta name="twitter:image" content="https://www.byeolcheop.com/og-compat-v2.jpg">
-<meta name="theme-color" content="#0b1024">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
 <style>
-:root{color-scheme:dark}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:#0b1024;color:#f3ead6;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center}
-a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;background:#e0ad55;color:#2a1f0c;font-weight:700;text-decoration:none}
+:root{--paper:#fff;--ink:#17130f;--red:#b3202c}
+html[data-theme="dark"]{color-scheme:dark;--paper:#14110f;--ink:#ece6dc;--red:#c2303b}
+body{max-width:520px;margin:0 auto;padding:18vh 20px 0;background:var(--paper);color:var(--ink);font:400 16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+a{display:flex;align-items:center;justify-content:center;min-height:64px;margin:40px -20px 0;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
 </style>
 <script>
 (function(){
@@ -36,6 +37,7 @@ a{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:12px;back
   location.replace(dest + (rest ? '&' + rest : ''));
 })();
 </script>
+<script>/* 밤 화면이 기본. 손님이 직접 고른 '밝음'만 지킨다 */try{if(localStorage.getItem('byeolcheop_theme')==='light'){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
 </head>
 <body>
 <main>
