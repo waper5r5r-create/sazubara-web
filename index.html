@@ -2260,7 +2260,7 @@ function compatRelOf(a, b){
   return ga && gb && ga === gb ? 'friend' : 'lover';
 }
 function compatRelIsLove(rel){ return rel === 'lover' || rel === 'some'; }
-/* 배우자 별: 여성은 나를 다스리는 기운(관성), 남성은 내가 다스리는 기운(재성)이 배우자 자리 */
+/* 배우자 별: 여성은 나를 다스리는 기운(관성), 남성은 내가 다스리는 기운(재성). 태어난 날의 윗글자(일간)끼리 견준다. 배우자 자리(일지)와는 다르다 */
 function compatSpouse(a, b, ganRel){
   return {
     aSeesB: (a.gender==='m' && ganRel==='ke') || (a.gender==='f' && ganRel==='keBack'),
@@ -7683,7 +7683,7 @@ function compatPairHeroHtml(resA, resB, entry){
   var av = function(t, name){ return '<div class="cp-p">'+(t?'<img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="" decoding="async">':'')+'<span><b>'+esc(name)+'</b>'+(t?esc(t.title):'')+'</span></div>'; };
   var rel = skyWord(entry), kind = compatRelOf(resA, resB), cc = (resA && resA.day && resB && resB.day) ? computeCompat(resA, resB) : null;
   var kindName = {lover:'연인 궁합',some:'썸 궁합',friend:'친구 궁합',family:'가족 궁합',work:'동료 궁합'}[kind] || '우리 궁합';
-  var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로에게 배우자 별이 되는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한쪽 사주의 배우자 자리에 들어오는 사이' : '') : '';
+  var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로에게 배우자 별이 되는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한 사람에게 배우자 별이 되는 사이' : '') : '';
   return '<div class="cp-hero"><div class="cp-pair">'+av(tA, resA.name || '나')+av(tB, entry.nameB)+'</div>'+
     '<p class="cp-score"><b>'+entry.score+'</b>점</p>'+
     '<h2>'+heads[tier.key]+'</h2>'+
@@ -7904,7 +7904,7 @@ function crMarrySec(n,a,b,A,B,gr,isLove){
   '돈 감각이 비슷해요. 한 사람이 다 쥐기보다 공동 통장 하나와 각자 쓸 돈을 나누는 방식이 잘 맞아요.';
  var sc=CR_SCENE[gr]||CR_SCENE.same;
  return crSec(n,'우리, 결혼하면',
-  '<p class="cr-badge">같이 살면 <b>‘'+esc(h.name)+'’</b></p>'+crP(h.d)+
+  '<p class="cr-badge">같이 살면 <b>‘'+esc(h.name)+'’</b></p>'+crP(h.d)+'<p class="note">두 사람의 배우자 자리(태어난 날의 아래 글자)가 만나는 모습으로 읽었어요.</p>'+
   '<div class="cr-who"><b>돈은 누가 쥐면 좋을까</b>'+crP(money)+'</div>'+
   '<div class="cr-who"><b>자주 부딪힐 장면</b>'+crP(sc.s(A,B)+'이 자주 나와요.')+crP(sc.f(A,B))+'</div>');
 }
@@ -7917,13 +7917,13 @@ function crMoreHtml(a,b,A,B,isLove){
   (isLove===false?row('우리, 오래 함께하면','자주 부딪힐 장면과 푸는 법'):row('우리, 결혼하면','같이 살면 ‘'+esc(house.name)+'’'))+
   row('그리고','두 사람의 관계 · 부딪힐 때 푸는 법 · 앞으로 12달 · 올해와 내년 · 힘이 되는 말')+'</dl></section>';
 }
-/* 배우자 별 한 단락: 연인·썸일 때만, 성별로 배우자 자리가 다르다 */
+/* 배우자 별 한 단락: 연인·썸일 때만, 성별로 배우자 별이 다르다 */
 function crSpouseHtml(a,b,A,B,cc,isLove){
  if(!isLove||!cc||!cc.spouse)return '';
- var sp=cc.spouse,line=function(me,them,r){return r.gender==='f'?crJo(me+' 사주에서 '+them,'은','는')+' 배우자 자리(관성)에 들어오는 사람이에요. 곁에 있으면 마음이 단단히 잡히는 상대예요.':crJo(me+' 사주에서 '+them,'은','는')+' 배우자 자리(재성)에 들어오는 사람이에요. 아끼고 챙겨 주고 싶어지는 상대예요.';};
+ var sp=cc.spouse,line=function(me,them,r){return r.gender==='f'?crJo(me+' 사주에서 '+them,'은','는')+' 배우자 별(배우자를 뜻하는 기운, 관성)이에요. 곁에 있으면 마음이 단단히 잡히는 상대예요.':crJo(me+' 사주에서 '+them,'은','는')+' 배우자 별(배우자를 뜻하는 기운, 재성)이에요. 아끼고 챙겨 주고 싶어지는 상대예요.';};
  var out=[];if(sp.aSeesB)out.push(line(A,B,a));if(sp.bSeesA)out.push(line(B,A,b));
  if(!out.length)return '';
- return '<div class="cr-who cr-spouse"><b>'+(out.length>1?'서로에게 배우자 별이에요':'배우자 자리')+'</b>'+out.map(crP).join('')+'</div>';
+ return '<div class="cr-who cr-spouse"><b>'+(out.length>1?'서로에게 배우자 별이에요':'한 사람에게 배우자 별이에요')+'</b>'+out.map(crP).join('')+'</div>';
 }
 function compatLongReportHtml(a,b,compat,previewOnly){
  var A=crName(a,'나'),B=crName(b,'상대'),cc=computeCompat(a,b),sc=cc.scores,zr=cc.zhiRel,gr=cc.ganRel,secs=[],relKind=cc.rel,isLove=compatRelIsLove(relKind);
