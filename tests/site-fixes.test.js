@@ -24,21 +24,25 @@ test('연서: 돌아가기 버튼(.ys-top)이 연출 레이어(.ys-layer)보다 
   assert.ok(top > layer, '.ys-top z-index ' + top + ' <= .ys-layer ' + layer);
 });
 
-const REFUND = '결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외)';
+/* 결제 칸은 실제로 그려진 글로 본다. 환불 안내는 '제한된다' + '이럴 때는 환불한다(오류·중복 결제)'가 함께 있어야 한다 */
+const pay = require('./_page');
+const refundOf = (a) => pay.text((a.after.match(/<p class="pay-refund">[\s\S]*?(?=<p class="pay-links">)/) || [''])[0]);
 
 test('신년운세(다온) 결제 칸에도 다른 상품과 같은 환불 제한 문구가 있다', () => {
-  const start = html.indexOf('<section class="ny-offer"');
-  assert.ok(start > 0, 'ny-offer를 찾지 못함');
-  const block = html.slice(start, html.indexOf('</section>', start));
-  assert.ok(block.includes('결제 후 바로 열람되는 디지털 콘텐츠라, ' + REFUND), '신년운세 환불 문구 없음');
+  const all = pay.payAreas();
+  assert.ok(all['2027'].html.includes('<section class="ny-offer"'), 'ny-offer를 찾지 못함');
+  assert.match(refundOf(all['2027']), /환불이 제한돼요/);
+  assert.equal(refundOf(all['2027']), refundOf(all.love));
 });
 
 test('결제 칸이 있는 상품은 모두 환불 제한 문구를 보여 준다', () => {
-  // 사이트 안 결제 칸: '결제일로부터 1년간 다시 보기'가 있는 줄마다 환불 문구도 함께 있어야 한다
-  const lines = html.split('\n').filter((l) => l.includes('1년간 다시 보기') && /offer|ny-price-note|ian-note/.test(l));
-  assert.ok(lines.length >= 7, '결제 칸 줄 수가 예상보다 적음: ' + lines.length);
-  lines.forEach((l) => assert.ok(l.includes(REFUND), '환불 문구 빠진 결제 칸: ' + l.slice(0, 120)));
-  assert.ok(ysJs.includes(REFUND), '연서 결제 칸 환불 문구 없음');
+  const all = Object.entries(pay.payAreas());
+  assert.equal(all.length, 9);
+  for (const [slug, a] of all) {
+    const t = refundOf(a);
+    assert.match(t, /환불이 제한돼요/, '환불 문구 빠진 결제 칸: ' + slug);
+    assert.match(t, /오류/, slug); assert.match(t, /중복 결제/, slug);
+  }
 });
 
 // 무료 사주풀이 10년 흐름: 대운 천간은 같은 오행이 두 번씩 이어져(예: 戊→己) 같은 묶음 라벨이 연달아 나올 수 있다
@@ -61,12 +65,14 @@ test('10년 흐름: 다음 구간이 다른 묶음이면 그 라벨을 그대로
 });
 
 test('환불 정책 링크 줄은 결제 칸의 환불 문구를 한 번 더 쓰지 않는다', () => {
-  const rows = html.match(/<p class="offer-refund">[\s\S]*?<\/p>/g) || [];
-  assert.ok(rows.length >= 6, '환불 정책 링크 줄 수: ' + rows.length);
-  rows.forEach((r) => {
-    assert.ok(r.includes('href="/legal.html#refund"'), r);
-    assert.ok(!r.includes('환불이 제한'), '같은 문구가 두 번 나옴: ' + r);
-  });
+  const all = Object.entries(pay.payAreas());
+  assert.equal(all.length, 9);
+  for (const [slug, a] of all) {
+    const rows = a.after.match(/<p class="pay-links">[\s\S]*?<\/p>/g) || [];
+    assert.equal(rows.length, 1, slug + ' 환불 정책 링크 줄');
+    assert.ok(rows[0].includes('href="/legal.html#refund"'), rows[0]);
+    assert.ok(!/환불이 (?:제한|어려)/.test(rows[0]), '같은 문구가 두 번 나옴: ' + rows[0]);
+  }
 });
 
 test("'계산 방법 보기'는 원국표 아래에 접혀 있다", () => {

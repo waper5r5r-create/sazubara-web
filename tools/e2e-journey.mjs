@@ -275,6 +275,7 @@ async function visit(view,base){
       if(!await g.ev(`/지은/.test(document.querySelector('#saju-result').innerText)`))g.problem('결과','적은 이름이 결과에 없음');
       await g.shot('2_결과');const H=await g.ev('document.documentElement.scrollHeight');
       for(let i=0;i<4;i++){await g.ev(`scrollTo({top:${Math.round(H*i/4)},behavior:'instant'})`);await sleep(90);await g.look('결과');}
+      await g.ev(`scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})`);await sleep(150);await g.look('결과 맨 아래');await g.shot('2_결과_맨아래');
       const tab=async(name,view)=>{await g.press(`__t.all('nav button').find(e=>e.textContent.trim()==='${name}')`,'아래 탭 '+name,{scroll:false});await g.until(`!document.querySelector('#view-${view}').hidden&&document.querySelector('#view-${view}').innerText.length>40`,6000,name+' 탭');await sleep(150);await g.look(name+' 탭');};
       await tab('오늘의 운세','today');await tab('궁합','compat');await tab('콘텐츠','reports');
       await g.until(`document.querySelectorAll('#view-reports [data-report-id]').length>=9`,6000,'콘텐츠 표지 9개');await g.shot('3_콘텐츠탭');

@@ -28,9 +28,16 @@ test('2027 one line: keyword and branch relation match the newyear letter for ev
 
 test('2027 one line comes after the chart without prices; the paid card comes after the free reading', () => {
   // 무료 결과를 먼저 읽게: 원국·세 줄 요약 → 2027 한 줄(가격 없음) … 신살 → 결제 카드
-  // 기준표 8-3: ① 원국 → ② 나를 닮은 풍경·이런 사람이에요 → ③ 무료 2027 카드
-  assert.match(html, /다시 입력<\/button><\/div>'\+pillarHeroHtml\(result\)\+sajuQuickSummaryHtml\(result\)\+focusLeadHtml\(result\)\+sajuHookHtml\('self'[^\n]*?이런 사람이에요'\)\+y27LineHtml\(result\)/);
-  assert.match(html, /shinsalPeekHtml\(result\)\+y27OfferHtml\(result\)\+yearPeekHtml/);
+  // 새 결과 순서: ① 나를 말하는 한 문장 → ② 원국 → ③ 이런 사람이에요 → ④ 무료 2027 카드 … ⑤ 결제 카드(신살 다음). 실제로 그려서 본다
+  const { loadPage } = require('./_page');
+  const p = loadPage({ expose: ['computeSaju', 'everydaySajuHtml', 'shinsalPeekHtml', 'pillarHeroHtml', 'STATE'], fake: true });
+  const me = p.computeSaju({ year: 1995, month: 5, day: 18, hour: 12, minute: 0, isLunar: false, isLeapMonth: false, unknownTime: true, gender: 'f', name: '지은', city: '서울', useCorrection: true }); p.STATE.mySaju = me;
+  const out = p.everydaySajuHtml(me), shinsal = p.shinsalPeekHtml(me);
+  const order = ['btn-edit-saju', 'class="rs-self"', p.pillarHeroHtml(me).slice(0, 60), '지은님은 이런 사람이에요', '<section class="y27-line" ', shinsal, '<section class="y27-line y27-pay"'].map((k) => out.indexOf(k));
+  assert.ok(shinsal && order.every((x, i) => x >= 0 && (!i || x > order[i - 1])), '순서: ' + order);
+  // 무료 2027 카드가 끝날 때까지는 어떤 가격도, 결제 카드 전까지는 신년운세 가격이 나오지 않는다
+  assert.doesNotMatch(out.slice(0, order[6]), /4,900원/);
+  assert.doesNotMatch(out.slice(0, out.indexOf('</section>', order[4])).replace(/<[^>]+>/g, ''), /\d,\d{3}원|\d{3}원/);
   const line = grab(/function y27LineHtml\(result\)\{[\s\S]*?\n\}/);
   assert.doesNotMatch(line, /price_krw|REPORT_STAGE_PRICE|krwFmt|원</);
   assert.match(line, /무료 총평·1월 편지 읽어 보기/);
