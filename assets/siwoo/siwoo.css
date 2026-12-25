@@ -1,169 +1,103 @@
-/* 시우의 추천서 — 2027 상반기 이직·합격 타이밍. 크림·하늘·금박·남색. 사이트 다른 화면과 섞이지 않게 .jt 안에서만 쓴다. */
-.jt{--gold-tx:#7a5c1c;--ink:#1f2a44;--ink-2:#55607a;--cream:#fbf6ec;--sky:#dfeaf7;--gold:#b8903f;--gold-2:#e9d7a8;--paper:#fffdf8;--line:#e6dcc7;--red:#b4463c;
-  position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,var(--cream) 0%,var(--sky) 100%);color:var(--ink);
-  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* 시우의 추천서 — 2027 상반기 이직·합격 타이밍. 상자 없이 그림과 글이 한 줄기로 이어진다. 색과 글씨는 plain.css의 값을 쓴다. */
+.jt{position:fixed;inset:0;z-index:9999;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--p-paper);color:var(--p-ink);font:400 16px/1.75 var(--p-text);word-break:keep-all}
 .jt *{box-sizing:border-box}
-.jt-wrap{max-width:480px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
-.jt-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 0;background:linear-gradient(180deg,var(--cream) 70%,transparent)}
-.jt-x{border:0;background:none;color:var(--ink-2);font-size:.9375rem;padding:6px 4px;min-height:44px;cursor:pointer}
-.jt-steps{display:flex;gap:5px;margin-left:auto}
-.jt-steps i{width:18px;height:4px;border-radius:2px;background:#1f2a441f;transition:background .4s}
-.jt-steps i.on{background:var(--gold)}
-.jt-art{position:relative;margin:4px 0 0;border-radius:20px;overflow:hidden;aspect-ratio:785/1150;background:var(--sky) center 85%/cover no-repeat;box-shadow:0 10px 30px #1f2a4418}
-.jt-art::after{content:'';position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,#fbf6ecee)}
-.jt-art.short{aspect-ratio:785/700;background-position:center 30%}
-.jt-name{display:none}
-.jt-say{position:relative;margin:-26px 6px 0;z-index:2;padding:14px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);
-  box-shadow:0 6px 18px #1f2a4412;font-size:1rem;line-height:1.7;word-break:keep-all;animation:jtIn .4s ease-out both}
-.jt-say p{margin:0}.jt-say p+p{margin-top:8px}
-.jt-say .who{display:block;font-size:.75rem;color:#8a6420;font-weight:700;margin-bottom:4px}
-.jt-q{margin:18px 2px 8px;font-weight:700;font-size:1rem}
-.jt-chips{display:flex;flex-wrap:wrap;gap:8px}
-.jt-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 14px;font-size:.9375rem;cursor:pointer;transition:transform .15s,background .2s}
-.jt-chip:active{transform:scale(.97)}
-.jt-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.jt-row{display:flex;gap:8px;margin-top:8px}
-.jt-in{flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:13px 14px;font-size:1rem;color:var(--ink)}
-.jt-in:focus{outline:2px solid var(--gold-2);border-color:var(--gold)}
-.jt-btn{border:0;border-radius:14px;background:var(--ink);color:#fff;padding:13px 18px;font-size:1rem;font-weight:700;cursor:pointer}
-.jt-btn.gold{background:linear-gradient(180deg,#c9a45c,#a98234);color:#1a1408;width:100%;padding:16px;font-size:1.0625rem;box-shadow:0 6px 16px #a9823440}
-.jt-btn:disabled{opacity:.5}
-.jt-hint{margin:6px 2px 0;font-size:.8125rem;color:var(--ink-2)}
-.jt-err{margin:6px 2px 0;font-size:.8125rem;color:var(--red)}
-@keyframes jtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* 무료 결과 */
-.jt-card{margin:16px 0 0;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--line);animation:jtIn .4s ease-out both}
-.jt-card h3{margin:0 0 8px;font-size:1.0625rem}
-.jt-card p{margin:0;line-height:1.75;word-break:keep-all}
-.jt-card p+p{margin-top:8px}
-.jt-kicker{display:block;font-size:.75rem;letter-spacing:.06em;color:var(--gold-tx);font-weight:700;margin-bottom:6px}
-.jt-letter{position:relative;margin:20px 0 0;padding:24px 18px 18px 22px;border-radius:6px;background:var(--paper);border:1px solid var(--gold-2);border-left:4px solid var(--gold);font-size:1.0625rem;
-  font-family:'Noto Serif KR',serif;line-height:1.9;box-shadow:0 8px 20px #1f2a4414}
-.jt-letter::before{content:'추천서';position:absolute;top:-11px;left:14px;padding:2px 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:.75rem;font-family:inherit}
-.jt-count{display:flex;gap:10px;margin-top:10px}
-.jt-count span{flex:1;padding:12px;border-radius:14px;background:#fff;text-align:center;font-size:.875rem;border:1px solid var(--line)}
-.jt-count b{display:block;font-size:1.5rem;color:var(--gold-tx)}
-/* 결제 안내 */
-.jt-locked{margin:16px 0 0;padding:16px 18px;border-radius:18px;background:#1f2a44;color:#f4efe3}
-.jt-locked p{margin:0 0 8px;font-weight:700}
-.jt-locked ol{margin:0;padding-left:20px;line-height:1.9;font-size:.9375rem}
-.jt-pay{margin:16px 0 0;text-align:center}
-/* 결제 직전 가치·분량 블록: 분량·구성·기간을 같은 모양으로 */
-.jt-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 14px;padding:12px 0;list-style:none;border-top:1px solid #1b25401f;border-bottom:1px solid #1b25401f}
-.jt-facts li{padding:0 4px;text-align:center;word-break:keep-all}
-.jt-facts li+li{border-left:1px solid #1b25401f}
-.jt-facts b{display:block;font-family:'Noto Serif KR',serif;font-size:1rem;color:var(--ink);line-height:1.3}
-.jt-facts span{display:block;margin-top:3px;font-size:.75rem;color:var(--ink-2)}
-.jt-pay small{display:block;margin-top:8px;font-size:.8125rem;color:var(--ink-2)}
-.jt-pay .jt-refund{font-size:.75rem}
-/* 유료 본문 */
-.jt-chap{margin:28px 0 0}
-.jt-chap-head{padding:18px 16px;border-radius:18px;background:var(--ink);color:#fff}
-.jt-chap-head span{font-size:.75rem;letter-spacing:.08em;color:var(--gold-2)}
-.jt-chap-head h2{margin:4px 0 0;font-size:1.1875rem;line-height:1.45;word-break:keep-all}
-.jt-chap .jt-say{margin:14px 0 0}
-.jt-sec{margin:16px 0 0;padding:16px 18px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
-.jt-sec h3{margin:0 0 8px;font-size:1rem;color:var(--ink)}
-.jt-sec p{margin:0;line-height:1.8;word-break:keep-all}
-.jt-sec p+p{margin-top:14px}
-.jt-box{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#eef3fa;border-left:3px solid var(--gold);line-height:1.8;word-break:keep-all}
-.jt-list{margin:16px 0 0;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.jt-list p{margin:0 0 6px;font-weight:700}
-.jt-list ul,.jt-list ol{margin:0;padding-left:18px;line-height:1.8}
-.jt-note{margin:12px 2px 0;font-size:.875rem;color:var(--ink-2);line-height:1.7}
-.jt-qa details{border-top:1px solid var(--line);padding:10px 0}
-.jt-qa details:first-of-type{border-top:0}
-.jt-qa summary{cursor:pointer;font-weight:600;line-height:1.6}
-.jt-qa details p{margin-top:6px}
-.jt-month{margin:14px 0 0;padding:16px 18px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
-.jt-month.gold{border:1.5px solid var(--gold);box-shadow:0 6px 16px #b8903f22}
-.jt-month.trap{background:#f7f1ee}
-.jt-month h4{margin:0 0 8px;font-size:1rem}
-.jt-month h4 small{margin-left:6px;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--gold-tx);color:#fff;vertical-align:2px}
-.jt-month.trap h4 small{background:var(--red)}
-.jt-month .saju{font-size:.875rem;color:var(--ink-2);line-height:1.7;margin:0 0 8px}
-.jt-month p{margin:0;line-height:1.8;word-break:keep-all}
-.jt-month .word{margin-top:10px;font-family:'Noto Serif KR',serif;color:var(--gold-tx)}
-.jt-month ul{margin:10px 0 0;padding-left:18px;font-size:.9375rem;line-height:1.7}
-.jt-days{margin:14px 0 0;display:grid;gap:10px}
-.jt-day{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--gold-2)}
-.jt-day b{display:block;font-size:1rem}
-.jt-day small{display:inline-block;margin:2px 0 6px;padding:2px 8px;border-radius:999px;background:var(--gold-2);font-size:.75rem}
-.jt-day p{margin:0;font-size:.9375rem;line-height:1.7}
-.jt-day.hold{background:#f7f1ee;border-color:#e7cfc8}
-.jt-day.hold small{background:#e7cfc8}
-.jt-rec{margin:18px 0 0;padding:16px 18px;border-radius:6px;background:var(--paper);border:1px solid var(--gold-2);font-family:'Noto Serif KR',serif}
-.jt-rec .line{margin:0;line-height:1.85}
-.jt-rec .line::before{content:'✎ 추천서에 적는 한 줄';display:block;font-family:'Pretendard',sans-serif;font-size:.75rem;color:var(--gold-tx);font-weight:700;margin-bottom:4px}
-.jt-rec .memo{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff3cf;font-family:'Pretendard',sans-serif;font-size:.875rem;line-height:1.7;transform:rotate(-.6deg)}
-.jt-rec .memo::before{content:'시우의 비공개 메모';display:block;font-size:.6875rem;font-weight:700;color:var(--red);margin-bottom:2px}
-.jt-final{margin:16px 0 0;padding:20px 18px;border-radius:6px;background:var(--paper);border-left:4px solid var(--gold);border:1px solid var(--gold-2);font-family:'Noto Serif KR',serif;line-height:1.9}
-.jt-final ol{margin:0;padding-left:18px}
-.jt-seal{display:block;width:56px;height:56px;margin:14px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6c46f,#a8812f);box-shadow:0 4px 10px #a8812f66;position:relative}
-.jt-seal::after{content:'★';position:absolute;inset:0;display:grid;place-items:center;color:#fff6d8;font-size:1.5rem}
-.jt-share{margin:18px 0 0;padding:22px 18px;border-radius:20px;background:linear-gradient(160deg,#1f2a44,#34466e);color:#fff;text-align:center}
-.jt-share span{font-size:.75rem;letter-spacing:.08em;color:var(--gold-2)}
-.jt-share b{display:block;margin:8px 0;font-family:'Noto Serif KR',serif;font-size:1.25rem;line-height:1.5;word-break:keep-all}
-.jt-share small{color:#d7deeb}
-.jt-steps-list{margin:16px 0 0;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.jt-steps-list p{margin:0 0 6px;font-weight:700}
-.jt-steps-list dl{margin:0}
-.jt-steps-list dt{font-weight:700;color:var(--gold-tx);font-size:.875rem;margin-top:8px}
-.jt-steps-list dd{margin:2px 0 0;line-height:1.7}
-@media (prefers-reduced-motion: reduce){.jt *{animation:none!important;transition:none!important}}
-
-/* 결제 안내: 날짜 미리보기(내용은 가리고 모양만) */
-.jt-peek{position:relative;margin:16px 0 0;padding:16px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--gold-2);overflow:hidden}
-.jt-peek .rows{filter:blur(3px);opacity:.8}
-.jt-peek .rows p{margin:8px 0 0;font-size:.9375rem}
-.jt-peek .rows b{display:inline-block;min-width:118px;color:var(--gold-tx)}
-.jt-peek em{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-style:normal;font-size:.8125rem;white-space:nowrap}
-/* 장면 영상과 소리 켜기 */
-.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
-.jt-art:has(.jt-v)::after{display:none}
-.jt-art:has(.jt-v){border-radius:20px 20px 0 0;aspect-ratio:785/1060}
-.jt-art:has(.jt-v)+.jt-say{margin-top:10px}
-.jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;min-height:44px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
-.jt-sound[aria-pressed=true]{background:var(--gold-tx)}
-.jt-pause{position:absolute;right:10px;top:60px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;padding:0;background:#1f2a44b3;color:#fff;font-size:.9375rem;letter-spacing:-1px;cursor:pointer;backdrop-filter:blur(4px)}
 .jt:focus{outline:none}
-.jt-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 무료 결과: 웹툰 컷 */
-.jt-panel{position:relative;margin:22px 0 0;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff}
-.jt-panel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
-.jt-panel .bubble{position:absolute;right:10px;bottom:12px;max-width:74%;margin:0;padding:12px 15px;border-radius:20px;background:#fff;border:2px solid var(--ink);font-size:.95rem;line-height:1.6;word-break:keep-all;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.jt-panel .bubble::after{content:'';position:absolute;top:-11px;left:26px;width:16px;height:16px;background:#fff;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
-.jt-panel .bubble p{margin:0}.jt-panel .bubble p+p{margin-top:4px}
-.jt-panel .fx{position:absolute;left:14px;top:12px;font-size:2.4rem;font-weight:900;color:var(--gold);-webkit-text-stroke:2px var(--ink);transform:rotate(-12deg)}
-.rise{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
-.rise.seen{opacity:1;transform:none}
-.jt-chars .pair{display:flex;gap:10px;margin:8px 0 12px}
-.jt-chars .pair div{flex:1;text-align:center;padding:12px 6px;border-radius:12px;background:#fbf7ee;border:1px solid var(--gold-2)}
-.jt-chars .pair b{display:block;font-size:2.2rem;line-height:1.1;font-family:serif;color:var(--ink)}
-.jt-chars .pair small{font-size:.75rem;color:var(--gold-tx)}
-.jt-chars .sub{margin-top:8px;font-size:.875rem;opacity:.8}
-.jt-cal .months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 12px}
-.jt-cal .m{text-align:center;padding:10px 2px;border-radius:10px;background:#f1efe9;border:1px dashed #cfc8b8}
-.jt-cal .m span{display:block;font-size:.8125rem;font-weight:700}
-.jt-cal .m i{display:block;font-style:normal;font-size:1.2rem;margin:4px 0;color:#b5ad9c}
-.jt-cal .m small{display:block;font-size:.75rem;line-height:1.35;letter-spacing:-.03em;color:var(--ink-2)}
-.jt-cal .m.open{background:#fff8e2;border:1.5px solid var(--gold)}
-.jt-cal .m.open i{color:var(--gold-tx)}
-.jt-cal .m.past{background:none;border-style:solid;opacity:.75}
-.jt-cal .reveal{margin-bottom:8px;font-size:1rem}
-.jt-blur{position:relative}
-.jt-blur p{filter:blur(4px);user-select:none}
-.jt-blur em{display:block;margin-top:10px;font-style:normal;font-size:.8125rem;color:var(--gold-tx);text-align:center}
-@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
-.jt-panel .bubble.up{top:12px;bottom:auto;left:10px;right:auto}
-.jt-panel .bubble.up::after{top:auto;bottom:-11px;left:auto;right:30px;transform:rotate(225deg)}
-.jt-qn{margin:14px 2px 0;font-size:.75rem;font-weight:700;color:var(--gold-tx);letter-spacing:.02em}
-.jt-qn+div .jt-q{margin-top:4px}
-/* 질문 4: 메모장이 보이도록 조금 아래를 보여 준다 */
+.jt :is(h2,h3,h4,p,ul,ol,dl,dd,figure){margin:0;padding:0}
+.jt :is(ul,ol){list-style:none}
+.jt p+p{margin-top:16px}
+.jt button{font:inherit;color:inherit;cursor:pointer}
+.jt :focus-visible{outline:2px solid var(--p-mark);outline-offset:4px}
+.jt-wrap{max-width:520px;margin:0 auto;padding:0 20px calc(72px + env(safe-area-inset-bottom))}
+.jt-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;min-height:calc(56px + env(safe-area-inset-top,0px));margin:0 -20px;padding:env(safe-area-inset-top,0px) 20px 0;background:var(--p-paper)}
+.jt .jt-x{min-width:44px;min-height:44px;padding:0;border:0;background:none;font:500 16px/1 var(--p-ui);text-align:left}
+.jt-title{font:700 20px/1 var(--p-title);letter-spacing:-.03em}
+.jt-steps,.jt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.jt :is(.who,.jt-qn,.jt-hint,.jt-kicker,.jt-note,.sub,.saju,small){display:block;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+/* 장면 */
+.jt-art{position:relative;height:520px;margin:0 -20px!important;overflow:hidden;background:var(--p-line) center 85%/cover no-repeat}
+.jt-art.short{height:360px;background-position:center 30%}
+.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
 .jt-art.short[data-s="Q4"]{background-position:center 48%}
-/* 결제 뒤 봉투 여는 장면 */
-.jt-open{background-position:center 60%}
-.jt-skip{margin-top:14px;text-align:center}
-.jt-skip .jt-btn{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.jt-pay .jt-policy{margin:0;text-align:center;font-size:.875rem;color:var(--ink-2)}
-.jt-policy a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.jt-art.jt-open{background-position:center 60%}
+.jt :is(.jt-sound,.jt-pause){position:absolute;right:0;z-index:2;min-width:44px;min-height:44px;padding:0 16px;border:0;background:#17130f;color:#fff;font:500 14px/1 var(--p-ui)}
+.jt-sound{top:0}
+.jt-pause{top:44px}
+.jt-say{padding-top:24px;font-size:20px;line-height:1.5}
+.jt-say p+p{margin-top:8px}
+/* 묻고 고르기 */
+.jt-qn{padding-top:24px!important}
+.jt-q{padding:24px 0 8px!important;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.jt-q:empty{display:none}
+.jt-qn+div .jt-q{padding-top:4px!important}
+.jt-chips{padding-top:8px;border-bottom:1px solid var(--p-line)}
+.jt .jt-chip{display:block;width:100%;min-height:56px;padding:12px 0;border:0;border-top:1px solid var(--p-line);background:none;text-align:left}
+.jt .jt-chip.on{color:var(--p-mark);font-weight:700}
+.jt .jt-chip:disabled{color:var(--p-dim)}
+.jt-in{display:block;width:100%;min-height:56px;padding:0;border:0;border-bottom:2px solid var(--p-ink);border-radius:0;background:none;color:inherit;font:400 20px/1.5 var(--p-text)}
+.jt-in::placeholder{color:var(--p-dim)}
+.jt .jt-in:focus{outline:0;border-color:var(--p-mark)}
+.jt .jt-btn{display:block;width:calc(100% + 40px);min-height:64px;margin:24px -20px 16px;padding:8px 20px;border:0;border-radius:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui)}
+.jt .jt-btn:disabled{opacity:.5}
+.jt .jt-btn:focus-visible{outline-color:#fff;outline-offset:-6px}
+.jt-err{color:var(--p-mark);font:400 14px/1.6 var(--p-ui)}
+.jt .jt-skip .jt-btn{width:auto;min-height:44px;margin:24px 0 0;padding:0;background:none;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+/* 무료 결과 */
+.jt-panel{margin:0 -20px!important}
+.jt-panel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
+.jt-panel figcaption{padding:24px 20px 0;font-size:20px;line-height:1.5}
+.jt-panel p+p{margin-top:0}
+.jt-card{padding:40px 0 64px}
+.jt :is(.jt-card h3,.jt-final p){font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.jt-card h3{padding:4px 0 16px}
+.jt-chars .pair{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 24px}
+.jt-chars .pair div+div{padding-left:20px;border-left:1px solid var(--p-line)}
+.jt-chars .pair b{display:block;font:600 100px/1.1 'Noto Serif KR',serif;letter-spacing:-.05em}
+.jt-chars .pair div:first-child b{color:var(--p-mark)}
+.jt-chars .sub{margin-top:16px}
+.jt-cal .months{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 24px;border-bottom:1px solid var(--p-line)}
+.jt-cal .m{padding:16px 0;border-top:1px solid var(--p-line);color:var(--p-dim)}
+.jt-cal .m span{display:block;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.jt-cal .open span{color:var(--p-mark)}
+.jt-cal .reveal{font-size:20px;line-height:1.5}
+.jt-letter{padding:24px 0 40px;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.rise{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rise.seen{opacity:1;transform:none}
+/* 결제 칸 */
+.jt-locked{padding:40px 0 24px}
+.jt-locked>p{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.jt-locked ol{padding-top:16px!important}
+.jt-locked li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--p-line)}
+.jt-facts{display:flex;flex-wrap:wrap;gap:4px 24px}
+.jt-facts li{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+.jt-facts b{margin-right:4px;color:var(--p-ink)}
+.jt-policy a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:500 14px/1.6 var(--p-ui);text-underline-offset:4px}
+/* 유료 일곱 장 */
+.jt-chap{padding-top:72px}
+.jt-chap-head span{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+.jt-chap-head h2{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.jt-sec,.jt-list,.jt-steps-list,.jt-box,.jt-rec,.jt-final{padding-top:40px}
+.jt :is(.jt-sec h3,.jt-month h4){padding-bottom:8px;font:700 20px/1.5 var(--p-title);letter-spacing:-.03em}
+.jt :is(.jt-list,.jt-steps-list)>p{padding-bottom:8px;font-weight:700}
+.jt-list li,.jt-month li{margin:0 0 4px 18px;list-style:disc}
+.jt-steps-list dt{padding-top:16px;font-weight:700}
+.jt-note{padding-top:24px!important}
+.jt-qa details{border-top:1px solid var(--p-line)}
+.jt-qa details:last-child{border-bottom:1px solid var(--p-line)}
+.jt-qa summary{min-height:44px;padding:16px 0;cursor:pointer}
+.jt-qa details p{padding-bottom:16px}
+.jt-month,.jt-day{margin-top:24px;padding-top:24px;border-top:1px solid var(--p-line)}
+.jt-month.gold h4,.jt-month.gold h4 small{color:var(--p-mark)}
+.jt-month .saju{margin-bottom:16px}
+.jt-month ul,.jt-month .word{margin-top:16px}
+.jt-month .word{font:700 20px/1.5 var(--p-title)}
+.jt-day b{font:700 20px/1.5 var(--p-title)}
+.jt-day p{padding-top:8px}
+.jt-rec .line{font:700 20px/1.5 var(--p-title);letter-spacing:-.02em}
+.jt-rec .line::before,.jt-rec .memo::before{display:block;color:var(--p-dim);font:400 14px/1.6 var(--p-ui);letter-spacing:0}
+.jt-rec .line::before{content:'추천서에 적는 한 줄'}
+.jt-rec .memo::before{content:'시우의 비공개 메모'}
+.jt-final li{padding:16px 0;border-top:1px solid var(--p-line);font:700 20px/1.5 var(--p-title);letter-spacing:-.02em}
+.jt-share{padding-top:64px}
+.jt-share span{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+.jt-share b{display:block;padding:8px 0 16px;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+@media(prefers-reduced-motion:reduce){.jt *{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}

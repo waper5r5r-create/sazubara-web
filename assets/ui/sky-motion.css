@@ -5,7 +5,6 @@
 .sky-stage.is-open .sky-nebula-art,.sky-stage.is-focus .sky-nebula-art{filter:none}
 .sky-stage .sky-tint{inset:0;opacity:.06;pointer-events:none;z-index:0}
 .sky-cam{z-index:2}.sky-depth{position:absolute;inset:-35%;z-index:1;pointer-events:none;opacity:.8;background:url('/assets/album/deep-stars-v2.svg') center/100% 100%;will-change:transform}
-.sky-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 55px 5px #03071480}
 .sky-stage .sky-enter{z-index:4;background:linear-gradient(transparent,#030714b3 80%)}
 .star-stage.rv{background:#030714}.star-stage.rv .rv-sky{inset:auto;left:-32.5%;top:50%;width:165%;height:auto;translate:0 -50%;object-fit:contain;opacity:.85;animation:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
 .sky-stage.is-focus .sky-star:not(.is-cur){animation:none;opacity:.1}.sky-focus{z-index:5;background:linear-gradient(transparent 50%,#03071499)}

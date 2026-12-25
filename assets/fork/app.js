@@ -27,7 +27,7 @@ function fetchReport(){
 
 function mount(){
   root=document.createElement('div'); root.className='fk fk-app'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','2027 갈림길'); root.tabIndex=-1;
-  root.innerHTML='<header class="fk-top"><button type="button" class="fk-x" aria-label="별첩사주 콘텐츠로 돌아가기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>별첩사주</button></header><main class="fk-body"></main>';
+  root.innerHTML='<header class="fk-top"><button type="button" class="fk-x" aria-label="뒤로, 별첩사주 콘텐츠로 돌아가기">뒤로</button><span class="fk-name">갈림길</span></header><main class="fk-body"></main>';
   var before=document.activeElement, hidden=[];
   Array.prototype.forEach.call(document.body.children,function(el){ if(!el.inert&&el.tagName!=='SCRIPT'){ el.inert=true; hidden.push(el); } });
   document.body.appendChild(root); document.body.style.overflow='hidden'; body=root.querySelector('.fk-body');

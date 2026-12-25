@@ -6,22 +6,21 @@
 <title>결제 취소 · 별첩사주</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0; height:100%;}
-  body{
-    font-family:'Noto Sans KR',sans-serif; display:flex; align-items:center; justify-content:center;
-    min-height:100vh; background:linear-gradient(160deg,#252e66 0%,#151b43 55%,#0f1331 100%);
-    color:#f6ecd6; text-align:center; padding:24px; box-sizing:border-box; letter-spacing:-.02em;
-  }
-  .box{max-width:320px;width:100%;line-height:1.7;}
-  h1{margin:0 0 8px;font-family:'Noto Serif KR',serif;font-size:1.25rem;font-weight:600;word-break:keep-all;}
-  p{margin:0 0 6px;font-size:.9375rem;color:#d6d9e6;word-break:keep-all;}
-  .why{margin-bottom:24px;color:#aab1c8;font-size:.875rem;}
-  a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:700;text-decoration:none;box-sizing:border-box;}
-  .go{background:#d9b060;color:#1a1436;margin-bottom:10px;}
-  .home{color:#e9c47a;border:1px solid #ffffff33;}
+  /* 색과 글자는 assets/ui/plain.css와 같은 값 */
+  :root{color-scheme:light;--p-paper:#fff;--p-ink:#17130f;--p-dim:#6b645c;--p-line:#ddd8d0;--p-red:#b3202c;--p-title:'Noto Serif KR',serif;--p-text:'Gowun Batang',serif;--p-ui:'Noto Sans KR',sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--p-paper);color:var(--p-ink);font:400 16px/1.65 var(--p-text);word-break:keep-all}
+  .box{max-width:520px;margin:0 auto;padding:max(72px,18vh) 20px 64px}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--p-red);outline-offset:4px}
   [hidden]{display:none!important;}
+  h1{margin:0;font:700 30px/1.3 var(--p-title);letter-spacing:-.045em}
+  p{margin:16px 0 0}
+  .why{margin-top:8px;color:var(--p-dim);font:400 14px/1.7 var(--p-ui)}
+  .go{display:flex;align-items:center;justify-content:center;width:calc(100% + 40px);min-height:64px;margin:40px -20px 0;padding:8px 20px;border:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui);text-decoration:none}
+  .home{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;font:500 14px/1.5 var(--p-ui);text-underline-offset:4px}
 </style>
 </head>
 <body>

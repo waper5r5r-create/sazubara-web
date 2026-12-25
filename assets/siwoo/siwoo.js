@@ -26,7 +26,7 @@ var root, body, stepsEl, liveEl;
 
 function mount(){
   root=document.createElement('div'); root.className='jt'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','시우의 추천서'); root.tabIndex=-1;
-  root.innerHTML='<div class="jt-wrap"><header class="jt-top"><button type="button" class="jt-x" aria-label="별첩사주 콘텐츠로 돌아가기">‹ 별첩사주</button><div class="jt-steps" role="img" aria-label="4단계 중 0단계"><i></i><i></i><i></i><i></i></div></header><main class="jt-body"></main><p class="jt-live" aria-live="polite"></p></div>';
+  root.innerHTML='<div class="jt-wrap"><header class="jt-top"><button type="button" class="jt-x" aria-label="뒤로, 별첩사주 콘텐츠로 돌아가기">뒤로</button><span class="jt-title">이직·합격 타이밍</span><div class="jt-steps" role="img" aria-label="4단계 중 0단계"></div></header><main class="jt-body"></main><p class="jt-live" aria-live="polite"></p></div>';
   var before=document.activeElement, hidden=[];
   /* 뒤 화면은 키보드·화면 낭독기가 닿지 않게 잠근다 */
   Array.prototype.forEach.call(document.body.children, function(el){ if(!el.inert&&el.tagName!=='SCRIPT'){ el.inert=true; hidden.push(el); } });
@@ -48,7 +48,7 @@ function mount(){
 }
 /* 시우의 말을 화면 낭독기에 한 번 읽어 준다 (태그는 빼고) */
 function speak(lines){ if(!liveEl) return; var t=lines.join(' '); try{ t=new DOMParser().parseFromString(t,'text/html').body.textContent; }catch(e){ t=t.replace(/<[^>]*>/g,''); } liveEl.textContent=''; setTimeout(function(){ liveEl.textContent='시우: '+t; }, 60); }
-function step(n){ var t=stepsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<n); stepsEl.setAttribute('aria-label','4단계 중 '+n+'단계'); }
+function step(n){ stepsEl.setAttribute('aria-label','4단계 중 '+n+'단계'); }
 function top(){ try{ root.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=0; } }
 function bottom(){ try{ root.scrollTo({top:root.scrollHeight,behavior:reduce?'auto':'smooth'}); }catch(e){ root.scrollTop=root.scrollHeight; } }
 
@@ -75,9 +75,9 @@ function scene(img, lines, short){
 }
 /* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
 var PANEL={F1:'F1',F2:'F2',F3:'F3'};
-function panel(img, lines, fx, up){
-  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=3" alt="" loading="lazy" decoding="async">'+(fx?'<span class="fx" aria-hidden="true">'+fx+'</span>':'')+
-    '<figcaption class="bubble'+(up?' up':'')+'">'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
+function panel(img, lines){
+  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=3" alt="" loading="lazy" decoding="async">'+
+    '<figcaption>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
 }
 function wirePanels(){
   var els=body.querySelectorAll('.jt-panel,.jt-card,.jt-letter');
@@ -85,7 +85,7 @@ function wirePanels(){
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); },{threshold:.2});
   els.forEach(function(e){ e.classList.add('rise'); io.observe(e); });
 }
-function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.style.marginTop='14px'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); speak(lines); }
+function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); speak(lines); }
 
 /* 고르기 */
 function choose(box, q, list){
@@ -103,7 +103,7 @@ function ask(box, q, ph, hint, check){
     var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><form class="jt-row"><input class="jt-in" autocomplete="off" placeholder="'+esc(ph)+'"><button class="jt-btn" type="submit">다음</button></form>'+(hint?'<p class="jt-hint">'+esc(hint)+'</p>':'')+'<p class="jt-err" role="alert"></p>';
     box.appendChild(w); var f=w.querySelector('form'), inp=w.querySelector('input'), err=w.querySelector('.jt-err');
     setTimeout(function(){ try{ inp.focus({preventScroll:true}); }catch(e){} }, 300);
-    f.addEventListener('submit',function(ev){ ev.preventDefault(); var v=inp.value.trim(), m=check?check(v):(v?'':'한 글자 이상 적어 주세요.');
+    f.addEventListener('submit',function(ev){ ev.preventDefault(); var v=inp.value.trim(), m=check?check(v):(v?'':'이름이나 별명을 적어 주세요.');
       if (m){ err.textContent=m; return; } inp.disabled=true; f.querySelector('button').disabled=true; done(v); });
   });
 }
@@ -207,20 +207,19 @@ async function showFree(){
   S.two=two; S.from=f.summary&&f.summary.from||1;
   /* 무료 결과는 웹툰처럼: 시우 컷(말풍선) → 내 두 글자 → 올해 흐름 → 여섯 달 달력(한 달만 공개) → 추천서 첫 줄 → 가려 둔 다음 장 */
   body.innerHTML=
-    panel('F1',[nm+'님 사주를 펼쳐 보니…','잠깐, 이건 꼭 먼저 말씀드려야겠어요.'],'!')+
+    panel('F1',[nm+'님 사주를 펼쳐 보니…','잠깐, 이건 꼭 먼저 말씀드려야겠어요.'])+
     '<div class="jt-card jt-chars"><span class="jt-kicker">태어난 날의 두 글자</span>'+
       '<div class="pair"><div><b>'+esc(c.gan)+'</b><small>'+esc(c.ganKr)+' · 나 자신</small></div><div><b>'+esc(c.zhi)+'</b><small>'+esc(c.zhiKr)+' · 내 바탕</small></div></div>'+
       '<h3>「'+esc(f.style.image)+'」</h3>'+paras(f.style.line)+'<p class="sub">바탕에는 '+esc(c.base)+'이 있어요.</p></div>'+
-    panel('F2',['2027년 상반기 흐름도 같이 볼게요.',nm+'님에게 오는 기운은…'],'',true)+
+    panel('F2',['2027년 상반기 흐름도 같이 볼게요.',nm+'님에게 오는 기운은…'])+
     '<div class="jt-card"><span class="jt-kicker">2027 상반기 주제</span><h3>'+esc(f.theme.title)+'</h3>'+paras(f.theme.body)+'</div>'+
     '<div class="jt-card jt-cal"><span class="jt-kicker">2027 상반기 여섯 달</span><div class="months">'+
-      cal.map(function(x){ return x.open?'<div class="m open"><span>'+x.month+'월</span><i aria-hidden="true">★</i><small>좋은 달</small></div>':x.past?'<div class="m past"><span>'+x.month+'월</span><i aria-hidden="true">·</i><small>지나간 달</small></div>':'<div class="m"><span>'+x.month+'월</span><i aria-hidden="true">?</i><small>봉투 안에</small></div>'; }).join('')+
+      cal.map(function(x){ return x.open?'<div class="m open"><span>'+x.month+'월</span><small>좋은 달</small></div>':x.past?'<div class="m past"><span>'+x.month+'월</span><small>지나간 달</small></div>':'<div class="m"><span>'+x.month+'월</span><small>봉투 안에</small></div>'; }).join('')+
       '</div>'+(open?'<p class="reveal"><b>'+open.month+'월</b> 「'+esc(open.title)+'」</p>':'')+
       '<p>'+(two?'좋은 달은 두 번, 조심할 달은 한 번 있어요. 그중 '+(open?open.month+'월 하나만':'하나만')+' 먼저 알려 드릴게요. 나머지 좋은 달과 조심할 달, 서류 내기·면접 보기 좋은 날짜는 봉투 안에 있어요.':'상반기에 남은 좋은 달은 한 번이에요. '+(trap?'조심할 달 한 번과 ':'')+'서류 내기·면접 보기 좋은 날짜는 봉투 안에 있어요.')+'</p></div>'+
-    panel('F3',['그래서 '+nm+'님 추천서 첫 줄은','이렇게 적었어요.'],'',true)+
+    panel('F3',['그래서 '+nm+'님 추천서 첫 줄은','이렇게 적었어요.'])+
     '<div class="jt-letter">'+esc(f.firstLine)+'</div>'+
-    '<div class="jt-card jt-blur" aria-hidden="true"><span class="jt-kicker">다음 줄</span><p>지원 동기 — 지금 마음이 움직이는 이유를 사주로 짚고, 추천서 둘째 줄을 적어요.</p><p>추천 일자 — ○월 ○○일, ○월 ○○일, ○월 ○○일</p><em>봉투를 열면 이어서 볼 수 있어요</em></div>'+
-    '<div style="margin-top:18px"><button type="button" class="jt-btn gold jt-next">'+(two?'좋은 두 달과 날짜 보기':'좋은 날짜 보기')+'</button></div>';
+    '<div class="jt-go"><button type="button" class="jt-btn gold jt-next">'+(two?'좋은 두 달과 날짜 보기':'좋은 날짜 보기')+'</button></div>';
   wirePanels(); top();
   body.querySelector('.jt-next').addEventListener('click', showPay);
 }
@@ -228,10 +227,10 @@ async function showFree(){
 function showPay(){
   step(4);
   var box=scene('S4',['나머지 줄과 날짜는 이 봉투 안에 담아 두었어요.',(S.two===false?'좋은 달에 꺼내 보시면 좋겠어요.':'좋은 두 달에 꺼내 보시면 좋겠어요.')]);
-  box.innerHTML='<div class="jt-peek" aria-hidden="true"><span class="jt-kicker">추천 일자 미리보기</span><div class="rows"><p><b>○월 ○○일 (○)</b> 서류 내기 좋은 날</p><p><b>○월 ○○일 (○)</b> 면접 보기 좋은 날</p><p><b>○월 ○○일 (○)</b> 연락하기 좋은 날</p></div><em>봉투를 열면 내 사주로 고른 날짜가 보여요</em></div><div class="jt-locked"><p>봉투 안에 든 것</p><ol>'+
-    '<li>추천 대상자 — 위 글자와 아래 글자가 말하는 나</li><li>지원 동기 — 지금 마음이 움직이는 이유</li><li>추천 시기 — '+(S.from>2?'2027년 '+(S.from===6?'5월과 6월':(S.from-1)+'월부터 6월까지'):'2027 상반기 여섯 달')+'</li>'+
-    '<li>추천 일자 — 서류·면접·연락하기 좋은 날짜</li><li>면접관에게 전할 말 — 분야별 면접 준비</li><li>처우 의견 — 연봉과 조건</li><li>봉인 — 완성된 추천서와 시우의 편지</li></ol></div>'+
-    '<div class="jt-pay"><ul class="jt-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>봉투 안 이야기</span></li><li><b>추천 일자</b><span>서류·면접·연락</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="jt-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="jt-err" role="status"></p></div>';
+  box.innerHTML='<div class="jt-locked"><p>봉투 안에 든 것</p><ol>'+
+    '<li><b>추천 대상자</b><span>위 글자와 아래 글자가 말하는 나</span></li><li><b>지원 동기</b><span>지금 마음이 움직이는 이유</span></li><li><b>추천 시기</b><span>'+(S.from>2?'2027년 '+(S.from===6?'5월과 6월':(S.from-1)+'월부터 6월까지'):'2027 상반기 여섯 달')+'</span></li>'+
+    '<li><b>추천 일자</b><span>서류·면접·연락하기 좋은 날짜</span></li><li><b>면접관에게 전할 말</b><span>분야별 면접 준비</span></li><li><b>처우 의견</b><span>연봉과 조건</span></li><li><b>봉인</b><span>완성된 추천서와 시우의 편지</span></li></ol></div>'+
+    '<div class="jt-pay"><ul class="jt-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>봉투 안 이야기</span></li><li><b>추천 일자</b><span>서류·면접·연락</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="jt-btn gold jt-open">7,900원 결제하기</button><small>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small><small class="jt-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+(G.PAY_LOGIN_NOTE||'')+'</small><p class="jt-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="jt-err" role="status"></p></div>';
   var btn=box.querySelector('.jt-open'), msg=box.querySelector('.jt-err');
   btn.addEventListener('click',function(){ openPaid({btn:btn,msg:msg}); });
 }
@@ -256,7 +255,7 @@ function blockHtml(b){
   if (b.t==='box') return '<div class="jt-box">'+paras(b.text)+'</div>';
   if (b.t==='sec') return '<section class="jt-sec"><h3>'+esc(b.head)+'</h3>'+paras(b.text)+'</section>';
   if (b.t==='note') return '<p class="jt-note">'+esc(b.text)+'</p>';
-  if (b.t==='list'&&b.head==='완성된 추천서') return '<div class="jt-final"><ol>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><span class="jt-seal" aria-label="금별 봉인"></span></div>';
+  if (b.t==='list'&&b.head==='완성된 추천서') return '<div class="jt-final"><ol>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol></div>';
   if (b.t==='list') return '<div class="jt-list"><p>'+esc(b.head)+'</p><ul>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
   if (b.t==='steps') return '<div class="jt-steps-list"><p>'+esc(b.head)+'</p><dl>'+b.items.map(function(x){ return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'; }).join('')+'</dl></div>';
   if (b.t==='qa') return '<section class="jt-sec jt-qa"><h3>'+esc(b.head)+'</h3>'+b.items.map(function(x){ return '<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'; }).join('')+'</section>';

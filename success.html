@@ -6,32 +6,33 @@
 <title>결제 확인 중 · 별첩사주</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0; height:100%;}
-  body{
-    font-family:'Noto Sans KR',sans-serif; display:flex; align-items:center; justify-content:center;
-    height:100vh; background:radial-gradient(1.2px 1.2px at 14% 22%,#fff9 50%,transparent 52%),radial-gradient(1px 1px at 30% 72%,#fff6 50%,transparent 52%),radial-gradient(1.4px 1.4px at 52% 14%,#ffe9b0aa 50%,transparent 52%),radial-gradient(1px 1px at 70% 60%,#fff7 50%,transparent 52%),radial-gradient(1.2px 1.2px at 86% 28%,#fff8 50%,transparent 52%),linear-gradient(160deg,#252e66 0%,#151b43 55%,#0f1331 100%);
-    color:#f6ecd6; text-align:center; padding:24px; box-sizing:border-box; letter-spacing:-.02em;
-  }
-  .box{max-width:320px;line-height:1.7;}
-  #msg{margin:0 0 20px;font-family:'Noto Serif KR',serif;font-size:1.125rem;font-weight:600;word-break:keep-all;}
-  button{border:0;border-radius:14px;min-height:48px;background:#d9b060;color:#1a1436;padding:0 22px;font:inherit;font-weight:700;cursor:pointer;}
-  /* 확인하는 동안 별이 천천히 숨 쉬듯 움직여요 */
-  .spin{width:56px;height:56px;margin:0 auto 24px;animation:breathe 2.4s ease-in-out infinite;}
-  .spin svg{display:block;width:100%;height:100%;}
-  @keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.86)}}
-  @media (prefers-reduced-motion: reduce){.spin{animation:none}}
-  a{color:#e9c47a; text-decoration:underline; text-underline-offset:4px; font-weight:700;}
-  .help{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff22;font-size:.875rem;color:#c9cde0;word-break:keep-all;}
-  .help p{margin:0 0 8px;}
-  .help .order{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8125rem;color:#f6ecd6;word-break:break-all;user-select:all;-webkit-user-select:all;}
+  /* 색과 글자는 assets/ui/plain.css와 같은 값 */
+  :root{color-scheme:light;--p-paper:#fff;--p-ink:#17130f;--p-dim:#6b645c;--p-line:#ddd8d0;--p-red:#b3202c;--p-title:'Noto Serif KR',serif;--p-text:'Gowun Batang',serif;--p-ui:'Noto Sans KR',sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--p-paper);color:var(--p-ink);font:400 16px/1.65 var(--p-text);word-break:keep-all}
+  .box{max-width:520px;margin:0 auto;padding:max(72px,18vh) 20px 64px}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--p-red);outline-offset:4px}
   [hidden]{display:none!important;}
+  #msg{margin:0;font:700 30px/1.3 var(--p-title);letter-spacing:-.045em}
+  /* 확인하는 동안 줄 하나가 천천히 지나간다 */
+  .spin{position:relative;height:1px;margin-bottom:40px;overflow:hidden;background:var(--p-line)}
+  .spin::after{content:'';position:absolute;inset:0;width:30%;background:var(--p-red);animation:pass 1.6s ease-in-out infinite}
+  @keyframes pass{from{transform:translateX(-100%)}to{transform:translateX(334%)}}
+  @media (prefers-reduced-motion:reduce){.spin::after{animation:none}}
+  button{display:flex;align-items:center;justify-content:center;width:calc(100% + 40px);min-height:64px;margin:40px -20px 0;padding:8px 20px;border:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui);cursor:pointer}
+  #back{margin:16px 0 0;text-align:center}
+  #back a,.help a{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1.5 var(--p-ui);text-underline-offset:4px}
+  .help{margin-top:40px;padding-top:24px;border-top:1px solid var(--p-line);color:var(--p-dim);font:400 14px/1.7 var(--p-ui)}
+  .help p{margin:0 0 8px}
+  .help .order{color:var(--p-ink);font-size:16px;word-break:break-all;user-select:all;-webkit-user-select:all}
 </style>
 </head>
 <body>
   <div class="box">
-    <div class="spin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600Z" fill="#f3cf80"/></svg></div>
+    <div class="spin" aria-hidden="true"></div>
     <p id="msg">결제를 확인하고 있어요...</p>
     <button type="button" id="retry" hidden>결제 확인 다시 시도</button>
     <p id="back" hidden><a href="/">홈으로 돌아가기</a></p>

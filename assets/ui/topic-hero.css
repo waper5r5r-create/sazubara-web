@@ -1,0 +1,35 @@
+/* 연애·재물·직업·결혼 첫 화면. 같은 글씨와 간격을 쓰고, 장면의 자르기와 글 자리만 서로 다르다. */
+.topic-hero{position:relative;overflow:hidden}
+.topic-hero img{display:block;width:100%;object-fit:cover}
+.topic-hero-words{padding:24px 20px 0}
+.topic-hero h2{margin:0;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em;text-wrap:balance}
+.is-plain .topic-hero p{margin:8px 0 0}
+.is-plain .topic-hero .note{margin-top:16px}
+.topic-hero .note b{color:var(--p-ink)}
+/* 표지의 제목 글씨를 여기서 한 번만 이어받는다 */
+.is-plain .topic-hero .topic-hero-title{position:absolute;z-index:1;margin:0;color:#fff;word-break:keep-all}
+/* 연애: 영상 칸, 글은 그림 아래 */
+.topic-hero .sv{aspect-ratio:39/32}
+/* 재물: 글이 먼저, 동전을 튕기는 장면이 아래 */
+.topic-hero.is-wealth{display:flex;flex-direction:column-reverse}
+.topic-hero.is-wealth img{margin-top:24px;aspect-ratio:1}
+/* 그림 아래쪽 어두운 조끼 위에 */
+.is-plain .is-wealth .topic-hero-title{left:20px;bottom:16px;font:700 64px/1 var(--p-title);letter-spacing:-.06em}
+/* 직업: 펼친 지도 위로 글이 이어진다 */
+.topic-hero.is-career img{height:540px;object-position:44% 0;-webkit-mask-image:linear-gradient(#000 52%,transparent 86%);mask-image:linear-gradient(#000 52%,transparent 86%)}
+.topic-hero.is-career .topic-hero-words{position:relative}
+/* 흰 지도 위에 먹빛으로 */
+.is-plain .is-career .topic-hero-title{position:relative;margin:-200px 20px 0;color:var(--p-ink);font:700 64px/1 var(--p-title);letter-spacing:-.06em}
+.topic-hero.is-career .topic-hero-words{margin-top:0;padding-top:16px}
+/* 결혼: 밤 장면을 가득 채우고 글을 그 안에 */
+.topic-hero.is-marriage{display:grid;grid-template-rows:1fr auto auto;background:#0d0a18;color:#fff}
+.topic-hero.is-marriage img{grid-area:1/1/4/2;height:640px;object-position:48% 0;-webkit-mask-image:linear-gradient(#000 40%,transparent 84%);mask-image:linear-gradient(#000 40%,transparent 84%)}
+.is-plain .topic-hero.is-marriage .topic-hero-title{position:relative;grid-area:2/1;margin:0 20px}
+.topic-hero.is-marriage .topic-hero-words{position:relative;grid-area:3/1;padding:40px 20px 24px}
+.topic-hero.is-marriage .note{color:#d5d0de}
+.topic-hero.is-marriage .note b{color:#fff}
+/* 달빛 옆, 글 바로 위 */
+.is-plain .is-marriage .topic-hero-title{font:400 112px/.8 'Nanum Brush Script',cursive;-webkit-text-stroke:1.5px currentColor}
+/* 첫 화면에 인물이 이미 있으므로 본문의 인사 장면은 뺀다 */
+.has-topic-hero :is(.wolha-talk>.wolha-scene:first-child,.skel-cover){display:none}
+@media(min-width:768px){.topic-hero.is-wealth img{aspect-ratio:auto;height:560px;object-position:50% 20%}.topic-hero.is-career img{height:640px}.topic-hero.is-marriage img{height:720px}}

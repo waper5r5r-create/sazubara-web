@@ -1,70 +1,62 @@
-/* 이안의 비밀: 그림이 화면 끝까지 차는 세로 스크롤 화면. 글은 짧게, 이안의 말만. */
-.ian-page,.ian-page .ian{background:#10131c;color:#fff6e8}
-.report-page-body.ian{padding:0 0 56px;font-family:var(--font-body);word-break:keep-all;overflow-wrap:break-word}
-.ian img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
-.ian-cut{position:relative;margin:0;overflow:hidden;background:#1b1f2c}
-.ian-line{position:absolute;left:6%;right:6%;margin:0;font-family:var(--font-serif-heading);font-weight:500;font-size:1.0625rem;line-height:1.55;text-shadow:0 1px 3px #000,0 1px 12px #000c}
-.ian-line{left:0;right:0;padding:22px 6% 26px;background:linear-gradient(180deg,#000a,#0000)}
-.ian-line.at-t{top:0}
-.ian-line.at-b{bottom:0;padding:26px 6% 22px;background:linear-gradient(0deg,#000a,#0000)}
-.ian-sec{scroll-margin-top:52px}
-.ian-say{margin:0;padding:30px 26px;text-align:center;font-family:var(--font-serif-heading);font-weight:500;font-size:1.0625rem;line-height:1.65}
-.ian-say.tone-room{background:#dfe3ec;color:#1a2030}
-.ian-say.tone-night{background:#160c05}
-.ian-say.tone-soft{background:#10131c;color:#ffffffd0;font-size:.9375rem}
-.ian-big{margin:0;padding:60px 26px;text-align:center;background:#10131c;font-family:var(--font-serif-heading);font-weight:700;font-size:1.5rem;line-height:1.45}
-.ian-sfx{margin:0;padding:28px 26px;text-align:center;font-size:.875rem;color:#ffffffb0}
-.ian-chapter{padding:54px 26px 30px;text-align:center;background:#10131c}
-.ian-chapter small{display:block;margin-bottom:8px;font-size:.75rem;color:#9db8ee}
-.ian-chapter h2{margin:0;font-family:var(--font-serif-heading);font-size:1.5rem;line-height:1.35;color:#fff6e8}
-.ian-door{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:2;min-height:48px;padding:0 28px;border:1px solid #e9b87288;border-radius:24px;background:#10131ccc;color:#fff6e8;font-family:var(--font-serif-heading);font-size:1rem;cursor:pointer}
-.ian-chart{padding:30px 20px;background:#dfe3ec;color:#1a2030;text-align:center}
-.ian-chart>p{margin:0 0 14px;font-family:var(--font-serif-heading);font-weight:700;font-size:1.0625rem}
-.ian-chart>small{display:block;margin-top:12px;font-size:.75rem;color:#4a5268}
-.ian-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.ian-pillars>div{display:flex;flex-direction:column;gap:6px}
-.ian-pillars small{font-size:.75rem;color:#4a5268}
-.ian-pillars b{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:66px;border-radius:10px;background:#10131c;color:#fff6e8;font-family:var(--font-serif-heading);font-size:1.375rem;font-weight:700}
-.ian-pillars .is-me b:first-of-type{outline:2px solid #3f6fc4}
-.ian-pillars b.is-hot{background:#8c1f2d;box-shadow:0 0 16px #c9354a88}
-.ian-pillars em{margin-top:2px;font-style:normal;font-family:var(--font-body);font-size:.6875rem;font-weight:500;color:#ffd9cf}
-.ian-pillars .is-empty b{background:#c6ccd9;color:#4a5268;font-size:.8125rem}
-.ian-hold{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 24px 52px;background:#dfe3ec;color:#1a2030;text-align:center}
-.ian-strip{position:relative;width:88px;height:230px;padding:0;border:1px solid #b9c0d0;border-radius:4px;background:#fff;box-shadow:0 12px 26px #10131c33;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
-.ian-strip i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#3f6fc4,#3f6fc400);transition:height .25s}
-.ian-strip.is-on i{height:100%;transition:height 1.2s linear}
-.ian-strip b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-serif-heading);font-weight:500;writing-mode:vertical-rl;letter-spacing:.2em;color:#3a4358}
-.ian-hold p{margin:0;font-size:.875rem;color:#4a5268}
-.ian-hold.is-done{display:none}
+/* 이안의 비밀: 그림과 이안의 말이 끊김 없이 이어지는 어두운 한 장. 틀은 plain.css의 읽기 화면을 쓴다 */
+.report-page.ian-page{--p-paper:#10131c;--p-ink:#fff6e8;--p-dim:#b9bfcc;--p-line:#3a3f4e;--p-mark:#ff8f8f;color-scheme:dark}
+.report-page.ian-page>.report-page-body{padding:0 0 80px}
+.ian-page .ian-cut{position:relative;overflow:hidden}
+.ian-page .ian img{display:block;width:100%;height:100%;object-fit:cover}
+.ian-page .ian-line{position:absolute;left:0;right:0;padding:24px 20px 40px;color:#fff;font:400 20px/1.5 var(--p-text)}
+.ian-page .ian-line.at-t{top:0;background:linear-gradient(#000c,#0000)}
+.ian-page .ian-line.at-b{bottom:0;padding:40px 20px 24px;background:linear-gradient(#0000,#000c)}
+.ian-page .ian-sec{scroll-margin-top:56px}
+.ian-page .ian-say{padding:24px 20px;font-size:20px;line-height:1.5}
+.ian-page .ian-say.tone-soft,.ian-page .ian-sfx{color:var(--p-dim);font-size:16px;line-height:1.75}
+.ian-page .ian-sfx{padding:16px 20px}
+.ian-page .ian-big{padding:64px 20px;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.ian-page .ian-chapter{padding:72px 20px 24px}
+.ian-page .ian-chapter h2{margin-top:4px;font-size:48px;line-height:1.15;letter-spacing:-.055em}
+.ian-page :is(.ian-chapter small,.ian-chart>small,.ian-pillars small,.ian-hold p,.ian-note,.ian-foot,dt){color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+.ian-page .ian-door{display:block;width:100%;min-height:64px;border:0;background:var(--p-red);color:#fff;font:700 16px/1.5 var(--p-ui);cursor:pointer}
+.ian-page .ian-door[hidden]{display:none}
+/* 사주팔자 */
+.ian-page .ian-chart{padding:40px 20px}
+.ian-page .ian-pillars{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0}
+.ian-page .ian-pillars>div{padding-left:12px;border-left:1px solid var(--p-line)}
+.ian-page .ian-pillars>div:first-child{padding-left:0;border:0}
+.ian-page .ian-pillars b{display:block;font:700 30px/1.35 var(--p-title)}
+.ian-page .ian-pillars .is-empty b{color:var(--p-dim);font-size:20px;line-height:45px}
+.ian-page .ian-pillars .is-hot{color:var(--p-mark)}
+.ian-page .ian-pillars em{display:block;font:400 14px/1.6 var(--p-ui)}
+/* 시향지 */
+.ian-page .ian-hold{display:grid;justify-items:center;gap:16px;padding:40px 20px 64px}
+.ian-page .ian-hold.is-done{display:none}
+.ian-page .ian-strip{position:relative;width:88px;height:232px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.ian-page .ian-strip i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#3f6fc4,#3f6fc400);transition:height .25s}
+.ian-page .ian-strip.is-on i{height:100%;transition:height 1.2s linear}
+.ian-page .ian-strip b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#17130f;font:700 20px/1 var(--p-title);writing-mode:vertical-rl;letter-spacing:.1em}
+.ian-page .ian-strip:focus-visible{outline:2px solid var(--p-mark);outline-offset:4px}
 .ian-smoke{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:0;background:radial-gradient(circle at 30% 30%,#ffe3b0,transparent 45%),radial-gradient(circle at 70% 60%,#c9803f,transparent 50%),#1c0f06;transition:opacity .7s}
 .ian-smoke.is-on{opacity:1}
-.ian-offer{padding:0 22px 44px;background:#dfe3ec;color:#1a2030;text-align:center}
-.ian-offer .ian-offer-art{height:auto;width:calc(100% + 44px);margin:0 -22px 24px}
-.ian-offer h2{margin:0 0 8px;font-family:var(--font-serif-heading);font-size:1.375rem;line-height:1.4;color:#1a2030}
-.ian-offer>p{margin:0;font-size:.9375rem;line-height:1.7}
-.ian-teasers{display:grid;gap:10px;margin:22px 0;padding:0;list-style:none;text-align:left}
-.ian-teasers li{padding:13px 14px;border-radius:12px;background:#10131c;color:#fff6e8;font-size:.875rem;line-height:1.5}
-.ian-teasers b{display:block;margin-bottom:2px;font-size:.9375rem}
-.ian-teasers span{color:#c9d6f2}
-.ian-offer .ian-note{margin-top:12px;font-size:.75rem;line-height:1.6;color:#4a5268}
-.ian-offer .ian-note a{color:inherit}
-.ian-card{margin:0;padding:44px 26px;text-align:center;background:#160c05}
-.ian-card h3{margin:0 0 18px;font-family:var(--font-serif-heading);font-size:1.25rem;color:#fff6e8}
-.ian-card dl{display:grid;gap:10px;margin:0 auto;max-width:280px}
-.ian-card dl div{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid #ffffff2e}
-.ian-card dt{font-size:.8125rem;color:#e9b872}
-.ian-card dd{margin:0;font-family:var(--font-serif-heading)}
-.ian-real{padding:34px 26px 38px;background:#1a1f2d;border-top:1px solid #ffffff1a}
-.ian-real-head{margin:0 0 18px;font-family:var(--font-serif-heading);font-size:1.125rem;font-weight:700;color:#fff6e8}
-.ian-real div+div{margin-top:18px}
-.ian-real h3{margin:0 0 6px;font-family:var(--font-body);font-size:.8125rem;font-weight:700;color:#e9b872}
-.ian-real div p{margin:0;font-size:.9688rem;line-height:1.75;color:#ffffffe0}
-.ian-card h4{margin:30px 0 14px;font-family:var(--font-serif-heading);font-size:1rem;font-weight:700;color:#fff6e8}
-.ian-card dl.ian-card-sum{max-width:320px;text-align:left}
-.ian-card-sum dd{text-align:right}
-.ian-save{display:block;width:100%;max-width:320px;min-height:48px;margin:30px auto 0;border:1px solid #e9b87288;border-radius:24px;background:transparent;color:#fff6e8;font-family:var(--font-body);font-size:.9375rem;font-weight:700;cursor:pointer}
-.ian-save:disabled{opacity:.5}
-.ian-foot{margin:0;padding:24px 22px 0;font-size:.75rem;line-height:1.6;color:#ffffffa0;text-align:center}
+/* 현실 풀이와 요약 */
+.ian-page .ian-real,.ian-page .ian-card{padding:40px 20px 64px}
+.ian-page .ian-real-head{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+.ian-page .ian-real div{padding-top:24px}
+.ian-page :is(.ian-real,.ian-card) h3{font-size:20px}
+.ian-page .ian-card h3{font-size:30px;line-height:1.35;letter-spacing:-.045em}
+.ian-page .ian-card h4{padding-top:24px}
+.ian-page .ian-card dl{padding-top:16px}
+.ian-page .ian-card dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--p-line)}
+.ian-page .ian-save{margin-top:24px}
+.ian-page .ian-save:disabled{opacity:.5}
+/* 결제 칸 */
+.ian-page .ian-offer{padding:0 20px}
+.ian-page .ian-offer .ian-offer-art{width:calc(100% + 40px);margin:0 -20px 24px}
+.ian-page .ian-offer h2+p{margin-top:16px}
+.ian-page .ian-teasers{padding:16px 0 24px}
+.ian-page .ian-teasers li{padding:16px 0;border-top:1px solid var(--p-line)}
+.ian-page .ian-teasers :is(b,span){display:block}
+.ian-page .ian-teasers span{color:var(--p-dim)}
+.report-page.ian-page .offer-facts{flex-wrap:wrap;gap:4px 24px}
+.ian-page .ian-foot{padding:40px 20px 0}
 .ian-rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .ian-rv.is-in{opacity:1;transform:none}
+@media(min-width:1024px){.report-page.is-plain.ian-page{--pc-l:max(20px,calc((100% - 520px)/2))}.report-page.ian-page>.report-page-body{width:520px}.report-page.ian-page .reader-cta{width:520px}}
 @media(prefers-reduced-motion:reduce){.ian-rv{opacity:1;transform:none;transition:none}.ian-smoke{transition:none}}

@@ -232,7 +232,7 @@ async function fxLedger(r){
 }
 function lineSvg(line, draw){
   var path={tied:'M20 30 C 90 5, 150 55, 220 30',cut:'M20 30 C 60 18, 90 40, 108 30 M132 30 C 150 22, 180 42, 220 30',tangled:'M20 30 C 60 0, 80 60, 120 30 C 150 5, 160 55, 130 40 C 110 30, 170 20, 220 30',plain:'M20 30 C 90 45, 150 45, 220 30',unknown:'M20 30 C 60 30, 80 30, 110 30'}[line];
-  return '<svg class="ys-line is-'+line+(draw?' draw':'')+'" viewBox="0 0 240 60" aria-hidden="true"><defs><filter id="ysBrush'+line+'" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><circle class="dot" cx="20" cy="30" r="3.4"/><circle class="dot" cx="220" cy="30" r="3.4"/><path pathLength="1" filter="url(#ysBrush'+line+')" d="'+path+'"/></svg>';
+  return '<svg class="ys-line ln-'+line+(draw?' draw':'')+'" viewBox="0 0 240 60" aria-hidden="true"><defs><filter id="ysBrush'+line+'" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><circle class="dot" cx="20" cy="30" r="3.4"/><circle class="dot" cx="220" cy="30" r="3.4"/><path pathLength="1" filter="url(#ysBrush'+line+')" d="'+path+'"/></svg>';
 }
 async function fxLine(P){
   var l=layer('ys-fx ys-fx-line',stillHtml('v6-ink-line')+'<div class="ys-sheet"><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(SYMBOL[S.me.day.gan])+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName)+'</b><small>'+esc(SYMBOL[S.them.day.gan])+'</small></span></div><p class="ys-sheet-say">'+esc(LINE_TEXT[P.line])+'</p></div>'+sparks(8));
@@ -274,7 +274,7 @@ function fxEntry(P){
   var SE=G.StoryEntry; if (!SE||!SE.wanted('se-yeonseo')) return Promise.resolve();
   var them=S.them?(S.themName||'그 사람'):'';
   return new Promise(function(res){
-    var fx=SE.start(root,{key:'se-yeonseo',theme:'yeonseo',fx:'fox',label:'연서가 장부 한 장을 펼쳐 주는 장면',who:'연서',tap:'화면을 누르면 장부를 넘겨요',
+    var fx=SE.start(root,{key:'se-yeonseo',next:'/assets/yeonseo/T1.webp',theme:'yeonseo',fx:'fox',label:'연서가 장부 한 장을 펼쳐 주는 장면',who:'연서',tap:'화면을 누르면 장부를 넘겨요',
       shots:[{src:'/assets/yeonseo/T3.webp',alt:'달밤, 장부를 내미는 여우 연서',pos:'50% 35%'},{src:'/assets/yeonseo/F05.webp',alt:'여우불 아래 펼쳐진 장부',pos:'50% 30%'}],
       faces:[{src:FACE,size:'367px auto',pos:'-112px -38px'},{src:FACE,size:'367px auto',pos:'-294px -38px'}],
       lines:[S.name+josa(S.name,'아','야')+', 네 장부 한 장을 펼쳐 볼게.', them?'어디 보자… '+them+josa(them,'이랑','랑')+' 너 사이에 줄이 하나 있어.':'어디 보자… 네 쪽 장부부터 읽어 줄게.'],
@@ -412,15 +412,15 @@ function calendarHtml(D){
   if (rest) html+='<details class="ys-more-months"><summary>다른 달도 보기'+(restHidden?' · 연기에 가린 날 '+restHidden+'개':'')+'</summary>'+rest+'</details>';
   return html;
 }
-/* 일간 상징: symbols.webp(5칸×2줄)에서 내 칸만 잘라 보여 준다 */
+/* 일간 상징: symbols.webp(5칸×2줄)에서 내 칸의 액자 안쪽만 잘라 보여 준다 */
 var GAN_ORDER='甲乙丙丁戊己庚辛壬癸';
-function symbolHtml(gan){ var i=GAN_ORDER.indexOf(gan); return '<div class="ys-symbol has-art" style="background-position:'+((i%5)*25)+'% '+(i<5?0:100)+'%"><b>'+esc(SYMBOL[gan])+'</b></div>'; }
+function symbolHtml(gan){ var i=GAN_ORDER.indexOf(gan); return '<div class="ys-symbol has-art" style="background-position:'+(2.5+(i%5)*23.8)+'% '+(i<5?20.75:79)+'%"><b>'+esc(SYMBOL[gan])+'</b></div>'; }
 function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
 
 function showResult(P, D){
   clearInput(); chat.style.display='none';
   var first=D.lights[0], meSym=SYMBOL[S.me.day.gan], themSym=S.them?SYMBOL[S.them.day.gan]:'?';
-  var page='<div class="ys-page"><p class="ys-kicker dark">'+esc(S.name)+'의 장부 · 한 페이지</p><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(meSym)+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName||'그 사람')+'</b><small>'+esc(themSym)+'</small></span></div>'+
+  var page='<div class="ys-page"><p class="ys-kicker">'+esc(S.name)+'의 장부 · 한 페이지</p><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(meSym)+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName||'그 사람')+'</b><small>'+esc(themSym)+'</small></span></div>'+
     '<p class="ys-say">"'+esc(LINE_TEXT[P.line])+'"</p>'+(P.rel?'<p class="ys-basis">근거 · 두 사람의 연인 자리(일지) '+esc(S.me.day.zhiKr||S.me.day.zhi)+' · '+esc(S.them.day.zhiKr||S.them.day.zhi)+'</p>':'')+'</div>';
   var cal='<div class="ys-calwrap"><div class="ys-gauge"><p>앞으로 90일, 여우불의 세기</p><div class="ys-bar"><i style="width:'+D.gauge+'%"></i></div></div>'+
     (first?'<p class="ys-cal-first">가장 가까운 날은 <b>'+fmt(first.date)+'</b>. '+(D.lights.length>1?'나머지 '+(D.lights.length-1)+'개는 연기에 가려 있어.':'')+'</p>':'<p class="ys-cal-first">90일 안에는 여우불이 잘 안 켜져. 왜 그런지는 장부 7장에 적어 뒀어.</p>')+
@@ -428,7 +428,7 @@ function showResult(P, D){
   var pay='<div class="ys-paywall"><div class="ys-pn-art" data-img="T2" style="background-image:'+artUrl('T2')+'">'+sparks(10)+'</div>'+
     '<div class="ys-bb round tr">나머지 일곱 장은 봉인해 뒀어. 풀어 볼래?</div>'+
     '<div class="ys-locked"><p>장부의 나머지 일곱 장</p><ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li></ul></div>'+
-    '<div class="ys-pay"><ul class="ys-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>남은 장부</span></li><li><b>부적 1장</b><span>여우의 부적</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</p><p class="ys-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="ys-proto" role="status"></p></div></div>';
+    '<div class="ys-pay"><ul class="ys-facts" aria-label="결제하면 받는 것"><li><b>7장</b><span>남은 장부</span></li><li><b>부적 1장</b><span>여우의 부적</span></li><li><b>1년</b><span>다시 보기</span></li></ul><button type="button" class="ys-open-paid">장부 전체 보기 · 9,900원</button><p>결제 즉시 제공 · 결제일로부터 1년간 다시 보기</p><p class="ys-refund">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+(G.PAY_LOGIN_NOTE||'')+'</p><p class="ys-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="ys-proto" role="status"></p></div></div>';
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},
@@ -468,7 +468,7 @@ function blockHtml(b){
   if (b.t==='steps') return '<section class="ys-sec"><h3>'+esc(b.head)+'</h3><ol class="ys-steps">'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol></section>';
   if (b.t==='qa') return '<section class="ys-sec ys-qa"><h3>'+esc(b.head)+'</h3>'+b.items.map(function(x){ return '<details><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'; }).join('')+'</section>';
   if (b.t==='note') return '<p class="ys-note">'+esc(b.text)+'</p>';
-  if (b.t==='lines') return '<div class="ys-letters"><p>첫 문장 예시</p>'+b.items.map(function(x){ return '<div class="ys-b me">'+esc(x)+'</div>'; }).join('')+'</div>';
+  if (b.t==='lines') return '<div class="ys-letters"><p>첫 문장 예시</p>'+b.items.map(function(x){ return '<div class="ys-line-ex">'+esc(x)+'</div>'; }).join('')+'</div>';
   if (b.t==='list') return '<div class="ys-signs"><p>'+esc(b.head)+'</p><ul>'+b.items.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
   if (b.t==='charm') return '<div class="ys-charm"><p>'+esc(b.text)+'</p><small>저장해서 배경화면으로 써도 좋아.</small></div>';
   if (b.t==='days') return '<div class="ys-daylist">'+b.lights.map(function(x,i){ return '<div class="ys-day fire"><b>'+(i+1)+'번째 여우불 · '+esc(x.md)+'</b><small>'+esc(x.gz)+'일</small>'+paras(x.text)+'</div>'; }).join('')+
@@ -494,7 +494,7 @@ async function openPaid(P,D,prev){
   if (prev){ prev.classList.add('out'); setTimeout(function(){ prev.remove(); }, reduce?0:450); }
   var panels=[{ratio:'2/3', img:'T3', label:'T3', bubbles:[{type:'round',text:'좋아. 이제 장부 전부 펼쳐 줄게.',pos:'tl'}]}];
   ch.forEach(function(c){
-    panels.push({html:'<div class="ys-chap"><div class="ys-chap-art" style="background-image:'+artUrl(c.img)+'"><span>'+(c.no?c.no+'장':'덤')+'</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</div>', frameless:true});
+    panels.push({html:'<div class="ys-chap"><div class="ys-chap-art" style="background-image:'+artUrl(c.img)+'"></div><div class="ys-chap-h"><span>'+(c.no?c.no+'장':'덤')+'</span><h2>'+esc(c.title)+'</h2></div>'+c.blocks.map(blockHtml).join('')+'</div>', frameless:true});
   });
   if (typeof G.reviewSlot === 'function') panels.push({html: G.reviewSlot('20271201-7a3e-4f1b-9c62-5d8e0b4a1f73'), frameless: true});
   comic(panels); return true;
