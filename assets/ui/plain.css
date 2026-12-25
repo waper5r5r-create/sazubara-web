@@ -118,7 +118,10 @@ body,.app{background:var(--p-paper)}
 /* 사주 결과: 여덟 글자를 크게, 풀이는 한 줄로 이어지는 글 */
 #saju-result{color:var(--p-ink);font:400 16px/1.75 var(--p-text);word-break:keep-all}
 #saju-result h1,#saju-result h2,#saju-result h3,#saju-result p,#saju-result ol,#saju-result ul{margin:0;padding:0;list-style:none}
-#saju-result h1,#saju-result h2{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+#saju-result h1,#saju-result h2,#saju-result .rs-self{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
+#saju-result h1,#saju-result .portrait-title{font-size:20px;line-height:1.5;letter-spacing:-.03em}
+#saju-result .rs-self{padding:0 20px 24px;text-wrap:pretty}
+#saju-result .portrait-title{padding:0 20px 8px}
 #saju-result h3{font:700 20px/1.5 var(--p-title);letter-spacing:-.03em}
 #saju-result b{font-weight:700}
 #saju-result .note{font:400 14px/1.6 var(--p-ui)}
@@ -144,8 +147,8 @@ body,.app{background:var(--p-paper)}
 .ph-cols{display:grid;grid-template-columns:repeat(4,1fr)}
 .ph-col{display:grid;border-left:1px solid var(--p-line);text-align:center}
 .ph-col:first-child{border-left:0}
-.ph-g{display:grid;padding-bottom:16px}
-.ph-g b{justify-self:center;color:var(--wx,var(--p-dim));font:600 64px/1.15 'Noto Serif KR',serif}
+.ph-g{display:grid;padding-bottom:8px}
+.ph-g b{justify-self:center;color:var(--wx,var(--p-dim));font:600 44px/1.15 'Noto Serif KR',serif}
 .ph-g.is-me b{border-bottom:3px solid var(--p-mark)}
 .ph-g:not(.is-me) b{border-bottom:3px solid transparent}
 .ph-g small,.ph-col em{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
@@ -160,7 +163,7 @@ body,.app{background:var(--p-paper)}
 .calc-how summary{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font:500 14px/1.6 var(--p-ui);text-decoration:underline;text-underline-offset:4px}
 .calc-how li{padding-top:8px;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
 /* 풀이 글 */
-#saju-result .portrait-text{padding-top:16px}
+#saju-result .portrait-text{padding-top:0}
 #saju-result .portrait-tip{padding-top:16px}
 .portrait-tip b{display:block}
 .everyday-saju .saju-hook li{padding-top:16px}
@@ -280,7 +283,6 @@ body,.app{background:var(--p-paper)}
 .home-cols div:first-child b{font-size:84px}
 .tabs-bar{padding-left:12px;padding-right:12px}.tab-btn{padding:0 4px}
 .cat{gap:12px}
-.ph-g b{font-size:56px}
 }
 
 /* PC */
