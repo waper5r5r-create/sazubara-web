@@ -5424,10 +5424,10 @@ function showContentIntro(concept,next){
   e.preventDefault();var o=opts(),err=q('err');
   /* 안내는 고칠 칸 바로 아래에 보인다 */
   function fail(k,msg,el){q(k).closest('.ci-f').after(err);err.textContent=msg;(el||q(k)).focus();err.scrollIntoView({block:'nearest'});}
-  if(!q('name').value.trim()){fail('name','이름이나 별명을 적어 주세요.');return;}
-  if(!st.gender){fail('gender','성별을 골라 주세요. 10년마다 바뀌는 흐름을 계산할 때 써요.',q('gender').firstChild);return;}
   if(!o){fail('yy','생년월일을 다시 확인해 주세요.');return;}
   if(!birthDayExists(o.year,o.month,o.day,o.isLunar,o.isLeapMonth)){fail('yy','없는 날짜예요. 생일을 다시 확인해 주세요.');return;}
+  if(!q('name').value.trim()){fail('name','이름이나 별명을 적어 주세요.');return;}
+  if(!st.gender){fail('gender','성별을 골라 주세요. 10년마다 바뀌는 흐름을 계산할 때 써요.',q('gender').firstChild);return;}
   trackStep('landing_submit',info.slug);
   var t=q('time').value;
    $('#f-name').value=o.name;setSegSelection($('#f-gender'),o.gender);setSegSelection($('#f-calendar'),o.isLunar?'lunar':'solar');
@@ -5440,7 +5440,7 @@ function showContentIntro(concept,next){
    window.scrollTo({top:0,behavior:'instant'});
  });
  $('.ci-close',root).addEventListener('click',function(){close();PENDING_REPORT=null;});
- root.querySelector('.ci-go-end').addEventListener('click',function(){root.querySelector('.ci-form').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){q('name').focus({preventScroll:true});},500);});
+ root.querySelector('.ci-go-end').addEventListener('click',function(){root.querySelector('.ci-form').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){q('yy').focus({preventScroll:true});},500);});
 }
 /* 주소로 바로 들어오기: /?c=등록표의 slug (love · money · work · marriage · 2027 · ian · yeonseo) */
 function openContentFromUrl(){
