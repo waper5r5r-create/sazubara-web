@@ -12,9 +12,12 @@ em,i,cite{font-style:normal}
 body,.app{background:var(--p-paper)}
 .app-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 20px 0;background:var(--p-paper);color:var(--p-ink)}
 .logo{font:700 26px/1 var(--p-title);letter-spacing:-.04em}
+.hd-acts{display:flex;align-items:center;gap:8px}
+.hd-theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.hd-theme .to-light,html[data-theme="dark"] .hd-theme .to-dark{display:none}html[data-theme="dark"] .hd-theme .to-light{display:block}
 .hd-menu{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:500 16px/1 var(--p-ui);text-align:right;cursor:pointer}
 .tabs-bar{position:fixed;left:50%;bottom:0;z-index:20;display:flex;justify-content:space-between;box-sizing:border-box;width:100%;max-width:520px;height:calc(56px + env(safe-area-inset-bottom,0px));padding:0 16px env(safe-area-inset-bottom,0px);transform:translateX(-50%);border-top:1px solid var(--p-line);background:var(--p-paper)}
-.tab-btn svg,.hd-menu svg{display:block;width:24px;height:24px}
+.tab-btn svg,.hd-menu svg,.hd-theme svg{display:block;width:24px;height:24px}
 .tab-btn .on{display:none;fill:var(--p-mark);stroke:none}.tab-btn.active .on{display:inline}
 .tab-btn{display:grid;grid-template-rows:24px auto;align-content:center;justify-items:center;gap:4px;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--p-dim);font:500 14px/1 var(--p-ui);white-space:nowrap;cursor:pointer}
 .tab-btn.active{color:var(--p-mark);font-weight:700}
@@ -112,7 +115,7 @@ body,.app{background:var(--p-paper)}
 .cv-love .cv-art>img{filter:contrast(1.1)}
 /* 달과 양옆의 술 장식을 눌러 붉은 실이 먼저 보이게 */
 .cv-marriage .cv-art::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120d1499,#120d1400 28%,#120d1400 60%,#120d14b3)}
-.hd-menu:focus-visible,.tab-btn:focus-visible,.menu-theme:focus-visible,.cat button:focus-visible,.cv:focus-visible,.home button:focus-visible,.own button:focus-visible{outline:2px solid var(--p-mark);outline-offset:-2px}
+.hd-menu:focus-visible,.hd-theme:focus-visible,.tab-btn:focus-visible,.menu-theme:focus-visible,.cat button:focus-visible,.cv:focus-visible,.home button:focus-visible,.own button:focus-visible{outline:2px solid var(--p-mark);outline-offset:-2px}
 .home .home-go:focus-visible{outline-color:#fff;outline-offset:-6px}
 
 /* 사주 결과: 여덟 글자를 크게, 풀이는 한 줄로 이어지는 글 */

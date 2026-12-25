@@ -1243,7 +1243,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=33">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=34">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1253,7 +1253,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <div class="app">
   <header class="app-header">
     <span class="logo">별첩사주</span>
-    <button type="button" class="hd-menu" id="btn-open-menu" aria-controls="site-menu-root" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11"/></svg>메뉴</button>
+    <div class="hd-acts"><button type="button" class="hd-theme" id="btn-theme-top" aria-label="밝은 화면으로"><svg class="to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.64 5.64l1.76 1.76M16.6 16.6l1.76 1.76M5.64 18.36l1.76-1.76M16.6 7.4l1.76-1.76"/></svg><svg class="to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true"><path d="M10.2 4.2A8 8 0 1 0 19.8 13.8 7 7 0 0 1 10.2 4.2z"/></svg></button><button type="button" class="hd-menu" id="btn-open-menu" aria-controls="site-menu-root" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h11"/></svg>메뉴</button></div>
   </header>
 
   <main class="content">
@@ -2934,8 +2934,8 @@ var RETURN_TAB=null;document.addEventListener('click',function(e){var rt=e.targe
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-char-go]');if(!b)return;openContentById(b.dataset.charGo,'story');});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tab-go]');if(!b)return;e.preventDefault();switchTab(b.dataset.tabGo);window.scrollTo(0,0);});
 /* 밝은 모드 · 밤 모드 전환(기본은 밝은 모드, 고른 값은 이 브라우저에 저장) */
-function syncThemeButton(){var b=document.getElementById&&document.getElementById('btn-theme');if(!b)return;var on=document.documentElement.getAttribute('data-theme')==='dark';b.setAttribute('aria-pressed',String(on));b.textContent=on?'밝은 모드로 바꾸기':'밤 모드로 바꾸기';}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#btn-theme');if(!b)return;var d=document.documentElement,on=d.getAttribute('data-theme')!=='dark';if(on)d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=on?'#14110f':'#ffffff';try{localStorage.setItem('byeolcheop_theme',on?'dark':'light');}catch(x){}syncThemeButton();});
+function syncThemeButton(){if(!document.getElementById)return;var on=document.documentElement.getAttribute('data-theme')==='dark',top=document.getElementById('btn-theme-top'),b=document.getElementById('btn-theme');if(top)top.setAttribute('aria-label',on?'밝은 화면으로':'어두운 화면으로');if(!b)return;b.setAttribute('aria-pressed',String(on));b.textContent=on?'밝은 모드로 바꾸기':'밤 모드로 바꾸기';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#btn-theme,#btn-theme-top');if(!b)return;var d=document.documentElement,on=d.getAttribute('data-theme')!=='dark';if(on)d.setAttribute('data-theme','dark');else d.removeAttribute('data-theme');var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=on?'#14110f':'#ffffff';try{localStorage.setItem('byeolcheop_theme',on?'dark':'light');}catch(x){}syncThemeButton();});
 try{syncThemeButton();}catch(x){}
 /* 구매 흐름 측정: 어느 단계에서 빠져나가는지 보려고 단계 이름만 보낸다(개인 정보 없음). 결제 처리와는 무관하게 클릭만 듣는다. */
 /* 단계 기록: Vercel 통계 + 우리 표(funnel_events, api/stats.js). 이름·생일은 보내지 않는다. */
