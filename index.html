@@ -3671,6 +3671,8 @@ try{syncThemeButton();}catch(x){}
 /* 구매 흐름 측정: 어느 단계에서 빠져나가는지 보려고 단계 이름만 보낸다(개인 정보 없음). 결제 처리와는 무관하게 클릭만 듣는다. */
 /* 단계 기록: Vercel 통계 + 우리 표(funnel_events, api/stats.js). 이름·생일은 보내지 않는다. */
 function trackRef(){try{var q=new URLSearchParams(location.search),r=q.get('ref')||q.get('utm_source');if(r)sessionStorage.setItem('bc_ref',r.slice(0,40));return sessionStorage.getItem('bc_ref')||'';}catch(e){return '';}}
+/* 자기 화면이 있는 콘텐츠의 주소. 광고·추천 표시 값(utm_, ref, 클릭 번호)은 그대로 들고 간다 */
+function appUrl(key){var u=new URLSearchParams();u.set(key,'1');new URLSearchParams(location.search).forEach(function(v,k){if(/^(utm_\w+|ref|fbclid|gclid|n_media)$/.test(k))u.set(k,v);});return '/?'+u;}
 function trackStep(name,content){try{if(typeof window!=='undefined'&&window.va)window.va('event',{name:name,data:content?{content:content}:{}});}catch(e){}
  try{if(typeof navigator!=='undefined'&&navigator.sendBeacon&&typeof Blob==='function'){var dev=(typeof DEVICE!=='undefined'&&DEVICE&&DEVICE.shareCode)||'';navigator.sendBeacon('/api/stats',new Blob([JSON.stringify({step:name,content:content||'',ref:trackRef(),deviceId:dev})],{type:'application/json'}));}}catch(e){}}
 function trackContentName(){try{var t=document.querySelector('.report-page-topbar-title');return t?String(t.textContent||'').trim().slice(0,20):'';}catch(e){return '';}}
@@ -6201,15 +6203,15 @@ var CONTENTS=[
  {id:YS_CONCEPT.id,concept:YS_CONCEPT,slug:'yeonseo',letter:'인연 장부',ask:'의 끊긴 인연, 아직 이어져 있을까?',kind:'yeonseo',group:'story',who:'연서',single:true,thumb:'/assets/yeonseo/card-ledger.webp',
   banner:{rotate:true,img:'/assets/banners/yeonseo-v2.webp',kicker:'여우의 인연 장부',title:'그 사람과 나,<br>인연은 어디까지 닿을까?',note:'여우 연서가 적어 주는 둘의 장부'},
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
-  open:function(){location.href='/?yeonseo=1';},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
+  open:function(){location.href=appUrl('yeonseo');},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.YS_ON_OWNED==='function')globalThis.YS_ON_OWNED();}},
  {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp?v=2',
   intro:['좋은 두 달과 조심할 한 달','서류 내기·면접 보기 좋은 날짜','추천서 첫 줄은 무료예요'],
-  open:function(){location.href='/?siwoo=1';},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
+  open:function(){location.href=appUrl('siwoo');},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.JT_ON_OWNED==='function')globalThis.JT_ON_OWNED();}},
  {id:FK_CONCEPT.id,concept:FK_CONCEPT,slug:'fork',letter:'갈림길',ask:'의 2027년, 어느 쪽을 골라야 덜 후회할까?',kind:'fork',group:'year',who:'등불 안내인',single:true,thumb:'/assets/fork/cover-thumb.webp',
   intro:['버틸까 나갈까, 고백할까 기다릴까 등 고민 6개','갈래마다 얻는 것과 치르는 것','두 갈래의 첫 문장은 무료예요'],
-  open:function(){location.href='/?fork=1';},afterPay:function(){location.replace('/?fork=1&resume=1');},
+  open:function(){location.href=appUrl('fork');},afterPay:function(){location.replace('/?fork=1&resume=1');},
   onOwned:function(){if(typeof globalThis.FK_ON_OWNED==='function')globalThis.FK_ON_OWNED();}},
  {id:'운명의-사람은-언제-올까-fyq1z',slug:'love',letter:'연애 사주',ask:'은 언제, 어떤 사람과 이어질까?',kind:'love',group:'topic',who:'해랑',card:'나는 어떤 사람에게 끌릴까?',
   banner:{img:'/assets/banners/love-v2.webp',kicker:'연애 사주',title:'언제, 어떤 사람과<br>이어질까?',note:'앞으로 10년, 연애운 좋은 해'},
@@ -6266,7 +6268,7 @@ function contentIntroForm(m){
    '<div class="ci-f"><span>생년월일</span><div class="ci-seg ci-seg-sm" data-ci="cal"><button type="button" data-val="solar" class="on">양력</button><button type="button" data-val="lunar">음력</button></div>'+
     '<div class="ci-date"><input inputmode="numeric" maxlength="4" data-ci="yy" placeholder="1995" aria-label="태어난 해"><input inputmode="numeric" maxlength="2" data-ci="mm" placeholder="월" aria-label="태어난 달"><input inputmode="numeric" maxlength="2" data-ci="dd" placeholder="일" aria-label="태어난 날"></div>'+
     '<label class="ci-leap" data-ci="leapRow" hidden><input type="checkbox" data-ci="leap"> 윤달이에요</label></div>'+
-   '<label class="ci-f"><span>이름 <small>풀이에서 불러 드릴 이름 · 비워도 돼요</small></span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
+   '<label class="ci-f"><span>이름 <small>풀이에서 불러 드릴 이름</small></span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
    '<div class="ci-f ci-two"><label><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="ci-shift-note" data-ci="shiftNote" hidden></p>'+
    '<p class="ci-err" data-ci="err" role="alert"></p>'+
    '<button type="submit" class="btn-primary ci-submit">'+m.who+'에게 내 이야기 듣기</button>'+
@@ -6339,6 +6341,7 @@ function showContentIntro(concept,next){
   if(!st.gender){err.textContent='성별을 골라 주세요. 10년마다 바뀌는 흐름을 계산할 때 써요.';talk('think','성별도 알려 줄래요?');return;}
   if(!o){err.textContent='생년월일을 다시 확인해 주세요.';q('yy').focus();return;}
   try{computeSaju(o);}catch(x){err.textContent='없는 날짜예요. 생년월일을 다시 확인해 주세요.';return;}
+  if(!o.name){err.textContent='이름이나 별명을 적어 주세요.';q('name').focus();return;}
   talk('go','좋아요, 지금 펼쳐 볼게요!');trackStep('landing_submit',info.slug);
   var t=q('time').value;
   setTimeout(function(){
@@ -8596,7 +8599,7 @@ function compatLedgerHtml(resB){
 function openLedgerWith(resB){
   var them = ledgerThemFrom(resB);
   try{ if (them) sessionStorage.setItem('ys-them', JSON.stringify(them)); }catch(e){}
-  location.href = '/?yeonseo=1';
+  location.href = appUrl('yeonseo');
 }
 /* 결과 첫머리: 나와 상대의 동물 카드, 가운데 점수, 둘을 잇는 붉은 실 */
 function compatPairHeroHtml(resA, resB, entry){
