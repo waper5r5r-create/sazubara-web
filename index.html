@@ -7683,7 +7683,7 @@ function compatPairHeroHtml(resA, resB, entry){
   var av = function(t, name){ return '<div class="cp-p">'+(t?'<img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="" decoding="async">':'')+'<span><b>'+esc(name)+'</b>'+(t?esc(t.title):'')+'</span></div>'; };
   var rel = skyWord(entry), kind = compatRelOf(resA, resB), cc = (resA && resA.day && resB && resB.day) ? computeCompat(resA, resB) : null;
   var kindName = {lover:'연인 궁합',some:'썸 궁합',friend:'친구 궁합',family:'가족 궁합',work:'동료 궁합'}[kind] || '우리 궁합';
-  var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로의 배우자 자리에 꼭 맞는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한쪽 사주의 배우자 자리에 들어오는 사이' : '') : '';
+  var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로에게 배우자 별이 되는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한쪽 사주의 배우자 자리에 들어오는 사이' : '') : '';
   return '<div class="cp-hero"><div class="cp-pair">'+av(tA, resA.name || '나')+av(tB, entry.nameB)+'</div>'+
     '<p class="cp-score"><b>'+entry.score+'</b>점</p>'+
     '<h2>'+heads[tier.key]+'</h2>'+
@@ -7923,7 +7923,7 @@ function crSpouseHtml(a,b,A,B,cc,isLove){
  var sp=cc.spouse,line=function(me,them,r){return r.gender==='f'?crJo(me+' 사주에서 '+them,'은','는')+' 배우자 자리(관성)에 들어오는 사람이에요. 곁에 있으면 마음이 단단히 잡히는 상대예요.':crJo(me+' 사주에서 '+them,'은','는')+' 배우자 자리(재성)에 들어오는 사람이에요. 아끼고 챙겨 주고 싶어지는 상대예요.';};
  var out=[];if(sp.aSeesB)out.push(line(A,B,a));if(sp.bSeesA)out.push(line(B,A,b));
  if(!out.length)return '';
- return '<div class="cr-who cr-spouse"><b>'+(out.length>1?'서로의 배우자 자리에 꼭 맞아요':'배우자 자리')+'</b>'+out.map(crP).join('')+'</div>';
+ return '<div class="cr-who cr-spouse"><b>'+(out.length>1?'서로에게 배우자 별이에요':'배우자 자리')+'</b>'+out.map(crP).join('')+'</div>';
 }
 function compatLongReportHtml(a,b,compat,previewOnly){
  var A=crName(a,'나'),B=crName(b,'상대'),cc=computeCompat(a,b),sc=cc.scores,zr=cc.zhiRel,gr=cc.ganRel,secs=[],relKind=cc.rel,isLove=compatRelIsLove(relKind);
