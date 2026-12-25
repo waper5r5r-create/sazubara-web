@@ -7,5 +7,10 @@
   <url><loc>https://www.byeolcheop.com/?c=money</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.byeolcheop.com/?c=work</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.byeolcheop.com/?c=marriage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.byeolcheop.com/?c=yeonseo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.byeolcheop.com/?c=siwoo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.byeolcheop.com/?c=fork</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.byeolcheop.com/?compat</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.byeolcheop.com/?today</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.byeolcheop.com/legal.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>

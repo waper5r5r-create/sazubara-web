@@ -83,35 +83,31 @@ body,.app{background:var(--p-paper)}
 
 /* 표지 */
 .cv{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;border:0;background:none;color:var(--p-ink);text-align:left;cursor:pointer}
-.cv-art{position:relative;display:block;height:480px;overflow:hidden}
+.cv-art{position:relative;display:block;height:460px;overflow:hidden}
 .cv-art>img{display:block;width:100%;height:100%;object-fit:cover}
 /* 어두운 면은 모든 표지가 같은 색, 같은 높이다. 제목은 왼쪽 아래에 두고 큰 표지는 20px, 작은 표지는 12px 띄운다 */
-.cv-art::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(#120d1400,#120d14bf 52%,#120d14eb)}
-.cv-t{display:block;font:700 56px/1.08 var(--p-title);letter-spacing:-.06em;word-break:keep-all}
+.cv-art::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(#120d1400,#120d14a6 50%,#120d14eb)}
+.cv-t{display:block;font:700 52px/1.12 var(--p-title);letter-spacing:-.06em;word-break:keep-all}
 .cv-art .cv-t{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;color:#fff}
 .cv-cap{display:block;padding:16px 20px 64px}
 .cv-q{display:block;font:400 20px/1.5 var(--p-text);word-break:keep-all}
 .cv-cap .note{display:block;margin-top:4px}
 .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.is-two .cv-art{height:290px}
-.is-two .cv-cap{padding:16px 12px 64px}
-.is-two .cv-q{font-size:17px;line-height:1.5;text-wrap:balance}
+.is-two .cv-art{height:auto;aspect-ratio:3/4}
+.is-two .cv-cap{display:flex;flex:1;flex-direction:column;padding:12px 12px 40px}
+.is-two .cv-q{min-height:3em;font-size:17px;line-height:1.5;text-wrap:balance}
+.cv-cap .cv-f{color:var(--p-dim)}.cv-cap .cv-p{margin-left:8px;color:var(--p-ink);font-weight:700}
+.is-two .cv-f{display:block}.is-two .cv-p{display:block;margin-left:0}
+.cv-group>h2{padding:24px 20px 16px;color:var(--p-ink);font:700 26px/1.35 var(--p-title);letter-spacing:-.045em}
+.cv-two>.is-two:nth-child(odd) :is(.cv-t,.cv-cap){--g:20px}.is-two .cv-cap{padding-left:var(--g,12px)}
+
 .cv-cap .note{color:var(--p-ink)}
-.is-two .cv-art .cv-t{left:12px;right:12px;bottom:12px;font-size:40px}
+.is-two .cv-art .cv-t{left:var(--g,12px);right:8px;bottom:12px;font-size:33px;line-height:1.18}
 .is-side{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:end;margin-bottom:64px}
 .is-side .cv-art{grid-column:2;grid-row:1;height:400px}
 .is-side .cv-cap{grid-column:1;grid-row:1;padding:0 0 0 20px}
 .is-side .cv-q{margin-top:16px;font-size:16px;line-height:1.5}
 .cv.is-home .cv-art{height:520px}
-/* 붓글씨 제목 넷. 나머지는 모두 굵은 명조 */
-:is(.cv-yeonseo,.cv-fork,.cv-love,.cv-marriage) .cv-t{font:400 96px/.8 'Nanum Brush Script',cursive;letter-spacing:-.04em;-webkit-text-stroke:1.5px currentColor}
-/* 붓글씨는 획이 줄 밖으로 내려와서, 명조 제목과 눈에 보이는 아래 여백이 같아지게 더 띄운다 */
-:is(.cv-fork,.cv-marriage) .cv-art .cv-t{padding-bottom:26px}
-:is(.cv-yeonseo,.cv-love).is-two .cv-art .cv-t{padding-bottom:5px;font-size:64px;-webkit-text-stroke-width:1px}
-.cv-yeonseo.is-two .cv-art .cv-t{padding-bottom:9px;font-size:56px}
-.cv-love .cv-art>img{filter:contrast(1.1)}
-/* 달과 양옆의 술 장식을 눌러 붉은 실이 먼저 보이게 */
-.cv-marriage .cv-art::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120d1499,#120d1400 28%,#120d1400 60%,#120d14b3)}
 .hd-menu:focus-visible,.tab-btn:focus-visible,.menu-theme:focus-visible,.cat button:focus-visible,.cv:focus-visible,.home button:focus-visible,.own button:focus-visible{outline:2px solid var(--p-mark);outline-offset:-2px}
 .home .home-go:focus-visible{outline-color:#fff;outline-offset:-6px}
 
@@ -611,9 +607,8 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .cv.is-home .cv-cap{padding:0 20px 0 40px}
 .cv.is-home .cv-q{font:700 48px/1.15 var(--p-title);letter-spacing:-.055em}
 .cv.is-home .note{margin-top:16px}
-.covers{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:24px}
-.covers>*{flex:1 1 calc(50% - 12px);width:auto;min-width:0}
-.covers .cv-art,.covers .cv-two .cv-art{height:560px}
+.covers>.cv.is-big{display:grid;grid-template-columns:1fr 1fr;align-items:end}.covers>.cv.is-big .cv-art{height:620px}.covers>.cv.is-big .cv-cap{padding:0 0 24px 40px}
+.covers .cv-two{grid-template-columns:repeat(4,1fr);gap:24px 16px}.covers .cv-two .cv-cap{padding-left:0}.cv-group>h2{padding:48px 0 16px}
 .rs-head{padding-bottom:40px}
 #saju-result:not([hidden]){display:grid;grid-template-columns:640px minmax(0,1fr);column-gap:40px;align-items:start}
 #saju-result>.everyday-saju{display:contents}

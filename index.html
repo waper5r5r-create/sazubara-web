@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" itemscope itemtype="https://schema.org/WebSite">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -13,16 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.byeolcheop.com/">
 <meta property="og:site_name" content="별첩사주">
-<meta property="og:title" content="별첩사주 — 사주풀이 · 오늘의 운세 · 궁합보기">
-<meta property="og:description" content="나의 성향부터 오늘의 흐름, 서로의 궁합까지. 별첩사주에서 만나보세요.">
-<meta property="og:image" content="https://www.byeolcheop.com/og-image-v4.jpg">
-<meta property="og:image:alt" content="펼친 별첩과 별자리, 별첩사주 로고">
+<meta property="og:title" content="별첩사주 | 생년월일로 보는 무료 사주풀이">
+<meta property="og:description" content="생년월일만 넣으면 내 성향과 오늘의 운세, 궁합을 무료로 볼 수 있어요. 가입은 없어요.">
+<meta property="og:image" content="https://www.byeolcheop.com/og/home.jpg?v=3">
+<meta property="og:image:alt" content="편지를 내미는 다온과 글자, 태어난 날에 적힌 나의 사주">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="별첩사주 — 사주풀이 · 오늘의 운세 · 궁합보기">
-<meta name="twitter:image" content="https://www.byeolcheop.com/og-image-v4.jpg">
-<title>별첩사주 — 무료 사주풀이 · 2027 신년운세 · 궁합</title>
+<meta name="twitter:title" content="별첩사주 | 생년월일로 보는 무료 사주풀이">
+<meta name="twitter:image" content="https://www.byeolcheop.com/og/home.jpg?v=3">
+<title>별첩사주 | 무료 사주풀이, 2027 신년운세, 궁합</title>
+<meta itemprop="name" content="별첩사주">
+<link itemprop="url" href="https://www.byeolcheop.com/">
 <script>
 /* 첫 화면의 큰 그림을 미리 받는다. 주소는 화면이 쓰는 그림 주소와 글자까지 같아야 두 번 받지 않는다. */
 (function(){
@@ -44,7 +46,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 표지 제목 글씨: 쓰는 글자만 받는다 -->
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&display=swap&text=%EA%B0%88%EB%A6%BC%EA%B8%B8%EC%97%B0%EC%95%A0%EC%97%AC%EC%9A%B0%EC%9D%98%EC%9D%B8%EC%9E%A5%EB%B6%80%EA%B2%B0%ED%98%BC" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Color tokens: exact repeats only, so every computed color is unchanged. */
@@ -3770,7 +3771,7 @@ function sampleReadingHtml(){
 }
 function starHeroHtml(){
  var inv=INVITE_LANDING&&!(typeof STATE!=='undefined'&&STATE.mySaju),note='<p class="note home-note">가입 없이 볼 수 있고, 태어난 시간은 몰라도 돼요</p>';
- if(inv)return '<div class="home is-invite"><div class="home-art home-pair" aria-hidden="true"><img src="/assets/guardians/fire-yin.webp?v=3" alt="" decoding="async"><img src="/assets/guardians/metal.webp?v=3" alt="" decoding="async"></div>'+
+ if(inv)return '<div class="home is-invite"><div class="home-art home-pair" aria-hidden="true">'+PAIR_ART+'</div>'+
   '<div class="home-start"><p class="note home-from" data-invite-from>'+inviteFromTag()+'</p><h1 data-invite-title>'+inviteFromTitle()+'</h1><p class="home-sub">내 생일만 넣으면 둘이 잘 맞는 점과 엇갈리는 점을 볼 수 있어요. 궁합은 무료이고, 내 별 동물 카드도 한 장 받아요.</p>'+
   '<button type="button" class="home-go" data-open-birth>내 생일 넣고 우리 사이 보기</button>'+note+'</div></div>';
  return '<div class="home"><div class="home-art"><picture><source media="(max-width:767px)" srcset="/assets/daon/cover-m.webp"><img src="/assets/daon/cover.webp" alt="편지를 내미는 다온" width="900" height="1200" fetchpriority="high" decoding="async"></picture></div>'+
@@ -5066,35 +5067,37 @@ function reportSectionsFrom(list){
 /* 콘텐츠 표지. 콘텐츠마다 그림과 제목 글씨가 다르다.
    art 그림 · at 그림에서 보일 자리 · t 표지 제목 · q 한 줄 질문 · free 무료로 읽는 만큼 */
 var COVERS={
- '2027':{art:'/assets/daon/winter.webp',c:'#835e5a',at:'50% 0',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
- ian:{art:'/assets/ian/f-shh.webp',c:'#7d6d6e',at:'50% 20%',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'두 장 무료'},
- yeonseo:{art:'/assets/cards/yeonseo-cover.webp',c:'#5e5d79',at:'50% 22%',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'첫 장 무료'},
- fork:{art:'/assets/fork/cover.webp',c:'#dcd1d9',at:'50% 15%',t:'갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래의 첫 문장 무료'},
- siwoo:{art:'/assets/siwoo/S1.webp',c:'#b7a6a3',at:'50% 72%',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'첫 줄 무료'},
- love:{art:'/assets/love/scenes/cover.webp',c:'#b49a91',at:'45% 0',t:'연애',q:'나는 어떤 사람에게 끌릴까?',free:'앞부분 무료'},
- money:{art:'/assets/wealth/scenes/ledger-open.webp',c:'#a18777',at:'50% 0',t:'재물',q:'돈을 모으는 힘과 새는 습관은?',free:'앞부분 무료'},
- marriage:{art:'/assets/marriage/scenes/cover.webp',c:'#8e6f7c',at:'50% 0',t:'결혼',q:'나는 언제쯤 결혼하게 될까?',free:'앞부분 무료'},
- work:{art:'/assets/career/scenes/map-reveal.webp',c:'#a49286',at:'50% 10%',t:'직업',q:'나에게 맞는 일은 따로 있을까?',free:'앞부분 무료'}
+ '2027':{art:'/assets/shelf/2027.webp',c:'#3a3440',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
+ ian:{art:'/assets/shelf/ian.webp',c:'#4a3f3a',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'두 장 무료'},
+ yeonseo:{art:'/assets/shelf/yeonseo.webp',c:'#34385a',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'첫 장 무료'},
+ fork:{art:'/assets/shelf/fork.webp',c:'#8f84a3',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
+ siwoo:{art:'/assets/shelf/siwoo.webp',c:'#6f6157',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'첫 줄 무료'},
+ love:{art:'/assets/shelf/love.webp',c:'#6b5a50',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'앞부분 무료'},
+ money:{art:'/assets/shelf/money.webp',c:'#5a4436',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'앞부분 무료'},
+ marriage:{art:'/assets/shelf/marriage.webp',c:'#4a2f45',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'앞부분 무료'},
+ work:{art:'/assets/shelf/work.webp',c:'#5a4a3e',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'앞부분 무료'}
 };
-/* 표지가 놓이는 차례와 모양: 큰 것과 작은 것 두 장, 두 가지만 번갈아 쓴다 */
-var COVER_ROWS=[['big','2027'],['two','ian','yeonseo'],['big','fork'],['big','siwoo'],['two','love','money'],['big','marriage'],['big','work']];
+/* 콘텐츠 탭 차례. 맨 위 하나만 크게, 나머지는 묶음마다 같은 크기 두 칸. 표지 그림은 모두 3:4, 얼굴 크기와 밝기를 맞춘 것 */
+var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['2027년에 정할 일','fork','siwoo'],['돈과 일','money','work']];
 function coverHtml(c,shape){
  var reg=contentOf(c),slug=reg?reg.slug:'',v=COVERS[slug]||{art:reportCoverSource(c,null),at:'50% 0',t:esc(c.title),q:esc(c.tagline||''),free:'앞부분 무료'};
  var open=storyCategory(c)!=='unsupported',go=shape==='home';
  var q=go?'그 사람과 나, 인연은 어디까지 닿을까?':v.q,title='<span class="cv-t">'+v.t+'</span>';
  return '<button type="button" class="cv is-'+shape+(slug?' cv-'+slug:'')+'" '+(go?'data-char-go':'data-report-id')+'="'+esc(String(c.id))+'"'+(open?'':' disabled')+'>'+
   '<span class="cv-art"'+(v.c?' style="background:'+v.c+'"':'')+'>'+(v.art?'<img src="'+esc(v.art)+'" alt="" style="object-position:'+v.at+'" loading="'+(slug==='2027'?'eager':'lazy')+'" decoding="async">':'')+title+'</span>'+
-  '<span class="cv-cap">'+'<span class="cv-q">'+q+'</span><span class="note">'+(open?v.free+' · '+(shape==='two'?'':'전체 ')+krwFmt(c.price_krw)+'원':'준비 중')+'</span></span></button>';
+  '<span class="cv-cap">'+'<span class="cv-q">'+q+'</span><span class="note">'+(open?'<span class="cv-f">'+v.free+'</span><b class="cv-p">'+krwFmt(c.price_krw)+'원</b>':'준비 중')+'</span></span></button>';
 }
-/* 남은 콘텐츠를 표지 차례대로 놓는다. 고른 주제가 있으면 그 표지 줄을 2027 편지 다음으로 올린다. */
-function coverRowsHtml(rows){
+/* 묶음 차례대로 놓는다. 고른 주제가 있으면 그 주제가 든 묶음을 맨 위 표지 바로 다음으로 올린다. 분류를 고르면 묶음 제목 없이 두 칸으로만 놓는다. */
+function coverRowsHtml(rows,plain){
  var left=rows.slice(),take=function(slug){for(var i=0;i<left.length;i++){var r=contentOf(left[i]);if(r&&r.slug===slug)return left.splice(i,1)[0];}return null;};
- var kind=focusKind(),out=COVER_ROWS.map(function(row,i){
-  var cs=row.slice(1).map(take).filter(Boolean);if(!cs.length)return null;
-  var html=cs.length>1?'<div class="cv-two">'+cs.map(function(c){return coverHtml(c,'two');}).join('')+'</div>':coverHtml(cs[0],row[0]==='two'?'big':row[0]);
-  return {html:html,at:i&&kind&&cs.some(function(c){return storyCategory(c)===kind;})?0.5:i};
+ var kind=focusKind(),two=function(cs){return '<div class="cv-two">'+cs.map(function(c){return coverHtml(c,'two');}).join('')+'</div>';};
+ var one=function(c){return coverHtml(c,'big');};
+ if(plain)return rows.length>1?two(rows):rows.map(one).join('');
+ var out=COVER_GROUPS.map(function(g,i){
+  var cs=g.slice(1).map(take).filter(Boolean);if(!cs.length)return null;
+  return {html:g[0]?'<section class="cv-group"><h2>'+g[0]+'</h2>'+(cs.length>1?two(cs):cs.map(one).join(''))+'</section>':cs.map(one).join(''),at:i&&kind&&cs.some(function(c){return storyCategory(c)===kind;})?0.5:i};
  }).filter(Boolean).sort(function(a,b){return a.at-b.at;});
- return out.map(function(x){return x.html;}).concat(left.map(function(c){return coverHtml(c,'big');})).join('');
+ return out.map(function(x){return x.html;}).join('')+(left.length?two(left):'');
 }
 function ownedRowsHtml(rows){
  return rows.length?'<section class="own"><h2>내가 구매한 콘텐츠</h2>'+rows.map(function(c){return '<button type="button" data-report-id="'+esc(String(c.id))+'"><b>'+esc(c.title)+'</b><span>다시 보기</span></button>';}).join('')+'</section>':'';
@@ -5108,7 +5111,7 @@ function renderReportGrid(list){
   var order=['신년운세','연애','일·진로','재물','결혼'];cats.sort(function(a,b){return (order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99;});
   root.innerHTML=(cats.length>1?'<div class="cat" role="group" aria-label="분류">'+['전체'].concat(cats).map(function(k,i){return '<button type="button" data-cat-filter="'+(i?esc(k):'')+'" aria-pressed="'+(i?'false':'true')+'">'+esc(k)+'</button>';}).join('')+'</div>':'')+
    ownedRowsHtml(owned)+'<div class="covers" data-covers></div>'+(list.length?'':'<p class="home-sub">콘텐츠를 준비하고 있어요.</p>');
-  var box=$('[data-covers]',root),paint=function(k){box.innerHTML=coverRowsHtml(k?all.filter(function(c){return c.category===k;}):all);};
+  var box=$('[data-covers]',root),paint=function(k){box.innerHTML=k?coverRowsHtml(all.filter(function(c){return c.category===k;}),true):coverRowsHtml(all);};
   paint('');
   $all('[data-cat-filter]',root).forEach(function(b){b.addEventListener('click',function(){$all('[data-cat-filter]',root).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});paint(b.dataset.catFilter);});});
   root.onclick=function(e){var el=e.target.closest&&e.target.closest('[data-report-id]');if(!el||el.disabled)return;var c=list.filter(function(x){return String(x.id)===el.dataset.reportId;})[0];if(c)openReportViewer(c);};
@@ -5438,7 +5441,7 @@ var HOME_HEAD=null;
 function headTags(){return {d:document.querySelector('meta[name="description"]'),c:document.querySelector('link[rel="canonical"]')};}
 function contentHead(e){var t=headTags(),b=e.banner||{};if(!b.kicker)return;
  if(!HOME_HEAD)HOME_HEAD={title:document.title,d:t.d&&t.d.content,c:t.c&&t.c.href};
- document.title=b.kicker+' — 별첩사주';
+ document.title=b.kicker+' | 별첩사주';
  if(t.d)t.d.content=String(b.title||'').replace(/<br>/g,' ')+' '+(e.intro||[]).join(' · ');
  if(t.c)t.c.href='https://www.byeolcheop.com/?c='+e.slug;
 }
@@ -8671,11 +8674,9 @@ function compatFirstTime(){
  if(INVITE_MYROOM_CACHE===null)return false;
  return !INVITE_MYROOM_CACHE.length&&!directSkyEntries([]).length;
 }
-function compatHeroCardsHtml(){
- var me=typeof STATE!=='undefined'&&STATE.mySaju?myStarType(STATE.mySaju):null;
- var img=function(a,t){return '<div class="cp-p"><img src="/assets/guardians/'+a+'.webp'+(a==='back'?'':'?v=3')+'" alt="" decoding="async">'+(t?'<span><b>'+t+'</b></span>':'')+'</div>';};
- return '<div class="cp-pair" aria-hidden="true">'+(me?img(me.asset,'나')+img('back','그 사람'):img('metal')+img('wood-yin'))+'</div>';
-}
+/* 궁합 첫 그림: 콘텐츠와 같은 웹툰풍 두 사람. 별 동물 카드는 결과에서 선물로 준다 */
+var PAIR_ART='<img src="/assets/shelf/ian.webp" alt="" decoding="async"><img src="/assets/shelf/love.webp" alt="" decoding="async">';
+function compatHeroCardsHtml(){return '<div class="cp-pair" aria-hidden="true">'+PAIR_ART.replace(/<img[^>]*>/g,function(x){return '<div class="cp-p">'+x+'</div>';})+'</div>';}
 function compatHeroHtml(){
  return compatHeroCardsHtml()+'<div class="cp-intro"><h1>그 사람과 나,<br>얼마나<br>잘 맞을까요?</h1>'+
   '<p class="td-p">생일만 넣으면 둘이 잘 맞는 점과 엇갈리는 점을 볼 수 있어요.</p>'+

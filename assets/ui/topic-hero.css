@@ -29,7 +29,7 @@
 .topic-hero.is-marriage .note{color:#d5d0de}
 .topic-hero.is-marriage .note b{color:#fff}
 /* 달빛 옆, 글 바로 위 */
-.is-plain .is-marriage .topic-hero-title{font:400 112px/.8 'Nanum Brush Script',cursive;-webkit-text-stroke:1.5px currentColor}
+.is-plain .is-marriage .topic-hero-title{font:700 64px/1 var(--p-title);letter-spacing:-.06em}
 /* 첫 화면에 인물이 이미 있으므로 본문의 인사 장면은 뺀다 */
 .has-topic-hero :is(.wolha-talk>.wolha-scene:first-child,.skel-cover){display:none}
 @media(min-width:768px){.topic-hero.is-wealth img{aspect-ratio:auto;height:560px;object-position:50% 20%}.topic-hero.is-career img{height:640px}.topic-hero.is-marriage img{height:720px}}
