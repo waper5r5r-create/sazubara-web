@@ -66,7 +66,7 @@ test('가격: 콘텐츠 탭 표지와 결제 단추에 적힌 값이 서버가 �
   const q={gan:me.day.gan,zhi:me.day.zhi,weak:'금',yg:me.year.gan,yz:me.year.zhi,mg:me.month.gan,mz:me.month.zhi,dg:me.day.gan,dz:me.day.zhi,gender:'f'};
   buy['2027']=p.newYearPageHtml(me,server.byId(idOf('2027')).read(q,{story:false}));
   const ian=html.slice(html.indexOf('function ianPageHtml('),html.indexOf('function openIanViewer('));
-  assert.match(ian,/data-ian-buy>'\+krwFmt\(IAN_CONCEPT\.price_krw\)\+'원/);buy.ian='<button data-ian-buy>'+won(p.CONTENTS.filter(e=>e.slug==='ian')[0].concept.price_krw)+'</button>';
+  assert.match(ian,/data-ian-buy>[^<]*'\+krwFmt\(IAN_CONCEPT\.price_krw\)\+'원/);buy.ian='<button data-ian-buy>'+won(p.CONTENTS.filter(e=>e.slug==='ian')[0].concept.price_krw)+'</button>';
   for(const [slug,f] of [['fork','assets/fork/fork.js'],['siwoo','assets/siwoo/siwoo.js'],['yeonseo','assets/yeonseo/yeonseo.js']])buy[slug]=read(f);
   for(const slug of SLUGS){
     const found=[...buy[slug].matchAll(/<button[^>]*(?:buy|pay|open|gate|unlock|data-stage)[^>]*>([\s\S]*?)<\/button>/g)].flatMap(m=>text(m[1]).match(/\d[\d,]*원/g)||[]);

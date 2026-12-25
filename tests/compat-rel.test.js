@@ -51,7 +51,7 @@ test('a mutual spouse star adds a little only for lovers and shows in the report
 test('배우자 별이 한쪽에만 있어도 문단이 나오고, 어느 쪽도 아니면 나오지 않는다',()=>{
   const seen={one:0,none:0};
   for(let d=1;d<=60;d++){
-    const b=computeSaju({...base,year:1994,month:1,day:d,gender:'f',name:'서연'});b.rel='lover';
+    const b=computeSaju({...base,year:1994,month:1+Math.floor((d-1)/28),day:1+(d-1)%28,gender:'f',name:'서연'});b.rel='lover';
     const cc=computeCompat(me,b),n=Number(cc.spouse.aSeesB)+Number(cc.spouse.bSeesA),block=spouseBlock(compatLongReportHtml(me,b,cc,false));
     assert.ok(n<2,'같은 성별은 한쪽만 될 수 있다');
     if(n){seen.one++;assert.match(block,/배우자 별/);assert.doesNotMatch(block,/서로에게|undefined|NaN/);assert.ok(block.includes('지우')&&block.includes('서연'),block);}
