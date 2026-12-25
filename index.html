@@ -5093,7 +5093,7 @@ var COVERS={
  work:{art:'/assets/shelf/work.webp',c:'#5a4a3e',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'앞부분 무료'}
 };
 /* 콘텐츠 탭 차례. 맨 위 하나만 크게, 나머지는 묶음마다 같은 크기 두 칸. 표지 그림은 모두 3:4, 얼굴 크기와 밝기를 맞춘 것 */
-var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['일과 돈, 그리고 선택','siwoo','fork','money','work']];
+var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['일과 돈','siwoo','fork','money','work']];
 function coverHtml(c,shape){
  var reg=contentOf(c),slug=reg?reg.slug:'',v=COVERS[slug]||{art:reportCoverSource(c,null),at:'50% 0',t:esc(c.title),q:esc(c.tagline||''),free:'앞부분 무료'};
  var open=storyCategory(c)!=='unsupported',go=shape==='home';
@@ -5117,16 +5117,18 @@ function coverRowsHtml(rows,plain){
 function ownedRowsHtml(rows){
  return rows.length?'<section class="own"><h2>내가 구매한 콘텐츠</h2>'+rows.map(function(c){return '<button type="button" data-report-id="'+esc(String(c.id))+'"><b>'+esc(c.title)+'</b><span>다시 보기</span></button>';}).join('')+'</section>':'';
 }
+/* 위쪽 분류 이름은 아래 묶음 이름과 같다. 묶음에 없는 새 콘텐츠는 제 분류를 쓴다. */
+function coverGroupOf(c){var reg=contentOf(c),slug=reg?reg.slug:'';var g=COVER_GROUPS.filter(function(x){return slug&&x.indexOf(slug)>0;})[0];return g?(g[0]||'신년운세'):'';}
 function renderReportGrid(list){
   var root=$('#report-sections');if(!root)return;
   list=withRegistered(list);
   var groups=reportSectionsFrom(list),rowsOf=function(t){var g=groups.filter(function(x){return x.title===t;})[0];return g?g.rows:[];};
-  var owned=rowsOf('내가 구매한 콘텐츠'),all=rowsOf('모든 이야기'),cats=[];
-  all.forEach(function(c){var k=c.category||'';if(k&&cats.indexOf(k)<0)cats.push(k);});
-  var order=['신년운세','연애','일·진로','재물','결혼'];cats.sort(function(a,b){return (order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99;});
+  var owned=rowsOf('내가 구매한 콘텐츠'),all=rowsOf('모든 이야기'),kindOf=function(c){return coverGroupOf(c)||c.category||'';};
+  var cats=COVER_GROUPS.map(function(g){return g[0]||'신년운세';}).filter(function(k){return all.some(function(c){return kindOf(c)===k;});});
+  all.forEach(function(c){var k=kindOf(c);if(k&&cats.indexOf(k)<0)cats.push(k);});
   root.innerHTML=(cats.length>1?'<div class="cat" role="group" aria-label="분류">'+['전체'].concat(cats).map(function(k,i){return '<button type="button" data-cat-filter="'+(i?esc(k):'')+'" aria-pressed="'+(i?'false':'true')+'">'+esc(k)+'</button>';}).join('')+'</div>':'')+
    ownedRowsHtml(owned)+'<div class="covers" data-covers></div>'+(list.length?'':'<p class="home-sub">콘텐츠를 준비하고 있어요.</p>');
-  var box=$('[data-covers]',root),paint=function(k){box.innerHTML=k?coverRowsHtml(all.filter(function(c){return c.category===k;}),true):coverRowsHtml(all);};
+  var box=$('[data-covers]',root),paint=function(k){box.innerHTML=k?coverRowsHtml(all.filter(function(c){return kindOf(c)===k;}),true):coverRowsHtml(all);};
   paint('');
   $all('[data-cat-filter]',root).forEach(function(b){b.addEventListener('click',function(){$all('[data-cat-filter]',root).forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});paint(b.dataset.catFilter);});});
   root.onclick=function(e){var el=e.target.closest&&e.target.closest('[data-report-id]');if(!el||el.disabled)return;var c=list.filter(function(x){return String(x.id)===el.dataset.reportId;})[0];if(c)openReportViewer(c);};
@@ -6115,8 +6117,8 @@ var HOOK_MARRIAGE={
 /* '이런 사람이에요'의 타고난 성향 한 줄은 결과 맨 위에 크게 놓았으므로 여기서는 뺀다 */
 function sajuHookHtml(kind,result,title){
  var H=kind==='self'?HOOK_SELF:kind==='love'?HOOK_LOVE:kind==='career'?HOOK_CAREER:kind==='wealth'?HOOK_WEALTH:HOOK_MARRIAGE,stem=result.day.ganKr,dom=dominantWx(result.wxCount).wx,weak=weakestWx(result.wxCount).wx,strong=result.strength==='strong';
- var second=kind==='wealth'?(function(t){return [H.income[t],WEALTH_INCOME_TAG[t]];})(wealthProfile(result).income):kind==='career'?[H.group[careerGroup(result)],'일터 자리']:[H.zhi[result.day.zhiKr],'배우자 자리'];
- var rows=[kind==='self'?null:[H.stem[stem],'타고난 성향'],second,kind==='self'&&result.monthSS?[H.group[careerGroup(result)],'일터 자리']:null,[H.dom[dom],'많은 기운 · '+dom],weak!==dom?[H.weak[weak],'적은 기운 · '+weak]:null,[H.strength[strong?'strong':'weak'],strong?'내 기운이 센 편':'주변 기운이 큰 편']].filter(function(r){return r&&r[0];});
+ var second=kind==='wealth'?(function(t){return [H.income[t],WEALTH_INCOME_TAG[t]];})(wealthProfile(result).income):kind==='career'?[H.group[careerGroup(result)],'태어난 달의 글자']:[H.zhi[result.day.zhiKr],'태어난 날의 글자'];
+ var rows=[kind==='self'?null:[H.stem[stem],'타고난 성향'],second,kind==='self'&&result.monthSS?[H.group[careerGroup(result)],'태어난 달의 글자']:null,[H.dom[dom],'많은 기운 · '+dom],weak!==dom?[H.weak[weak],'적은 기운 · '+weak]:null,[H.strength[strong?'strong':'weak'],strong?'내 기운이 센 편':'주변 기운이 큰 편']].filter(function(r){return r&&r[0];});
  return '<section class="saju-hook saju-hook-'+kind+'"><h2 class="saju-hook-kicker">'+esc(title)+'</h2><ol>'+rows.map(function(r,i){return '<li'+(i>=3?' class="hook-extra"':'')+'><p>'+esc(r[0])+'</p><span>'+esc(r[1])+'</span></li>';}).join('')+'</ol><button type="button" class="hook-toggle" aria-expanded="false">나머지 특징 펼치기</button><p class="saju-hook-foot">맞는 게 있나요? 모두 입력한 사주로 계산한 결과예요.</p></section>';
 }
 /* ---- 직업 사주: 별지도 서점의 길잡이 "서림"이 일하는 방식(일간·월주)과 앞으로 10년의 커리어 흐름(월지 = 일터 자리)을 지도로 그려 읽어준다.
