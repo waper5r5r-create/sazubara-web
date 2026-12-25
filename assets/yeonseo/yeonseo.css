@@ -83,11 +83,11 @@
 .ys-more-months[open]>summary{margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){.ys *{animation:none!important;transition:none!important}}
 /* 기준 그림 한 장으로 먼저 분위기를 본다(장면 그림이 오면 장면마다 바꾼다) */
-.ys-art,.ys-art[data-mood]{inset:0 0 18% 0;background:url(/assets/yeonseo/hero.webp) center 12%/cover no-repeat;transition:filter .8s,transform 1.2s}
+.ys-art,.ys-art[data-mood]{inset:0 0 18% 0;background:url(/assets/yeonseo/hero.webp) center 12%/cover no-repeat;transition:filter .8s}
 .ys-art::after{background:linear-gradient(180deg,#0d0f1400 40%,#0d0f14cc 72%,var(--ink) 100%)}
 .ys-art-label{display:none}
 .ys-art[data-mood=bitter],.ys-art[data-mood=side]{filter:saturate(.75) brightness(.85)}
-.ys-art[data-mood=fire],.ys-art[data-mood=reveal]{filter:brightness(1.08) saturate(1.1);transform:scale(1.04)}
+.ys-art[data-mood=fire],.ys-art[data-mood=reveal]{filter:brightness(1.08) saturate(1.1)}
 .ys-art[data-mood=result]{filter:brightness(.45) blur(2px)}
 .ys-chat{padding-top:52vh;-webkit-mask-image:linear-gradient(180deg,transparent 40vh,#000 54vh);mask-image:linear-gradient(180deg,transparent 40vh,#000 54vh)}
 
@@ -97,9 +97,7 @@
 .ys-art[data-crop=side]{background-size:170%;background-position:20% 25%}
 .ys-art[data-mood=rain]{filter:saturate(.7) brightness(.8)}
 .ys-art[data-mood=rain]::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(105deg,#ffffff00 0 14px,#ffffff14 14px 15px);background-size:200% 200%;animation:ysRain .6s linear infinite}
-.ys-art[data-mood=wind]{animation:ysSway 4s ease-in-out infinite alternate}
 @keyframes ysRain{to{background-position:-40px 120px}}
-@keyframes ysSway{to{background-position:24% 26%}}
 
 /* ---- 연출 레이어 ---- */
 .ys-layer{position:absolute;inset:0;z-index:5;animation:ysFade .45s ease-out both}
@@ -219,19 +217,15 @@
 .ys-art>.ys-v{z-index:0}
 .ys-layer>.ys-v{z-index:0;transition:filter .8s}
 .ys-layer>.ys-v~*{z-index:1}
-.ys-fx-title>.ys-v{-webkit-mask-image:linear-gradient(#000 45%,#0000 92%);mask-image:linear-gradient(#000 45%,#0000 92%)}
-.ys-fx-ledger>.ys-v{object-position:50% 50%}
-.ys-fx-ledger.shown>.ys-v{filter:brightness(.4) blur(1px)}
-.ys-fx-line>.ys-v{object-position:50% 50%}
 .ys-fx-line>.ys-v~.ys-sheet{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .ys-fx-line.lit>.ys-v{filter:brightness(.4)}
 .ys-fx-line.lit .ys-sheet{opacity:1;transform:none}
 .ys-fx-line:not(.lit) .ys-line.draw path{animation-play-state:paused}
-.ys-fx-fire>.ys-v{object-position:50% 40%}
 .ys-paywall>.ys-pn-art>.ys-v{object-position:50% 18%}
-.ys-still{background:50% 0/cover no-repeat;transform-origin:50% 30%;animation:ysNear 14s ease-out both}
-@keyframes ysNear{to{transform:scale(1.06)}}
-@media (prefers-reduced-motion:reduce){.ys-still{animation:none}}
+.ys-still{background:50% 0/cover no-repeat}
+/* AI 표시는 영상 오른쪽 아래 구석에 있다. 그 구석이 화면에 남게 맞추고 단추는 그 위에 둔다 */
+video.ys-v{object-position:100% 100%}
+.ys-layer>video~.ys-go{bottom:calc(44px + env(safe-area-inset-bottom))}
 .ys-paywall>.ys-pn-art{overflow:hidden}
 
 /* ---- 유료 본문 2부: 소제목 섹션 ---- */
@@ -256,9 +250,9 @@
 .ys-bb.round.b::after{bottom:auto;top:-18px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom:12px solid #1d1a14}
 /* 레퍼런스 대조 보정 */
 .ys-fx-title{background:#0d0f14}
-.ys-fx-title>.ys-v{-webkit-mask-image:linear-gradient(#000 52%,#0000 88%);mask-image:linear-gradient(#000 52%,#0000 88%)}
-.ys-fx-title::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#0d0f1400 50%,#0d0f14cc 72%,#0d0f14 92%)}
-.ys-fx-title .ys-title{position:absolute;z-index:2;left:16px;right:16px;bottom:124px;margin:0}
+.ys-fx-title::after,.ys-fx-fire::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#0d0f1400 calc(100% - 440px),#0d0f14c4 calc(100% - 330px),#0d0f14c4 calc(100% - 72px),#0d0f1400 calc(100% - 40px))}
+.ys-fx-fire::after{background:linear-gradient(180deg,#0d0f1400 calc(100% - 270px),#0d0f14d9 calc(100% - 190px),#0d0f14d9 calc(100% - 72px),#0d0f1400 calc(100% - 40px))}
+.ys-fx-title .ys-title{position:absolute;z-index:2;left:16px;right:16px;bottom:120px;margin:0}
 .ys-title h1{font-weight:700;font-size:3rem;background:linear-gradient(180deg,#fffaf0 30%,#d9c9ff 75%,#e9c97f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px #86d8ff66) drop-shadow(0 2px 0 #0009);animation:none}
 .ys-chat>:first-child{margin-top:auto}
 .ys-calwrap{background:linear-gradient(#101a30e6,#0d0f14f0),url(/assets/yeonseo/T1.webp) center/cover;border-color:#c9a45c55;box-shadow:inset 0 0 40px #0008}
@@ -385,7 +379,7 @@
 @keyframes ysShake{20%{transform:translateX(-6px) rotate(-.6deg)}40%{transform:translateX(5px) rotate(.5deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 
 /* ===== 연출: 여우불 찾기 ===== */
-.ys-fx-cap{left:16px;right:16px;bottom:auto;top:58%;display:grid;gap:8px;text-align:center;color:#eaf6ff;text-shadow:0 0 18px #86d8ff88,0 2px 6px #000}
+.ys-fx-cap{left:16px;right:16px;bottom:72px;z-index:2;display:grid;gap:8px;text-align:center;color:#eaf6ff;text-shadow:0 0 18px #86d8ff88,0 2px 6px #000}
 .ys-fx-cap span{font:600 .8125rem/1 'Noto Sans KR',sans-serif;letter-spacing:.3em;color:#a9dcff}
 .ys-fx-cap b{font:700 1.625rem/1.4 'Noto Serif KR',serif;animation:ysInk .6s ease-out both}
 .ys-fx-cap.found b{font-size:2.25rem;color:#fff;animation:ysPop .5s cubic-bezier(.2,1.5,.4,1) both}
@@ -481,8 +475,7 @@
 .ys-locked ul{list-style:none;padding:0}.ys-locked li::before{content:"·  ";color:#c9a45c}
 .ys-pay button{border-radius:99px;background:linear-gradient(180deg,#e2c27e,#c9a45c);min-height:54px;font-size:1rem}
 /* 결제 직전 컷: 영상 대신 천천히 다가오는 그림 + 여우불 불씨 */
-.ys-paywall .ys-pn-art{position:relative;overflow:hidden;background-size:cover;background-position:50% 30%;animation:ysDrift 14s ease-in-out infinite alternate}
-@keyframes ysDrift{from{background-size:100% auto;background-position:50% 30%}to{background-size:112% auto;background-position:50% 24%}}
+.ys-paywall .ys-pn-art{position:relative;overflow:hidden;background-size:cover;background-position:50% 30%}
 .ys-paywall .ys-pn-art .ys-sparks{position:absolute;inset:0}
 @media (prefers-reduced-motion:reduce){.ys-paywall .ys-pn-art{animation:none}}
 
