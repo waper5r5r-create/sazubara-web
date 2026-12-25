@@ -57,7 +57,7 @@ var VID={S1:'v1',S2:'v2',S3:'v3',S4:'v4',Q1:'vq1',Q2:'vq2',Q3:'vq3',Q4:'vq4',Q5:
 function artHtml(img, short){
   var v=VID[img], src=ART+'video/'+v;
   return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v=2)">'+
-    (v&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=4" src="'+src+'.mp4?v=4" aria-hidden="true"></video>'+
+    (v&&!short&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=5" src="'+src+'.mp4?v=5" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
     '<button type="button" class="jt-pause" aria-pressed="false" aria-label="영상 멈춤">❚❚</button>':'')+'</figure>';
 }
@@ -275,7 +275,7 @@ function blockHtml(b){
 function openScene(done){
   if (reduce){ done(); return; }
   var src=ART+'video/vopen', fin=false;
-  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=2)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=2" src="'+src+'.mp4?v=2" aria-hidden="true"></video></figure>'+
+  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=5)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=5" src="'+src+'.mp4?v=5" aria-hidden="true"></video></figure>'+
     '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉인을 열어 볼게요.</p></div>'+
     '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
   top();

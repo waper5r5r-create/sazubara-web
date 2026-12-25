@@ -119,8 +119,10 @@
 .jt-peek .rows b{display:inline-block;min-width:118px;color:var(--gold-tx)}
 .jt-peek em{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-style:normal;font-size:.8125rem;white-space:nowrap}
 /* 장면 영상과 소리 켜기 */
-.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 85%}
-.jt-art.short .jt-v{object-position:center 30%}
+.jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.jt-art:has(.jt-v)::after{display:none}
+.jt-art:has(.jt-v){border-radius:20px 20px 0 0;aspect-ratio:785/1060}
+.jt-art:has(.jt-v)+.jt-say{margin-top:10px}
 .jt-sound{position:absolute;right:10px;top:10px;z-index:2;border:0;border-radius:999px;padding:7px 12px;min-height:44px;background:#1f2a44b3;color:#fff;font-size:.8125rem;cursor:pointer;backdrop-filter:blur(4px)}
 .jt-sound[aria-pressed=true]{background:var(--gold-tx)}
 .jt-pause{position:absolute;right:10px;top:60px;z-index:2;border:0;border-radius:50%;width:44px;height:44px;padding:0;background:#1f2a44b3;color:#fff;font-size:.9375rem;letter-spacing:-1px;cursor:pointer;backdrop-filter:blur(4px)}
@@ -159,9 +161,7 @@
 .jt-qn+div .jt-q{margin-top:4px}
 /* 질문 4: 메모장이 보이도록 조금 아래를 보여 준다 */
 .jt-art.short[data-s="Q4"]{background-position:center 48%}
-.jt-art.short[data-s="Q4"] .jt-v{object-position:center 48%}
 /* 결제 뒤 봉투 여는 장면 */
-.jt-open .jt-v{object-position:center 60%}
 .jt-open{background-position:center 60%}
 .jt-skip{margin-top:14px;text-align:center}
 .jt-skip .jt-btn{background:transparent;color:var(--ink);border:1px solid var(--line)}

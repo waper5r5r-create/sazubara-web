@@ -229,7 +229,9 @@
 .ys-fx-line:not(.lit) .ys-line.draw path{animation-play-state:paused}
 .ys-fx-fire>.ys-v{object-position:50% 40%}
 .ys-paywall>.ys-pn-art>.ys-v{object-position:50% 18%}
-@media (prefers-reduced-motion:reduce){.ys-v{display:none}}
+.ys-still{background:50% 0/cover no-repeat;transform-origin:50% 30%;animation:ysNear 14s ease-out both}
+@keyframes ysNear{to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.ys-still{animation:none}}
 .ys-paywall>.ys-pn-art{overflow:hidden}
 
 /* ---- 유료 본문 2부: 소제목 섹션 ---- */
