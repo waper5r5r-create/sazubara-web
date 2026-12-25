@@ -490,3 +490,5 @@
 .ys-flow dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 12px}
 .ys-flow dt{font-weight:700;color:var(--gold);font-size:.875rem;white-space:nowrap}
 .ys-flow dd{margin:0;font-size:.875rem;line-height:1.7}
+.ys-pay p.ys-policy{margin:0;font-size:.875rem}
+.ys-policy a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:underline;text-underline-offset:3px}

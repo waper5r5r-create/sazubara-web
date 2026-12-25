@@ -70,7 +70,7 @@ function lock(f, opt){
     '<div class="fk-card"><ul class="fk-facts" aria-label="결제하면 받는 것"><li><b>'+n+'개</b><span>갈림길 풀이</span></li><li><b>2갈래</b><span>얻는 것·<wbr>치르는 것</span></li><li><b>1년</b><span>다시 보기</span></li></ul>'+
       '<button type="button" class="fk-btn pay fk-pay">4,900원 결제하기</button>'+
       '<small class="fk-small">결제 즉시 제공 · 결제일로부터 1년간 다시 보기</small>'+
-      '<small class="fk-small">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="fk-err" role="status"></p></div></div>';
+      '<small class="fk-small">결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).</small><p class="fk-policy"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="fk-err" role="status"></p></div></div>';
 }
 
 /* 유료 결과: 고른 고민을 펼쳐 두고, 나머지 다섯 개는 접어 둔다.

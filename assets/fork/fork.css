@@ -116,3 +116,6 @@
 .fk-x:focus-visible,.fk-link:focus-visible,.fk-form input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
 /* 결제 준비가 안 됐을 때 사이트 안내(토스트)가 이 화면 위에 보이게. 이 파일은 ?fork=1 에서만 불러온다 */
 .toast{z-index:10000}
+.fk-policy{margin:0;text-align:center;font-size:.875rem;color:var(--ink-2)}
+.fk-policy a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fk-policy a:focus-visible{outline:3px solid var(--act);outline-offset:2px}
