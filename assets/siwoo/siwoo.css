@@ -4,7 +4,7 @@
 .jt:focus{outline:none}
 .jt :is(h2,h3,h4,p,ul,ol,dl,dd,figure){margin:0;padding:0}
 .jt :is(ul,ol){list-style:none}
-.jt p+p{margin-top:16px}
+.jt :not(.pay-terms)>p+p{margin-top:16px}
 .jt button{font:inherit;color:inherit;cursor:pointer}
 .jt :focus-visible{outline:2px solid var(--p-mark);outline-offset:4px}
 .jt-wrap{max-width:520px;margin:0 auto;padding:0 20px calc(72px + env(safe-area-inset-bottom))}
@@ -67,10 +67,6 @@
 .jt-locked>p{font:700 30px/1.35 var(--p-title);letter-spacing:-.045em}
 .jt-locked ol{padding-top:16px!important}
 .jt-locked li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--p-line)}
-.jt-facts{display:flex;flex-wrap:wrap;gap:4px 24px}
-.jt-facts li{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
-.jt-facts b{margin-right:4px;color:var(--p-ink)}
-.jt-policy a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:500 14px/1.6 var(--p-ui);text-underline-offset:4px}
 /* 유료 일곱 장 */
 .jt-chap{padding-top:72px}
 .jt-chap-head span{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}

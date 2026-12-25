@@ -381,14 +381,11 @@ video.ys-v{object-position:100% 100%}
 .ys-locked>p{margin:0 0 16px;font:700 1.25rem/1.5 'Noto Serif KR',serif;color:#e7cf98}
 .ys-locked ul{margin:0;padding:0;list-style:none}
 .ys-locked li{padding:12px 0;border-top:1px solid var(--line);font-size:1rem;line-height:1.75;word-break:keep-all}
-.ys-facts{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:16px 0 24px;border-top:1px solid var(--line);list-style:none;font-size:0.875rem;line-height:1.6;color:var(--silver-2)}
-.ys-facts b{margin-right:4px;color:var(--silver)}
 .ys-open-paid{display:block;width:calc(100% + 40px);min-height:64px;margin:0 -20px 16px;padding:8px 20px;border:0;background:var(--p-red);color:#fff;font:700 1rem/1.5 'Noto Sans KR',sans-serif;cursor:pointer}
 .ys-open-paid:disabled{opacity:.5}
 .ys-open-paid:focus-visible{outline:2px solid #fff;outline-offset:-6px}
 .ys-pay p{margin:0;font-size:0.875rem;line-height:1.6;color:var(--silver-2);word-break:keep-all}
 .ys-pay .ys-proto{color:var(--fire)}
-.ys-policy a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 /* 유료 일곱 장 */
 .ys-chap{display:grid;gap:40px}
 .ys-chap-art{aspect-ratio:16/9;margin:0 -20px;background:center/cover no-repeat}
@@ -418,3 +415,6 @@ video.ys-v{object-position:100% 100%}
 .ys-charm{margin:0 -20px;padding:40px 20px;background:#efe6d2 var(--paper-tex);color:#1d1a14;text-align:center}
 .ys-charm p{margin:0;font:400 1rem/1.75 'Noto Serif KR',serif}
 .ys-charm small{display:block;margin-top:16px;font-size:0.875rem;color:#5c5240}
+
+/* 공통 결제 안내(plain.css .pay-*)를 이 화면의 어두운 바탕 색으로 */
+.ys-pay{--p-ink:var(--silver);--p-dim:var(--silver-2)}
