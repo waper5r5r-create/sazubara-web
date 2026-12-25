@@ -10,7 +10,7 @@ const {cardKey,applyCard,CARDS}=load();
 const meta=(page,name)=>(page.match(new RegExp('<meta (?:property|name)="'+name+'" content="([^"]*)"'))||[])[1];
 function cardOf(query){
   const key=cardKey(new URLSearchParams(query)),page=key?applyCard(html,key):html;
-  return {key,title:meta(page,'og:title'),desc:meta(page,'og:description'),image:meta(page,'og:image'),twTitle:meta(page,'twitter:title'),twImage:meta(page,'twitter:image'),w:meta(page,'og:image:width'),h:meta(page,'og:image:height')};
+  return {key,url:meta(page,'og:url'),canonical:(page.match(/<link rel="canonical" href="([^"]*)"/)||[])[1],title:meta(page,'og:title'),desc:meta(page,'og:description'),image:meta(page,'og:image'),twTitle:meta(page,'twitter:title'),twImage:meta(page,'twitter:image'),w:meta(page,'og:image:width'),h:meta(page,'og:image:height')};
 }
 /* JPEG 머리글에서 가로·세로 읽기 */
 function jpegSize(b){
@@ -40,10 +40,25 @@ test('제목·설명·그림이 9개 모두 서로 다르고 첫 화면 카드�
   for(const c of cards){assert.equal(c.twTitle,c.title);assert.equal(c.twImage,c.image);}
 });
 
+test('og:url 과 대표 주소(canonical)는 9개가 서로 다르고 첫 화면 주소가 아니며, 그 주소를 열면 같은 콘텐츠다',()=>{
+  const cards=SLUGS.map(s=>cardOf('?c='+s)),urls=cards.map(c=>c.url);
+  assert.equal(new Set(urls).size,9,'같은 og:url: '+urls.join(' '));
+  assert.ok(!urls.includes(home.url),'첫 화면과 같은 og:url');
+  cards.forEach((c,i)=>{const u=new URL(c.url);assert.equal(c.canonical,c.url,SLUGS[i]);assert.equal(u.origin,'https://www.byeolcheop.com');assert.equal(u.searchParams.get('c'),SLUGS[i]);});
+});
+
+/* 예전 광고 주소와 무료 화면 주소 */
+test('?newyear·?ian·?yeonseo·?fork·?siwoo 는 콘텐츠 카드와 같고, ?compat·?today 는 자기 카드를 갖는다',()=>{
+  for(const [old,slug] of [['newyear','2027'],['ian','ian'],['yeonseo','yeonseo'],['fork','fork'],['siwoo','siwoo']])
+    assert.deepEqual(cardOf('?'+old+'=1'),cardOf('?c='+slug),old);
+  const all=[...SLUGS.map(s=>'?c='+s),'?compat=1','?today=1',''].map(cardOf);
+  for(const k of ['url','title','image'])assert.equal(new Set(all.map(c=>c[k])).size,12,k);
+});
+
 test('공유 그림은 저장소에 있는 1200x630 JPEG이고 300KB 이하다',()=>{
   const bad=[];
-  for(const s of SLUGS.concat('')){
-    const c=cardOf(s?'?c='+s:''),u=new URL(c.image),file=path.join(root,decodeURIComponent(u.pathname)),name=(s||'첫 화면')+' '+u.pathname;
+  for(const s of SLUGS.concat('compat','today','')){
+    const c=cardOf(SLUGS.includes(s)?'?c='+s:s?'?'+s+'=1':''),u=new URL(c.image),file=path.join(root,decodeURIComponent(u.pathname)),name=(s||'첫 화면')+' '+u.pathname;
     assert.equal(u.origin,'https://www.byeolcheop.com',name);
     if(!fs.existsSync(file)){bad.push(name+' 파일 없음');continue;}
     const b=fs.readFileSync(file),size=jpegSize(b).join('x');
