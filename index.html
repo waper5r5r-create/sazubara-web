@@ -3582,7 +3582,7 @@ function lockPeekHtml(e){
 /* 잠금 미리보기 바로 아래 다리 버튼: 무엇이 얼마에 열리는지 함께 적는다 */
 function bridgeCta(e){var items=peekItems(e);return items?'앞부분 무료로 읽고, '+items.length+'개 항목 전체 열기 · '+krwFmt(contentPrice(e))+'원':'앞부분 무료로 읽기';}
 /* 풀이 사이에 놓는 표지: 모양을 번갈아 쓰고, 열리는 내용은 한 줄로만 적는다 (내용은 각 콘텐츠 소개에 있는 항목) */
-var BRIDGE={love:['big','앞으로 10년 중 연애운이 좋은 세 해, 썸·다툼·재회 대응까지'],work:['big','길이 크게 열리는 세 해, 이직·연봉·번아웃 대응까지'],money:['side','돈 흐름이 좋은 세 해, 지출·저축·투자 성향까지'],marriage:['big','결혼운이 좋은 세 해, 함께 살 때 다툼·돈·양가 가족까지']};
+var BRIDGE={love:['big','앞으로 10년 중 연애운이 좋은 세 해, 썸·다툼·재회 대응까지'],work:['big','길이 크게 열리는 세 해, 이직·연봉·번아웃 대응까지'],money:['side','돈 흐름이 좋은 세 해, 지출·저축 습관과 돈 태도까지'],marriage:['big','결혼운이 좋은 세 해, 함께 살 때 다툼·돈·양가 가족까지']};
 function bridgeHtml(kicker,line){
  var e=CONTENTS.filter(function(x){return x.banner&&x.banner.kicker===kicker;})[0];if(!e)return '';
  var q=String(e.banner.title||'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]*>/g,''),v=typeof COVERS==='object'&&COVERS[e.slug]||{},b=BRIDGE[e.slug]||['big',line],t='<span class="cv-t">'+(v.t||esc(kicker))+'</span>';
@@ -5301,7 +5301,7 @@ var CONTENTS=[
   intro:['내가 끌리는 사람과 연애하는 방식','앞으로 10년 중 연애운이 좋은 세 해','썸·다툼·재회, 상황별 대응']},
  {id:'타고난-재물복은-얼마나-될까-k7dxw',slug:'money',letter:'재물 사주',ask:'의 돈은 어디서 들어오고 어디로 샐까?',kind:'wealth',group:'topic',who:'금비',card:'돈을 모으는 힘과 새는 습관은?',
   banner:{img:'/assets/banners/wealth-v2.webp',kicker:'재물 사주',title:'내 돈은 어디로<br>새고 있을까?',note:'수입·지출·저축을 점수로 확인'},
-  intro:['돈이 들어오는 힘과 새는 힘 점수','돈 흐름이 좋은 세 해','지출·저축·투자, 나에게 맞는 방법']},
+  intro:['돈이 들어오는 힘과 새는 힘 점수','돈 흐름이 좋은 세 해','지출·저축·돈 태도, 나에게 맞는 방법']},
  {id:'7c5db9e6-59cb-4a81-8b0a-73da4db7b051',slug:'work',letter:'직업 사주',ask:'에게 맞는 일은 따로 있을까?',kind:'pocha',group:'topic',who:'서림',
   banner:{rotate:true,img:'/assets/banners/career-v3.webp',kicker:'직업 사주',title:'나에게 맞는 일은<br>따로 있을까?',note:'일하는 스타일과 잘 풀리는 해'},
   intro:['일하는 스타일과 잘 맞는 일','길이 크게 열리는 세 해','이직·연봉·번아웃, 상황별 대응']},
@@ -6905,7 +6905,7 @@ function wealthPreviewHtml(concept,result,rows){
  '</section>';
 }
 function wealthOffer(stage){
- var benefits=['재물 장부 카드와 장부 11칸: 수입, 지출, 충동구매, 저축, 가계부, 투자, 빌려주기, 동업, 부업, 큰돈, 10년 흐름','앞으로 12개월, 달마다 돈의 흐름과 그달 해볼 일','3년 안의 흐름, 돈이 들어오는 세 해와 그해 좋은 달, 금비의 영수증(이번 달 할 일)','18개 항목 재물 심층 리포트: 저울, 재물 창고, 10년 흐름, 상황별 대응법, 나에게 맞는 돈 관리 방식'];
+ var benefits=['재물 장부 카드와 장부 11칸: 수입, 지출, 충동구매, 저축, 가계부, 돈 태도, 빌려주기, 동업, 부업, 큰돈, 10년 흐름','앞으로 12개월, 달마다 돈의 흐름과 그달 해볼 일','3년 안의 흐름, 돈이 들어오는 세 해와 그해 좋은 달, 금비의 영수증(이번 달 할 일)','18개 항목 재물 심층 리포트: 저울, 재물 창고, 10년 흐름, 상황별 대응법, 나에게 맞는 돈 관리 방식'];
  return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>새는 구멍,<br>장부에서 같이 찾아요</h2><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+OFFER_FACTS+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button><p class="offer-assure">카드 · 간편결제 · 가입 없이 결제할 수 있어요</p><p class="offer-refund"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a></p><p class="reader-price-note">1회 결제 · 장부 풀이와 18개 항목 재물 심층 리포트를 한 번에 열기<br>결제 즉시 제공 · 결제일로부터 1년간 다시 보기<br>결제 후 바로 열람되는 디지털 콘텐츠라, 결제가 끝나면 환불이 제한돼요(오류·중복 결제 제외).'+PAY_LOGIN_NOTE+'</p>'+lockedTocHtml('wealth')+'</section>';
 }
 function wealthStoryHtml(story,result,rows,deep){
@@ -6923,7 +6923,7 @@ function wealthStoryHtml(story,result,rows,deep){
   ledgerRow(3,'충동구매','out','왜 자꾸 지르고 후회하지?',wealthHero(result,'impulse','결제 버튼 앞에서 망설이는 장면'),P(story.impulse[dom]),'가장 강한 기운 '+dom)+
   ledgerRow(4,'저축','save','나 돈 모을 수 있는 사람이야?',wealthHero(result,'saving','저금통에 동전을 넣는 손'),P(story.save[wk])+P(story.storage[pf.storage])+wealthVar('save',wx,'돈 모으는 장면'),wx+' 기운 · 재물 창고 '+pf.store+'개')+
   ledgerRow(5,'가계부','save','가계부, 나한테 맞는 방법이 따로 있어?',wealthHero(result,'ledger','가계부에 적으며 뿌듯해하는 장면'),P(story.ledgerHabit[pf.strong?'strong':'weak']),(pf.strong?'내 기운이 센 편':'주변 기운이 큰 편'))+
-  ledgerRow(6,'투자','grow','나한테 맞는 투자 성향은?',wealthHero(result,'invest','그래프를 보며 고민하는 장면'),'<p class="ledger-title">'+esc(inv.title)+'</p>'+P(inv.text)+tip(inv.rule)+wealthVar('grow',wx,'돈 불리는 장면'),(pf.pj?'기회로 들어오는 돈 있음':'꾸준히 쌓는 편'))+
+  ledgerRow(6,'돈 태도','grow','돈 앞에서 나는 어떤 사람이야?',wealthHero(result,'invest','그래프를 보며 고민하는 장면'),'<p class="ledger-title">'+esc(inv.title)+'</p>'+P(inv.text)+tip(inv.rule)+wealthVar('grow',wx,'돈 불리는 장면'),(pf.pj?'기회로 들어오는 돈 있음':'꾸준히 쌓는 편'))+
   ledgerRow(7,'빌려주기','people','친구가 돈 빌려달라는데 어떡하지?',wealthHero(result,'lend','돈 부탁을 받고 난감해하는 장면'),P(story.lend[pf.big]),'나와 같은 기운 '+pf.g.bigyeop+'개')+
   ledgerRow(8,'동업','people','동업 제안 받았는데 해도 될까?',wealthHero(result,'partner','동업 계획을 듣는 장면'),P(story.partner[pf.big]),'나와 같은 기운 '+pf.g.bigyeop+'개')+
   ledgerRow(9,'부업','in','부업, 나도 해볼까?',wealthHero(result,'side','퇴근 후 부업에 집중하는 장면'),P(story.side[pf.g.siksang>=1?'has':'none']),'재능과 표현의 기운 '+pf.g.siksang+'개')+
