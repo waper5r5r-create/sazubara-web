@@ -34,8 +34,8 @@ body,.app{background:var(--p-paper)}
 .only-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 
 /* 그림이 화면 끝까지 닿는 두 화면 */
-.app .content:has(>#view-saju:not([hidden])>#saju-form:not([hidden])),.app .content:has(>#view-saju:not([hidden])>#saju-result:not([hidden])),.app .content:has(>#view-reports:not([hidden])),.app .content:has(>#view-today:not([hidden])),.app .content:has(>#view-compat:not([hidden])){gap:0;padding:0 0 calc(80px + env(safe-area-inset-bottom,0px))}
-.content:has(>#view-saju:not([hidden])>#saju-form:not([hidden]))>.site-legal,.content:has(>#view-saju:not([hidden])>#saju-result:not([hidden]))>.site-legal,.content:has(>#view-reports:not([hidden]))>.site-legal,.content:has(>#view-today:not([hidden]))>.site-legal,.content:has(>#view-compat:not([hidden]))>.site-legal{margin:0 20px}
+.app .content:has(>#view-saju:not([hidden])>#saju-form:not([hidden])),.app .content:has(>#view-saju:not([hidden])>#saju-result:not([hidden])),.app .content:has(>#view-reports:not([hidden])),.app .content:has(>#view-today:not([hidden])),.app .content:has(>#view-compat:not([hidden])){gap:0;padding:0 0 calc(var(--foot-b,80px) + env(safe-area-inset-bottom,0px))}
+.content:has(>#view-saju:not([hidden])>#saju-form:not([hidden]))>.site-legal,.content:has(>#view-saju:not([hidden])>#saju-result:not([hidden]))>.site-legal,.content:has(>#view-reports:not([hidden]))>.site-legal,.content:has(>#view-today:not([hidden]))>.site-legal,.content:has(>#view-compat:not([hidden]))>.site-legal{margin:0 var(--foot-x,20px)}
 #view-reports{gap:0}
 
 /* 첫 화면 */
@@ -594,6 +594,20 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .is-plain :is(button,a,summary):focus-visible{outline:2px solid var(--p-mark);outline-offset:4px}
 .is-plain .is-quiet:focus-visible,.ys-go.is-quiet:focus-visible,.site-menu .is-quiet:focus-visible{outline:0}
 .is-plain :is(.report-stage-buy,.reader-cta button):focus-visible{outline-color:#fff;outline-offset:-6px}
+
+/* 밝은 화면의 먹색 띠: 결과와 오늘의 운세 첫머리, 화면마다 한 곳, 맺음말. 어두운 화면과 PC(1024px부터)는 그대로 둔다 */
+@media(max-width:1023px){
+html:not([data-theme="dark"]) :is(.home-ex,.rs-head,.rs-self,.everyday-saju>.portrait-title,.pc-side,.everyday-saju>.daeun-chapter,.td-head,.td section:has(.td-lucky),.content>.site-legal){--p-paper:#14110f;--p-ink:#ece6dc;--p-dim:#a79f94;--p-line:#3a342e;--p-mark:#f08a84;--wx-wood:#84c4a5;--wx-fire:#f08a84;--wx-earth:#e0b465;--wx-metal:#bcc1ca;--wx-water:#a3b6ea;background:var(--p-paper);color:var(--p-ink)}
+html:not([data-theme="dark"]) .app .content{--foot-x:0;--foot-b:56px}
+html:not([data-theme="dark"]) .content>.site-legal{padding:40px 20px 16px;border:0;color:var(--p-dim)}
+html:not([data-theme="dark"]) .home-ex{margin-top:64px;padding:40px 20px 64px}
+html:not([data-theme="dark"]) .rs-head{padding:16px 20px}
+html:not([data-theme="dark"]) .everyday-saju .pillar-hero{padding-bottom:24px}
+html:not([data-theme="dark"]) .everyday-saju>.saju-portrait{padding-top:24px}
+html:not([data-theme="dark"]) .everyday-saju>.daeun-chapter{margin-bottom:40px;padding:40px 20px}
+html:not([data-theme="dark"]) .td-head{margin-top:8px;padding:24px 20px 40px}
+html:not([data-theme="dark"]) .td section:has(.td-lucky){margin-bottom:64px;padding:40px 20px}
+}
 
 @media(min-width:1024px){
 .report-page.is-plain{--pc-l:calc((100% - 920px)/2)}
