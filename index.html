@@ -4309,7 +4309,7 @@ function renderTodayView(){
     root.innerHTML =
       '<div class="td td-empty"><div>'+dayGlyphHtml(g)+'<p class="note">'+todayDateKr()+' · '+esc(g.ganKr+g.zhiKr)+'일</p></div>'+
         '<div><h1>오늘은 나에게<br>어떤 하루일까요?</h1>'+
-        '<p class="td-p">생일을 넣으면 오늘, 이번 주, 이번 달의 흐름을 볼 수 있어요.</p>'+
+        '<p class="td-p">오늘, 이번 주, 이번 달의 흐름을 봐요.</p>'+
         '<button type="button" class="rs-buy" id="btn-today-goto-saju" data-return-tab="today">생일 넣고 오늘 운세 보기</button><p class="note td-center">무료 · 가입 없이 볼 수 있어요</p></div>'+
       '</div>';
     return;
@@ -5087,10 +5087,10 @@ var COVERS={
  yeonseo:{art:'/assets/shelf/yeonseo.webp',c:'#34385a',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
  fork:{art:'/assets/shelf/fork.webp',c:'#8f84a3',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
  siwoo:{art:'/assets/shelf/siwoo.webp',c:'#6f6157',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'추천서 첫 줄 무료'},
- love:{art:'/assets/shelf/love.webp',c:'#6b5a50',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'앞부분 무료'},
- money:{art:'/assets/shelf/money.webp',c:'#5a4436',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'앞부분 무료'},
- marriage:{art:'/assets/shelf/marriage.webp',c:'#4a2f45',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'앞부분 무료'},
- work:{art:'/assets/shelf/work.webp',c:'#5a4a3e',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'앞부분 무료'}
+ love:{art:'/assets/shelf/love.webp',c:'#6b5a50',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'성향과 좋은 해 하나 무료'},
+ money:{art:'/assets/shelf/money.webp',c:'#5a4436',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'성향과 좋은 해 하나 무료'},
+ marriage:{art:'/assets/shelf/marriage.webp',c:'#4a2f45',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'성향과 좋은 해 하나 무료'},
+ work:{art:'/assets/shelf/work.webp',c:'#5a4a3e',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'성향과 좋은 해 하나 무료'}
 };
 /* 콘텐츠 탭 차례. 맨 위 하나만 크게, 나머지는 묶음마다 같은 크기 두 칸. 표지 그림은 모두 3:4, 얼굴 크기와 밝기를 맞춘 것 */
 var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['일과 돈','siwoo','fork','money','work']];

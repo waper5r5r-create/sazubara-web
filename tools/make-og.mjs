@@ -8,7 +8,7 @@ const C={
  newyear:['2027년이<br>보낸 편지','1월 편지까지 무료','assets/daon/open.webp','#161418','50% 8%',620],
  ian:['이안의<br>비밀','누가 나에게 빠질까','assets/shelf/ian.webp','#161418','50% 6%',620],
  yeonseo:['여우의<br>인연 장부','끊긴 인연, 이어질까','assets/yeonseo/hero.webp','#161418','50% 14%',620],
- fork:['2027<br>갈림길','버틸까, 나갈까','assets/shelf/fork.webp','#161418','50% 4%',620],
+ fork:['2027<br>갈림길','둘 중 무엇을 고를까','assets/shelf/fork.webp','#161418','50% 4%',620],
  siwoo:['이직 합격<br>타이밍','언제 움직일까','assets/shelf/siwoo.webp','#161418','50% 0',620],
  love:['나는 누구에게<br>끌릴까','연애 사주','assets/shelf/love.webp','#161418','50% 4%',620],
  wealth:['내 돈은 어디로<br>새고 있을까','재물 사주','assets/shelf/money.webp','#161418','50% 40%',620],
