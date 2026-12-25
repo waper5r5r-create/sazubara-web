@@ -35,9 +35,12 @@ test('B-1 ①: 첫 화면 결과 카드가 좋은 달 첫 번째와 조심할 �
   /* 카드가 인사·총평·1월 편지보다 먼저 나온다 */
   const atResult=free.indexOf('class="ny-result"'),atHello=free.indexOf('ny-talk-hello'),atYear=free.indexOf('class="ny-year"'),atLetter=free.indexOf('class="ny-letter"');
   assert.ok(atResult>0&&atResult<atHello&&atHello<atYear&&atYear<atLetter,'결과 카드 → 인사 → 총평 → 1월 편지');
-  /* 표지는 작은 썸네일로 줄이고, 예전 큰 표지 문구는 남긴다 */
-  assert.ok(free.includes('class="ny-cover ny-cover-mini"'));
-  assert.ok(free.includes('/assets/daon/cover-thumb.webp'));
+  /* 표지는 작은 띠 하나로 줄이고(큰 표지 그림은 받지 않는다), 손님 이름은 남긴다. 어떤 그림이든 파일이 있고 가벼워야 한다 */
+  const cover=(free.match(/<section class="ny-cover ny-cover-mini">[\s\S]*?<\/section>/)||[''])[0];
+  const pics=[...cover.matchAll(/<img src="(\/assets\/[^"?]+)/g)].map(m=>path.join(__dirname,'..',m[1]));
+  assert.equal(pics.length,1,'작은 표지에 그림 한 장');
+  assert.ok(fs.existsSync(pics[0])&&fs.statSync(pics[0]).size<=150*1024,'표지 그림 150KB 이하: '+pics[0]);
+  for(const m of cover.matchAll(/data-vid="([^"]+)"/g))assert.ok(fs.existsSync(path.join(__dirname,'../assets/scene',m[1]+'.mp4')),m[1]+'.mp4');
   assert.ok(!free.includes('/assets/daon/cover.webp'));
   assert.ok(free.includes('민지님께'));
   /* 달 봉인 카드 4장: 좋은 달 1개 공개 + ??월 2개 + 조심할 달 */

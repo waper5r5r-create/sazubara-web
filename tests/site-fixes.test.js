@@ -74,19 +74,48 @@ test("'계산 방법 보기'는 원국표 아래에 접혀 있다", () => {
   assert.ok(html.includes('<summary>계산 방법 보기'), '접는 제목 없음');
 });
 
-test('콘텐츠 탭 맨 위 돌아가는 배너: 신년운세 뒤에 이안·연서·서림 새 그림이 붙는다', () => {
-  for (const k of ['ian-v2', 'yeonseo-v2', 'career-v3']) {
-    assert.ok(html.includes("banner:{rotate:true,img:'/assets/banners/" + k + ".webp'"), k + ' 배너 없음');
-    assert.ok(fs.existsSync(path.join(root, 'assets/banners/' + k + '.webp')), k + '.webp 파일 없음');
+/* 돌아가는 배너는 새 디자인에서 없어지고, 콘텐츠 9개가 표지로 한 번에 보인다. 지키던 뜻은 그대로: 그림이 빠지지 않는다, 저절로 움직이는 것은 손님이 멈출 수 있다. */
+const { loadPage, imagesIn, exists } = require('./_page');
+function contentTab() {
+  const p = loadPage({ expose: ['CONTENTS', 'renderReportGrid', 'REPORT_LIST_FALLBACK', 'starHeroHtml'], fake: true });
+  p.renderReportGrid(p.REPORT_LIST_FALLBACK);
+  return { CONTENTS: p.CONTENTS, tab: p.written.join('\n'), home: p.starHeroHtml() };
+}
+
+test('콘텐츠 탭: 신년운세를 맨 앞으로, 등록된 콘텐츠의 표지가 하나도 빠지지 않고 그림 파일도 있다', () => {
+  const { CONTENTS, tab } = contentTab();
+  const ids = [...tab.matchAll(/data-report-id="([^"]+)"/g)].map(m => m[1]);
+  assert.strictEqual(ids[0], String(CONTENTS[0].id), '신년운세가 맨 앞');
+  for (const e of CONTENTS) {
+    assert.strictEqual(ids.filter(id => id === String(e.id)).length, 1, e.slug + ' 표지는 한 번');
+    if (e.banner) assert.ok(exists(e.banner.img), e.banner.img);
   }
-  assert.ok(/function featureTrackHtml\(rows\)/.test(html) && /function wireFeatureTrack\(root\)/.test(html), '돌아가는 배너 코드 없음');
-  assert.ok(html.includes("(isNew?'<i>NEW</i>':'')"), 'NEW는 원래 큰 배너에만');
-  assert.ok(/prefers-reduced-motion: reduce\)'\)\.matches\)return;\n    var timer=setInterval|matches\)return;\s*var timer=setInterval/.test(html), '움직임 줄이기 설정이면 자동 넘김을 멈춰야 함');
+  const pics = imagesIn(tab);
+  assert.ok(pics.length >= CONTENTS.length, '표지 그림 ' + pics.length + '장');
+  for (const p of pics) assert.ok(exists(p), p);
 });
 
-test('돌아가는 배너: 멈춤 버튼이 있고, 마우스·포커스가 있는 동안과 멈춤 상태에서는 넘기지 않는다 (WCAG 2.2.2)', () => {
-  assert.ok(html.includes('class="rf-pause" data-rf-pause aria-pressed="false" aria-label="배너 자동 넘김 멈추기"'), '멈춤 버튼 없음');
-  assert.ok(html.includes("if(stopped||hover||focus||"), '멈춤·마우스·포커스 조건 없음');
-  assert.ok(/addEventListener\('mouseleave'/.test(html) && /addEventListener\('focusout'/.test(html), '마우스·포커스가 빠지면 다시 넘겨야 함');
-  assert.ok(/\.rf-pause\{[^}]*width:44px;height:44px/.test(fs.readFileSync(path.join(root, 'assets/ui/design-system.css'), 'utf8')), '멈춤 버튼 44px');
+test('저절로 움직이는 것: 넘어가는 배너에는 멈춤 단추가 있어야 하고, 장면 영상은 움직임 줄이기·화면 밖에서 멈춘다 (WCAG 2.2.2)', () => {
+  const { tab, home } = contentTab();
+  for (const [name, h] of [['콘텐츠 탭', tab], ['첫 화면', home]])
+    if (/data-banner-track|data-rf-track/.test(h)) assert.ok(/<button[^>]*aria-label="[^"]*멈추기"/.test(h), name + '의 넘어가는 배너에 멈춤 단추 없음');
+  const src = fs.readFileSync(path.join(root, 'assets/ui/scene-video.js'), 'utf8');
+  function run(reduced) {
+    let seen, made = 0, log = [];
+    const video = { classList: { add() {} }, setAttribute() {}, addEventListener() {}, play() { log.push('play'); }, pause() { log.push('pause'); } };
+    let child = null;
+    const box = { isConnected: true, hasAttribute: () => false, getAttribute: () => 'x', querySelector: () => child, appendChild(v) { child = v; } };
+    const document = { body: { nodeType: 1, matches: () => false, querySelectorAll: () => [box] }, createElement() { made++; return video; }, querySelectorAll: () => [] };
+    const IntersectionObserver = function (f) { seen = f; this.observe = () => {}; }, MutationObserver = function () { this.observe = () => {}; };
+    const window = { IntersectionObserver, MutationObserver, matchMedia: () => ({ matches: reduced }) };
+    vm.runInNewContext(src, { window, document, IntersectionObserver, MutationObserver, navigator: {}, setTimeout: f => f(), clearTimeout() {} });
+    seen([{ target: box, isIntersecting: true }]);
+    const on = log.slice(); log.length = 0;
+    seen([{ target: box, isIntersecting: false }]);
+    return { made, on, off: log };
+  }
+  assert.deepStrictEqual(run(true), { made: 0, on: [], off: [] }, '움직임 줄이기면 영상을 만들지 않는다');
+  const normal = run(false);
+  assert.deepStrictEqual(normal.on, ['play']);
+  assert.deepStrictEqual(normal.off, ['pause'], '화면 밖으로 나가면 멈춘다');
 });
