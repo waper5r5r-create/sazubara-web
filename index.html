@@ -5039,8 +5039,10 @@ function wireReadingResume(concept){
 }
 /* 이야기를 열 때 초점은 '뒤로'에 두되, 키보드로 연 사람에게만 테두리를 보인다 */
 var KEY_NAV=false;
-document.addEventListener('keydown',function(){KEY_NAV=window.byKeyboard=true;var q=document.querySelector('.is-quiet');if(q)q.classList.remove('is-quiet');},true);
-document.addEventListener('pointerdown',function(){KEY_NAV=window.byKeyboard=false;},true);
+/* 주소가 바뀌며 열리는 이야기(연서)도 알 수 있게, 방문하는 동안만 적어 둔다 */
+function setKeyNav(on){if(KEY_NAV===on)return;KEY_NAV=on;try{sessionStorage.setItem('by_key',on?'1':'');}catch(e){}}
+document.addEventListener('keydown',function(){setKeyNav(true);var q=document.querySelector('.is-quiet');if(q)q.classList.remove('is-quiet');},true);
+document.addEventListener('pointerdown',function(){if(!KEY_NAV)try{sessionStorage.removeItem('by_key');}catch(e){}setKeyNav(false);},true);
 function focusReaderBack(){var b=$('#report-page-back');if(!b)return;if(!KEY_NAV)b.classList.add('is-quiet');b.focus();}
 function closeReportSheet(){reportViewerRequest++;var r=$('#report-sheet-root');if(r)r.innerHTML='';$('.app').inert=false;document.body.style.overflow=REPORT_READER.previousOverflow||'';document.removeEventListener('keydown',readerKeydown);var focus=REPORT_READER.previousFocus;if(focus&&focus.isConnected)focus.focus();}
 function wireReportGridClicks(grid, list){
@@ -9211,7 +9213,7 @@ function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
   var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=31';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=33';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=34';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
