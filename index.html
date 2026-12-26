@@ -31,7 +31,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=41'],['script','siwoo.js?v=44'],['image','S1.webp?v=5']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=42'],['script','siwoo.js?v=45'],['image','S1.webp?v=6']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -6533,7 +6533,7 @@ var SPOUSE_FREE={자:'말수는 적어도 속이 깊은 사람과 잘 맞아요.
 var SPOUSE_STAR={자:'깊은 물의 별',축:'단단한 들판의 별',인:'새벽 숲의 별',묘:'봄 정원의 별',진:'큰 호수의 별',사:'한낮 불꽃의 별',오:'여름 햇살의 별',미:'포근한 언덕의 별',신:'은빛 바람의 별',유:'맑은 서리의 별',술:'해질녘 성벽의 별',해:'밤바다의 별'};
 /* 배우자 별 카드 그림: 일지 12종. 그림이 없는 일지는 글자 카드로 나온다. */
 var SPOUSE_ART={자:'ja',축:'chuk',인:'in',묘:'myo',진:'jin',사:'sa',오:'o',미:'mi',신:'sin',유:'yu',술:'sul',해:'hae'};
-function spouseArtHtml(zhi){var k=SPOUSE_ART[zhi];return k?'<img class="spouse-card-art" src="'+WOLHA_ART+'cards/spouse-'+k+'.webp" alt="'+esc((SPOUSE_STAR[zhi]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
+function spouseArtHtml(zhi){var k=SPOUSE_ART[zhi];return k?'<img class="spouse-card-art" src="'+WOLHA_ART+'cards/spouse-'+k+'.webp?v=2" alt="'+esc((SPOUSE_STAR[zhi]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
 var MARRIAGE_REL_SCORE={liuhe:3,sanhe:2,chong:1,same:1,none:0,xing:-1,hai:-1,yuanjin:-1};
 var MARRIAGE_TG_SCORE={gwanseong:2,jaeseong:2,siksang:1,inseong:1,bigyeop:0};
 var MARRIAGE_TOP_LABEL={liuhe:'인연이 자연스럽게 닿는 해',sanhe:'만남이 많아지는 해',chong:'관계에 큰 변화가 오는 해',same:'원하는 결혼이 또렷해지는 해'};
@@ -6554,8 +6554,8 @@ function marriageTimeline(result,fromYear,count){
 function marriageYearLabel(r){return MARRIAGE_TOP_LABEL[r.rel]||(r.tg==='gwanseong'||r.tg==='jaeseong'?'결혼 이야기가 가까워지는 해':'좋은 기운이 들어오는 해');}
 function currentDaeunGroup(result){var d=(result.daeun||[]).filter(function(x){return x.current;})[0];return d?SS_GROUP[d.ss]:null;}
 /* 월하 대화 조각: 장면 그림, 말풍선(얼굴 + 말) */
-function wolhaScene(name,alt){return '<figure class="wolha-scene"><img src="'+WOLHA_ART+'scenes/'+name+'.webp" alt="'+esc(alt||'인연 공방의 월하')+'" loading="lazy" decoding="async"></figure>';}
-function wolhaSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+WOLHA_ART+'faces/wolha-'+face+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">월하</span>'+html+'</div></div>';}
+function wolhaScene(name,alt){return '<figure class="wolha-scene"><img src="'+WOLHA_ART+'scenes/'+name+'.webp?v=2" alt="'+esc(alt||'인연 공방의 월하')+'" loading="lazy" decoding="async"></figure>';}
+function wolhaSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+WOLHA_ART+'faces/wolha-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">월하</span>'+html+'</div></div>';}
 /* 결혼 사주 개인화: 배우자 자리의 십신, 그해 천간의 십신(10가지), 그해 나이대로 문장을 고른다(api/_marriage-content.js) */
 function isFemale(result){var g=result&&result.gender;return g==='f'||g==='female';}
 function birthYearOf(result){try{return result.solar.getYear();}catch(e){return null;}}
@@ -6584,10 +6584,10 @@ function marriagePreviewHtml(concept,result,rows){
  var zhi=result.day.zhiKr,zhiLabel=zhi+'('+result.day.zhi+')',who=marriageCallName(result);
  var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];
  return '<section class="wolha-talk" data-reading-topic="marriage">'+
-  wolhaScene('greeting','공방 문 앞에서 초롱을 들고 맞이하는 월하')+
+  wolhaScene('greeting','공방 문을 열고 맞이하는 월하')+
   wolhaSay('smile','<p>'+who+', 어서 오세요. 결혼 이야기 보러 오셨죠.</p><p>먼저 사주로 본 당신 모습부터 몇 가지 말씀드릴게요.</p>')+
   sajuHookHtml('marriage',result,'월하가 사주에서 먼저 본 것')+freeChapterHtml('marriage',result)+
-  '<figure class="wolha-scene"><span class="sv" data-vid="wed1"><img src="/assets/scene/wed1.webp" alt="엉킨 붉은 실타래를 살펴보는 월하" loading="lazy" decoding="async"></span></figure>'+
+  wolhaScene('intro','실타래에서 붉은 실 한 가닥을 찾아낸 월하')+
   wolhaSay('thinking','<p>'+esc(SPOUSE_FREE[zhi]||'')+'</p><p class="wolha-basis">내 사주의 배우자 자리 기준</p>')+
   (first?wolhaSay('smile','<p>앞으로 10년 가운데 결혼하기 좋은 세 해를 골랐어요. 그중 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(marriageYearLabel(first))+'</strong>'+josaIeyo(marriageYearLabel(first))+'.</p>'+goodYearWhyHtml('marriage',result,first)+soonerYearHtml(rows,first,soonerLabel,'그해에도 좋은 인연을 만날 수 있어요.')+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>'):'')+
   /* 10년 뒤보다 가까운 이야기: 앞으로 12개월 중 좋은 달이 언제인지는 결제 후에 보여 준다 */
@@ -6734,11 +6734,11 @@ function nearDeepYearHtml(t,deep,result,r,rows){
 function nearTeaseHtml(t,result){var c=NEAR_CFG[t];if(!c)return '';var ms=nearMonthsFor(t,result),f=ms[0],l=ms[ms.length-1];return c.say('serious','<p>더 가까운 이야기도 있어요. '+f.year+'년 '+f.month+'월부터 '+l.year+'년 '+l.month+'월까지, 앞으로 12개월 중 '+c.what+'을 골랐어요.</p><div class="marriage-locked-years" aria-hidden="true"><span>??월</span><span>??월</span><span>??월</span></div><p class="hint">달마다 '+c.name+'에 닿는 기운과 그달 해볼 일까지 이어서 읽어 드려요.</p>');}
 function marriageStoryHtml(story,result,rows,deep){
  var zhi=result.day.zhiKr,card=story.spouseCards[zhi]||{},dg=currentDaeunGroup(result),who=marriageCallName(result);
- var html='<section class="wolha-talk thread-talk">'+'<figure class="wolha-scene"><span class="sv" data-vid="wed2" data-once><img src="/assets/scene/wed2.webp" alt="밤하늘로 뻗은 붉은 실 끝을 올려다보는 월하" loading="lazy" decoding="async"></span></figure>'+
+ var html='<section class="wolha-talk thread-talk">'+wolhaScene('thread-end','저녁 골목에서 붉은 실을 따라가다 돌아보는 월하')+
   wolhaSay('smile','<p>그럼 시작할게요. 먼저 '+who+'과 잘 맞는 배우자부터요.</p>')+
   '<section class="spouse-card">'+spouseArtHtml(zhi)+'<p class="reader-kicker">배우자 별 카드</p><h2>'+esc(card.star||'')+'</h2><h3>잘 맞는 사람</h3><p>'+esc(card.who||'')+'</p><h3>만나기 쉬운 자리</h3><p>'+esc(card.meet||'')+'</p><h3>오래가는 비결</h3><p>'+esc(card.keep||'')+'</p>'+(function(){var ss=palaceSSOf(result),pl=story.palace&&story.palace[ss];return pl?'<h3>배우자 자리에 앉은 기운 · '+esc(pl.title)+'</h3><p>'+esc(pl[isFemale(result)?'f':'m'])+'</p>':'';})()+'</section>'+
   marriageNearHtml(story,deep,result,rows)+
-  wolhaScene('timeline','열 개의 매듭 중 세 개가 빛나는 붉은 실')+
+  wolhaScene('timeline','열 개의 매듭 중 빛나는 매듭을 바라보는 월하')+
   wolhaSay('smile','<p>더 멀리, 10년의 큰 그림도 볼게요. ★ 표시가 있는 세 해가 특히 좋아요.</p>');
  html+='<section class="marriage-timeline"><ol>'+rows.map(function(r){
   var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;
@@ -6783,15 +6783,15 @@ function marriageLifeHtml(story,result,rows){
  return '<section class="wolha-talk thread-talk">'+
   (best&&good.length?wolhaSay('surprised','<p>가장 좋은 <strong class="wolha-year">'+best.year+'년</strong> 중에서도 특히 좋은 달이에요.</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>'):'')+
   (pair?wolhaSay('wink','<p>궁합도 하나 알려드릴게요. 상대 태어난 날 글자가 <strong>'+esc(zhiTag(pair))+'</strong>'+zhiRamyeon(pair)+' 말하지 않아도 통하는 게 많을 거예요.</p>'):'')+
-  wolhaScene('detail','찻잔 두 개를 붉은 실로 잇는 월하')+
+  wolhaScene('detail','붉은 실로 이은 찻잔 두 개를 나란히 놓는 월하')+
   wolhaSay('smile','<p>이제 결혼한 뒤의 생활 이야기를 해볼게요.</p><p class="wolha-basis">내 사주 기준</p>')+
   '<h3 class="wolha-topic">다툼이 생겼을 때</h3>'+wolhaScene('detail-conflict','팽팽한 실을 느슨하게 풀어주는 월하')+wolhaSay('worried','<p>'+esc(d.conflict||'')+'</p>')+
-  '<h3 class="wolha-topic">돈을 함께 관리할 때</h3>'+wolhaScene('detail-money','붉은 실로 묶인 동전 꾸러미')+wolhaSay('smile','<p>'+esc(d.money||'')+'</p>')+
-  '<h3 class="wolha-topic">양가 가족과의 거리</h3>'+wolhaScene('detail-family','두 한옥 사이를 잇는 붉은 실')+wolhaSay('thinking','<p>'+esc(d.family||'')+'</p>')+
+  '<h3 class="wolha-topic">돈을 함께 관리할 때</h3>'+wolhaScene('detail-money','동전을 두 주머니에 나눠 담는 월하')+wolhaSay('smile','<p>'+esc(d.money||'')+'</p>')+
+  '<h3 class="wolha-topic">양가 가족과의 거리</h3>'+wolhaScene('detail-family','붉은 실로 이은 집 두 채를 견주는 월하')+wolhaSay('thinking','<p>'+esc(d.family||'')+'</p>')+
   wolhaSay('serious','<p>'+esc(story.detailByStrength[result.strength==='strong'?'strong':'weak'])+'</p>')+
   '<h3 class="wolha-topic">바로 꺼내 쓸 한마디</h3>'+wolhaScene('detail-talk','종이컵 전화기로 귀 기울이는 월하')+wolhaSay('smile','<p>다툴 때 이런 말이 도움이 돼요.</p>'+(d.talk||[]).map(function(t){return '<p class="marriage-talk">'+esc(t)+'</p>';}).join(''))+
   '<section class="prescription-card"><p class="prescription-kicker">월하의 처방전</p><h3>결혼 전, 둘이 함께 확인할 것</h3><ul>'+items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></section>'+
-  wolhaScene('farewell','완성한 매듭을 상자에 넣으며 웃는 월하')+
+  wolhaScene('farewell','완성한 매듭 옆에서 손을 흔드는 월하')+
   wolhaSay('cheer','<p>여기까지가 요약이에요. 결혼을 준비하면서 다시 열어보세요.</p>')+
  '</section>';
 }
@@ -9240,8 +9240,8 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
-  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=41';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=44';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=42';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=45';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};

@@ -57,7 +57,7 @@ var VID={}, sound=false;
 function artHtml(img, short){
   if (img==='S1'&&short) img='S1q'; /* 낮은 자리에는 정사각형 그림: AI 표시까지 통째로 보인다 */
   var v=VID[img], src=ART+'video/'+v;
-  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v=5)">'+
+  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v=6)">'+
     (v&&!short&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=6" src="'+src+'.mp4?v=6" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
     '<button type="button" class="jt-pause" aria-pressed="false" aria-label="영상 멈춤">❚❚</button>':'')+'</figure>';
@@ -192,7 +192,7 @@ function entryStart(){
   var SE=G.StoryEntry; if (!SE||!SE.wanted('se-siwoo')) return null;
   var nm=S.name?S.name+'님':'';
   return SE.start(root,{key:'se-siwoo',theme:'siwoo',fx:'dust',label:'시우가 추천서 첫 장을 보여 주는 장면',who:'시우',tap:'화면을 누르면 추천서를 펼쳐요',
-    shots:[{src:ART+'E1.webp?v=1',alt:'추천서를 읽으며 웃는 시우',pos:'50% 100%'},{src:ART+'E2.webp?v=1',alt:'달력에 동그라미를 치는 시우',pos:'50% 100%'}],
+    shots:[{src:ART+'E1.webp?v=2',alt:'추천서를 읽으며 웃는 시우',pos:'50% 100%'},{src:ART+'E2.webp?v=2',alt:'달력에 동그라미를 치는 시우',pos:'50% 100%'}],
     faces:[{src:ART+'face.webp?v=1',size:'125px auto',pos:'-52px -38px'},{src:ART+'face2.webp?v=1',size:'125px auto',pos:'-47px -28px'}],
     lines:[(nm?nm+', ':'')+'추천서를 쓰기 시작했어요.','어디 보자… 사주를 펼쳐 보니 첫 줄이 떠올랐어요.'],
     paper:{seal:{text:'推'},kicker:(S.name?S.name+'님 추천서':'내 추천서')+' · 2027 상반기',head:['내 추천서'],sign:'헤드헌터 시우'},
