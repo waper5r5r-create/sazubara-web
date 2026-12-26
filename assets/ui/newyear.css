@@ -2,6 +2,7 @@
 .ny-page .ny img{display:block;max-width:none}
 .ny-page .ny-cover{position:relative;margin:0 -20px}
 .ny-page .ny-cover .sv{aspect-ratio:39/48}
+.ny-page .ny-cover .sv>img{object-position:50% 0}
 .ny-page .ny-cover>div{padding:24px 20px 0}
 .ny-page .ny-cover p{font:400 14px/1.6 var(--p-ui)}
 .ny-page .ny-cover h1{margin:4px 0 0;font:700 48px/1.15 var(--p-title);letter-spacing:-.055em}
@@ -55,7 +56,7 @@
 .ny-page .ny-bridge{padding-bottom:40px;font-size:20px;line-height:1.5}
 /* 결제 칸 */
 .ny-page .ny-offer{scroll-margin-top:56px}
-.ny-page .ny-offer>img,.ny-page .ny-end>img{width:calc(100% + 40px);height:auto;margin:0 -20px 24px}
+.ny-page .ny-offer>img,.ny-page .ny-end>img{max-width:none;width:calc(100% + 40px);height:auto;margin:0 -20px 24px}
 .ny-page .ny-offer>h2+p,.ny-page .ny-end h2+p{margin-top:16px}
 /* 목록 하나로 충분해서 미리보기 줄은 화면에 내지 않는다 (마크업은 tests/newyear-b1이 찾는다) */
 .ny-page .ny-peek,.ny-page .ny-all-months>summary{display:none}

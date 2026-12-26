@@ -1240,7 +1240,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/celestial.css?v=9">
 <link rel="stylesheet" href="/assets/ui/night.css?v=6">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=13">
-<link rel="stylesheet" href="/assets/ui/newyear.css?v=16">
+<link rel="stylesheet" href="/assets/ui/newyear.css?v=17">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=4">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
 <link rel="stylesheet" href="/assets/ui/ian.css?v=9">
@@ -3653,7 +3653,7 @@ function y27LineHtml(result){
  var who=result.name?esc(result.name)+'님':'나',ieyo=y27Jong(y.keyword)?'이에요':'예요';
  /* 원국 아래 무료 카드: 키워드(결과) → 未 글자(이유) → 무료 맛보기. 가격은 본문을 다 읽은 뒤 y27OfferHtml에서 */
  return '<section class="y27-line" data-y27="'+esc(y.ss+'-'+y.rel)+'" aria-labelledby="y27-title">'+
-  '<div class="y27-art"><img src="/assets/daon/winter.webp" alt="" loading="lazy" decoding="async"><h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word">'+esc(y.keyword)+ieyo+'</span></h2></div>'+
+  '<div class="y27-art"><img src="/assets/daon/winter.webp?v=2" alt="" loading="lazy" decoding="async"><h2 class="y27-main" id="y27-title"><span class="y27-lead">'+who+'의 2027년 키워드는</span> <span class="y27-word">'+esc(y.keyword)+ieyo+'</span></h2></div>'+
   '<p class="y27-glyph'+(y.watch?' is-watch':'')+'">'+(y.watch?'조심할 글자':'반가운 글자')+' <b lang="zh">未</b></p>'+
   '<p class="y27-sub">2027년 글자 未(양)가 내 날 글자 '+esc(y.zhi)+'('+esc(y.animal)+')'+(y27Jong(y.animal)?'과':'와')+' '+esc(Y27_REL[y.rel][0])+'. '+esc(Y27_REL[y.rel][1])+'.</p>'+
   '<p class="y27-calc">태어난 날의 두 글자 '+esc(y.gan)+esc(y.zhi)+'에 2027년의 기운을 맞춰 계산했어요</p>'+
@@ -5281,7 +5281,7 @@ function openPendingReport(){
   setTimeout(function(){openReportViewer(pr.concept,pr.stage);},400);
 }
 /* 2027 신년운세: 다온이 전하는 편지 12통. 문장은 서버(api/_newyear-content.js)가 내 일간·일지로 조합하고, 2~12월은 결제 후에만 내려온다. */
-var NEWYEAR_CONCEPT={id:'20270101-7a3e-4c1d-9b52-6d0e8f4a1c27',title:'2027 신년운세',tagline:'2027년이 보낸 편지 12통',category:'신년운세',cover_img_url:'/assets/daon/cover.webp',active:true,price_krw:4900};
+var NEWYEAR_CONCEPT={id:'20270101-7a3e-4c1d-9b52-6d0e8f4a1c27',title:'2027 신년운세',tagline:'2027년이 보낸 편지 12통',category:'신년운세',cover_img_url:'/assets/daon/cover.webp?v=2',active:true,price_krw:4900};
 var NY_AREAS=[['love','연애'],['money','돈'],['work','일'],['health','건강']];
 function isNewYear(concept){return !!concept&&String(concept.id)===NEWYEAR_CONCEPT.id;}
 var IAN_CONCEPT={id:'20270102-5c1b-4e8a-a3f7-2b9d6e0c4f18',title:'이안의 비밀',tagline:'누가 나에게 빠지고, 나는 언제 무너질까',category:'연애',cover_img_url:'/assets/ian/bottle.webp',active:true,price_krw:7900};
@@ -5535,7 +5535,7 @@ function nyLetterHtml(l,fold){
   '<p class="ny-summary-row ny-fit"><b>이달 잘 맞는 일</b>'+esc(l.good)+'</p><p class="ny-summary-row ny-fit"><b>이달 피할 일</b>'+esc(l.avoid)+'</p>'+
   '<p class="ny-tip"><b>이달의 한 가지</b>'+esc(l.tip)+'</p>';
  return '<article class="ny-letter" id="ny-m'+l.month+'"><header class="ny-letter-head"><div><small>'+l.month+'월 편지</small><h3>'+esc(l.title)+'</h3></div></header>'+
-  '<div class="ny-talk"><img src="/assets/daon/f-'+esc(l.mood)+'.webp" alt="" loading="lazy" decoding="async"><p>'+esc(l.opening)+'</p></div>'+
+  '<div class="ny-talk"><img src="/assets/daon/f-'+esc(l.mood)+'.webp?v=2" alt="" loading="lazy" decoding="async"><p>'+esc(l.opening)+'</p></div>'+
   (fold?'<details class="ny-fold ny-letter-more"><summary><b class="ny-fold-open">'+l.month+'월 편지 전체 보기</b><b class="ny-fold-close">'+l.month+'월 편지 접기</b><small>연애·돈·일·건강 · 잘 맞는 일 · 이달의 한 가지</small></summary>'+body+'</details>':body)+
   '</article>';
 }
@@ -5543,27 +5543,27 @@ function newYearPageHtml(result,data){
  var free=data.free,paid=data.paid,owned=!!(data.access&&data.access.story&&paid),name=result&&result.name?esc(result.name)+'님':'',year=free.year;
  var letters=[free.letter].concat(owned?paid.letters:[]);
  var SEASON={2:['spring','봄 편지'],5:['summer','여름 편지'],8:['autumn','가을 편지'],11:['winter','겨울 편지']};
- var html='<section class="ny-cover ny-cover-mini"><span class="sv" data-vid="ny1"><img src="/assets/scene/ny1.webp" alt="눈 오는 밤, 편지를 내미는 다온" decoding="async"></span><div><p>2027년이 보낸 편지 · 다온</p><h1>'+(name?name+'께<br>':'')+'편지 왔어요</h1></div></section>'+
+ var html='<section class="ny-cover ny-cover-mini"><span class="sv"><img src="/assets/daon/cover-m.webp?v=2" alt="눈 오는 밤, 편지를 내미는 다온" decoding="async"></span><div><p>2027년이 보낸 편지 · 다온</p><h1>'+(name?name+'께<br>':'')+'편지 왔어요</h1></div></section>'+
   nyResultHtml(free,name,owned)+
-  '<div class="ny-talk ny-talk-hello"><img src="/assets/daon/f-wink.webp" alt="" decoding="async"><p>안녕하세요, 편지 배달부 다온이에요. 2027년이 '+(name||'나')+'에게 보낸 편지 12통을 가져왔어요.</p></div>'+
-  '<section class="ny-year"><div class="ny-year-bg"><span class="sv" data-vid="ny2"><img src="/assets/scene/ny2.webp" alt="" loading="lazy" decoding="async"></span></div><p class="ny-kicker">2027년 한 해 총평</p><h2>'+esc(year.title)+'</h2><p class="ny-basis">2027년 · 내 사주 기준</p>'+
+  '<div class="ny-talk ny-talk-hello"><img src="/assets/daon/f-wink.webp?v=2" alt="" decoding="async"><p>안녕하세요, 편지 배달부 다온이에요. 2027년이 '+(name||'나')+'에게 보낸 편지 12통을 가져왔어요.</p></div>'+
+  '<section class="ny-year"><div class="ny-year-bg"><span class="sv"><img src="/assets/daon/read.webp?v=2" alt="" loading="lazy" decoding="async"></span></div><p class="ny-kicker">2027년 한 해 총평</p><h2>'+esc(year.title)+'</h2><p class="ny-basis">2027년 · 내 사주 기준</p>'+
   year.body.slice(0,1).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+
   (year.body.length>1?'<details class="ny-fold ny-year-more"><summary><span class="ny-fold-open">총평 더 보기 ('+(year.body.length-1)+'문단)</span><span class="ny-fold-close">총평 접기</span></summary>'+year.body.slice(1).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</details>':'')+
   '</section>'+
   (owned&&paid.yearAreas?'<section class="ny-year ny-year-areas"><p class="ny-kicker">한 해 네 가지</p><h2>연애·돈·일·건강</h2><dl class="ny-areas">'+NY_AREAS.map(function(a){return '<div><dt>'+a[1]+'</dt><dd>'+esc(paid.yearAreas[a[0]])+'</dd></div>';}).join('')+'</dl></section>':'');
  html+='<nav class="ny-nav" aria-label="달별 편지">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){var open=m===1||owned;return '<button type="button" data-ny-go="'+m+'"'+(open?'':' class="is-locked"')+'>'+m+'월</button>';}).join('')+'</nav>';
- html+='<figure class="ny-scene"><img src="/assets/daon/jan.webp" alt="" loading="lazy" decoding="async"><figcaption>첫 번째 편지</figcaption></figure>';
- letters.forEach(function(l,i){if(SEASON[l.month])html+='<figure class="ny-scene"><img src="/assets/daon/'+SEASON[l.month][0]+'.webp" alt="" loading="lazy" decoding="async"><figcaption>'+SEASON[l.month][1]+'</figcaption></figure>';html+=nyLetterHtml(l,!owned&&i===0);});
+ html+='<figure class="ny-scene"><img src="/assets/daon/jan.webp?v=2" alt="" loading="lazy" decoding="async"><figcaption>첫 번째 편지</figcaption></figure>';
+ letters.forEach(function(l,i){if(SEASON[l.month])html+='<figure class="ny-scene"><img src="/assets/daon/'+SEASON[l.month][0]+'.webp?v=2" alt="" loading="lazy" decoding="async"><figcaption>'+SEASON[l.month][1]+'</figcaption></figure>';html+=nyLetterHtml(l,!owned&&i===0);});
  if(!owned){
   var nyLeft=nySplit(free).left,tease=nyLeft[0]!==1?nyLeft[0]||0:0,hn=nyLeft.length>1?nyLeft.length-1:0;
   html+='<p class="ny-bridge">1월은 여기까지예요. '+(tease?'<b>'+tease+'월</b>이 왜 좋은 달인지는 '+tease+'월 편지에 있어요.':!hn?'달마다의 이유는 그 달 편지에 적어 뒀어요.':'<b>남은 좋은 달 '+(hn===2?'두 개':hn+'개')+'</b>의 이유는 그 달 편지에 적어 뒀어요.')+'</p>';
-  html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
+  html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp?v=2" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
    nyOfferPeekHtml(free)+
    '<details class="ny-fold ny-all-months"><summary>2~12월 편지 제목</summary><ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul></details>'+
    payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
  }else{
   var nyEnding=paid.ending;if(nyEnding)html+='<section class="ny-year ny-summary"><p class="ny-kicker">한 해 정리</p><h2>올해 달력에 적어 둘 것</h2>'+nyEnding.best.map(function(x){return '<p class="ny-summary-row"><b>'+x.month+'월 · '+esc(x.title)+'</b>'+esc(x.why)+'</p>';}).join('')+'<p class="ny-summary-row is-watch"><b>'+nyEnding.watch.month+'월 · 조심할 달</b>'+esc(nyEnding.watch.why)+'</p><p class="ny-tip"><b>올해 기억할 한 가지</b>'+esc(nyEnding.remember)+'</p></section>';
-  html+='<section class="ny-end"><img src="/assets/daon/bye.webp" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
+  html+='<section class="ny-end"><img src="/assets/daon/bye.webp?v=2" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
  }
  html+='<button type="button" class="rs-link ny-share" data-ny-share>친구에게 신년운세 알려주기</button>'+
   '<p class="disclaimer ny-disclaimer">내 사주를 2027년의 달별 기운에 견주어 본 참고용 풀이예요. 건강과 돈에 관한 중요한 결정은 전문가와 상의해 주세요.</p>';
@@ -5706,9 +5706,9 @@ if(typeof window!=='undefined')window.StoryEntry=StoryEntry;
 /* 다온(신년운세) · 이안 진입 연출 설정. 장면 3에는 무료로 받은 결과만 넣는다 */
 function nyEntryConfig(name){
  var who=name?name+'님':'';
- return {key:'ny-entry',next:'/assets/scene/ny1.webp',theme:'daon',fx:'snow',label:'다온이 2027년 편지를 전해 주는 장면',who:'다온',tap:'화면을 누르면 편지를 열어요',
-  shots:[{src:window.matchMedia&&matchMedia('(max-width:767px)').matches?'/assets/daon/cover-m.webp':'/assets/daon/cover.webp',alt:'눈 오는 밤, 편지를 내미는 다온'},{src:'/assets/daon/open.webp',alt:'빛나는 편지를 여는 다온'}],
-  faces:[{src:'/assets/daon/f-smile.webp'},{src:'/assets/daon/f-wink.webp'}],
+ return {key:'ny-entry',next:'/assets/daon/cover-m.webp?v=2',theme:'daon',fx:'snow',label:'다온이 2027년 편지를 전해 주는 장면',who:'다온',tap:'화면을 누르면 편지를 열어요',
+  shots:[{src:window.matchMedia&&matchMedia('(max-width:767px)').matches?'/assets/daon/cover-m.webp?v=2':'/assets/daon/cover.webp?v=2',alt:'눈 오는 밤, 편지를 내미는 다온'},{src:'/assets/daon/open.webp?v=2',alt:'빛나는 편지를 여는 다온'}],
+  faces:[{src:'/assets/daon/f-smile.webp?v=2'},{src:'/assets/daon/f-wink.webp?v=2'}],
   lines:[(who?who+'! ':'')+'2027년이 보낸 편지가 도착했어요.','어디 보자… '+(who?who+' 이름이 적힌':'내 앞으로 온')+' 편지예요.'],
   paper:{seal:{src:'/assets/daon/m01.webp'},kicker:'2027년 한 해 총평',head:who?[who+'께','편지 왔어요']:['편지 왔어요'],sign:'편지 배달부 다온'},
   fill:function(year){year=year||{};return {kw:year.keyword?'올해의 키워드 · '+year.keyword:'',title:year.title||''};},

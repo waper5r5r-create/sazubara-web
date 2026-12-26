@@ -49,7 +49,7 @@ test('the character changes face before the bubble text starts', () => {
   assert.ok(say.indexOf("f.setAttribute('style'") < say.indexOf('later(function tick'), 'face swaps before typing');
   assert.match(engine, /say\(cfg\.lines\[0\],0,350\)/);
   assert.match(engine, /say\(cfg\.lines\[1\],1,380\)/);
-  assert.match(configs, /faces:\[\{src:'\/assets\/daon\/f-smile\.webp'\},\{src:'\/assets\/daon\/f-wink\.webp'\}\]/);
+  assert.match(configs, /faces:\[\{src:'\/assets\/daon\/f-smile\.webp(?:\?v=\d+)?'\},\{src:'\/assets\/daon\/f-wink\.webp(?:\?v=\d+)?'\}\]/);
   for (const block of [configs.slice(configs.indexOf('function ianEntryConfig(')), ysEntry, jtEntry]) assert.match(block, /faces:\[\{src:[^\]]+\},\{src:[^\]]+\}\]/);
 });
 
