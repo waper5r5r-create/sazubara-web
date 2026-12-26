@@ -6,7 +6,7 @@ const root=path.resolve(import.meta.dirname,'..'),chrome=process.argv[2]||'C:/Pr
 // 바탕은 표지의 바탕색을 그대로 이어 한 장의 그림처럼 보이게 한다 (감빛 이야기 · 자줏빛 인연 · 솔빛 일과 돈).
 const S='assets/shelf/';
 const C={
- home:['태어난 날에<br>적힌 나의 사주','생일만 넣으면 무료',[S+'2027.webp',S+'ian.webp',S+'siwoo.webp',S+'love.webp'],'#161418'],
+ home:['태어난 날에<br>적힌 나의 사주','생일만 넣으면 무료',[S+'2027.webp',S+'ian.webp',S+'love.webp'],'#161418'],
  newyear:['2027년이<br>보낸 편지','1월 편지까지 무료',S+'2027.webp','#b9643a','50% 8%'],
  ian:['이안의<br>비밀','누가 나에게 빠질까',S+'ian.webp','#944227','50% 0'],
  yeonseo:['여우의<br>인연 장부','끊긴 인연, 이어질까',S+'yeonseo.webp','#571c2e','50% 4%'],
@@ -23,7 +23,7 @@ const u=f=>pathToFileURL(path.join(root,f)).href,tmp=fs.mkdtempSync(path.join(os
 const page=([t,q,img,bg,at])=>{const many=Array.isArray(img);return `<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@500&display=block"><style>
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,${bg} 72%,#000) 0,${bg} 52%);color:#fff;font-family:'Noto Serif KR',serif;word-break:keep-all}
 .a{position:absolute;right:0;top:0;height:630px;width:${many?600:580}px}.one img{width:100%;height:630px;display:block;object-fit:cover;object-position:${at};-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
-.many{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.many img{width:100%;height:630px;object-fit:cover}.many img:nth-child(1){object-position:37% 0}.many img:nth-child(2){object-position:33% 0}.many img:nth-child(3){object-position:67% 0}.many img:nth-child(4){object-position:43% 0}
+.many{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.many img{width:100%;height:630px;object-fit:cover}.many img:nth-child(1){object-position:30% 0}.many img:nth-child(2){object-position:33% 0}.many img:nth-child(3){object-position:46% 0}
 b{position:absolute;left:64px;top:52px;font-size:48px;font-weight:700;letter-spacing:-.04em}
 .t{position:absolute;left:64px;bottom:60px}h1{font-size:${many?84:92}px;line-height:1.18;font-weight:700;letter-spacing:-.06em}p{margin-top:22px;font-family:'Noto Sans KR',sans-serif;font-size:54px;line-height:1.25;font-weight:500;letter-spacing:-.035em}</style>
 <div class="a ${many?'many':'one'}">${[].concat(img).map(x=>`<img src="${u(x)}">`).join('')}</div><b>별첩사주</b><div class=t><h1>${t}</h1><p>${q}</p></div>`};

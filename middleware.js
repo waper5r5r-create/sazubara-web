@@ -42,7 +42,7 @@ function setMeta(html, attr, name, value) {
 export function applyCard(html, key) {
   const card = CARDS[key];
   if (!card) return html;
-  const image = SITE + '/og/' + key + '.jpg?v=4';
+  const image = SITE + '/og/' + key + '.jpg?v=5';
   html = setMeta(html, 'property', 'og:url', SITE + card.path);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, (m, a, b) => a + SITE + card.path + b);
   html = setMeta(html, 'property', 'og:title', card.title);
