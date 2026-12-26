@@ -45,8 +45,8 @@
  --se-glow:radial-gradient(circle,#ffffff 0%,#86d8ff 35%,#3a7bff00 70%);--se-spark:#bfe9ff;--se-spark-glow:#86d8ff;--se-focus:#86d8ff;--se-head-font:'Noto Serif KR',serif;--se-gx:52%;--se-gy:28%}
 .se-yeonseo .se-seal.is-text{border-radius:8px;background:#a3271b;color:#fff0e0;transform:rotate(-6deg)}
 /* 시우: 추천서를 펼친 시우 → 동그라미 친 달력 → 금빛 봉인이 찍힌 추천서 */
-.se-siwoo{--se-bg:#1b2140;--se-fade:#1b2140;--se-ink:#fdf7ea;--se-face-bg:#e8e2f4;
- --se-paper:#fffdf7;--se-paper-ink:#1f2433;--se-fold:#d9cfb6;--se-kicker:#7d5d1f;--se-kw-bg:#1f2a4d;--se-kw-ink:#f3dfa8;--se-sign:#5d6170;
+.se-siwoo{--se-bg:#1f2f26;--se-fade:#1f2f26;--se-ink:#fdf7ea;--se-face-bg:#e8e2f4;
+ --se-paper:#fffdf7;--se-paper-ink:#1f2433;--se-fold:#d9cfb6;--se-kicker:#7d5d1f;--se-kw-bg:#2c4435;--se-kw-ink:#f3dfa8;--se-sign:#5d6170;
  --se-glow:radial-gradient(circle,#fffbe8 0%,#ffe08a 35%,#ffc94d00 70%);--se-spark:#ffe9a8;--se-spark-glow:#f1c75a;--se-focus:#f1d896;--se-head-font:'Noto Serif KR',serif;--se-gx:65%;--se-gy:75%}
 .se-siwoo .se-seal.is-text{background:radial-gradient(circle at 35% 30%,#e9c46a,#b8862c 70%);color:#fff8e1;border:2px solid #f3dfa8}
 @media(prefers-reduced-motion:reduce){.se{display:none}}

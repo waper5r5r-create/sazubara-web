@@ -8,16 +8,16 @@ const S='assets/shelf/';
 const C={
  home:['태어난 날에<br>적힌 나의 사주','생일만 넣으면 무료',[S+'2027.webp',S+'ian.webp',S+'siwoo.webp',S+'love.webp'],'#161418'],
  newyear:['2027년이<br>보낸 편지','1월 편지까지 무료',S+'2027.webp','#b9643a','50% 8%'],
- ian:['이안의<br>비밀','누가 나에게 빠질까',S+'ian.webp','#92472e','50% 0'],
+ ian:['이안의<br>비밀','누가 나에게 빠질까',S+'ian.webp','#944227','50% 0'],
  yeonseo:['여우의<br>인연 장부','끊긴 인연, 이어질까',S+'yeonseo.webp','#571c2e','50% 4%'],
- fork:['2027<br>갈림길','둘 중 무엇을 고를까',S+'fork.webp','#9c442d','50% 2%'],
- siwoo:['이직 합격<br>타이밍','언제 움직일까',S+'siwoo.webp','#587455','50% 2%'],
+ fork:['2027<br>갈림길','둘 중 무엇을 고를까',S+'fork.webp','#af5332','50% 2%'],
+ siwoo:['이직 합격<br>타이밍','언제 움직일까',S+'siwoo.webp','#65795b','50% 2%'],
  love:['나는 누구에게<br>끌릴까','연애 사주',S+'love.webp','#793a51','50% 4%'],
  wealth:['내 돈은 어디로<br>새고 있을까','재물 사주',S+'money.webp','#4b6342','50% 6%'],
- marriage:['나는 언제쯤<br>결혼하게 될까','결혼 사주',S+'marriage.webp','#a2465e','50% 6%'],
- career:['나에게 맞는<br>일은 뭘까','직업 사주',S+'work.webp','#526c4f','50% 2%'],
+ marriage:['나는 언제쯤<br>결혼하게 될까','결혼 사주',S+'marriage.webp','#9a4156','50% 2%'],
+ career:['나에게 맞는<br>일은 뭘까','직업 사주',S+'work.webp','#536d4f','50% 2%'],
  compat:['그 사람과 나,<br>얼마나 맞을까','생일만 넣으면 무료',S+'pair.webp','#5f2739','50% 10%'],
- today:['오늘은<br>어떤 하루일까','무료 오늘의 운세','assets/daon/read.webp','#161418','50% 12%']
+ today:['오늘은<br>어떤 하루일까','무료 오늘의 운세',S+'today.webp','#cb6a3d','50% 2%']
 };
 const u=f=>pathToFileURL(path.join(root,f)).href,tmp=fs.mkdtempSync(path.join(os.tmpdir(),'og-'));
 const page=([t,q,img,bg,at])=>{const many=Array.isArray(img);return `<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@500&display=block"><style>

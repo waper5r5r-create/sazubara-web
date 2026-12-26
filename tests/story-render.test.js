@@ -142,7 +142,7 @@ test('career report: 서림 free view hides paid copy, owned stages render serve
  assert.equal((full.match(/class="deep-sec"/g)||[]).length,18);assert.ok(!full.includes('data-gate'));assert.ok(!full.includes('undefined'));assert.ok(!full.includes('NaN'));
  assert.ok(full.slice(full.indexOf('deep-report')).replace(/<[^>]+>/g,'').replace(new RegExp('[ \t\r\n]+','g'),' ').length>=16000,'심층 리포트는 1인 기준 16,000자 이상');
  assert.ok(full.includes(m.detail.stemView[r.day.ganKr].view.slice(0,20)));
- for(const html of [free,story,full])for(const x of html.matchAll(new RegExp('src="(/assets/career/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1])),'missing '+x[1]);
+ for(const html of [free,story,full])for(const x of html.matchAll(new RegExp('src="(/assets/career/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1].split('?')[0])),'missing '+x[1]);
  const unsafe=api.storyFlowHtml(m.concept,{access:{story:true,detail:true},rows:[m.story],detailRows:[m.detail]},{...r,name:'<script>악성</script>'});
  assert.ok(!unsafe.includes('<script>악성</script>'));
  assert.equal(new Set(['목','화','토','금','수'].map(wx=>api.storyFlowHtml(m.concept,{access:{story:true,detail:false},rows:[m.story]},{...r,dayGanWx:wx}))).size,5);
@@ -171,7 +171,7 @@ test('love report: 해랑 free view hides paid copy, owned stages render server 
   // 같은 흐름의 해는 앞의 해를 가리키게 바꿔서(반복 문단 제거) 기준을 15,500자로 낮췄어요.
  assert.ok(full.slice(full.indexOf('deep-report')).replace(/<[^>]+>/g,'').replace(new RegExp('[ \t\r\n]+','g'),' ').length>=15500,'심층 리포트는 1인 기준 16,000자 이상');
  assert.ok(full.includes(m.detail.stemView[r.day.ganKr].view.slice(0,20)));assert.ok(full.includes(m.detail.zhiDeep[r.day.zhiKr].nature.slice(0,20)));
- for(const html of [free,story,full])for(const x of html.matchAll(new RegExp('src="(/assets/love/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1])),'missing '+x[1]);
+ for(const html of [free,story,full])for(const x of html.matchAll(new RegExp('src="(/assets/love/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1].split('?')[0])),'missing '+x[1]);
  const unsafe=api.storyFlowHtml(m.concept,{access:{story:true,detail:true},rows:[m.story],detailRows:[m.detail]},{...r,name:'<script>악성</script>'});
  assert.ok(!unsafe.includes('<script>악성</script>'));
  for(const s of ['갑','을','병','정','무','기','경','신','임','계']){assert.ok(m.story.cards[s].title);assert.ok(m.detail.stemView[s].tip);assert.equal(m.detail.whatIGive[s].length,4);}
@@ -276,7 +276,7 @@ test('wealth report: 금비 free view hides paid copy, ledger story and 18-secti
  assert.equal((full.match(/class="deep-sec"/g)||[]).length,18);assert.ok(!full.includes('data-gate'));assert.ok(!full.includes('undefined'));assert.ok(!full.includes('NaN'));
  assert.ok(full.slice(full.indexOf('deep-report')).replace(/<[^>]+>/g,'').replace(new RegExp('[ \t\r\n]+','g'),' ').length>=16000,'심층 리포트는 1인 기준 16,000자 이상');
  assert.ok(full.includes(m.detail.stemView[r.day.ganKr].view.slice(0,20)));
- for(const html of [free,story,full,male])for(const x of html.matchAll(new RegExp('src="(/assets/wealth/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1])),'missing '+x[1]);
+ for(const html of [free,story,full,male])for(const x of html.matchAll(new RegExp('src="(/assets/wealth/[^"]+)"','g')))assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',x[1].split('?')[0])),'missing '+x[1]);
  const unsafe=api.storyFlowHtml(m.concept,{access:{story:true,detail:true},rows:[m.story],detailRows:[m.detail]},{...r,name:'<script>악성</script>'});assert.ok(!unsafe.includes('<script>악성</script>'));
  for(const s of ['갑','을','병','정','무','기','경','신','임','계']){assert.ok(m.story.cards[s].keep);assert.ok(m.detail.stemView[s].trap);}
  for(const wx of ['목','화','토','금','수']){assert.equal(m.detail.scenes[wx].length,6);for(const c of m.detail.scenes[wx])assert.ok(m.detail.sceneAvoid[c.scene],c.scene);}

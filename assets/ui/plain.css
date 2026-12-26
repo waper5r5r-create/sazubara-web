@@ -465,6 +465,8 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .sv>:is(img,video){position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:100% 100%}
 .sv>video{opacity:0}.sv>video.is-on{opacity:1}
 .wolha-scene .sv{aspect-ratio:3/2}
+.wolha-scene .sv.is-tall{aspect-ratio:5/7}
+.wolha-scene:has(>.is-tall){margin-bottom:28px}
 .wolha-scene{margin:0 -20px!important}
 .wolha-scene img{display:block;width:100%;height:auto}
 .wolha-scene.is-tall img{height:480px;object-fit:cover;object-position:50% 20%}

@@ -14,13 +14,12 @@
 .jt-steps,.jt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .jt :is(.who,.jt-qn,.jt-hint,.jt-kicker,.jt-note,.sub,.saju,small){display:block;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
 /* 장면 */
-.jt-art{position:relative;height:520px;margin:0 -20px!important;overflow:hidden;background:var(--p-line) center 85%/cover no-repeat}
-.jt-art.short{height:360px;background-position:center 30%}
-.jt-art.first{height:clamp(160px,calc(100dvh - 500px),380px);background-position:center 24%}
-@media (max-height:740px){.jt-art.first{background-position:center 37%}}
+.jt-art{position:relative;height:520px;margin:0 -20px!important;overflow:hidden;background:var(--p-line) center 20%/cover no-repeat}
+.jt-art.short{height:360px;background-position:center 6%}
+.jt-art.first{height:clamp(160px,calc(100dvh - 500px),380px);background-position:center 14%}
+@media (max-height:740px){.jt-art.first{background-position:center 20%}}
 .jt-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
-.jt-art.short[data-s="Q4"]{background-position:center 48%}
-.jt-art.jt-open{background-position:center 60%}
+.jt-art.jt-open{background-position:center 100%}
 .jt :is(.jt-sound,.jt-pause){position:absolute;right:0;z-index:2;min-width:44px;min-height:44px;padding:0 16px;border:0;background:#17130f;color:#fff;font:500 14px/1 var(--p-ui)}
 .jt-sound{top:0}
 .jt-pause{top:44px}

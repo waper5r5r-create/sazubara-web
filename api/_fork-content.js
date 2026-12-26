@@ -12,7 +12,7 @@ const concept = {
   title: '2027 갈림길',
   tagline: '둘 중 뭘 골라야 덜 후회할까',
   category: '신년운세',
-  cover_img_url: '/assets/fork/cover-thumb.webp',
+  cover_img_url: '/assets/fork/cover-thumb.webp?v=2',
   active: true,
   price_krw: 4900
 };

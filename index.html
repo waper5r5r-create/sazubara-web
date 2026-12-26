@@ -31,7 +31,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=39'],['script','siwoo.js?v=42'],['image','S1.webp?v=2']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=40'],['script','siwoo.js?v=43'],['image','S1.webp?v=3']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -1241,14 +1241,14 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/night.css?v=6">
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=13">
 <link rel="stylesheet" href="/assets/ui/newyear.css?v=16">
-<link rel="stylesheet" href="/assets/ui/entry.css?v=3">
+<link rel="stylesheet" href="/assets/ui/entry.css?v=4">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
 <link rel="stylesheet" href="/assets/ui/ian.css?v=9">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=54">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=55">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -4970,7 +4970,7 @@ function apiGet(url,opts,tries){
 }
 /* 콘텐츠 목록을 끝내 못 받아도 광고 링크(?c=, ?go=)나 홈 배너로 온 손님이 빈 화면에 머물지 않게 쓰는 기본 목록.
    서버 목록(/api/reports/list)과 같은 모양이고, 저장해 두지 않아서 다음에 다시 서버에서 받아 온다. */
-var REPORT_LIST_FALLBACK=[{"id":"20270101-7a3e-4c1d-9b52-6d0e8f4a1c27","title":"2027 신년운세","tagline":"2027년이 보낸 편지 12통","category":"신년운세","cover_img_url":"/assets/daon/cover-thumb.webp","price_krw":4900},{"id":"20270102-5c1b-4e8a-a3f7-2b9d6e0c4f18","title":"이안의 비밀","tagline":"누가 나에게 빠지고, 나는 언제 무너질까","category":"연애","cover_img_url":"/assets/ian/bottle.webp","price_krw":7900},{"id":"운명의-사람은-언제-올까-fyq1z","title":"연애 사주","tagline":"끌리는 사람과 앞으로 10년의 인연 흐름","category":"연애","cover_img_url":"/assets/love/scenes/cover.webp","price_krw":7900},{"id":"타고난-재물복은-얼마나-될까-k7dxw","title":"재물 사주","tagline":"돈이 들어오는 힘과 새는 구멍, 10년 돈 흐름","category":"재물","cover_img_url":"/assets/wealth/scenes/cover.webp","price_krw":7900},{"id":"7c5db9e6-59cb-4a81-8b0a-73da4db7b051","title":"직업 사주","tagline":"나에게 맞는 일과 앞으로 10년의 흐름","category":"일·진로","cover_img_url":"/assets/career/scenes/cover.webp","price_krw":7900},{"id":"dc6f87f4-86a7-47ce-ae91-3f6715dee2b0","title":"결혼 사주","tagline":"언제, 어떤 사람과 함께할까","category":"결혼","cover_img_url":"/assets/marriage/scenes/cover.webp","price_krw":7900}];
+var REPORT_LIST_FALLBACK=[{"id":"20270101-7a3e-4c1d-9b52-6d0e8f4a1c27","title":"2027 신년운세","tagline":"2027년이 보낸 편지 12통","category":"신년운세","cover_img_url":"/assets/daon/cover-thumb.webp?v=2","price_krw":4900},{"id":"20270102-5c1b-4e8a-a3f7-2b9d6e0c4f18","title":"이안의 비밀","tagline":"누가 나에게 빠지고, 나는 언제 무너질까","category":"연애","cover_img_url":"/assets/ian/bottle.webp","price_krw":7900},{"id":"운명의-사람은-언제-올까-fyq1z","title":"연애 사주","tagline":"끌리는 사람과 앞으로 10년의 인연 흐름","category":"연애","cover_img_url":"/assets/love/scenes/cover.webp","price_krw":7900},{"id":"타고난-재물복은-얼마나-될까-k7dxw","title":"재물 사주","tagline":"돈이 들어오는 힘과 새는 구멍, 10년 돈 흐름","category":"재물","cover_img_url":"/assets/wealth/scenes/cover.webp","price_krw":7900},{"id":"7c5db9e6-59cb-4a81-8b0a-73da4db7b051","title":"직업 사주","tagline":"나에게 맞는 일과 앞으로 10년의 흐름","category":"일·진로","cover_img_url":"/assets/career/scenes/cover.webp","price_krw":7900},{"id":"dc6f87f4-86a7-47ce-ae91-3f6715dee2b0","title":"결혼 사주","tagline":"언제, 어떤 사람과 함께할까","category":"결혼","cover_img_url":"/assets/marriage/scenes/cover.webp","price_krw":7900}];
 function loadReportList(forceRefresh){
   if (REPORT_LIST_CACHE && !forceRefresh) return Promise.resolve(REPORT_LIST_CACHE);
   return apiGet('/api/reports/list').then(function(r){if(!r.ok)throw new Error('REPORT_LIST_FAILED');return r.json();}).then(function(data){
@@ -5036,10 +5036,10 @@ function reportCardHtml(c){
   var unlocked = reportStageOwned(c,'story'),available=storyCategory(c)!=='unsupported';
   var coverSrc=reportCoverSource(c,STATE.mySaju);
   var reg=contentOf(c);if(reg&&reg.thumb)coverSrc=reg.thumb;
-  if(coverSrc==='/assets/career/scenes/cover.webp')coverSrc='/assets/career/scenes/cover-thumb.webp?v=2';
-  if(coverSrc==='/assets/love/scenes/cover.webp')coverSrc='/assets/love/scenes/cover-thumb.webp';
-  if(coverSrc==='/assets/marriage/scenes/cover.webp')coverSrc='/assets/marriage/scenes/cover-thumb.webp?v=2';
-  if(coverSrc==='/assets/wealth/scenes/cover.webp')coverSrc='/assets/wealth/scenes/cover-thumb.webp';
+  if(coverSrc==='/assets/career/scenes/cover.webp')coverSrc='/assets/career/scenes/cover-thumb.webp?v=3';
+  if(coverSrc==='/assets/love/scenes/cover.webp')coverSrc='/assets/love/scenes/cover-thumb.webp?v=2';
+  if(coverSrc==='/assets/marriage/scenes/cover.webp')coverSrc='/assets/marriage/scenes/cover-thumb.webp?v=3';
+  if(coverSrc==='/assets/wealth/scenes/cover.webp')coverSrc='/assets/wealth/scenes/cover-thumb.webp?v=2';
   var coverInner = coverSrc ? '<img src="'+esc(coverSrc)+'" alt="" loading="lazy" decoding="async">' : '<span class="report-cover-fallback">'+BRAND_MARK_SVG+'</span>';
   return '<button type="button" class="report-card" data-report-id="'+esc(String(c.id))+'" data-cat="'+esc(c.category||'')+'"'+(available?'':' disabled')+'>'+
       '<span class="report-cover">'+coverInner+(reg&&reg.letter?'<b class="rc-letter" aria-hidden="true">'+esc(reg.letter)+'</b>':'')+'</span>'+
@@ -5086,15 +5086,15 @@ function reportSectionsFrom(list){
 /* 콘텐츠 표지. 콘텐츠마다 그림과 제목 글씨가 다르다.
    art 그림 · at 그림에서 보일 자리 · t 표지 제목 · q 한 줄 질문 · free 무료로 읽는 만큼 */
 var COVERS={
- '2027':{art:'/assets/shelf/2027.webp?v=2',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
- ian:{art:'/assets/shelf/ian.webp?v=2',c:'#7a3b26',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'7장 중 2장 무료'},
- yeonseo:{art:'/assets/shelf/yeonseo.webp?v=2',c:'#571c2e',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
- fork:{art:'/assets/shelf/fork.webp?v=2',c:'#853a26',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
- siwoo:{art:'/assets/shelf/siwoo.webp?v=2',c:'#3f5a3f',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'추천서 첫 줄 무료'},
- love:{art:'/assets/shelf/love.webp?v=2',c:'#6a3247',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'성향과 좋은 해 하나 무료'},
- money:{art:'/assets/shelf/money.webp?v=2',c:'#3f5638',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'성향과 좋은 해 하나 무료'},
- marriage:{art:'/assets/shelf/marriage.webp?v=2',c:'#8a3b50',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'성향과 좋은 해 하나 무료'},
- work:{art:'/assets/shelf/work.webp?v=2',c:'#435a41',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'성향과 좋은 해 하나 무료'}
+ '2027':{art:'/assets/shelf/2027.webp?v=3',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
+ ian:{art:'/assets/shelf/ian.webp?v=3',c:'#7a3b26',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'7장 중 2장 무료'},
+ yeonseo:{art:'/assets/shelf/yeonseo.webp?v=3',c:'#571c2e',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
+ fork:{art:'/assets/shelf/fork.webp?v=3',c:'#853a26',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
+ siwoo:{art:'/assets/shelf/siwoo.webp?v=3',c:'#3f5a3f',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'추천서 첫 줄 무료'},
+ love:{art:'/assets/shelf/love.webp?v=3',c:'#6a3247',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'성향과 좋은 해 하나 무료'},
+ money:{art:'/assets/shelf/money.webp?v=3',c:'#3f5638',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'성향과 좋은 해 하나 무료'},
+ marriage:{art:'/assets/shelf/marriage.webp?v=3',c:'#8a3b50',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'성향과 좋은 해 하나 무료'},
+ work:{art:'/assets/shelf/work.webp?v=3',c:'#435a41',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'성향과 좋은 해 하나 무료'}
 };
 /* 콘텐츠 탭 차례. 맨 위 하나만 크게, 나머지는 묶음마다 같은 크기 두 칸. 표지 그림은 모두 3:4, 얼굴 크기와 밝기를 맞춘 것 */
 var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['일과 돈','siwoo','fork','money','work']];
@@ -5286,12 +5286,12 @@ var NY_AREAS=[['love','연애'],['money','돈'],['work','일'],['health','건강
 function isNewYear(concept){return !!concept&&String(concept.id)===NEWYEAR_CONCEPT.id;}
 var IAN_CONCEPT={id:'20270102-5c1b-4e8a-a3f7-2b9d6e0c4f18',title:'이안의 비밀',tagline:'누가 나에게 빠지고, 나는 언제 무너질까',category:'연애',cover_img_url:'/assets/ian/bottle.webp',active:true,price_krw:7900};
 function isIan(concept){return !!concept&&String(concept.id)===IAN_CONCEPT.id;}
-var YS_CONCEPT={id:'20271201-7a3e-4f1b-9c62-5d8e0b4a1f73',title:'여우의 인연 장부',tagline:'끊긴 줄, 아직 이어져 있을까',category:'연애',cover_img_url:'/assets/yeonseo/cover-thumb.webp?v=2',active:true,price_krw:9900};
+var YS_CONCEPT={id:'20271201-7a3e-4f1b-9c62-5d8e0b4a1f73',title:'여우의 인연 장부',tagline:'끊긴 줄, 아직 이어져 있을까',category:'연애',cover_img_url:'/assets/yeonseo/cover-thumb.webp?v=3',active:true,price_krw:9900};
 function isYeonseo(concept){return !!concept&&String(concept.id)===YS_CONCEPT.id;}
 /* 2027 상반기 이직·합격 타이밍: 시우(사주 보는 헤드헌터)가 쓰는 추천서. 문장은 서버(api/_jobtiming-content.js)가 조합하고, 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
-var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp?v=2',active:true,price_krw:7900};
+var JT_CONCEPT={id:'20270301-5c2e-4b8a-9f1d-3a7e6b0c4d91',title:'2027 상반기 이직·합격 타이밍',tagline:'사주 보는 헤드헌터 시우의 추천서',category:'일·진로',cover_img_url:'/assets/siwoo/cover-thumb.webp?v=3',active:true,price_krw:7900};
 /* 2027 갈림길: 고민 여섯 개의 두 갈래. 문장은 서버(api/_fork-content.js)가 조합하고, 화면 코드는 주소에 ?fork=1 이 있을 때만 불러온다. */
-var FK_CONCEPT={id:'b8cfda29-592e-473f-be61-cd75e5ffe536',title:'2027 갈림길',tagline:'둘 중 뭘 골라야 덜 후회할까',category:'신년운세',cover_img_url:'/assets/fork/cover-thumb.webp',active:true,price_krw:4900};
+var FK_CONCEPT={id:'b8cfda29-592e-473f-be61-cd75e5ffe536',title:'2027 갈림길',tagline:'둘 중 뭘 골라야 덜 후회할까',category:'신년운세',cover_img_url:'/assets/fork/cover-thumb.webp?v=2',active:true,price_krw:4900};
 /* 콘텐츠 등록표. 새 콘텐츠는 여기에 한 칸을 더하면 콘텐츠 탭 카드·묶음, 홈 배너와 풀이꾼, 바로가기 주소(?c=slug),
    결제 이름, 결제 후 돌아오기, 이미 산 경우 다시 열기가 모두 따라온다. (결제 취소 화면 fail.html, 약관 가격표, 서버 등록표는 테스트가 맞는지 확인한다)
    kind 화면 종류 · group 콘텐츠 탭 묶음(year 2027년 준비 / story 이야기로 읽는 사주 / topic 주제별) · who 홈 풀이꾼 이름
@@ -5299,11 +5299,11 @@ var FK_CONCEPT={id:'b8cfda29-592e-473f-be61-cd75e5ffe536',title:'2027 갈림길'
    concept 서버 목록 없이도 열 수 있는 콘텐츠(값 price_krw는 화면 표시용, 실제 금액은 서버가 정한다)
    single 한 번 결제로 전부 여는 콘텐츠 · open/afterPay/onOwned 자기 화면이 따로 있는 콘텐츠만 적는다 */
 var CONTENTS=[
- {id:NEWYEAR_CONCEPT.id,concept:NEWYEAR_CONCEPT,slug:'2027',letter:'신년운세',feature:{title:'2027년이<br>보낸 편지',go:'무료로 편지 받기'},ask:'의 2027년, 언제 가장 좋을까?',kind:'newyear',group:'year',who:'다온',single:true,thumb:'/assets/daon/cover-thumb.webp',
+ {id:NEWYEAR_CONCEPT.id,concept:NEWYEAR_CONCEPT,slug:'2027',letter:'신년운세',feature:{title:'2027년이<br>보낸 편지',go:'무료로 편지 받기'},ask:'의 2027년, 언제 가장 좋을까?',kind:'newyear',group:'year',who:'다온',single:true,thumb:'/assets/daon/cover-thumb.webp?v=2',
   banner:{img:'/assets/daon/banner.webp',kicker:'2027 신년운세',title:'2027년이 보낸<br>편지가 도착했어요',note:'한 해 총평과 1월 편지는 무료'},
   intro:['한 해 총평과 좋은 달·조심할 달','달마다 연애·돈·일·건강 편지','1월 편지까지 무료로 읽어요'],left:'편지 11통이 더 남았어요',
   open:function(c){openNewYearViewer(c);},afterPay:function(c){openNewYearViewer(c);},onOwned:function(c){openNewYearViewer(c);}},
- {id:IAN_CONCEPT.id,concept:IAN_CONCEPT,slug:'ian',letter:'이안의 비밀',ask:'에게 빠지는 사람은 누구일까?',kind:'ian',group:'story',who:'이안',single:true,thumb:'/assets/ian/cover-thumb.webp',
+ {id:IAN_CONCEPT.id,concept:IAN_CONCEPT,slug:'ian',letter:'이안의 비밀',ask:'에게 빠지는 사람은 누구일까?',kind:'ian',group:'story',who:'이안',single:true,thumb:'/assets/ian/cover-thumb.webp?v=2',
   banner:{rotate:true,img:'/assets/banners/ian-v2.webp',kicker:'이안의 비밀',title:'누가 나에게 빠지고,<br>나는 언제 무너질까?',note:'향으로 읽는 내 사주 이야기'},
   intro:['향으로 따라가는 내 연애의 비밀','누가 나에게 빠지고, 나는 언제 무너지는지','7장 중 2장까지 무료예요'],left:'다섯 장이 더 남았어요',
   open:function(c){openIanViewer(c);},afterPay:function(c){openIanViewer(c,true);},onOwned:function(c){openIanViewer(c);}},
@@ -5312,11 +5312,11 @@ var CONTENTS=[
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
   open:function(){location.href=appUrl('yeonseo');},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.YS_ON_OWNED==='function')globalThis.YS_ON_OWNED();}},
- {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp?v=2',
+ {id:JT_CONCEPT.id,concept:JT_CONCEPT,slug:'siwoo',letter:'이직·합격 타이밍',ask:'의 2027 상반기, 언제 움직이면 좋을까?',kind:'jobtiming',group:'story',who:'시우',single:true,thumb:'/assets/siwoo/cover-thumb.webp?v=3',
   intro:['좋은 두 달과 조심할 한 달','서류 내기·면접 보기 좋은 날짜','추천서 첫 줄은 무료예요'],
   open:function(){location.href=appUrl('siwoo');},afterPay:function(){location.replace('/?siwoo=1&resume=1');},
   onOwned:function(){if(typeof globalThis.JT_ON_OWNED==='function')globalThis.JT_ON_OWNED();}},
- {id:FK_CONCEPT.id,concept:FK_CONCEPT,slug:'fork',letter:'갈림길',ask:'의 2027년, 어느 쪽을 골라야 덜 후회할까?',kind:'fork',group:'year',who:'등불 안내인',single:true,thumb:'/assets/fork/cover-thumb.webp',
+ {id:FK_CONCEPT.id,concept:FK_CONCEPT,slug:'fork',letter:'갈림길',ask:'의 2027년, 어느 쪽을 골라야 덜 후회할까?',kind:'fork',group:'year',who:'등불 안내인',single:true,thumb:'/assets/fork/cover-thumb.webp?v=2',
   intro:['버틸까 나갈까, 고백할까 기다릴까 등 고민 6개','갈래마다 얻는 것과 치르는 것','두 갈래의 첫 문장은 무료예요'],
   open:function(){location.href=appUrl('fork');},afterPay:function(){location.replace('/?fork=1&resume=1');},
   onOwned:function(){if(typeof globalThis.FK_ON_OWNED==='function')globalThis.FK_ON_OWNED();}},
@@ -6901,8 +6901,8 @@ function wealthTimeline(result,fromYear,count){
 function wealthYearLabel(r){return r.store?'모은 돈이 쌓여 남는 해':r.tg==='jaeseong'&&r.rel==='liuhe'?'돈이 붙어 머무는 해':WEALTH_TG_LABEL[r.tg];}
 function wealthMonths(result,year){return yearMonthsFor('wealth',result,year);}
 /* 금비 대화 조각: 장면 그림(세로·정사각), 말풍선, 현실 장면(입력한 성별), 손 장면(일간 오행) */
-function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
-function gumbiSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+GUMBI_ART+'faces/gumbi-'+face+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">금비</span>'+html+'</div></div>';}
+function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp?v=2" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
+function gumbiSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+GUMBI_ART+'faces/gumbi-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">금비</span>'+html+'</div></div>';}
 function wealthHero(result,key,alt){var shared=key==='saving'||key==='big-spend',g=(result.gender==='m'||result.gender==='male')?'m':'f';return gumbiScene('hero/'+key+(shared?'':'-'+g),alt,'tall');}
 function wealthVar(kind,wx,alt){var k=WX_ART_KEY[wx];return k?gumbiScene('var/'+kind+'-'+k,alt,'tall'):'';}
 function wealthCardArt(stem){var k=LOVE_CARD_ART[stem];return k?'<img class="spouse-card-art wealth-card-art" src="'+GUMBI_ART+'cards/card-'+k+'.webp" alt="'+esc((WEALTH_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
@@ -6918,6 +6918,7 @@ function wealthPreviewHtml(concept,result,rows){
  return '<section class="wolha-talk gumbi-talk" data-reading-topic="wealth">'+
   gumbiScene('greeting','환전소 문을 열고 어서 오라고 손짓하는 금비','tall')+
   gumbiSay('smile','<p>'+who+', 어서 와요. 돈 얘기죠?</p><p>사주부터 저울에 달아봤어요. 이런 적 있죠?</p>')+
+  '<figure class="wolha-scene"><span class="sv is-tall" data-vid="wealth1"><img src="/assets/scene/wealth1.webp" alt="빈 지갑을 털어 보는 금비와 마지막 동전을 지키는 두꺼비" loading="lazy" decoding="async"></span></figure>'+
   sajuHookHtml('wealth',result,'금비가 사주에서 먼저 본 것')+freeChapterHtml('wealth',result)+
   gumbiScene('scale','저울 양쪽에 동전을 올려 균형을 보는 금비','tall')+
   wealthScaleHtml(pf,'')+
@@ -6951,12 +6952,12 @@ function wealthStoryHtml(story,result,rows,deep){
   ledgerRow(8,'동업','people','동업 제안 받았는데 해도 될까?',wealthHero(result,'partner','동업 계획을 듣는 장면'),P(story.partner[pf.big]),'나와 같은 기운 '+pf.g.bigyeop+'개')+
   ledgerRow(9,'부업','in','부업, 나도 해볼까?',wealthHero(result,'side','퇴근 후 부업에 집중하는 장면'),P(story.side[pf.g.siksang>=1?'has':'none']),'재능과 표현의 기운 '+pf.g.siksang+'개')+
   ledgerRow(10,'큰돈','out','집이나 차처럼 큰돈 쓸 때 어떻게 해?',wealthHero(result,'big-spend','계약서에 도장을 찍으려다 멈춘 손'),P(story.bigSpend[pf.strong?'strong':'weak']),(pf.strong?'내 기운이 센 편':'주변 기운이 큰 편'))+
-  gumbiScene('timeline','연표 위에 동전 세 개를 올려놓는 금비','tall')+
+  gumbiScene('timeline','쌓아 둔 동전을 짚으며 신나게 알려 주는 금비','tall')+
   ledgerRow(11,'10년 흐름','flow','그래서 나 언제 돈 들어와?',wealthHero(result,'windfall','두툼한 봉투를 받고 놀라 웃는 장면'),'<p>앞으로 10년 돈 흐름이에요. ● 표시가 있는 세 해가 특히 좋아요.</p>'+wealthYearsHtml(rows,(function(){var sL=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return (r.top?'● ':'')+esc(r.top?wealthYearLabel(r):sL(story.yearLabels,r.rel,rel.label));};})())+tops.map((function(){var sT=lineRot(),sG=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return '<div class="love-year"><p><strong class="wolha-year">'+r.year+'년</strong> · '+esc(wealthYearLabel(r))+'</p>'+(rows.indexOf(r)<3?'':goodYearWhyHtml('wealth',result,r))+P(sG(story.yearTgLines,r.tg,story.yearByTenGod[r.tg]))+P(sT(story.yearTextLines,r.rel,rel.text))+'</div>';};})()).join('')+(best&&good.length?'<p>'+best.year+'년 중에서도 특히 좋은 달이에요.</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>':''),'해마다 달라지는 기운');
  html+=gumbiSay('serious','<p>마지막으로 앞으로 10년 큰 흐름 하나만요.</p>'+(dg&&story.daeunText[dg]?'<p>'+esc(story.daeunText[dg])+'</p>':''))+
-  gumbiScene('receipt','영수증을 내밀며 엄지를 세우는 금비','square')+
+  gumbiScene('receipt','긴 영수증을 펼쳐 보이며 웃는 금비','square')+
   '<section class="gumbi-receipt"><p class="receipt-kicker">금비의 영수증</p><h3>이번 달, 이것만 해봐요</h3><ul>'+story.receipt.concat([story.receiptByWeakWx[weak],story.receiptByStrength[pf.strong?'strong':'weak']]).filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul><p class="receipt-foot">다음 달에 다시 저울에 달아봐요.</p></section>'+
-  gumbiScene('farewell','환전소 문 앞에서 동전 주머니를 흔들며 배웅하는 금비','tall')+
+  gumbiScene('farewell','환전소 문 앞에서 손을 흔들며 배웅하는 금비','tall')+
   gumbiSay('cheer','<p>여기까지가 요약이에요. 아래에 더 자세한 리포트가 있어요. 천천히 읽어봐요.</p>')+
  '</section>';
  return html;
@@ -6974,7 +6975,7 @@ function wealthDeepHtml(deep,result,rows){
  var stars=function(s){var k=s>=4?5:s>=3?4:s>=1?3:s>=0?2:1;return '<span class="deep-stars" aria-label="'+k+'점">'+'★★★★★'.slice(0,k)+'<i>'+'★★★★★'.slice(k)+'</i></span>';};
  var tm=deep.tenGodMoney,sm=deep.siksangMoney,bm=deep.bigyeopMoney,gi=deep.gwanInMoney,sys=deep.system.split[pf.income]||{};
  var html='<div class="deep-report gumbi-deep">'+
-  '<header class="deep-head">'+gumbiScene('detail','선반에서 두꺼운 장부를 꺼내며 돌아보는 금비','tall')+gumbiSay('serious','<p>여기부터는 자세한 리포트예요. 궁금한 항목부터 읽어봐요.</p>')+'<p class="deep-kicker">재물 심층 리포트</p><h2>'+who+'의 재물 사주</h2><p class="deep-sub">18개 항목 · 내 사주와 앞으로의 흐름 기준</p>'+
+  '<header class="deep-head">'+gumbiScene('detail','돋보기를 들고 장부 앞에 앉은 금비','tall')+gumbiSay('serious','<p>여기부터는 자세한 리포트예요. 궁금한 항목부터 읽어봐요.</p>')+'<p class="deep-kicker">재물 심층 리포트</p><h2>'+who+'의 재물 사주</h2><p class="deep-sub">18개 항목 · 내 사주와 앞으로의 흐름 기준</p>'+
   '<ol class="deep-toc">'+DEEP_TOC.wealth.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol></header>';
  var hard=rows.filter(function(r){return r.tg==='bigyeop'||WEALTH_REL_SCORE[r.rel]<0;}).sort(function(a,b){return a.score-b.score||a.year-b.year;})[0];
  var bmonths=best?wealthMonths(result,best.year).filter(function(x){return x.top;}).sort(function(x,y){return x.month-y.month;}):[];
@@ -7692,7 +7693,7 @@ function compatLedgerHtml(resB){
   return '<section class="cp-ledger"><div><h2>'+nm+'님과<br>멀어진 사이라면</h2>'+
     '<p class="td-p">끊긴 인연이 아직 이어져 있는지, 연서가 둘의 사주로 장부를 적어 줘요.</p>'+
     '<p class="note">여우의 인연 장부<br>첫 장 무료 · 전체 '+krwFmt(YS_CONCEPT.price_krw)+'원</p>'+
-    '<button type="button" class="rs-link" id="btn-compat-ledger">'+nm+'님과의 장부 열기</button></div><img src="/assets/yeonseo/cover-thumb.webp?v=2" alt="" loading="lazy" decoding="async"></section>';
+    '<button type="button" class="rs-link" id="btn-compat-ledger">'+nm+'님과의 장부 열기</button></div><img src="/assets/yeonseo/cover-thumb.webp?v=3" alt="" loading="lazy" decoding="async"></section>';
 }
 function openLedgerWith(resB){
   var them = ledgerThemFrom(resB);
@@ -8695,7 +8696,7 @@ function compatFirstTime(){
  return !INVITE_MYROOM_CACHE.length&&!directSkyEntries([]).length;
 }
 /* 궁합 첫 그림: 콘텐츠와 같은 웹툰풍 두 사람. 별 동물 카드는 결과에서 선물로 준다 */
-var PAIR_ART='<img src="/assets/shelf/pair.webp?v=2" alt="" width="720" height="960" decoding="async">';
+var PAIR_ART='<img src="/assets/shelf/pair.webp?v=3" alt="" width="720" height="960" decoding="async">';
 function compatHeroCardsHtml(){return '<div class="cp-pair is-art" aria-hidden="true">'+PAIR_ART+'</div>';}
 function compatHeroHtml(){
  return compatHeroCardsHtml()+'<div class="cp-intro"><h1>그 사람과 나,<br>얼마나 맞을까?</h1>'+
@@ -9239,8 +9240,8 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
-  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=39';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=42';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=40';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=43';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
