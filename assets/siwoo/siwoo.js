@@ -30,7 +30,7 @@ function mount(){
   var before=document.activeElement, hidden=[];
   /* 뒤 화면은 키보드·화면 낭독기가 닿지 않게 잠근다 */
   Array.prototype.forEach.call(document.body.children, function(el){ if(!el.inert&&el.tagName!=='SCRIPT'){ el.inert=true; hidden.push(el); } });
-  document.body.appendChild(root); document.body.style.overflow='hidden';
+  document.body.appendChild(root); document.body.style.overflow='hidden'; document.documentElement.classList.remove('wait-jt');
   body=root.querySelector('.jt-body'); stepsEl=root.querySelector('.jt-steps'); liveEl=root.querySelector('.jt-live');
   function close(){ root.remove(); document.body.style.overflow=''; hidden.forEach(function(el){ el.inert=false; }); try{ if(before&&before.focus) before.focus(); }catch(e){} var g=eng(); if(g&&g.home) g.home(); }
   root.querySelector('.jt-x').addEventListener('click',close);
@@ -85,13 +85,13 @@ function wirePanels(){
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }); },{threshold:.2});
   els.forEach(function(e){ e.classList.add('rise'); io.observe(e); });
 }
-function addSay(lines){ var d=document.createElement('div'); d.className='jt-say'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); bottom(); speak(lines); }
+function addSay(lines, stay){ var d=document.createElement('div'); d.className='jt-say'; d.innerHTML='<span class="who">시우</span>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join(''); body.appendChild(d); if(!stay) bottom(); speak(lines); }
 
 /* 고르기 */
-function choose(box, q, list){
+function choose(box, q, list, stay){
   return new Promise(function(done){
     var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><div class="jt-chips">'+list.map(function(x){ return '<button type="button" class="jt-chip" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>'; }).join('')+'</div>';
-    box.appendChild(w); bottom();
+    box.appendChild(w); if(!stay) bottom();
     w.querySelectorAll('.jt-chip').forEach(function(b){ b.addEventListener('click',function(){
       w.querySelectorAll('.jt-chip').forEach(function(x){ x.disabled=true; }); b.classList.add('on'); b.disabled=false;
       setTimeout(function(){ done(b.dataset.v); }, reduce?0:260);
@@ -157,11 +157,13 @@ async function run(){
     S={name:'', bd:'', ans:{}, chart:null};
   }
   step(1);
-  var box=scene('S1',['안녕하세요. 사주 보는 헤드헌터, 시우예요.','2027년 상반기에 언제 움직이면 좋을지, 사주를 보고 당신을 위한 추천서를 한 장 써 드릴게요.']);
   var mine=eng()&&eng().mine?eng().mine():null; if (mine&&!validDate(mine.ymd)) mine=null;
+  /* 생일을 아는 손님은 첫 화면에 시우 얼굴과 고르는 단추가 함께 보이게 낮은 정지 그림을 쓴다(영상은 오른쪽 아래 AI 표시가 보여야 해서 위로 올려 자르지 않는다) */
+  var box=scene('S1',['안녕하세요. 사주 보는 헤드헌터, 시우예요.','2027년 상반기에 언제 움직이면 좋을지, 사주를 보고 당신을 위한 추천서를 한 장 써 드릴게요.'], !!mine);
   if (mine){
-    addSay([(mine.name?esc(mine.name)+'님, ':'')+'별첩에 저장된 생일이 있네요. '+ymdKr(mine.ymd)+'생, 이걸로 볼까요?']);
-    var use=await choose(body,'',[['yes','네, 그걸로 봐 주세요'],['no','다른 생일로 볼게요']]);
+    addSay([(mine.name?esc(mine.name)+'님, ':'')+'별첩에 저장된 생일이 있네요. '+ymdKr(mine.ymd)+'생, 이걸로 볼까요?'], true);
+    body.querySelector('.jt-art').classList.add('first');
+    var use=await choose(body,'',[['yes','네, 그걸로 봐 주세요'],['no','다른 생일로 볼게요']], true);
     if (use==='yes'){ S.bd=mine.ymd; S.g=mine.gender; S.t=mine.time; S.city=mine.city; S.name=mine.name||''; }
   }
   if (!S.name){ S.name=await ask(body,'추천서에 적을 이름을 알려 주세요.','이름 또는 별명'); }

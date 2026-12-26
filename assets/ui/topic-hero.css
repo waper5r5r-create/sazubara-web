@@ -2,6 +2,10 @@
 .topic-hero{position:relative;overflow:hidden}
 .topic-hero img{display:block;width:100%;object-fit:cover}
 .topic-hero-words{padding:24px 20px 0}
+/* 열 때 한 번만: 그림이 위에서 아래로 펼쳐지고, 그 위 제목이 뒤따라 나온다. 그림 자체는 흔들거나 키우지 않는다 */
+@media (prefers-reduced-motion:no-preference){.topic-hero:is(.is-wealth,.is-career)>img{animation:hero-unroll .8s cubic-bezier(.22,.7,.2,1) both}.topic-hero:is(.is-wealth,.is-career) .topic-hero-title{animation:hero-word .4s ease-out .5s both}}
+@keyframes hero-unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes hero-word{from{opacity:0}to{opacity:1}}
 .topic-hero h2{margin:0;font:700 30px/1.35 var(--p-title);letter-spacing:-.045em;text-wrap:balance}
 .is-plain .topic-hero p{margin:8px 0 0}
 .is-plain .topic-hero .note{margin-top:16px}

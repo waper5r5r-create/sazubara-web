@@ -6,7 +6,7 @@
 <meta name="description" content="무료 사주풀이, 2027 신년운세, 오늘의 운세, 궁합을 한 곳에서. 생년월일만 넣으면 볼 수 있어요.">
 <meta name="theme-color" content="#14110f">
 <script>/* 밤 화면이 기본. 손님이 직접 고른 '밝음'만 지킨다 */try{if(localStorage.getItem('byeolcheop_theme')==='light'){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name=theme-color]').content='#ffffff';}}catch(e){}</script>
-<style>html{background:#fff}html[data-theme="dark"]{background:#14110f}</style>
+<style>html.wait-jt body{visibility:hidden}html{background:#fff}html[data-theme="dark"]{background:#14110f}</style>
 <link rel="canonical" href="https://www.byeolcheop.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=10">
@@ -30,6 +30,9 @@
 (function(){
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
+ /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=39'],['script','siwoo.js?v=42'],['image','S1.webp?v=2']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+  document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
  k=m?m[1]:/[?&]newyear/.test(q)?'2027':/[?&]ian/.test(q)?'ian':/[?&]fork=1/.test(q)?'fork':/[?&](yeonseo|siwoo|today)(=|&|$)/.test(q)||/^#today/.test(location.hash)?'none':/^#reports/.test(location.hash)?'reports':/[?&]compat(=|&|$)/.test(q)||/^#compat/.test(location.hash)?'compat':/[?&]invite=/.test(q)?'invite':'home';
@@ -1238,7 +1241,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/sky-motion.css?v=13">
 <link rel="stylesheet" href="/assets/ui/newyear.css?v=16">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=3">
-<link rel="stylesheet" href="/assets/ui/topic-hero.css?v=6">
+<link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
 <link rel="stylesheet" href="/assets/ui/ian.css?v=9">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
@@ -9235,8 +9238,8 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
-  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=38';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=41';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=39';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=42';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
