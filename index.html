@@ -6901,11 +6901,11 @@ function wealthTimeline(result,fromYear,count){
 function wealthYearLabel(r){return r.store?'모은 돈이 쌓여 남는 해':r.tg==='jaeseong'&&r.rel==='liuhe'?'돈이 붙어 머무는 해':WEALTH_TG_LABEL[r.tg];}
 function wealthMonths(result,year){return yearMonthsFor('wealth',result,year);}
 /* 금비 대화 조각: 장면 그림(세로·정사각), 말풍선, 현실 장면(입력한 성별), 손 장면(일간 오행) */
-function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp?v='+(/^(hero|var)\//.test(name)?3:2)+'" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
+function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp?v='+(/^(hero|var)\//.test(name)?4:2)+'" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
 function gumbiSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+GUMBI_ART+'faces/gumbi-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">금비</span>'+html+'</div></div>';}
 function wealthHero(result,key,alt){var shared=key==='saving'||key==='big-spend',g=(result.gender==='m'||result.gender==='male')?'m':'f';return gumbiScene('hero/'+key+(shared?'':'-'+g),alt,'tall');}
 function wealthVar(kind,wx,alt){var k=WX_ART_KEY[wx];return k?gumbiScene('var/'+kind+'-'+k,alt,'tall'):'';}
-function wealthCardArt(stem){var k=LOVE_CARD_ART[stem];return k?'<img class="spouse-card-art wealth-card-art" src="'+GUMBI_ART+'cards/card-'+k+'.webp" alt="'+esc((WEALTH_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
+function wealthCardArt(stem){var k=LOVE_CARD_ART[stem];return k?'<img class="spouse-card-art wealth-card-art" src="'+GUMBI_ART+'cards/card-'+k+'.webp?v=2" alt="'+esc((WEALTH_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
 /* 재물은 "장부" 형식: 칸 이름 → 실제로 묻는 질문 → 장면 → 풀이 → 근거 */
 function ledgerRow(no,tab,kind,q,fig,body,basis){return '<article class="ledger-row ledger-'+kind+'"><p class="ledger-tab">'+esc(tab)+'</p><p class="ledger-q">'+esc(q)+'</p>'+fig+'<div class="ledger-body">'+body+'</div>'+(basis?'<p class="ledger-basis">'+esc(basis)+'</p>':'')+'</article>';}
 function wealthScaleHtml(pf,verdictText){
