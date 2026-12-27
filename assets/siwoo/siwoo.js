@@ -277,7 +277,7 @@ function blockHtml(b){
 function openScene(done){
   if (reduce){ done(); return; }
   var src=ART+'video/vopen', fin=false;
-  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=6)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=6" src="'+src+'.mp4?v=6" aria-hidden="true"></video></figure>'+
+  body.innerHTML='<figure class="jt-art jt-open" style="background-image:url('+src+'.webp?v=7)"><video class="jt-v" '+(sound?'':'muted ')+'autoplay playsinline preload="auto" poster="'+src+'.webp?v=7" src="'+src+'.mp4?v=7" aria-hidden="true"></video></figure>'+
     '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉인을 열어 볼게요.</p></div>'+
     '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
   top();
