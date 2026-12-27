@@ -57,7 +57,7 @@ var VID={}, sound=false;
 function artHtml(img, short){
   if (img==='S1'&&short) img='S1q'; /* 낮은 자리에는 정사각형 그림: AI 표시까지 통째로 보인다 */
   var v=VID[img], src=ART+'video/'+v;
-  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v=6)">'+
+  return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v='+(img==='S3'?7:6)+')">'+
     (v&&!short&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=6" src="'+src+'.mp4?v=6" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
     '<button type="button" class="jt-pause" aria-pressed="false" aria-label="영상 멈춤">❚❚</button>':'')+'</figure>';
@@ -77,7 +77,7 @@ function scene(img, lines, short){
 /* 무료 결과 웹툰 컷: 그림 한 장 + 말풍선. 화면에 들어오면 하나씩 나타난다 */
 var PANEL={F1:'F1',F2:'F2',F3:'F3'};
 function panel(img, lines){
-  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=4" alt="" loading="lazy" decoding="async">'+
+  return '<figure class="jt-panel"><img src="'+ART+PANEL[img]+'.webp?v=5" alt="" loading="lazy" decoding="async">'+
     '<figcaption>'+lines.map(function(l){ return '<p>'+l+'</p>'; }).join('')+'</figcaption></figure>';
 }
 function wirePanels(){

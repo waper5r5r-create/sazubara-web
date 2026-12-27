@@ -471,6 +471,7 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .wolha-scene img{display:block;width:100%;height:auto}
 .wolha-scene.is-tall img{height:480px;object-fit:cover;object-position:50% 20%}
 @media(min-width:600px){.wolha-scene.is-tall img{height:auto;aspect-ratio:1;object-position:50% 0}}
+.wolha-scene.is-full img{height:auto;aspect-ratio:4/5}
 .wolha-say{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:40px 0}
 .wolha-face{width:72px;height:88px;object-fit:cover}
 .wolha-name{display:block;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
