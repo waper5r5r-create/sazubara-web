@@ -1882,20 +1882,33 @@ function koreaClockOffset(y,m,d,h,mi){
   for(var i=0;i<KR_DST_RANGES.length;i++){if(t>=KR_DST_RANGES[i][0]&&t<KR_DST_RANGES[i][1]){dst=60;break;}}
   return {off:base+dst,dst:dst};
 }
+/* 한국 음력. 만세력 라이브러리는 중국 시각(세계시+8)으로 달의 첫날을 정해서, 삭이 한국 시각 0~1시에 든 달은 한국 음력보다 하루 이르다.
+   그런 달의 라이브러리 첫날(1920~2035년)을 적어 두고 하루 늦춘다. 2012년과 2017년은 윤달 자리도 한국(윤3월, 윤5월)에 맞춘다. m이 음수면 윤달. 없는 날이면 오류를 낸다. */
+var KR_LUNAR_LATE=[19231108,19240305,19250522,19271025,19281013,19310517,19341008,19360718,19420910,19421108,19431127,19440125,19490329,19500318,19500615,19520820,19540203,19550222,19580218,19660121,19680427,19700703,19730104,19731224,19761121,19780407,19821115,19870527,19880217,19891029,19901018,19950727,19951122,19970207,19990117,20010423,20051201,20120619,20120817,20130608,20191126,20200223,20230519,20261010,20270206,20280126,20290711,20310221,20350109];
+var KR_LUNAR_LEAP={2012:{'-3':4,'4':-4,'-4':0},2017:{'-5':6,'6':-6,'-6':0}};
+function krLunarSolar(y,m,d){
+  var map=KR_LUNAR_LEAP[y],cm=map&&map[m]!=null?map[m]:m;
+  if(!cm)throw new Error('no such lunar month');
+  var first=Lunar.fromYmd(y,cm,1).getSolar();
+  function late(s){return KR_LUNAR_LATE.indexOf((s.getYear()*100+s.getMonth())*100+s.getDay())>=0?1:0;}
+  var n=first.next(29).getLunar().getDay()===1?29:30,next=first.next(n);
+  var shift=late(first),len=n-shift+late(next);
+  if(!(d>=1&&d<=len))throw new Error('no such lunar day');
+  return first.next(d-1+shift);
+}
 function computeSaju(opts){
   var solar;
   if (opts.isLunar){
-    var lunar0;
+    var s0;
     try{
-      lunar0 = Lunar.fromYmd(opts.year, opts.isLeapMonth? -opts.month : opts.month, opts.day);
+      s0 = krLunarSolar(opts.year, opts.isLeapMonth? -opts.month : opts.month, opts.day);
     }catch(e){
       /* 윤달이 아예 없는 건지, 윤달은 있는데 그 날짜(30일 등)가 없는 건지 나눠서 알려 준다 */
-      var leapExists=false;try{Lunar.fromYmd(opts.year,-opts.month,1);leapExists=true;}catch(_){}
+      var leapExists=false;try{krLunarSolar(opts.year,-opts.month,1);leapExists=true;}catch(_){}
       if (opts.isLeapMonth&&!leapExists) throw new Error('해당 연도의 '+opts.month+'월에는 윤달이 없어요. 윤달 체크를 해제해주세요');
       if (opts.isLeapMonth) throw new Error('그해 윤'+opts.month+'월에는 '+opts.day+'일이 없어요. 날짜를 다시 확인해주세요');
       throw new Error('그해 음력 '+opts.month+'월에는 '+opts.day+'일이 없어요. 날짜를 다시 확인해주세요');
     }
-    var s0 = lunar0.getSolar();
     solar = Solar.fromYmdHms(s0.getYear(), s0.getMonth(), s0.getDay(),
                               opts.unknownTime?12:opts.hour, opts.unknownTime?0:opts.minute, 0);
   } else {
@@ -2628,13 +2641,13 @@ function birthBandsFor(shift){
 function bandClockShift(y,m,d,isLunar,leap){
  try{
   if(!y||!m||!d)return 0;
-  if(isLunar){var s=Lunar.fromYmd(y,leap?-m:m,d).getSolar();y=s.getYear();m=s.getMonth();d=s.getDay();}
+  if(isLunar){var s=krLunarSolar(y,leap?-m:m,d);y=s.getYear();m=s.getMonth();d=s.getDay();}
   return Math.round((koreaClockOffset(y,m,d,12,0).off-540)/30)*30;
  }catch(e){return 0;}
 }
 /* 정말 있는 날이고 이미 지난 날인지. 양력 2월 31일은 계산기가 다음 달로 넘겨 버리고, 음력은 그달에 없는 30일과 없는 윤달을 만세력으로 거른다. */
 function birthDayExists(y,m,d,isLunar,leap){
- if(isLunar){try{var s=Lunar.fromYmd(y,leap?-m:m,d).getSolar();y=s.getYear();m=s.getMonth();d=s.getDay();}catch(e){return false;}}
+ if(isLunar){try{var s=krLunarSolar(y,leap?-m:m,d);y=s.getYear();m=s.getMonth();d=s.getDay();}catch(e){return false;}}
  var dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d&&dt<=new Date();
 }
 /* 시간대 목록이 바뀌었을 때, 전에 고른 시간대(시진과 자정 앞뒤)를 새 목록에서 찾아요. 없으면 -1. */
@@ -7683,7 +7696,7 @@ function compatAgain(){
 function ledgerThemFrom(resB){
   var o = resB && resB._input; if (!o || !o.year) return null;
   var y=o.year, m=o.month, d=o.day;
-  if (o.isLunar){ try{ var s=Lunar.fromYmd(y,o.isLeapMonth?-m:m,d).getSolar(); y=s.getYear(); m=s.getMonth(); d=s.getDay(); }catch(e){ return null; } }
+  if (o.isLunar){ try{ var s=krLunarSolar(y,o.isLeapMonth?-m:m,d); y=s.getYear(); m=s.getMonth(); d=s.getDay(); }catch(e){ return null; } }
   if (y < 1930 || y > 2015) return null;
   return {ymd:String(y)+String(m).padStart(2,'0')+String(d).padStart(2,'0'), gender:o.gender==='m'?'m':'f', name:o.name||''};
 }
@@ -9229,7 +9242,7 @@ function init(){
 /* 새 콘텐츠 시제품(연서의 인연 장부)이 쓰는 사주 계산. 화면 코드는 주소에 ?yeonseo=1 이 있을 때만 불러온다. */
 /* 사이트에 저장된 내 사주(양력 날짜로 바꿔서). 장부가 이름·생일을 다시 묻지 않게 쓴다. */
 function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var y=o.year,m=o.month,d=o.day;
- if(o.isLunar){try{var s=Lunar.fromYmd(y,o.isLeapMonth?-m:m,d).getSolar();y=s.getYear();m=s.getMonth();d=s.getDay();}catch(e){return null;}}
+ if(o.isLunar){try{var s=krLunarSolar(y,o.isLeapMonth?-m:m,d);y=s.getYear();m=s.getMonth();d=s.getDay();}catch(e){return null;}}
  return {ymd:String(y)+String(m).padStart(2,'0')+String(d).padStart(2,'0'),gender:o.gender==='m'?'m':'f',name:o.name||'',city:o.city||'서울',time:o.unknownTime?null:{hour:+o.hour,minute:+o.minute||0}};}
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
