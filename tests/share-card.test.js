@@ -68,3 +68,11 @@ test('공유 그림은 저장소에 있는 1200x630 JPEG이고 300KB 이하다',
   }
   assert.deepEqual(bad,[]);
 });
+
+/* 그림 설명은 제목이 아니라 그림 내용이고, 카카오·X가 같은 설명을 읽는다 */
+test('그림 설명은 12개가 모두 다르고 제목과 다르며 twitter 설명과 같다',()=>{
+  const pages=['',...SLUGS.map(s=>'?c='+s),'?compat=1','?today=1'].map(q=>{const k=cardKey(new URLSearchParams(q));return k?applyCard(html,k):html;});
+  const alts=pages.map(p=>meta(p,'og:image:alt'));
+  assert.equal(new Set(alts).size,12);
+  pages.forEach((p,i)=>{assert.ok(alts[i]);assert.notEqual(alts[i],meta(p,'og:title'));assert.equal(meta(p,'twitter:image:alt'),alts[i]);});
+});
