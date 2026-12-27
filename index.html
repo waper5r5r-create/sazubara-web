@@ -6746,11 +6746,11 @@ function nearDeepYearHtml(t,deep,result,r,rows){
 function nearTeaseHtml(t,result){var c=NEAR_CFG[t];if(!c)return '';var ms=nearMonthsFor(t,result),f=ms[0],l=ms[ms.length-1];return c.say('serious','<p>더 가까운 이야기도 있어요. '+f.year+'년 '+f.month+'월부터 '+l.year+'년 '+l.month+'월까지, 앞으로 12개월 중 '+c.what+'을 골랐어요.</p><div class="marriage-locked-years" aria-hidden="true"><span>??월</span><span>??월</span><span>??월</span></div><p class="hint">달마다 '+c.name+'에 닿는 기운과 그달 해볼 일까지 이어서 읽어 드려요.</p>');}
 function marriageStoryHtml(story,result,rows,deep){
  var zhi=result.day.zhiKr,card=story.spouseCards[zhi]||{},dg=currentDaeunGroup(result),who=marriageCallName(result);
- var html='<section class="wolha-talk thread-talk">'+wolhaScene('thread-end','밤하늘로 뻗은 붉은 실 끝을 올려다보는 월하')+
+ var html='<section class="wolha-talk thread-talk">'+wolhaScene('thread-end','담장을 따라 이어진 붉은 실 옆에서 돌아보는 월하')+
   wolhaSay('smile','<p>그럼 시작할게요. 먼저 '+who+'과 잘 맞는 배우자부터요.</p>')+
   '<section class="spouse-card">'+spouseArtHtml(zhi)+'<p class="reader-kicker">배우자 별 카드</p><h2>'+esc(card.star||'')+'</h2><h3>잘 맞는 사람</h3><p>'+esc(card.who||'')+'</p><h3>만나기 쉬운 자리</h3><p>'+esc(card.meet||'')+'</p><h3>오래가는 비결</h3><p>'+esc(card.keep||'')+'</p>'+(function(){var ss=palaceSSOf(result),pl=story.palace&&story.palace[ss];return pl?'<h3>배우자 자리에 앉은 기운 · '+esc(pl.title)+'</h3><p>'+esc(pl[isFemale(result)?'f':'m'])+'</p>':'';})()+'</section>'+
   marriageNearHtml(story,deep,result,rows)+
-  wolhaScene('timeline','열 개의 매듭 중 세 개가 빛나는 붉은 실')+
+  wolhaScene('timeline','창가에서 빛나는 매듭 하나를 올려다보는 월하')+
   wolhaSay('smile','<p>더 멀리, 10년의 큰 그림도 볼게요. ★ 표시가 있는 세 해가 특히 좋아요.</p>');
  html+='<section class="marriage-timeline"><ol>'+rows.map(function(r){
   var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;
@@ -6795,7 +6795,7 @@ function marriageLifeHtml(story,result,rows){
  return '<section class="wolha-talk thread-talk">'+
   (best&&good.length?wolhaSay('surprised','<p>가장 좋은 <strong class="wolha-year">'+best.year+'년</strong> 중에서도 특히 좋은 달이에요.</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>'):'')+
   (pair?wolhaSay('wink','<p>궁합도 하나 알려드릴게요. 상대 태어난 날 글자가 <strong>'+esc(zhiTag(pair))+'</strong>'+zhiRamyeon(pair)+' 말하지 않아도 통하는 게 많을 거예요.</p>'):'')+
-  wolhaScene('detail','찻잔 두 개를 붉은 실로 잇는 월하')+
+  wolhaScene('detail','붉은 리본으로 묶은 찻잔 두 개 앞의 월하')+
   wolhaSay('smile','<p>이제 결혼한 뒤의 생활 이야기를 해볼게요.</p><p class="wolha-basis">내 사주 기준</p>')+
   '<h3 class="wolha-topic">다툼이 생겼을 때</h3>'+wolhaScene('detail-conflict','팽팽한 실을 느슨하게 풀어주는 월하')+wolhaSay('worried','<p>'+esc(d.conflict||'')+'</p>')+
   '<h3 class="wolha-topic">돈을 함께 관리할 때</h3>'+wolhaScene('detail-money','붉은 실로 묶인 동전 꾸러미')+wolhaSay('smile','<p>'+esc(d.money||'')+'</p>')+
@@ -6956,9 +6956,9 @@ function wealthStoryHtml(story,result,rows,deep){
   wealthScaleHtml(pf,'')+
   ledgerRow(1,'수입','in','나는 어떻게 돈을 버는 타입이야?',wealthHero(result,'payday','월급날 휴대폰을 들고 활짝 웃는 장면'),'<p class="ledger-title">'+esc(inc.title)+'</p>'+P(inc.text)+tip(inc.tip),WEALTH_INCOME_TAG[pf.income])+
   ledgerRow(2,'지출','out','내 돈은 대체 어디로 새는 거야?',wealthVar('spend',wx,'돈 쓰는 장면'),P(story.leak[wk])+P(story.leakBigyeop[pf.big]),wx+' 기운'+'')+
-  ledgerRow(3,'충동구매','out','왜 자꾸 지르고 후회하지?',wealthHero(result,'impulse','결제 버튼 앞에서 망설이는 장면'),P(story.impulse[dom]),'가장 강한 기운 '+dom)+
+  ledgerRow(3,'충동구매','out','왜 자꾸 지르고 후회하지?',wealthHero(result,'impulse','휴대폰을 앞에 두고 망설이는 장면'),P(story.impulse[dom]),'가장 강한 기운 '+dom)+
   ledgerRow(4,'저축','save','나 돈 모을 수 있는 사람이야?',wealthHero(result,'saving','저금통에 동전을 넣는 손'),P(story.save[wk])+P(story.storage[pf.storage])+wealthVar('save',wx,'돈 모으는 장면'),wx+' 기운 · 재물 창고 '+pf.store+'개')+
-  ledgerRow(5,'가계부','save','가계부, 나한테 맞는 방법이 따로 있어?',wealthHero(result,'ledger','가계부에 적으며 뿌듯해하는 장면'),P(story.ledgerHabit[pf.strong?'strong':'weak']),(pf.strong?'내 기운이 센 편':'주변 기운이 큰 편'))+
+  ledgerRow(5,'가계부','save','가계부, 나한테 맞는 방법이 따로 있어?',wealthHero(result,'ledger','가계부를 앞에 두고 뿌듯해하는 장면'),P(story.ledgerHabit[pf.strong?'strong':'weak']),(pf.strong?'내 기운이 센 편':'주변 기운이 큰 편'))+
   ledgerRow(6,'돈 태도','grow','돈 앞에서 나는 어떤 사람이야?',wealthHero(result,'invest','돈을 두고 고민하는 장면'),'<p class="ledger-title">'+esc(inv.title)+'</p>'+P(inv.text)+tip(inv.rule)+wealthVar('grow',wx,'돈 불리는 장면'),(pf.pj?'기회로 들어오는 돈 있음':'꾸준히 쌓는 편'))+
   ledgerRow(7,'빌려주기','people','친구가 돈 빌려달라는데 어떡하지?',wealthHero(result,'lend','돈 부탁을 받고 난감해하는 장면'),P(story.lend[pf.big]),'나와 같은 기운 '+pf.g.bigyeop+'개')+
   ledgerRow(8,'동업','people','동업 제안 받았는데 해도 될까?',wealthHero(result,'partner','동업 서류를 놓고 이야기를 듣는 장면'),P(story.partner[pf.big]),'나와 같은 기운 '+pf.g.bigyeop+'개')+
