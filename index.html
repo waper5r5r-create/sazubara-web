@@ -39,7 +39,7 @@
  k=m?m[1]:/[?&]newyear/.test(q)?'2027':/[?&]ian/.test(q)?'ian':/[?&]fork=1/.test(q)?'fork':/[?&](yeonseo|siwoo|today)(=|&|$)/.test(q)||/^#today/.test(location.hash)?'none':/^#reports/.test(location.hash)?'reports':/[?&]compat(=|&|$)/.test(q)||/^#compat/.test(location.hash)?'compat':/[?&]invite=/.test(q)?'invite':'home';
  /* 이름: [처음 온 사람, 생일을 넣어 둔 사람] */
  p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=3'],compat:['guardians/metal.webp?v=3'],
-  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh','ian/w-alley'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
+  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh.webp?v=2','ian/w-alley.webp?v=2'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
   money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover.webp?v=3','marriage/scenes/cover.webp?v=3'],work:['career/scenes/cover.webp?v=2','career/scenes/cover.webp?v=2']};
  p.wealth=p.money;p.career=p.work;
  p=(p[k]||[])[me?1:0];if(!p)return;
@@ -1244,7 +1244,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/newyear.css?v=17">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=4">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
-<link rel="stylesheet" href="/assets/ui/ian.css?v=9">
+<link rel="stylesheet" href="/assets/ui/ian.css?v=11">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
@@ -5730,8 +5730,8 @@ function nyEntryConfig(name){
 function ianEntryConfig(name){
  var who=name?name+'님':'';
  return {key:'se-ian',next:'/assets/scene/ian1.webp',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
-  shots:[{src:'/assets/ian/w-alley.webp',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
-  faces:[{src:'/assets/ian/f-side.webp',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp',pos:'45% 40%'}],
+  shots:[{src:'/assets/ian/w-alley.webp?v=2',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp?v=2',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
+  faces:[{src:'/assets/ian/f-side.webp?v=2',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp?v=2',pos:'45% 40%'}],
   lines:[(who?'왔네요, '+who+'. ':'왔네요. ')+'비 맞기 전에 들어와요.','향을 맡아 보면 알아요. 당신 사주가 어떤 향인지.'],
   paper:{seal:{text:'香'},kicker:who?who+'의 시향지':'내 시향지',head:['내 향'],sign:'조향사 이안'},
   fill:function(free){var s=(free&&free.sections)||[],c1=(s[1]||[])[0]||{},c2=(s[2]||[])[0]||{};
@@ -5777,7 +5777,7 @@ function ianChartHtml(result,marks,noTime){
  }).join('')+'</div>'+(noTime?'<small>태어난 시간을 몰라서 세 기둥으로 읽었어요.</small>':'')+'</section>';
 }
 function ianBlockHtml(b,result){
- if(b.t==='cut')return '<figure class="ian-cut ian-rv" style="aspect-ratio:'+esc(b.ratio)+'"><img src="/assets/ian/'+esc(b.img)+'.webp" alt="" loading="lazy" decoding="async">'+(b.line?'<figcaption class="ian-line at-'+esc(b.at)+'">'+ianText(b.line)+'</figcaption>':'')+'</figure>';
+ if(b.t==='cut')return '<figure class="ian-cut ian-rv" style="aspect-ratio:'+esc(b.ratio)+'"><img src="/assets/ian/'+esc(b.img)+'.webp?v=2" alt="" loading="lazy" decoding="async">'+(b.line?'<figcaption class="ian-line at-'+esc(b.at)+'">'+ianText(b.line)+'</figcaption>':'')+'</figure>';
  if(b.t==='say')return '<p class="ian-say tone-'+esc(b.tone)+' ian-rv">'+ianText(b.text)+'</p>';
  if(b.t==='big')return '<p class="ian-big ian-rv">'+ianText(b.text)+'</p>';
  if(b.t==='sfx')return '<p class="ian-sfx">'+esc(b.text)+'</p>';
@@ -5801,7 +5801,7 @@ function ianPageHtml(result,data){
  return html;
 }
 function ianOfferHtml(result,data){
- return '<section class="ian-offer"><span class="sv ian-offer-art" data-vid="ian2"><img src="/assets/scene/ian2.webp" alt="붉은 병과 푸른 병을 내미는 이안" loading="lazy" decoding="async"></span><h2>여기부터는<br>남들이 모르는 쪽이에요</h2><p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
+ return '<section class="ian-offer"><span class="sv ian-offer-art"><img src="/assets/scene/ian2.webp?v=2" alt="붉은 병과 푸른 병을 앞에 두고 웃는 이안과 검은 고양이" loading="lazy" decoding="async"></span><h2>여기부터는<br>남들이 모르는 쪽이에요</h2><p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
   '<ul class="ian-teasers">'+data.teasers.map(function(t){return '<li><b>'+esc(t.title)+'</b><span>'+esc(t.note)+'</span></li>';}).join('')+'</ul>'+
   payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
 }
@@ -5810,9 +5810,9 @@ function ianCardBlock(){var data=REPORT_READER.data,found=null;((data&&data.paid
 function buildIanCard(card,name){
  var W=1080,H=1350,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');
  var fontsReady=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 56px "Noto Serif KR"'),document.fonts.load('500 30px "Noto Sans KR"')]).catch(function(){}):Promise.resolve();
- return fontsReady.then(function(){return loadImageAsync('/assets/ian/c13.webp');}).then(function(img){
+ return fontsReady.then(function(){return loadImageAsync('/assets/ian/c13.webp?v=2');}).then(function(img){
   ctx.fillStyle='#160c05';ctx.fillRect(0,0,W,H);
-  var artH=430,sh=img.width*artH/W;ctx.drawImage(img,0,img.height*.27,img.width,sh,0,0,W,artH);
+  var artH=430,sh=img.width*artH/W;ctx.drawImage(img,0,img.height*.29,img.width,sh,0,0,W,artH);
   var fade=ctx.createLinearGradient(0,artH-70,0,artH);fade.addColorStop(0,'rgba(22,12,5,0)');fade.addColorStop(1,'#160c05');ctx.fillStyle=fade;ctx.fillRect(0,artH-70,W,70);
   ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#fff6e8';ctx.font='700 52px "Noto Serif KR",serif';ctx.fillText((name?name+'님':'당신')+'의 비밀',W/2,470);
   var rows=card.rows.concat([['당신의 향',card.top+' · '+card.mid+' · '+card.base]]),top=540,gap=100;

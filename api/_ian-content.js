@@ -354,7 +354,7 @@ function compose(q) {
   const ch4 = [
     head(4, '유독 약한 것', {bigyeop:'나와 닮은 기운',siksang:'말과 표현의 기운',jaeseong:'감각과 현실의 기운',gwanseong:'규칙과 책임의 기운',inseong:'돌봄의 기운'}[r.domRole] + '이 많은 사주'),
     cut('w-corridor'),
-    cut(male ? 'hall' : 'm-w-hall', '이 복도에 있는 방은 전부 당신 약점이에요.', male ? 't' : 'b'),
+    cut(male ? 'hall' : 'm-w-hall', '이 복도에 있는 방은 전부 당신 약점이에요.'),
     say(rl[0], 'night'),
     cut(male ? 'o-heel' : 'm-z-ear'),
     big(rl[1]),
