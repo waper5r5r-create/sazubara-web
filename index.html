@@ -38,8 +38,8 @@
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
  k=m?m[1]:/[?&]newyear/.test(q)?'2027':/[?&]ian/.test(q)?'ian':/[?&]fork=1/.test(q)?'fork':/[?&](yeonseo|siwoo|today)(=|&|$)/.test(q)||/^#today/.test(location.hash)?'none':/^#reports/.test(location.hash)?'reports':/[?&]compat(=|&|$)/.test(q)||/^#compat/.test(location.hash)?'compat':/[?&]invite=/.test(q)?'invite':'home';
  /* 이름: [처음 온 사람, 생일을 넣어 둔 사람] */
- p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=3'],compat:['guardians/metal.webp?v=3'],
-  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh.webp?v=2','ian/w-alley.webp?v=2'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
+ p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=4'],compat:['guardians/metal.webp?v=4'],
+  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh.webp?v=2','ian/w-alley.webp?v=2'],fork:['fork/first','fork/first'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
   money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover.webp?v=3','marriage/scenes/cover.webp?v=3'],work:['career/scenes/cover.webp?v=2','career/scenes/cover.webp?v=2']};
  p.wealth=p.money;p.career=p.work;
  p=(p[k]||[])[me?1:0];if(!p)return;
@@ -3747,7 +3747,7 @@ function myStarCardHtml(result){
  var t=myStarType(result);if(!t)return '';
  var who=result.name?esc(result.name)+'님':'나';
  return '<section class="my-star-card">'+
-  '<div class="my-star-body"><figure class="my-star-art"><img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="'+esc(t.title)+' 카드" decoding="async"></figure>'+
+  '<div class="my-star-body"><figure class="my-star-art"><img src="/assets/guardians/'+t.asset+'.webp?v=4" alt="'+esc(t.title)+' 카드" decoding="async"></figure>'+
   '<div class="my-star-copy"><p class="note">'+who+'의 별 카드</p><h2>'+esc(t.title)+'</h2><p class="my-star-tags">일간 '+esc(t.stem+'('+result.day.gan+')')+' · '+esc(t.wx)+' · '+(t.polarity==='yang'?'양':'음')+'</p><p>'+esc(STAR_SELF[t.id]||'')+'</p></div></div>'+
   '<div class="my-star-actions"><button type="button" class="rs-row" data-star-share><b>내 별 카드 저장·공유</b></button><button type="button" class="rs-row" data-star-album><b>내 별자리 보기</b></button></div>'+
   '<p class="note">친구를 초대하면 내 별자리에 친구 별이 생겨요.</p></section>';
@@ -3758,7 +3758,7 @@ function inviteRevealHtml(result){
  var who=result.name?esc(result.name)+'님':'나', from=INVITE_FROM?esc(INVITE_FROM)+'님':'초대한 친구';
  return '<div class="inv-reveal" role="dialog" aria-modal="true" aria-label="'+who+'의 별 동물 카드">'+
   '<p class="inv-kicker">'+who+'의 별 동물</p>'+
-  '<div class="inv-card" data-inv-card><div class="inv-card-in"><img class="inv-face inv-back" src="/assets/guardians/back.webp" alt="" decoding="async"><img class="inv-face inv-front" src="/assets/guardians/'+t.asset+'.webp?v=3" alt="'+esc(t.title)+' 카드" decoding="async"></div></div>'+
+  '<div class="inv-card" data-inv-card><div class="inv-card-in"><img class="inv-face inv-back" src="/assets/guardians/back.webp" alt="" decoding="async"><img class="inv-face inv-front" src="/assets/guardians/'+t.asset+'.webp?v=4" alt="'+esc(t.title)+' 카드" decoding="async"></div></div>'+
   '<div class="inv-copy"><h2>'+esc(t.title)+'</h2><p class="inv-tags">일간 '+esc(t.stem)+' · '+esc(t.wx)+'의 기운</p><p>'+esc(STAR_SELF[t.id]||'')+'</p>'+
   '<p class="inv-note">'+uiIcon('spark')+from+'의 별자리에 '+(result.name?who+'의':'내')+' 별이 떴어요.</p>'+
   '<button type="button" class="inv-go" data-inv-go>'+(INVITE_FROM?from+'과':'초대한 친구와')+' 우리 사이 보기</button></div></div>';
@@ -3864,7 +3864,7 @@ function playStarReveal(scope,result){
  stage.innerHTML='<img class="rv-sky" src="/assets/album/deep-space-v3.webp" alt="" decoding="async">'+
   '<div class="rv-ring">'+glyphs.map(function(g,i){return '<span style="--a:'+(i*(360/glyphs.length)-90)+'deg;--d:'+(i*0.1).toFixed(2)+'s">'+esc(g)+'</span>';}).join('')+'</div>'+
   '<i class="rv-core"></i><i class="rv-rays"></i>'+
-  '<div class="rv-card"><div class="rv-card-inner"><div class="rv-face rv-back"><img src="/assets/guardians/back.webp" alt="" decoding="async"></div><div class="rv-face rv-front"><img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="" decoding="async"></div></div></div>'+
+  '<div class="rv-card"><div class="rv-card-inner"><div class="rv-face rv-back"><img src="/assets/guardians/back.webp" alt="" decoding="async"></div><div class="rv-face rv-front"><img src="/assets/guardians/'+t.asset+'.webp?v=4" alt="" decoding="async"></div></div></div>'+
   '<div class="rv-sparks" aria-hidden="true">'+Array.apply(null,{length:14}).map(function(_,i){return '<i style="--r:'+(i*360/14)+'deg;--l:'+(90+(i%3)*28)+'px"></i>';}).join('')+'</div>'+
   '<div class="rv-caption"><p class="rv-step" aria-live="polite">'+who+'의 여덟 글자</p><h3 class="rv-title">'+esc(t.title)+'</h3><p class="rv-tags">일간 '+esc(t.stem+'('+result.day.gan+')')+' · '+esc(t.wx)+' · '+(t.polarity==='yang'?'양':'음')+'</p></div>'+
   '<button type="button" class="rv-skip">건너뛰기</button>';
@@ -3945,7 +3945,7 @@ function wireStarCard(scope){
 /* 별 카드 공유 이미지 (1080×1350) */
 function buildStarShareCard(result){
  var t=myStarType(result),W=1080,H=1500,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');
- return shareFonts().then(function(){return loadImageAsync('/assets/guardians/'+t.asset+'.webp?v=3');}).then(function(img){
+ return shareFonts().then(function(){return loadImageAsync('/assets/guardians/'+t.asset+'.webp?v=4');}).then(function(img){
   sharePaper(ctx,W,H,80,72);
   var ch=840,cw=Math.round(ch*(img?img.width/img.height:.75));if(img)ctx.drawImage(img,80,176,cw,ch);
   ctx.fillStyle=SHARE_SUB;ctx.font='400 28px "Noto Sans KR", sans-serif';ctx.fillText((result.name?result.name+'님':'나')+'의 별 카드 · 일간 '+t.stem+' · '+t.wx+' · '+(t.polarity==='yang'?'양':'음'),80,1072);
@@ -3987,7 +3987,7 @@ function wireAlbumChapters(scope,list){
 }
 function albumFirstPageHtml(result,list){
  var t=myStarType(result);list=list||[];
- return '<div class="album-first"><div class="album-cover"><img src="/assets/album/cover.webp" alt="" loading="lazy" decoding="async"><span>별첩</span></div>'+(t?'<div class="album-mine"><img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="'+esc(t.title)+' 카드" loading="lazy" decoding="async"><div><small>첫 장 · 내 카드</small><b>'+esc(t.title)+'</b><span>'+(list.length?'지금까지 '+list.length+'명의 인연이 별첩에 모였어요.':'친구를 초대하면 둘의 궁합 카드가 오행별 장에 모여요.')+'</span></div></div>':'')+
+ return '<div class="album-first"><div class="album-cover"><img src="/assets/album/cover.webp" alt="" loading="lazy" decoding="async"><span>별첩</span></div>'+(t?'<div class="album-mine"><img src="/assets/guardians/'+t.asset+'.webp?v=4" alt="'+esc(t.title)+' 카드" loading="lazy" decoding="async"><div><small>첫 장 · 내 카드</small><b>'+esc(t.title)+'</b><span>'+(list.length?'지금까지 '+list.length+'명의 인연이 별첩에 모였어요.':'친구를 초대하면 둘의 궁합 카드가 오행별 장에 모여요.')+'</span></div></div>':'')+
   '<button type="button" class="btn-primary album-invite-btn" data-album-invite>친구에게 궁합 링크 보내기</button>'+
   albumChaptersHtml(list,result&&result.dayGanWx)+'</div>';
 }
@@ -4080,7 +4080,7 @@ function skyHtml(result,list,note){
  var me='<g class="sky-me" transform="translate(180 240)"><circle class="sky-halo" r="38"/><circle class="sky-me-ring" r="20"/>'+(t?'<text class="sky-me-g" y="8">'+esc(result.day.gan)+'</text>':'')+'<text class="sky-name" y="38">나</text></g>';
  return '<section class="sky" aria-label="나의 별첩">'+
   '<div class="sky-head"><h2>나의 별자리</h2><p class="note">'+(!result?'생일을 넣으면 나의 별자리가 만들어지고, 친구가 별로 떠요.':skyIsDemo()?'예시 별자리예요. 친구를 초대하면 이렇게 채워져요.':!sample?'친구 '+list.length+'명이 내 별자리에 있어요. 이름을 누르면 궁합이 열려요.':'친구를 초대하면 내 별자리에 별이 하나씩 생겨요.')+'</p></div>'+
-  (!sample?'<ul class="sky-list">'+list.map(function(e,i){var type=cardTypeOf(e),sc=Math.round(Number(e.score)||0);return '<li><button type="button" data-sky-open="'+i+'">'+(type?'<img src="/assets/guardians/'+type.asset+'.webp?v=3" alt="" loading="lazy" decoding="async">':'')+'<span><b>'+esc(e.nameB||'상대방')+'</b><small>'+esc((e.fromInviter?'나를 초대한 친구 · ':'')+skyWord(e))+'</small></span>'+(sc?'<em>'+sc+'<small>점</small></em>':'')+'</button></li>';}).join('')+'</ul>'+'<div class="sky-actions"><button type="button" class="rs-buy" data-album-invite>'+(skyIsDemo()?'친구 초대하기':'친구 더 초대하기')+'</button><button type="button" class="rs-link" data-album-direct>생일 직접 넣기</button></div>':'')+
+  (!sample?'<ul class="sky-list">'+list.map(function(e,i){var type=cardTypeOf(e),sc=Math.round(Number(e.score)||0);return '<li><button type="button" data-sky-open="'+i+'">'+(type?'<img src="/assets/guardians/'+type.asset+'.webp?v=4" alt="" loading="lazy" decoding="async">':'')+'<span><b>'+esc(e.nameB||'상대방')+'</b><small>'+esc((e.fromInviter?'나를 초대한 친구 · ':'')+skyWord(e))+'</small></span>'+(sc?'<em>'+sc+'<small>점</small></em>':'')+'</button></li>';}).join('')+'</ul>'+'<div class="sky-actions"><button type="button" class="rs-buy" data-album-invite>'+(skyIsDemo()?'친구 초대하기':'친구 더 초대하기')+'</button><button type="button" class="rs-link" data-album-direct>생일 직접 넣기</button></div>':'')+
   '<div class="sky-stage is-open'+(sample?' is-sample':'')+(!sample&&list.length<3?' is-few':'')+'" data-sky style="--neb:'+SKY_TINT[dom]+'">'+
    '<div class="sky-depth" data-sky-depth aria-hidden="true"></div><div class="sky-cam" data-sky-cam>'+(NEBULA_ART?'<img class="sky-nebula-art" src="'+NEBULA_ART+'" alt="" decoding="async"><div class="sky-tint" aria-hidden="true"></div>':'<div class="sky-nebula" aria-hidden="true"></div>')+
    '<svg class="sky-map" viewBox="0 0 360 480" aria-hidden="false"><defs>'+skyGlowDefs()+'<radialGradient id="sky-glow"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset=".35" stop-color="#ffe2a0" stop-opacity=".3"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs>'+skyDust()+lines+empty+stars+me+'</svg></div>'+
@@ -4134,7 +4134,7 @@ function wireSky(scope,list){
   focus.scrollTop=0;var back=$('[data-sky-close]',focus);if(back){back.textContent='별자리로 돌아가기';back.focus({preventScroll:true});}
  }
  function showCard(i){
-  var e=list[i],type=cardTypeOf(e);fimg.src=type?'/assets/guardians/'+type.asset+'.webp?v=3':'/assets/guardians/back.webp';
+  var e=list[i],type=cardTypeOf(e);fimg.src=type?'/assets/guardians/'+type.asset+'.webp?v=4':'/assets/guardians/back.webp';
   panel.innerHTML=skyPanelHtml(e,i,list.length);if(typeof renderSkyPremium==='function')renderSkyPremium(e,$('[data-sky-premium]',panel));focus.hidden=false;expandDetail();if(typeof document!=='undefined')focus.setAttribute('aria-label',(e.nameB||'상대방')+'님과 나의 궁합');var nb=$('[data-sky-next]',panel);if(nb)nb.textContent=(list[(i+1)%list.length].nameB||'다음')+' →';
   focus.hidden=false;focus.classList.remove('in');void focus.offsetWidth;focus.classList.add('in');focus.classList.toggle('is-repeat',!!seenCards[i]);seenCards[i]=true;
   setTimeout(function(){try{soundReveal();}catch(x){}try{hapticPulse([10,30,14]);}catch(x){}},reduce?0:1100);
@@ -4173,7 +4173,7 @@ function wireSky(scope,list){
 }
 function skyPageHtml(e){
  var type=cardTypeOf(e),name=esc(e.nameB||'상대방');
- return '<article class="sky-page sky-page-left">'+(type?'<img src="/assets/guardians/'+type.asset+'.webp?v=3" alt="'+esc(type.title)+'" decoding="async">':'')+
+ return '<article class="sky-page sky-page-left">'+(type?'<img src="/assets/guardians/'+type.asset+'.webp?v=4" alt="'+esc(type.title)+'" decoding="async">':'')+
   '<p class="sky-page-kicker">'+name+'님의 별</p><h3>'+esc(type?type.title:'아직 드러나지 않은 별')+'</h3><p class="sky-page-tag">'+esc(type?'일간 '+type.stem+' · '+type.wx+' · '+(type.polarity==='yang'?'양':'음'):'')+'</p>'+
   '<p class="sky-page-quote">'+esc(type?CARD_RELATION_QUOTES[type.id]||'':'')+'</p></article>'+
   '<article class="sky-page sky-page-right"><p class="sky-page-kicker">'+name+'님과 나</p><h3>'+skyWord(e)+'</h3>'+
@@ -4773,7 +4773,7 @@ function collectibleCardHtml(entry,preview){
  var emblem={s:'✦',a:'✧',b:'❧',c:''}[tier.key];
  var gan=entry.dayGanB||'',polarity=entry.cardPolarity==='yang'?'양의 기운':entry.cardPolarity==='yin'?'음의 기운':'일간의 기운';
  return '<div class="myroom-card destiny-card destiny-v2'+(preview?' is-preview':'')+' tier-'+tier.key+'" '+(preview?'':'tabindex="0" role="button"')+' data-grade="'+tier.grade+'" data-polarity="'+esc(type?type.polarity:(entry.cardPolarity||'unknown'))+'" data-element="'+spirit.key+'"'+(frame?' data-frame="'+esc(frame)+'"':'')+' aria-label="'+esc(entry.nameB||'상대방')+' · '+tier.grade+'등급 궁합 카드 · '+artTitle+'" style="--card-strength:'+(score/100).toFixed(2)+';--tier-color:'+tier.color+';--tier-soft:'+tier.soft+';'+frameStyleVars(frame)+'">'+
- '<div class="destiny-art">'+(spirit.key?'<img src="/assets/guardians/'+asset+'.webp?v=3" alt="'+artTitle+' · '+spirit.tag+'" loading="lazy" decoding="async">':'')+'</div><img class="destiny-frame-art" src="/assets/guardians/frames/'+tier.key+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="destiny-foil"></div><span class="destiny-corner tl"></span><span class="destiny-corner tr"></span><span class="destiny-corner bl"></span><span class="destiny-corner br"></span>'+
+ '<div class="destiny-art">'+(spirit.key?'<img src="/assets/guardians/'+asset+'.webp?v=4" alt="'+artTitle+' · '+spirit.tag+'" loading="lazy" decoding="async">':'')+'</div><img class="destiny-frame-art" src="/assets/guardians/frames/'+tier.key+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="destiny-foil"></div><span class="destiny-corner tl"></span><span class="destiny-corner tr"></span><span class="destiny-corner bl"></span><span class="destiny-corner br"></span>'+
  '<span class="card-tier-ribbon"></span><span class="card-tier-emblems" aria-hidden="true"><i>'+emblem+'</i><i>'+emblem+'</i></span><div class="destiny-top"><span class="destiny-grade">'+tier.grade+'</span><span class="destiny-element">'+spirit.symbol+'</span></div><span class="destiny-seal" aria-label="'+sealName+'">'+seal+'</span>'+
  '<div class="destiny-copy"><span class="destiny-title">'+artTitle+'</span><span class="nm">'+esc(entry.nameB||'상대방')+'</span><div class="destiny-stats"><span>나와의 궁합 <b>'+Math.max(0,Math.min(100,Number(entry.score)||0))+'</b></span><span>'+esc(gan||spirit.symbol)+' · '+polarity+'</span></div><span class="destiny-caption">'+tier.label+' · '+spirit.tag+'</span></div></div>';
 }
@@ -6166,7 +6166,7 @@ function careerYearLabel(r){return r.rel==='chong'?'길이 크게 바뀌는 해'
 function careerMonths(result,year){return yearMonthsFor('career',result,year);}
 function careerGroup(result){return SS_GROUP[result.monthSS]||'bigyeop';}
 /* 서림 대화 조각: 장면 그림, 말풍선(얼굴 + 말). 모양은 월하와 같은 틀을 쓰고 색만 바꾼다. */
-function seorimScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+SEORIM_ART+'scenes/'+name+'.webp?v=2" alt="'+esc(alt||'별지도 서점의 서림')+'" loading="lazy" decoding="async"></figure>';}
+function seorimScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+SEORIM_ART+'scenes/'+name+'.webp?v=3" alt="'+esc(alt||'별지도 서점의 서림')+'" loading="lazy" decoding="async"></figure>';}
 function seorimSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+SEORIM_ART+'faces/seorim-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">서림</span>'+html+'</div></div>';}
 function careerTimelineHtml(rows,labelOf){return '<section class="marriage-timeline"><ol>'+rows.map(function(r,i){return '<li class="'+(r.top?'is-top':'')+'"><div class="marriage-year"><b>'+r.year+'</b><span>'+esc(r.ganKr+r.zhiKr)+'년</span></div><div class="marriage-year-body"><p class="marriage-year-label">'+labelOf(r)+'</p></div></li>';}).join('')+'</ol></section>';}
 /* 직업은 "지도 경로" 형식: 번호 붙은 지점을 따라 내려가며 서림의 메모를 읽는다. 말풍선은 처음과 끝에만. */
@@ -7719,7 +7719,7 @@ function openLedgerWith(resB){
 function compatPairHeroHtml(resA, resB, entry){
   var tA = shareCardType(resA), tB = shareCardType(resB), tier = myroomTier(entry.score);
   var heads = {s:'마음이 먼저 닿는 사이',a:'서로를 채워주는 사이',b:'천천히 단단해지는 사이',c:'다른 결로 만나는 사이'};
-  var av = function(t, name){ return '<div class="cp-p">'+(t?'<img src="/assets/guardians/'+t.asset+'.webp?v=3" alt="" decoding="async">':'')+'<span><b>'+esc(name)+'</b>'+(t?esc(t.title):'')+'</span></div>'; };
+  var av = function(t, name){ return '<div class="cp-p">'+(t?'<img src="/assets/guardians/'+t.asset+'.webp?v=4" alt="" decoding="async">':'')+'<span><b>'+esc(name)+'</b>'+(t?esc(t.title):'')+'</span></div>'; };
   var rel = skyWord(entry), kind = compatRelOf(resA, resB), cc = (resA && resA.day && resB && resB.day) ? computeCompat(resA, resB) : null;
   var kindName = {lover:'연인 궁합',some:'썸 궁합',friend:'친구 궁합',family:'가족 궁합',work:'동료 궁합'}[kind] || '우리 궁합';
   var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로에게 배우자 별이 되는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한 사람에게 배우자 별이 되는 사이' : '') : '';
@@ -8239,7 +8239,7 @@ function buildCompatShareCard(resA, resB, compat, total, opts){
   canvas.width=W; canvas.height=H;
   var ctx=canvas.getContext('2d'), cards=[shareCardType(resA), shareCardType(resB)];
   return shareFonts().then(function(){
-    return Promise.all(cards.map(function(t,i){return loadImageAsync(t?'/assets/guardians/'+t.asset+'.webp?v=3':CHAR_AVATAR[(i?resB:resA).gender]);}));
+    return Promise.all(cards.map(function(t,i){return loadImageAsync(t?'/assets/guardians/'+t.asset+'.webp?v=4':CHAR_AVATAR[(i?resB:resA).gender]);}));
   }).then(function(imgs){
     /* 스토리 크기에서는 같은 그림을 세로 가운데로 내린다. */
     ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
@@ -9261,8 +9261,8 @@ if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
-  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=9';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=6';s.async=false;document.head.appendChild(s);});
+  var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=7';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
