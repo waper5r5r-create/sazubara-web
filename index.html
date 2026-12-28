@@ -39,7 +39,7 @@
  k=m?m[1]:/[?&]newyear/.test(q)?'2027':/[?&]ian/.test(q)?'ian':/[?&]fork=1/.test(q)?'fork':/[?&](yeonseo|siwoo|today)(=|&|$)/.test(q)||/^#today/.test(location.hash)?'none':/^#reports/.test(location.hash)?'reports':/[?&]compat(=|&|$)/.test(q)||/^#compat/.test(location.hash)?'compat':/[?&]invite=/.test(q)?'invite':'home';
  /* 이름: [처음 온 사람, 생일을 넣어 둔 사람] */
  p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=3'],compat:['guardians/metal.webp?v=3'],
-  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh','ian/w-alley'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover','scene/love1'],
+  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh','ian/w-alley'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
   money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover.webp?v=3','marriage/scenes/cover.webp?v=3'],work:['career/scenes/cover.webp?v=2','career/scenes/cover.webp?v=2']};
  p.wealth=p.money;p.career=p.work;
  p=(p[k]||[])[me?1:0];if(!p)return;
@@ -5919,7 +5919,7 @@ function openReportViewer(concept,stage){
     '<div class="report-page-topbar"><button type="button" class="report-page-back" id="report-page-back" aria-label="뒤로, 이야기 목록으로 돌아가기">뒤로</button>'+
     '<span class="report-page-topbar-title" id="reader-title">'+esc(concept.title)+'</span></div>'+
     '<h1 class="reader-sr-title">'+esc(concept.title)+'</h1>'+
-    '<div id="reader-steps"></div><div id="reader-hero"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju)).replace(/career\/scenes\/cover\.webp$/,'$&?v=2').replace(/marriage\/scenes\/cover\.webp$/,'$&?v=3')+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
+    '<div id="reader-steps"></div><div id="reader-hero"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju)).replace(/(love|career)\/scenes\/cover\.webp$/,'$&?v=2').replace(/marriage\/scenes\/cover\.webp$/,'$&?v=3')+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
   $('#report-page-back').addEventListener('click',closeReportSheet);focusReaderBack();
   if(topicHeroKind(concept)&&!DEVICE.unlocked[reportStageKey(concept,'story')])mountTopicHero(concept);
   document.removeEventListener('keydown',readerKeydown);document.addEventListener('keydown',readerKeydown);
@@ -6300,7 +6300,7 @@ var LOVE_TITLE={갑:'해바라기',을:'덩굴장미',병:'튤립',정:'작약',
 /* 사람마다 다른 그림: 일간별 꽃 카드 10종, 일간 오행별 장면(다툴 때·답장 기다릴 때·마음 전할 때) 5갈래 */
 var LOVE_CARD_ART={갑:'gap',을:'eul',병:'byeong',정:'jeong',무:'mu',기:'gi',경:'gyeong',신:'sin',임:'im',계:'gye'};
 var WX_ART_KEY={목:'mok',화:'hwa',토:'to',금:'geum',수:'su'};
-function loveCardArt(stem){var k=LOVE_CARD_ART[stem];return k?'<img class="spouse-card-art love-card-art" src="'+HAERANG_ART+'cards/card-'+k+'.webp" alt="'+esc((LOVE_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
+function loveCardArt(stem){var k=LOVE_CARD_ART[stem];return k?'<img class="spouse-card-art love-card-art" src="'+HAERANG_ART+'cards/card-'+k+'.webp?v=2" alt="'+esc((LOVE_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
 function loveVarScene(kind,wx){var k=WX_ART_KEY[wx];return k?'var/'+kind+'-'+k:kind;}
 var LOVE_FREE={갑:'좋아하는 사람이 생기면 그 사람만 보는 타입이에요. 마음이 생기면 말보다 행동이 먼저 나가요.',을:'상대 기분을 먼저 살피고 맞춰주는 타입이에요. 같이 있으면 편하다는 말을 자주 들어요.',병:'좋으면 좋다고 바로 표현하는 타입이에요. 연애를 시작하면 주변에서 먼저 알아채요.',정:'겉으로는 티를 덜 내도 속으로 깊게 좋아하는 타입이에요. 서운한 건 혼자 오래 품는 편이에요.',무:'말보다 옆에 있어 주는 걸로 마음을 보여주는 타입이에요. 연애에서도 믿음이 제일 중요해요.',기:'상대 일상을 꼼꼼하게 챙기는 타입이에요. 생색은 안 내도 해주는 게 많아요.',경:'좋고 싫음이 분명한 타입이에요. 애매한 관계를 오래 못 끌고 가요.',신:'작은 디테일에 마음이 움직이는 타입이에요. 그만큼 사소한 실망에도 마음이 식기 쉬워요.',임:'상대를 있는 그대로 받아주는 타입이에요. 대신 나만의 시간이 꼭 있어야 해요.',계:'한번 좋아하면 오래 못 잊는 타입이에요. 마음을 표현하기까지 시간이 걸려요.'};
 /* 주제마다 좋은 해를 다른 기준으로 고른다(예전엔 셋이 같은 기준이라 같은 해가 자주 겹쳤다).
@@ -6330,8 +6330,8 @@ function loveTimeline(result,fromYear,count){
 function loveYearLabel(r){return r.dohwa?'설레는 인연이 눈에 띄는 해':r.rel==='liuhe'?'마음이 저절로 닿는 해':r.rel==='chong'?'마음이 크게 움직이는 해':LOVE_TOP_LABEL[r.tg];}
 function loveMonths(result,year){return yearMonthsFor('love',result,year);}
 /* 해랑 대화 조각: 월하와 같은 틀, 색만 파스텔로 */
-function haerangScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+HAERANG_ART+'scenes/'+name+'.webp" alt="'+esc(alt||'달빛 꽃집의 해랑')+'" loading="lazy" decoding="async"></figure>';}
-function haerangSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+HAERANG_ART+'faces/haerang-'+face+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">해랑</span>'+html+'</div></div>';}
+function haerangScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+HAERANG_ART+'scenes/'+name+'.webp?v=2" alt="'+esc(alt||'달빛 꽃집의 해랑')+'" loading="lazy" decoding="async"></figure>';}
+function haerangSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+HAERANG_ART+'faces/haerang-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">해랑</span>'+html+'</div></div>';}
 function loveTimelineHtml(rows,labelOf){return '<section class="marriage-timeline"><ol>'+rows.map(function(r,i){return '<li class="'+(r.top?'is-top':'')+'"><div class="marriage-year"><b>'+r.year+'</b><span>'+esc(r.ganKr+r.zhiKr)+'년</span></div><div class="marriage-year-body"><p class="marriage-year-label">'+labelOf(r)+'</p></div></li>';}).join('')+'</ol></section>';}
 /* 연애는 "사연과 답장" 형식: 내 고민(Q) 카드 → 장면 그림 → 해랑의 답장 편지. 말풍선은 처음과 끝에만. */
 function loveLetter(q,scene,alt,answerHtml,basis){
@@ -6363,9 +6363,9 @@ var MARRIAGE_ME={자:'배우자와 밤늦게 이야기 나누고 싶은 사람',
 function topicHeroKind(c){return isLove(c)?'love':isWealth(c)?'wealth':isPocha(c)?'career':isMarriage(c)?'marriage':'';}
 function topicHeroHtml(kind,concept,result){
  var wed=kind==='marriage',stem=result.day.ganKr,zhi=result.day.zhiKr;
- var x={love:[LOVE_ME,'타고난','연애 성향과 좋은 해 하나',HAERANG_ART,'꽃다발을 안고 웃는 해랑'],wealth:[WEALTH_ME,'돈 쓰는','저울 결과와 좋은 해 하나',GUMBI_ART,'동전을 튕기며 웃는 금비'],career:[CAREER_ME,'일하는','일하는 성향과 좋은 해 하나',SEORIM_ART,'지도에서 길을 짚어 보는 서림'],marriage:[MARRIAGE_ME,'결혼','결혼 성향과 좋은 해 하나',WOLHA_ART,'붉은 실을 손끝에 감은 월하']}[kind];
+ var x={love:[LOVE_ME,'타고난','연애 성향과 좋은 해 하나',HAERANG_ART,'분홍 꽃 옆에서 웃는 해랑'],wealth:[WEALTH_ME,'돈 쓰는','저울 결과와 좋은 해 하나',GUMBI_ART,'동전을 튕기며 웃는 금비'],career:[CAREER_ME,'일하는','일하는 성향과 좋은 해 하나',SEORIM_ART,'지도에서 길을 짚어 보는 서림'],marriage:[MARRIAGE_ME,'결혼','결혼 성향과 좋은 해 하나',WOLHA_ART,'붉은 실을 손끝에 감은 월하']}[kind];
  var me=x[0][wed?zhi:stem];if(!me)return '';
- return '<section class="topic-hero is-'+kind+'">'+(kind==='love'?'<span class="sv" data-vid="love1"><img src="/assets/scene/love1.webp" alt="'+esc(x[4])+'" fetchpriority="high" decoding="async"></span>':'<img src="'+x[3]+'scenes/cover.webp'+(kind==='career'?'?v=2':kind==='marriage'?'?v=3':'')+'" alt="'+esc(x[4])+'" decoding="async" fetchpriority="high">')+(kind==='love'?'':'<p class="topic-hero-title" aria-hidden="true">'+{wealth:'재물',career:'직업',marriage:'결혼'}[kind]+'</p>')+'<div class="topic-hero-words"><h2>'+esc(me)+'</h2><p>'+(wed?'배우자 자리의 글자 '+result.day.zhi+'('+zhi+')':'태어난 날의 글자 '+result.day.gan+'('+stem+')')+'에서 읽은 '+x[1]+' 성향이에요.</p><p class="note"><b>무료</b> '+x[2]+'<br><b>전체</b> '+DEEP_TOC[kind].length+'개 항목 '+krwFmt(contentPrice(concept))+'원</p></div></section>';
+ return '<section class="topic-hero is-'+kind+'">'+(kind==='love'?'<span class="sv"><img src="/assets/scene/love1.webp?v=2" alt="'+esc(x[4])+'" fetchpriority="high" decoding="async"></span>':'<img src="'+x[3]+'scenes/cover.webp'+(kind==='career'?'?v=2':kind==='marriage'?'?v=3':'')+'" alt="'+esc(x[4])+'" decoding="async" fetchpriority="high">')+(kind==='love'?'':'<p class="topic-hero-title" aria-hidden="true">'+{wealth:'재물',career:'직업',marriage:'결혼'}[kind]+'</p>')+'<div class="topic-hero-words"><h2>'+esc(me)+'</h2><p>'+(wed?'배우자 자리의 글자 '+result.day.zhi+'('+zhi+')':'태어난 날의 글자 '+result.day.gan+'('+stem+')')+'에서 읽은 '+x[1]+' 성향이에요.</p><p class="note"><b>무료</b> '+x[2]+'<br><b>전체</b> '+DEEP_TOC[kind].length+'개 항목 '+krwFmt(contentPrice(concept))+'원</p></div></section>';
 }
 function mountTopicHero(concept){
  var host=$('#reader-hero'),page=$('#report-page-root');if(!host||!page)return;
@@ -6376,12 +6376,12 @@ function lovePreviewHtml(concept,result,rows){
  var stem=result.day.ganKr,who=marriageCallName(result),dz=result.day.zhiKr+'('+result.day.zhi+')';
  var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];
  return '<section class="wolha-talk haerang-talk" data-reading-topic="love">'+
-  haerangScene('greeting','달이 뜬 저녁, 꽃집 문을 열고 맞이하는 해랑')+
+  haerangScene('greeting','해 질 녘 꽃집 문을 열고 맞이하는 해랑')+
   haerangSay('smile','<p>'+who+', 왔어요? 연애 고민이죠.</p><p>사주부터 잠깐 봤는데, 혹시 이런 적 있지 않아요?</p>')+
   sajuHookHtml('love',result,'해랑이 사주에서 먼저 본 것')+freeChapterHtml('love',result)+
   '<figure class="love-free-card">'+loveCardArt(stem)+'<figcaption>당신 마음의 꽃 · <strong>'+esc(LOVE_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   haerangSay('wink','<p>맞죠? 이제 연애하면서 자주 하는 고민들에 하나씩 답해볼게요.</p>')+
-  (first?loveLetter('나 언제쯤 연애할 수 있을까?','listen','찻잔을 들고 이야기를 듣는 해랑','<p>앞으로 10년 가운데 연애하기 좋은 세 해를 골랐어요. 그중 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(loveYearLabel(first))+'</strong>'+josaIeyo(loveYearLabel(first))+'.</p>'+goodYearWhyHtml('love',result,first)+loveSoonerHtml(rows,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','연인 자리 · 타고난 성향'):'')+nearTeaseHtml('love',result)+
+  (first?loveLetter('나 언제쯤 연애할 수 있을까?','listen','찻잔을 앞에 두고 이야기를 듣는 해랑','<p>앞으로 10년 가운데 연애하기 좋은 세 해를 골랐어요. 그중 가장 먼저 오는 해는 <strong class="wolha-year">'+first.year+'년</strong>이에요. '+esc(first.ganKr+first.zhiKr)+'년, <strong>'+esc(loveYearLabel(first))+'</strong>'+josaIeyo(loveYearLabel(first))+'.</p>'+goodYearWhyHtml('love',result,first)+loveSoonerHtml(rows,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','연인 자리 · 타고난 성향'):'')+nearTeaseHtml('love',result)+
   lockedPeekHtml()+
  '</section>';
 }
@@ -6395,24 +6395,24 @@ function loveStoryHtml(story,result,rows,deep){
  var tops=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;}),best=rows.filter(function(r){return r.top===1;})[0];
  var good=best?loveMonths(result,best.year).filter(function(m){return m.top;}).sort(function(a,b){return a.month-b.month;}):[];
  var P=function(t){return '<p>'+esc(t||'')+'</p>';};
- var html='<section class="wolha-talk haerang-talk">'+'<figure class="wolha-scene"><span class="sv" data-vid="love2"><img src="/assets/scene/love2.webp" alt="다 엮은 꽃다발을 내밀어 보여주는 해랑" loading="lazy" decoding="async"></span></figure>'+
+ var html='<section class="wolha-talk haerang-talk">'+'<figure class="wolha-scene"><span class="sv"><img src="/assets/scene/love2.webp?v=2" alt="다 엮은 꽃다발을 흐뭇하게 바라보는 해랑" loading="lazy" decoding="async"></span></figure>'+
   haerangSay('smile','<p>'+who+' 연애 사주, 다 봤어요. 많이들 물어보는 고민 열 가지로 정리했어요.</p>')+
   '<section class="spouse-card love-card">'+loveCardArt(stem)+'<p class="reader-kicker">마음의 꽃 카드</p><h2>'+esc(card.title||'')+'</h2><h3>나는 어떤 연인일까</h3><p>'+esc(card.who||'')+'</p><h3>내 매력</h3><p>'+esc(card.charm||'')+'</p><h3>잘 맞는 연애</h3><p>'+esc(card.fit||'')+'</p><h3>이 꽃을 오래 피우는 법</h3><p>'+esc(card.keep||'')+'</p></section>'+nearTermHtml('love',story,deep,result,rows)+
-  loveLetter('나는 왜 맨날 비슷한 사람만 좋아하지?','attraction','서점에서 같은 책을 집으려던 두 손이 겹치는 장면',P(story.attract[result.day.zhiKr])+P(story.dohwa[hasDohwa?'has':'none']),(hasDohwa?'연인 자리 · 도화 있음':'연인 자리'))+
+  loveLetter('나는 왜 맨날 비슷한 사람만 좋아하지?','attraction','서점에서 눈이 마주친 두 사람',P(story.attract[result.day.zhiKr])+P(story.dohwa[hasDohwa?'has':'none']),(hasDohwa?'연인 자리 · 도화 있음':'연인 자리'))+
   loveLetter('답장 늦으면 왜 이렇게 신경 쓰이지?',loveVarScene('waiting',wx),'답장을 기다리는 장면',P(story.contact[wk]),wx+' 기운')+
   loveLetter('나 연애할 때 너무 빠른 편이야, 느린 편이야?','date','해 질 녘 강변을 나란히 걷는 두 사람',P(story.pace[strong?'strong':'weak']),(strong?'내 기운이 센 편':'주변 기운이 큰 편'))+
   loveLetter('좋아한다는 말, 어떻게 꺼내지?',loveVarScene('confession',wx),'마음을 전하는 장면',P(story.express[gods.siksang?'has':'none']),'표현의 기운 '+(gods.siksang?'있음':'약함'))+
   loveLetter('왜 싸울 때마다 똑같은 패턴으로 싸우지?',loveVarScene('conflict',wx),'다투는 장면',P(story.conflict[wk]),wx+' 기운')+
-  loveLetter('싸우고 나서 먼저 연락하기 너무 어색해','makeup','커피잔 사이로 손을 맞잡는 두 사람',P(story.makeup[wk]),'')+
+  loveLetter('싸우고 나서 먼저 연락하기 너무 어색해','makeup','카페에서 미안한 얼굴로 상대를 바라보는 장면',P(story.makeup[wk]),'')+
   loveLetter('솔로 기간이 길어지니까 좀 불안해','alone','비 오는 창가에 혼자 앉은 장면',P(story.alone[weak]),'가장 약한 기운 '+weak)+
-  loveLetter('연애하면서 괜히 불안해질 땐 어떡해?','anxious','엎어둔 휴대폰 위에서 머뭇거리는 손',P(story.anxious[strong?'strong':'weak']),'')+
+  loveLetter('연애하면서 괜히 불안해질 땐 어떡해?','anxious','휴대폰 앞에서 망설이는 장면',P(story.anxious[strong?'strong':'weak']),'')+
   loveLetter('나도 오래가는 연애 할 수 있을까?','everyday','작은 주방에서 함께 요리하는 두 사람',P(story.lasting[gods.gwanseong?'has':'none']),'약속의 기운 '+(gods.gwanseong?'있음':'약함'))+
-  loveLetter('그래서 나 언제 연애운 좋아?','future','달력과 지도를 함께 짚으며 계획하는 두 손','<p>앞으로 10년 연애운이에요. ❀ 표시가 있는 세 해가 특히 좋아요.</p>'+loveTimelineHtml(rows,(function(){var sL=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return (r.top?'❀ ':'')+esc(r.top?loveYearLabel(r):sL(story.yearLabels,r.rel,rel.label));};})())+tops.map((function(){var sT=lineRot(),sG=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return '<div class="love-year"><p><strong class="wolha-year">'+r.year+'년</strong> · '+esc(loveYearLabel(r))+'</p>'+(rows.indexOf(r)<3?'':goodYearWhyHtml('love',result,r))+P(sT(story.yearTextLines,r.rel,rel.text))+P(sG(story.yearTgLines,r.tg,story.yearByTenGod[r.tg]))+'</div>';};})()).join('')+(best&&good.length?'<p>'+best.year+'년 중에서도 특히 좋은 달이에요.</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>':''),'해마다 달라지는 기운');
- html+='<figure class="wolha-scene"><span class="sv" data-vid="love3"><img src="/assets/scene/love3.webp" alt="노란 프리지어 응원 꽃다발을 건네는 해랑" loading="lazy" decoding="async"></span></figure>'+haerangSay('cheer','<p>마지막으로 앞으로 10년 큰 흐름 하나만 말할게요.</p>'+(dg&&story.daeunText[dg]?'<p>'+esc(story.daeunText[dg])+'</p>':''))+
+  loveLetter('그래서 나 언제 연애운 좋아?','future','벽 달력을 함께 바라보는 두 사람','<p>앞으로 10년 연애운이에요. ❀ 표시가 있는 세 해가 특히 좋아요.</p>'+loveTimelineHtml(rows,(function(){var sL=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return (r.top?'❀ ':'')+esc(r.top?loveYearLabel(r):sL(story.yearLabels,r.rel,rel.label));};})())+tops.map((function(){var sT=lineRot(),sG=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return '<div class="love-year"><p><strong class="wolha-year">'+r.year+'년</strong> · '+esc(loveYearLabel(r))+'</p>'+(rows.indexOf(r)<3?'':goodYearWhyHtml('love',result,r))+P(sT(story.yearTextLines,r.rel,rel.text))+P(sG(story.yearTgLines,r.tg,story.yearByTenGod[r.tg]))+'</div>';};})()).join('')+(best&&good.length?'<p>'+best.year+'년 중에서도 특히 좋은 달이에요.</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>':''),'해마다 달라지는 기운');
+ html+='<figure class="wolha-scene"><span class="sv"><img src="/assets/scene/love3.webp?v=2" alt="노란 프리지어 꽃다발을 앞에 두고 활짝 웃는 해랑" loading="lazy" decoding="async"></span></figure>'+haerangSay('cheer','<p>마지막으로 앞으로 10년 큰 흐름 하나만 말할게요.</p>'+(dg&&story.daeunText[dg]?'<p>'+esc(story.daeunText[dg])+'</p>':''))+
   '<section class="love-steps"><p class="love-a-to">이번 주 작은 한 걸음</p><ul class="seorim-steps">'+(story.smallStep[wk]||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></section>'+
-  haerangScene('prescription','리본으로 묶은 카드를 건네는 해랑',true)+
+  haerangScene('prescription','리본으로 묶은 카드를 준비한 해랑',true)+
   '<section class="prescription-card love-prescription"><p class="prescription-kicker">해랑의 처방전</p><h3>다음 연애 전에 적어볼 것</h3><ul>'+story.prescription.concat([story.prescriptionByWeakWx[weak],story.prescriptionByStrength[strong?'strong':'weak']]).filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></section>'+
-  haerangScene('farewell','달이 높이 뜬 밤, 꽃집 앞에서 손을 흔드는 해랑')+
+  haerangScene('farewell','밤 꽃집 앞에서 뒤돌아보는 해랑')+
   haerangSay('cheer','<p>여기까지가 요약이에요. 아래에 더 자세한 리포트가 있어요. 천천히 읽어봐요.</p>')+
  '</section>';
  return html;
