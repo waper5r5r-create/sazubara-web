@@ -40,7 +40,7 @@
  /* 이름: [처음 온 사람, 생일을 넣어 둔 사람] */
  p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=3'],compat:['guardians/metal.webp?v=3'],
   '2027':['daon/winter','daon/cover'],ian:['ian/f-shh','ian/w-alley'],fork:['scene/fork1','scene/fork1'],love:['love/scenes/cover','scene/love1'],
-  money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover','marriage/scenes/cover'],work:['career/scenes/map-reveal','career/scenes/cover']};
+  money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover.webp?v=3','marriage/scenes/cover.webp?v=3'],work:['career/scenes/cover.webp?v=2','career/scenes/cover.webp?v=2']};
  p.wealth=p.money;p.career=p.work;
  p=(p[k]||[])[me?1:0];if(!p)return;
  if(p==='daon/cover'&&matchMedia('(max-width:767px)').matches)p='daon/cover-m';
@@ -5919,7 +5919,7 @@ function openReportViewer(concept,stage){
     '<div class="report-page-topbar"><button type="button" class="report-page-back" id="report-page-back" aria-label="뒤로, 이야기 목록으로 돌아가기">뒤로</button>'+
     '<span class="report-page-topbar-title" id="reader-title">'+esc(concept.title)+'</span></div>'+
     '<h1 class="reader-sr-title">'+esc(concept.title)+'</h1>'+
-    '<div id="reader-steps"></div><div id="reader-hero"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju))+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
+    '<div id="reader-steps"></div><div id="reader-hero"></div><div class="report-page-body" id="report-panel-list"><div role="status" aria-label="이야기를 불러오는 중"><img class="skel-cover" src="'+esc(reportCoverSource(concept,STATE.mySaju)).replace(/career\/scenes\/cover\.webp$/,'$&?v=2').replace(/marriage\/scenes\/cover\.webp$/,'$&?v=3')+'" alt="" decoding="async"><div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div><div class="skel" style="height:18px;width:90%"></div></div></div></div>';
   $('#report-page-back').addEventListener('click',closeReportSheet);focusReaderBack();
   if(topicHeroKind(concept)&&!DEVICE.unlocked[reportStageKey(concept,'story')])mountTopicHero(concept);
   document.removeEventListener('keydown',readerKeydown);document.addEventListener('keydown',readerKeydown);
@@ -6087,7 +6087,7 @@ function readingPreviewHtml(concept,result){
  var answer=career?'내가 힘을 쓰는 방식':money?'내 돈의 선택 기준':'내 마음이 움직이는 방식';
  var next=career?'강점이 드러나는 업무 환경, 일을 떠안거나 지치게 되는 조건, 다음 선택에서 확인할 기준':money?'기회를 고르는 습관, 돈을 쓰고 남길 때의 기준, 만족과 후회가 갈리는 조건':'끌리는 사람의 특징, 편안하게 만나는 속도, 서운함이 반복될 때 확인할 기준';
  return '<section class="reading-preview" data-reading-topic="'+kind+'"><p class="reader-kicker">내 사주 무료 풀이 · 먼저 읽힌 특징</p><h2>'+esc(hook)+'</h2><p class="reading-basis">'+esc(result.name?result.name+'님 · ':'')+'일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+') · 표면 오행 '+esc(p.dom)+' '+(Number(result.wxCount[p.dom])||0)+'개'+(p.ss.length?' · 천간 십신 '+esc(p.ss.join('·')):'')+'</p>'+
- '<figure class="reading-intro-art"><img src="'+esc(career?'/assets/career/scenes/strength.webp':reportCoverSource(concept,result))+'" alt="'+(career?'일과 진로의 방향을 살펴보는 사주 상담':money?'돈과 선택을 돌아보는 장면':'마음과 관계를 돌아보는 장면')+'" decoding="async"></figure>'+readingComboHtml(concept,result)+'<section class="reading-point"><h3>'+answer+'</h3><p>일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+')'+jo(result.day.ganKr,'은','는')+' <strong>'+esc(t[kind])+'</strong>으로 해석해요.</p><p>표면 오행에서 '+esc(p.dom)+' 기운이 '+(Number(result.wxCount[p.dom])||0)+'개로 나타나는 점도 함께 참고해요. 오행의 개수와 일간은 서로 다른 기준이에요.</p></section>'+
+ '<figure class="reading-intro-art"><img src="'+esc(career?'/assets/career/scenes/strength.webp?v=2':reportCoverSource(concept,result))+'" alt="'+(career?'일과 진로의 방향을 살펴보는 사주 상담':money?'돈과 선택을 돌아보는 장면':'마음과 관계를 돌아보는 장면')+'" decoding="async"></figure>'+readingComboHtml(concept,result)+'<section class="reading-point"><h3>'+answer+'</h3><p>일간 '+esc(result.day.ganKr)+'('+esc(p.wx)+')'+jo(result.day.ganKr,'은','는')+' <strong>'+esc(t[kind])+'</strong>으로 해석해요.</p><p>표면 오행에서 '+esc(p.dom)+' 기운이 '+(Number(result.wxCount[p.dom])||0)+'개로 나타나는 점도 함께 참고해요. 오행의 개수와 일간은 서로 다른 기준이에요.</p></section>'+
  '<section class="reading-point"><h3>'+(career?'잘하는 일인데도 지치는 이유':money?'알아보고 골라도 후회가 남는 이유':'좋아하는데도 같은 고민이 남는 이유')+'</h3><p><strong>'+esc(reason)+'</strong></p><p>'+esc(balance)+'</p></section>'+
  '<section class="reading-point"><h3>내 사주에서 함께 볼 부분</h3><p>'+(role?'입력된 천간 십신 '+esc(p.ss.join('·'))+'에서는 <strong>'+esc(role)+'</strong>도 함께 읽어요.':'일간의 성향과 표면 오행 분포를 함께 읽어 균형을 살펴봐요.')+'</p><p>이 콘텐츠에서는 '+esc(next)+'을 연결해 풀이해요.</p></section><p class="reading-note">일간·표면 오행·확인 가능한 천간 십신과 간이 신강·신약 분류를 활용한 참고 해석이에요. 출생시간을 모르면 시주를 제외하며, 미래의 사건이나 상대의 마음을 확정하지 않아요.</p></section>';
 
@@ -6144,7 +6144,7 @@ var SEORIM_ART='/assets/career/';
 var CAREER_TITLE={갑:'큰 나무의 길',을:'덩굴의 길',병:'한낮 태양의 길',정:'등불의 길',무:'큰 산의 길',기:'기름진 밭의 길',경:'바위와 쇠의 길',신:'보석의 길',임:'큰 강의 길',계:'이슬비의 길'};
 /* 사람마다 다른 그림: 일간별 지도 카드 10종, 일간 오행별 장면(빛나는 순간·지치는 순간·쉬는 법) 5갈래 */
 var CAREER_CARD_ART={갑:'gap',을:'eul',병:'byeong',정:'jeong',무:'mu',기:'gi',경:'gyeong',신:'sin',임:'im',계:'gye'};
-function careerCardArt(stem){var k=CAREER_CARD_ART[stem];return k?'<img class="spouse-card-art career-card-art" src="'+SEORIM_ART+'cards/card-'+k+'.webp" alt="'+esc((CAREER_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
+function careerCardArt(stem){var k=CAREER_CARD_ART[stem];return k?'<img class="spouse-card-art career-card-art" src="'+SEORIM_ART+'cards/card-'+k+'.webp?v=2" alt="'+esc((CAREER_TITLE[stem]||'')+' 카드')+'" loading="lazy" decoding="async">':'';}
 function careerVarScene(kind,wx){var k=WX_ART_KEY[wx];return k?'var/'+kind+'-'+k:kind;}
 var CAREER_FREE={갑:'처음 길을 내는 일에서 힘이 나는 타입이에요. 남이 짜둔 방식대로만 하면 금방 답답해져요.',을:'사람 사이를 조율하면서 일을 풀어가는 타입이에요. 정면 돌파보다 관계로 해결하는 편이에요.',병:'사람들 앞에서 반응을 받을 때 일할 힘이 나는 타입이에요. 조용히 반복하는 일은 금방 지쳐요.',정:'디테일까지 챙기며 깊게 파고드는 타입이에요. 꼼꼼함으로 신뢰를 얻어요.',무:'일이 꼬일 때 중심을 잡아주는 타입이에요. 위기 때 사람들이 먼저 찾아요.',기:'계획을 실제로 굴러가게 만드는 타입이에요. 사람을 챙기고 키우는 일에도 강해요.',경:'빠르게 결정하고 밀어붙이는 타입이에요. 흐지부지한 상황을 제일 못 견뎌요.',신:'완성도로 인정받는 타입이에요. 작은 차이를 잘 알아봐요.',임:'여러 분야를 넓게 보고 연결하는 타입이에요. 한 가지 일만 오래 하면 지루해져요.',계:'혼자 깊이 파고들어 원인을 찾아내는 타입이에요. 즉답보다 생각할 시간이 필요해요.'};
 var CAREER_REL_SCORE={liuhe:2,sanhe:2,chong:1,same:1,none:0,xing:-1,hai:-1,yuanjin:-1};
@@ -6166,12 +6166,12 @@ function careerYearLabel(r){return r.rel==='chong'?'길이 크게 바뀌는 해'
 function careerMonths(result,year){return yearMonthsFor('career',result,year);}
 function careerGroup(result){return SS_GROUP[result.monthSS]||'bigyeop';}
 /* 서림 대화 조각: 장면 그림, 말풍선(얼굴 + 말). 모양은 월하와 같은 틀을 쓰고 색만 바꾼다. */
-function seorimScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+SEORIM_ART+'scenes/'+name+'.webp" alt="'+esc(alt||'별지도 서점의 서림')+'" loading="lazy" decoding="async"></figure>';}
-function seorimSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+SEORIM_ART+'faces/seorim-'+face+'.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">서림</span>'+html+'</div></div>';}
+function seorimScene(name,alt,square){return '<figure class="wolha-scene'+(square?' is-square':'')+'"><img src="'+SEORIM_ART+'scenes/'+name+'.webp?v=2" alt="'+esc(alt||'별지도 서점의 서림')+'" loading="lazy" decoding="async"></figure>';}
+function seorimSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+SEORIM_ART+'faces/seorim-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">서림</span>'+html+'</div></div>';}
 function careerTimelineHtml(rows,labelOf){return '<section class="marriage-timeline"><ol>'+rows.map(function(r,i){return '<li class="'+(r.top?'is-top':'')+'"><div class="marriage-year"><b>'+r.year+'</b><span>'+esc(r.ganKr+r.zhiKr)+'년</span></div><div class="marriage-year-body"><p class="marriage-year-label">'+labelOf(r)+'</p></div></li>';}).join('')+'</ol></section>';}
 /* 직업은 "지도 경로" 형식: 번호 붙은 지점을 따라 내려가며 서림의 메모를 읽는다. 말풍선은 처음과 끝에만. */
 function routeStop(no,place,title,scene,alt,noteHtml,basis){
- return '<li class="route-stop"><p class="route-place">'+esc(place)+'</p><h3>'+esc(title)+'</h3>'+(scene==='intro'?'<figure class="wolha-scene"><span class="sv" data-vid="work1" data-once><img src="/assets/scene/work1.webp" alt="'+esc(alt)+'" loading="lazy" decoding="async"></span></figure>':scene?seorimScene(scene,alt):'')+'<div class="route-note"><p class="route-note-tag">서림의 메모</p>'+noteHtml+(basis?'<p class="route-basis">근거 · '+esc(basis)+'</p>':'')+'</div></li>';
+ return '<li class="route-stop"><p class="route-place">'+esc(place)+'</p><h3>'+esc(title)+'</h3>'+(scene==='intro'?'<figure class="wolha-scene"><span class="sv"><img src="/assets/scene/work1.webp?v=2" alt="'+esc(alt)+'" loading="lazy" decoding="async"></span></figure>':scene?seorimScene(scene,alt):'')+'<div class="route-note"><p class="route-note-tag">서림의 메모</p>'+noteHtml+(basis?'<p class="route-basis">근거 · '+esc(basis)+'</p>':'')+'</div></li>';
 }
 
 var FREE_IM={burnout:'당신은 일이 넓어지는 걸 좋아해서 여러 사람과 일을 동시에 안고 가요. 어디에도 깊이 머물 시간이 없을 때, 의욕은 있는데 머리가 먼저 지쳐요.',conflict:'다툴 때 당신은 말로 풀려고 하는 편이에요. 상대 말도 다 들어 주지만, 정작 내 속마음은 잘 꺼내지 않아요.',makeup:'화해할 땐 넘어가는 농담보다 내 속마음 한 줄이 더 잘 닿아요. "사실 나도 서운했어"라고 먼저 말해 주세요.',marriage:'당신은 다툴 때도 말로 풀려고 하고 상대 말을 끝까지 들어 줘요. 다만 내 속마음은 잘 꺼내지 않아서, 상대는 거리감을 느낄 수 있어요.',talk:['"나 혼자 정한 거 아니야. 네 생각도 듣고 싶어."','"이번 주말엔 어디든 같이 다녀올까?"'],impulse:'"이건 지금 아니면 못 해"에 약해요. 여행, 공연, 처음 해 보는 일처럼 경험에 돈을 쓰고 나서야 잔고를 봐요. 결제 전에 이번 달 남은 돈만 한 번 확인하세요.'};
@@ -6190,12 +6190,12 @@ function careerPreviewHtml(concept,result,rows){
  var stem=result.day.ganKr,who=marriageCallName(result),mz=result.month.zhiKr+'('+result.month.zhi+')';
  var first=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;})[0];
  return '<section class="wolha-talk seorim-talk" data-reading-topic="career">'+
-  seorimScene('greeting','새벽 골목에서 등불을 들고 맞이하는 서림')+
+  seorimScene('greeting','새벽 서점 문 앞에서 맞이하는 서림')+
   seorimSay('smile','<p>'+who+', 반가워요. 일 얘기 하러 오셨죠.</p><p>본론 전에 사주로 본 일하는 습관부터 몇 가지 짚어볼게요. 맞는지 한번 보세요.</p>')+
   sajuHookHtml('career',result,'서림이 사주에서 먼저 짚은 것')+freeChapterHtml('career',result)+
   '<figure class="love-free-card career-free-card">'+careerCardArt(stem)+'<figcaption>당신 일의 지도 · <strong>'+esc(CAREER_TITLE[stem]||'')+'</strong></figcaption></figure>'+
   seorimSay('explain','<p>여기서부터 풀이를 시작할게요. 당신 일하는 스타일을 한 단어로 하면 <strong>「'+esc(CAREER_TITLE[stem]||'')+'」</strong>이에요.</p>')+
-  '<ol class="route">'+routeStop(1,'출발점','지금 서 있는 곳','intro','빈 두루마리에 붓으로 첫 선을 그으려는 서림','<p>'+esc(CAREER_FREE[stem]||'')+'</p>','타고난 성향 · 일터 자리')+
+  '<ol class="route">'+routeStop(1,'출발점','지금 서 있는 곳','intro','빈 두루마리를 펼쳐 놓은 서림','<p>'+esc(CAREER_FREE[stem]||'')+'</p>','타고난 성향 · 일터 자리')+
   (first?routeStop(2,'첫 번째 이정표','좋은 세 해 가운데 먼저 오는 해','','','<p><strong class="wolha-year">'+first.year+'년</strong> '+esc(first.ganKr+first.zhiKr)+'년은 <strong>'+esc(careerYearLabel(first))+'</strong>'+josaIeyo(careerYearLabel(first))+'. 앞으로 10년 가운데 일에서 기회를 잡기 좋은 세 해를 골랐어요.</p>'+goodYearWhyHtml('career',result,first)+'<div class="marriage-locked-years" aria-hidden="true"><span>????년</span><span>????년</span></div>','해마다 달라지는 기운'):'')+nearTeaseHtml('career',result)+'</ol>'+
   lockedPeekHtml()+
  '</section>';
@@ -6210,26 +6210,26 @@ function careerStoryHtml(story,result,rows,deep){
  var tops=rows.filter(function(r){return r.top;}).sort(function(a,b){return a.year-b.year;}),best=rows.filter(function(r){return r.top===1;})[0];
  var good=best?careerMonths(result,best.year).filter(function(m){return m.top;}).sort(function(a,b){return a.month-b.month;}):[];
  var P=function(t){return '<p>'+esc(t||'')+'</p>';};
- var html='<section class="wolha-talk seorim-talk">'+'<figure class="wolha-scene"><span class="sv" data-vid="work2"><img src="/assets/scene/work2.webp" alt="다 그린 일의 지도를 펼쳐 보이는 서림" loading="lazy" decoding="async"></span></figure>'+
+ var html='<section class="wolha-talk seorim-talk">'+'<figure class="wolha-scene"><span class="sv"><img src="/assets/scene/work2.webp?v=2" alt="다 그린 일의 지도를 꼼꼼히 살펴보는 서림" loading="lazy" decoding="async"></span></figure>'+
   seorimSay('smile','<p>'+who+' 일 사주를 순서대로 정리했어요. 1번부터 읽어 내려가면 돼요.</p>')+
   '<section class="spouse-card career-card">'+careerCardArt(stem)+'<p class="reader-kicker">일의 지도 카드</p><h2>'+esc(card.title||'')+'</h2><h3>나는 어떤 일꾼일까</h3><p>'+esc(card.who||'')+'</p><h3>잘 맞는 일</h3><p>'+esc(card.fields||'')+'</p><h3>이 길을 오래 걷는 법</h3><p>'+esc(card.keep||'')+'</p></section>'+
   nearTermHtml('career',story,deep,result,rows)+
   '<ol class="route">'+
   routeStop(1,'출발점','가장 빛나는 순간',careerVarScene('strength',wx),'가장 빛나는 순간의 장면',P(card.shine),'타고난 성향')+
-  routeStop(2,'머물 곳','나에게 맞는 일터','environment','조용한 개인 작업 공간과 북적이는 협업 공간 사이에 선 장면',P(story.environment[strong?'strong':'weak'])+P(story.envByWx[dom]),(strong?'내 기운이 센 편':'주변 기운이 큰 편')+' · 가장 많은 기운 '+dom)+
-  routeStop(3,'동행','상사·동료와의 관계','relation','작은 회의실에서 상사와 마주 앉아 이야기하는 장면',P(story.relation[g]),'일터 자리')+
+  routeStop(2,'머물 곳','나에게 맞는 일터','environment','조용한 자리와 북적이는 사무실 사이에 선 서림',P(story.environment[strong?'strong':'weak'])+P(story.envByWx[dom]),(strong?'내 기운이 센 편':'주변 기운이 큰 편')+' · 가장 많은 기운 '+dom)+
+  routeStop(3,'동행','상사·동료와의 관계','relation','회의실에서 상사와 마주 앉은 서림',P(story.relation[g]),'일터 자리')+
   routeStop(4,'위험 구간','지치는 조건',careerVarScene('burnout',wx),'지치는 순간의 장면',P(story.burnout[wk]),wx+' 기운')+
-  routeStop(5,'막힌 길','막혔을 때 돌아가는 법','stuck','알림이 쌓인 모니터 앞에서 멈춘 손',P(story.stuck[weak]),'가장 약한 기운 '+weak)+
-  routeStop(6,'샛길','새로운 도전과 부업','side-project','퇴근 후 스탠드 아래에서 부업을 준비하는 장면',P(story.side[gods.siksang?'has':'none']),'표현하는 기운 '+(gods.siksang?'있음':'약함'))+
-  routeStop(7,'보상','돈과 성장','pay-growth','동전과 새싹이 그려진 두 장의 서류를 비교하는 손',P(story.money[gods.jaeseong?'has':'none']),'거두는 기운 '+(gods.jaeseong?'있음':'약함'))+
-  routeStop(8,'갈림길','앞으로 10년, 길이 열리는 해','job-change','카페 창가에서 휴대폰과 봉투를 앞에 두고 고민하는 장면','<p>해마다 일터 자리에 닿는 기운이 달라요. 별이 찍힌 세 해에 길이 크게 열려요.</p>'+careerTimelineHtml(rows,(function(){var sL=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return (r.top?'★ ':'')+esc(r.top?careerYearLabel(r):sL(story.yearLabels,r.rel,rel.label));};})())+tops.map((function(){var sT=lineRot(),sG=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return '<div class="route-year"><p><strong class="wolha-year">'+r.year+'년</strong> · '+esc(careerYearLabel(r))+'</p>'+(rows.indexOf(r)<3?'':goodYearWhyHtml('career',result,r))+P(sT(story.yearTextLines,r.rel,rel.text))+P(sG(story.yearTgLines,r.tg,story.yearByTenGod[r.tg]))+'</div>';};})()).join('')+(best&&good.length?'<p>'+best.year+'년 안에서 특히 길이 잘 열리는 달</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>':''),'해마다 달라지는 기운')+
+  routeStop(5,'막힌 길','막혔을 때 돌아가는 법','stuck','밤늦게 노트북 앞에서 한숨 쉬는 서림',P(story.stuck[weak]),'가장 약한 기운 '+weak)+
+  routeStop(6,'샛길','새로운 도전과 부업','side-project','퇴근 후 스탠드 아래에서 모형 집을 만드는 서림',P(story.side[gods.siksang?'has':'none']),'표현하는 기운 '+(gods.siksang?'있음':'약함'))+
+  routeStop(7,'보상','돈과 성장','pay-growth','잘 자란 화분을 흐뭇하게 바라보는 서림',P(story.money[gods.jaeseong?'has':'none']),'거두는 기운 '+(gods.jaeseong?'있음':'약함'))+
+  routeStop(8,'갈림길','앞으로 10년, 길이 열리는 해','job-change','봉투를 앞에 두고 고민하는 서림','<p>해마다 일터 자리에 닿는 기운이 달라요. 별이 찍힌 세 해에 길이 크게 열려요.</p>'+careerTimelineHtml(rows,(function(){var sL=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return (r.top?'★ ':'')+esc(r.top?careerYearLabel(r):sL(story.yearLabels,r.rel,rel.label));};})())+tops.map((function(){var sT=lineRot(),sG=lineRot();return function(r){var rel=story.yearByRelation[r.rel]||story.yearByRelation.none;return '<div class="route-year"><p><strong class="wolha-year">'+r.year+'년</strong> · '+esc(careerYearLabel(r))+'</p>'+(rows.indexOf(r)<3?'':goodYearWhyHtml('career',result,r))+P(sT(story.yearTextLines,r.rel,rel.text))+P(sG(story.yearTgLines,r.tg,story.yearByTenGod[r.tg]))+'</div>';};})()).join('')+(best&&good.length?'<p>'+best.year+'년 안에서 특히 길이 잘 열리는 달</p><p class="wolha-months">'+good.map(function(m){return '<span>'+m.month+'월</span>';}).join('')+'</p>':''),'해마다 달라지는 기운')+
   routeStop(9,'쉼터','쉬어 가는 법',careerVarScene('rest',wx),'쉬는 장면',P(story.rest[wk]),'')+
-  routeStop(10,'첫걸음','이번 주 작은 한 걸음','small-step','메모지 세 장 중 하나에 체크 표시를 하는 손','<ul class="seorim-steps">'+(story.smallStep[wk]||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>','')+
+  routeStop(10,'첫걸음','이번 주 작은 한 걸음','small-step','이번 주에 할 일을 살펴보는 서림','<ul class="seorim-steps">'+(story.smallStep[wk]||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>','')+
   '</ol>';
- html+=seorimScene('compass-gift','황동 나침반을 두 손으로 건네는 서림')+seorimSay('cheer','<p>마지막으로 앞으로 10년의 큰 흐름이에요.</p>'+(dg&&story.daeunText[dg]?'<p>'+esc(story.daeunText[dg])+'</p>':''))+
-  seorimScene('prescription','별과 길이 그려진 한지 쪽지를 건네는 서림',true)+
+ html+=seorimScene('compass-gift','황동 나침반을 앞에 놓은 서림')+seorimSay('cheer','<p>마지막으로 앞으로 10년의 큰 흐름이에요.</p>'+(dg&&story.daeunText[dg]?'<p>'+esc(story.daeunText[dg])+'</p>':''))+
+  seorimScene('prescription','작게 접은 지도를 준비한 서림',true)+
   '<section class="prescription-card career-prescription"><p class="prescription-kicker">서림의 처방전</p><h3>다음 선택 전에 적어볼 것</h3><ul>'+story.prescription.concat([story.prescriptionByWeakWx[weak],story.prescriptionByStrength[strong?'strong':'weak']]).filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></section>'+
-  seorimScene('farewell','동이 튼 아침 서점 앞에서 손을 흔드는 서림')+
+  seorimScene('farewell','맑은 아침 서점 앞에서 윙크하는 서림')+
   seorimSay('cheer','<p>여기까지가 요약이에요. 아래에 항목별로 자세히 풀어둔 리포트가 이어져요.</p>')+
  '</section>';
  return html;
@@ -6363,9 +6363,9 @@ var MARRIAGE_ME={자:'배우자와 밤늦게 이야기 나누고 싶은 사람',
 function topicHeroKind(c){return isLove(c)?'love':isWealth(c)?'wealth':isPocha(c)?'career':isMarriage(c)?'marriage':'';}
 function topicHeroHtml(kind,concept,result){
  var wed=kind==='marriage',stem=result.day.ganKr,zhi=result.day.zhiKr;
- var x={love:[LOVE_ME,'타고난','연애 성향과 좋은 해 하나',HAERANG_ART,'꽃다발을 안고 웃는 해랑'],wealth:[WEALTH_ME,'돈 쓰는','저울 결과와 좋은 해 하나',GUMBI_ART,'동전을 튕기며 웃는 금비'],career:[CAREER_ME,'일하는','일하는 성향과 좋은 해 하나',SEORIM_ART,'두루마리 지도를 펼쳐 보이는 서림'],marriage:[MARRIAGE_ME,'결혼','결혼 성향과 좋은 해 하나',WOLHA_ART,'붉은 실을 손끝에 감은 월하']}[kind];
+ var x={love:[LOVE_ME,'타고난','연애 성향과 좋은 해 하나',HAERANG_ART,'꽃다발을 안고 웃는 해랑'],wealth:[WEALTH_ME,'돈 쓰는','저울 결과와 좋은 해 하나',GUMBI_ART,'동전을 튕기며 웃는 금비'],career:[CAREER_ME,'일하는','일하는 성향과 좋은 해 하나',SEORIM_ART,'지도에서 길을 짚어 보는 서림'],marriage:[MARRIAGE_ME,'결혼','결혼 성향과 좋은 해 하나',WOLHA_ART,'붉은 실을 손끝에 감은 월하']}[kind];
  var me=x[0][wed?zhi:stem];if(!me)return '';
- return '<section class="topic-hero is-'+kind+'">'+(kind==='love'?'<span class="sv" data-vid="love1"><img src="/assets/scene/love1.webp" alt="'+esc(x[4])+'" fetchpriority="high" decoding="async"></span>':'<img src="'+x[3]+'scenes/cover.webp" alt="'+esc(x[4])+'" decoding="async" fetchpriority="high">')+(kind==='love'?'':'<p class="topic-hero-title" aria-hidden="true">'+{wealth:'재물',career:'직업',marriage:'결혼'}[kind]+'</p>')+'<div class="topic-hero-words"><h2>'+esc(me)+'</h2><p>'+(wed?'배우자 자리의 글자 '+result.day.zhi+'('+zhi+')':'태어난 날의 글자 '+result.day.gan+'('+stem+')')+'에서 읽은 '+x[1]+' 성향이에요.</p><p class="note"><b>무료</b> '+x[2]+'<br><b>전체</b> '+DEEP_TOC[kind].length+'개 항목 '+krwFmt(contentPrice(concept))+'원</p></div></section>';
+ return '<section class="topic-hero is-'+kind+'">'+(kind==='love'?'<span class="sv" data-vid="love1"><img src="/assets/scene/love1.webp" alt="'+esc(x[4])+'" fetchpriority="high" decoding="async"></span>':'<img src="'+x[3]+'scenes/cover.webp'+(kind==='career'?'?v=2':kind==='marriage'?'?v=3':'')+'" alt="'+esc(x[4])+'" decoding="async" fetchpriority="high">')+(kind==='love'?'':'<p class="topic-hero-title" aria-hidden="true">'+{wealth:'재물',career:'직업',marriage:'결혼'}[kind]+'</p>')+'<div class="topic-hero-words"><h2>'+esc(me)+'</h2><p>'+(wed?'배우자 자리의 글자 '+result.day.zhi+'('+zhi+')':'태어난 날의 글자 '+result.day.gan+'('+stem+')')+'에서 읽은 '+x[1]+' 성향이에요.</p><p class="note"><b>무료</b> '+x[2]+'<br><b>전체</b> '+DEEP_TOC[kind].length+'개 항목 '+krwFmt(contentPrice(concept))+'원</p></div></section>';
 }
 function mountTopicHero(concept){
  var host=$('#reader-hero'),page=$('#report-page-root');if(!host||!page)return;
