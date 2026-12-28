@@ -8,7 +8,7 @@ const concept = {
   title: '여우의 인연 장부',
   tagline: '끊긴 줄, 아직 이어져 있을까',
   category: '연애',
-  cover_img_url: '/assets/yeonseo/hero.webp',
+  cover_img_url: '/assets/yeonseo/hero.webp?v=2',
   active: true,
   price_krw: 9900
 };

@@ -100,6 +100,8 @@ function mount(){
     '<div class="ys-vn-box" role="status" aria-live="polite"><p class="ys-vn-name">연서</p><p class="ys-vn-prev" aria-hidden="true"></p><p class="ys-vn-text"></p></div></div></div>';
   document.body.appendChild(root); document.body.style.overflow='hidden';
   stage=root.querySelector('.ys-stage'); art=root.querySelector('.ys-art'); chat=root.querySelector('.ys-chat'); inputBox=root.querySelector('.ys-input'); tailsEl=root.querySelector('.ys-tails');
+  /* 그림은 대사창 바로 위에 통째로 앉힌다(그림 속 AI 표시가 글에 덮이지 않게) */
+  if ('ResizeObserver' in G) new ResizeObserver(function(){ if(chat.offsetHeight) stage.style.setProperty('--say', chat.offsetHeight+'px'); }).observe(chat);
   tailsEl.innerHTML=new Array(10).join('<i></i>');
   vnBox=root.querySelector('.ys-vn-box'); vnText=root.querySelector('.ys-vn-text'); vnPrev=root.querySelector('.ys-vn-prev'); vnEcho=root.querySelector('.ys-vn-echo');
   vnBox.addEventListener('click',function(){ if(vnTap) vnTap(); });
@@ -107,12 +109,11 @@ function mount(){
   root.querySelector('.ys-x').addEventListener('click',function(){ root.remove(); document.body.style.overflow=''; var e=eng(); if(e&&e.home) e.home(); });
 }
 /* 장면 바꾸기: crop = 기준 그림을 어디까지 당겨 볼지(full/face/hand/low), mood = 밝기·색 */
-function artUrl(id){ return 'url(/assets/yeonseo/'+id+'.webp), url(/assets/yeonseo/hero.webp)'; }
+var ART_V='?v=3';
+function artUrl(id){ return 'url(/assets/yeonseo/'+id+'.webp'+ART_V+'), url(/assets/yeonseo/hero.webp'+ART_V+')'; }
 /* 장면 바꾸기: id = 그림 번호(F01…). 그림이 아직 없으면 기준 그림이 대신 보인다. */
-/* 표지·장부·여우불 세 장면만 영상이고, 오른쪽 아래 AI 표시가 보이게 구석을 비워 둔다. 대화 장면은 단추가 표시를 가려서 그림으로 보여 준다. */
-var STILL={'v6-ink-line':'F05'};
-function vidHtml(name, loop){ var p='/assets/yeonseo/video/'+name; return '<video class="ys-v" muted playsinline preload="auto"'+(reduce?'':' autoplay')+(loop?' loop':'')+' poster="'+p+'.webp" src="'+p+'.mp4" aria-hidden="true"></video>'; }
-function stillHtml(name){ return '<div class="ys-v ys-still" style="background-image:url(/assets/yeonseo/'+STILL[name]+'.webp)" aria-hidden="true"></div>'; }
+/* 연출 배경도 표지와 같은 그림체의 정지 그림이다. 옛 그림체 영상(video/)은 쓰지 않는다. */
+function stillHtml(id){ return '<div class="ys-v ys-still" style="background-image:'+artUrl(id)+'" aria-hidden="true"></div>'; }
 function scene(id, mood){ art.style.backgroundImage=artUrl(id); art.dataset.crop=''; art.dataset.mood=mood||''; if (art.dataset.vid!==id){ art.dataset.vid=id; art.innerHTML='<div class="ys-v ys-still" style="background-image:'+artUrl(id)+'"></div>'; } }
 function tail(n){ S.tails=Math.min(9,n==null?S.tails+1:n); var t=tailsEl.children; for(var i=0;i<t.length;i++) t[i].classList.toggle('on', i<S.tails); }
 
@@ -217,7 +218,7 @@ function tapToGo(l, label){
 }
 function sparks(n){ var h=''; for(var i=0;i<n;i++) h+='<i style="--x:'+(Math.random()*100).toFixed(0)+'%;--d:'+(Math.random()*1.6).toFixed(2)+'s;--s:'+(0.6+Math.random()*0.8).toFixed(2)+'"></i>'; return '<div class="ys-sparks">'+h+'</div>'; }
 async function fxTitle(){
-  var l=layer('ys-fx ys-fx-title',vidHtml('v1-title',true)+'<div class="ys-title"><p>천 년 묵은 여우가 적어 둔</p><h1><img class="ys-logo" src="/assets/yeonseo/title-logo.webp" alt="여우의 인연 장부" width="800" height="475"></h1><small>끊긴 줄, 아직 이어져 있을까</small></div>'+sparks(14));
+  var l=layer('ys-fx ys-fx-title',stillHtml('hero')+'<div class="ys-title"><p>천 년 묵은 여우가 적어 둔</p><h1>여우의 인연 장부</h1><small>끊긴 줄, 아직 이어져 있을까</small></div>'+sparks(14));
   await tapToGo(l,'장부 펼치기');
 }
 function ledgerCard(r){
@@ -229,7 +230,7 @@ function ledgerCard(r){
     '<p class="ys-led-say">가운데 낙관 찍힌 기둥이 너야. <b>'+esc(r.day.gan+r.day.zhi)+'</b> · '+esc(SYMBOL[r.day.gan])+(r.unknownTime?'<br><small>태어난 시간을 모르면 시 기둥은 비워 둬.</small>':'')+'</p></div>';
 }
 async function fxLedger(r){
-  var l=layer('ys-fx ys-fx-ledger',vidHtml('v2-ink-bloom')+sparks(18)+'<div class="ys-fx-card">'+ledgerCard(r)+'</div>');
+  var l=layer('ys-fx ys-fx-ledger',stillHtml('F05')+sparks(18)+'<div class="ys-fx-card">'+ledgerCard(r)+'</div>');
   await wait(3600); l.classList.add('shown'); await tapToGo(l);
 }
 function lineSvg(line, draw){
@@ -237,11 +238,11 @@ function lineSvg(line, draw){
   return '<svg class="ys-line ln-'+line+(draw?' draw':'')+'" viewBox="0 0 240 60" aria-hidden="true"><defs><filter id="ysBrush'+line+'" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><circle class="dot" cx="20" cy="30" r="3.4"/><circle class="dot" cx="220" cy="30" r="3.4"/><path pathLength="1" filter="url(#ysBrush'+line+')" d="'+path+'"/></svg>';
 }
 async function fxLine(P){
-  var l=layer('ys-fx ys-fx-line',stillHtml('v6-ink-line')+'<div class="ys-sheet"><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(SYMBOL[S.me.day.gan])+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName)+'</b><small>'+esc(SYMBOL[S.them.day.gan])+'</small></span></div><p class="ys-sheet-say">'+esc(LINE_TEXT[P.line])+'</p></div>'+sparks(8));
+  var l=layer('ys-fx ys-fx-line',stillHtml('F05')+'<div class="ys-sheet"><div class="ys-names"><span><b>'+esc(S.name)+'</b><small>'+esc(SYMBOL[S.me.day.gan])+'</small></span>'+lineSvg(P.line,true)+'<span><b>'+esc(S.themName)+'</b><small>'+esc(SYMBOL[S.them.day.gan])+'</small></span></div><p class="ys-sheet-say">'+esc(LINE_TEXT[P.line])+'</p></div>'+sparks(8));
   await wait(2600); l.classList.add('lit'); if (P.line==='cut') setTimeout(function(){ l.classList.add('shake'); }, 1300); await wait(2000); l.classList.add('shown'); await tapToGo(l);
 }
 async function fxFire(n){
-  var l=layer('ys-fx ys-fx-fire',vidHtml('v3-calendar')+'<p class="ys-fx-cap"><span>앞으로 90일</span><b>여우불이 내려앉는 날을<br>찾고 있어</b></p>');
+  var l=layer('ys-fx ys-fx-fire',stillHtml('T1')+'<p class="ys-fx-cap"><span>앞으로 90일</span><b>여우불이 내려앉는 날을<br>찾고 있어</b></p>');
   for (var i=S.tails;i<=9;i++){ tail(i); await wait(120); }
   await wait(3200);
   var cap=l.querySelector('.ys-fx-cap'); cap.classList.add('found');
@@ -271,14 +272,14 @@ function comic(panels, endLabel){
 /* 결과 직전 진입 연출: 장부를 든 연서(웃음) → 여우불 아래 펼친 장부(놀람) → 붉은 낙관이 찍힌 장부 한 장에 둘 사이 줄.
    사이트 공용 틀(window.StoryEntry)을 쓴다. 같은 탭에서는 한 번만, '움직임 줄이기'면 건너뛴다. 결제 안내는 넣지 않는다. */
 var LINE_NAME={tied:'이어진 줄',cut:'끊긴 줄',tangled:'얽힌 줄',plain:'느슨한 줄',unknown:'내 쪽 장부'};
-var FACE='/assets/yeonseo/expressions.webp';
+var FACE='/assets/yeonseo/hero.webp'+ART_V;
 function fxEntry(P){
   var SE=G.StoryEntry; if (!SE||!SE.wanted('se-yeonseo')) return Promise.resolve();
   var them=S.them?(S.themName||'그 사람'):'';
   return new Promise(function(res){
-    var fx=SE.start(root,{key:'se-yeonseo',next:'/assets/yeonseo/T1.webp',theme:'yeonseo',fx:'fox',label:'연서가 장부 한 장을 펼쳐 주는 장면',who:'연서',tap:'화면을 누르면 장부를 넘겨요',
-      shots:[{src:'/assets/yeonseo/T3.webp',alt:'달밤, 장부를 내미는 여우 연서',pos:'50% 35%'},{src:'/assets/yeonseo/F05.webp',alt:'여우불 아래 펼쳐진 장부',pos:'50% 30%'}],
-      faces:[{src:FACE,size:'367px auto',pos:'-112px -38px'},{src:FACE,size:'367px auto',pos:'-294px -38px'}],
+    var fx=SE.start(root,{key:'se-yeonseo',next:'/assets/yeonseo/T1.webp'+ART_V,theme:'yeonseo',fx:'fox',label:'연서가 장부 한 장을 펼쳐 주는 장면',who:'연서',tap:'화면을 누르면 장부를 넘겨요',
+      shots:[{src:'/assets/yeonseo/T3.webp'+ART_V,alt:'밤의 서재에서 붉은 장부 위에 앉은 여우',pos:'100% 100%'},{src:'/assets/yeonseo/F05.webp'+ART_V,alt:'등불 아래 펼쳐진 장부',pos:'100% 100%'}],
+      faces:[{src:FACE,size:'120px auto',pos:'-30px -17px'},{src:FACE,size:'120px auto',pos:'-30px -17px'}],
       lines:[S.name+josa(S.name,'아','야')+', 네 장부 한 장을 펼쳐 볼게.', them?'어디 보자… '+them+josa(them,'이랑','랑')+' 너 사이에 줄이 하나 있어.':'어디 보자… 네 쪽 장부부터 읽어 줄게.'],
       paper:{seal:{text:'緣'},kicker:S.name+'의 장부 · 한 장',head:them?[S.name+' ─ '+them]:[S.name+'의 장부'],sign:'여우 연서'},
       fill:function(p){ return {kw:LINE_NAME[p.line]||'',title:LINE_TEXT[p.line]||''}; },
@@ -289,13 +290,13 @@ function fxEntry(P){
 function ymdKr(v){ return (+v.slice(0,4))+'년 '+(+v.slice(4,6))+'월 '+(+v.slice(6,8))+'일'; }
 async function reopen(fromPay){
   var P=pair(S.me,S.them), D=days(S.me,S.them);
-  scene('T1','result');
+  scene('hero','result');
   if (await openPaid(P,D,null)) return true;
   if (fromPay){ showResult(P,D); }
   return false;
 }
 async function run(){
-  mount(); scene('hero','night');
+  mount(); scene('F00','night');
   if (/[?&]resume=1(&|$)/.test(location.search)){
     try { history.replaceState({},'',location.pathname+'?yeonseo=1'); } catch(e){}
     if (loadResume()){ chat.style.display='none'; await reopen(true); return; }
@@ -345,7 +346,7 @@ async function run(){
     {ratio:'3/2', img:'F04-a', crop:'eyes', label:'F04-a', bubbles:[{type:'round',text:'찾았다.',pos:'tr'},{type:'sfx',text:'번쩍',pos:'bl'}]},
     {ratio:'1/1', html:symbolHtml(S.me.day.gan), tilt:true, bubbles:[{type:'box',text:'너는 「'+esc(SYMBOL[S.me.day.gan])+'」 같은 사람이야.',pos:'b'}]}
   ],'그 사람 이야기로');
-  scene('F04','ears');                                                 /* 8 대화: F04 */
+  scene('F04','');                                                    /* 8 대화: F04 */
   await say(['이제, 그 사람.','이름이랑 생일을 알면 둘 사이 줄 모양까지 볼 수 있어. 모르면 넘어가도 돼.']);
   /* 궁합 탭에서 넘어왔으면 그때 넣은 상대를 그대로 쓸지 먼저 묻는다. */
   var pre=eng()&&eng().them?eng().them():null; if (pre&&!validDate(pre.ymd)) pre=null;
@@ -387,7 +388,7 @@ async function run(){
   var D = days(S.me, S.them);
   await fxFire(D.lights.length);                                       /* 15 연출: 여우불 */
   await fxEntry(P);                                                    /* 16 연출: 장부 한 장 펼침(공용 진입 연출) */
-  scene('T1','result');
+  scene('hero','result');
   showResult(P, D);                                   /* 16~20 웹툰 컷 + 결제 */
 }
 
@@ -414,9 +415,9 @@ function calendarHtml(D){
   if (rest) html+='<details class="ys-more-months"><summary>다른 달도 보기'+(restHidden?' · 연기에 가린 날 '+restHidden+'개':'')+'</summary>'+rest+'</details>';
   return html;
 }
-/* 일간 상징: symbols.webp(5칸×2줄)에서 내 칸의 액자 안쪽만 잘라 보여 준다 */
+/* 일간 상징: 갑~계 한 장씩 sym-0~9.webp */
 var GAN_ORDER='甲乙丙丁戊己庚辛壬癸';
-function symbolHtml(gan){ var i=GAN_ORDER.indexOf(gan); return '<div class="ys-symbol has-art" style="background-position:'+(2.5+(i%5)*23.8)+'% '+(i<5?20.75:79)+'%"><b>'+esc(SYMBOL[gan])+'</b></div>'; }
+function symbolHtml(gan){ var i=GAN_ORDER.indexOf(gan); return '<div class="ys-symbol has-art" style="background-image:url(/assets/yeonseo/sym-'+i+'.webp)"><b>'+esc(SYMBOL[gan])+'</b></div>'; }
 function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
 
 function showResult(P, D){

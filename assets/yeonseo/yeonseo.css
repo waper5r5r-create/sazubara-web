@@ -48,7 +48,7 @@
 .ys-line.ln-unknown path{stroke-dasharray:4 6;opacity:.5}
 @media (prefers-reduced-motion:reduce){.ys *{animation:none!important;transition:none!important}}
 /* 기준 그림 한 장으로 먼저 분위기를 본다(장면 그림이 오면 장면마다 바꾼다) */
-.ys-art,.ys-art[data-mood]{inset:56px 0 18% 0;background:url(/assets/yeonseo/hero.webp) center 12%/cover no-repeat;transition:filter .8s}
+.ys-art,.ys-art[data-mood]{inset:56px 0 18% 0;background:url(/assets/yeonseo/hero.webp?v=3) center 12%/cover no-repeat;transition:filter .8s}
 .ys-art::after{background:linear-gradient(180deg,#0d0f1400 40%,#0d0f14cc 72%,var(--ink) 100%)}
 .ys-art-label{display:none}
 .ys-art[data-mood=bitter],.ys-art[data-mood=side]{filter:saturate(.75) brightness(.85)}
@@ -77,7 +77,7 @@
 .ys-sparks i{position:absolute;bottom:-10px;left:var(--x);width:5px;height:5px;border-radius:50%;background:#e9c97f;box-shadow:0 0 8px #e9c97f;opacity:0;animation:ysSpark 3.2s ease-out var(--d) infinite}
 @keyframes ysSpark{0%{opacity:0;transform:translateY(0) scale(var(--s))}15%{opacity:1}100%{opacity:0;transform:translateY(-85vh) scale(var(--s))}}
 /* 표지 */
-.ys-fx-title{background:linear-gradient(180deg,#0d0f1400 35%,#0d0f14 90%),url(/assets/yeonseo/hero.webp) center 12%/cover}
+.ys-fx-title{background:linear-gradient(180deg,#0d0f1400 35%,#0d0f14 90%),url(/assets/yeonseo/hero.webp?v=3) center 12%/cover}
 .ys-title{position:relative;z-index:2;align-self:end;margin-bottom:120px;text-align:center}
 .ys-title p{margin:0;font-size:0.875rem;line-height:1.6;letter-spacing:.2em;color:#e9c97f}
 .ys-title h1{margin:10px 0;font-family:'Noto Serif KR',serif;font-size:2.75rem;line-height:1.15;color:#f4efe4;text-shadow:0 0 24px #86d8ff88,0 2px 0 #0008;animation:ysGlow 3s ease-in-out infinite alternate}
@@ -115,10 +115,10 @@
 .ys-pn-art[data-img]:not([data-img=""]){background-size:cover!important;background-position:center 20%!important}
 .ys-art{background-position:center top}
 /* 연출 배경에 실제 그림: 먹선은 펼친 장부(F05), 여우불은 달력(T1) */
-.ys-fx-line{background:linear-gradient(#0d0f14b3,#0d0f14e6),url(/assets/yeonseo/F05.webp) center/cover}
-.ys-fx-fire{background:linear-gradient(#0d0f1466,#0d0f14cc),url(/assets/yeonseo/T1.webp) center/cover}
+.ys-fx-line{background:linear-gradient(#0d0f14b3,#0d0f14e6),url(/assets/yeonseo/F05.webp?v=3) center/cover}
+.ys-fx-fire{background:linear-gradient(#0d0f1466,#0d0f14cc),url(/assets/yeonseo/T1.webp?v=3) center/cover}
 .ys-fx-fire .ys-cal-ghost{display:none}
-.ys-fx-ledger{background:linear-gradient(#0d0f1499,#0d0f14ee),url(/assets/yeonseo/F03.webp) center/cover}
+.ys-fx-ledger{background:linear-gradient(#0d0f1499,#0d0f14ee),url(/assets/yeonseo/F03.webp?v=3) center/cover}
 
 /* ---- 영상 ---- */
 .ys-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none;background:transparent}
@@ -148,7 +148,7 @@ video.ys-v{object-position:100% 100%}
 .ys-b.her{background:linear-gradient(180deg,#f3ecdd,#e6dcc6);color:#1d1a14;border:0;border-top-left-radius:4px;box-shadow:0 6px 18px #0007,inset 0 0 0 1px #c9a45c55;font-family:'Noto Serif KR',serif;font-size:1rem}
 .ys-b.her.first{margin-top:22px}
 .ys-who{position:absolute;left:2px;top:-22px;display:flex;align-items:center;gap:6px;font:600 0.875rem/1 'Noto Sans KR',sans-serif;color:var(--gold);letter-spacing:.04em}
-.ys-ava{width:18px;height:18px;border-radius:50%;background:url(/assets/yeonseo/hero.webp) 52% 18%/420% auto;box-shadow:0 0 0 1px var(--gold)}
+.ys-ava{width:18px;height:18px;border-radius:50%;background:url(/assets/yeonseo/hero.webp?v=3) 52% 18%/420% auto;box-shadow:0 0 0 1px var(--gold)}
 .ys-b.her .ys-dots i{background:#8a7d63}
 .ys-t.ink{display:block;animation:ysInk .5s ease-out both}
 @keyframes ysInk{from{opacity:0;filter:blur(3px);letter-spacing:.06em}to{opacity:1;filter:none}}
@@ -187,7 +187,7 @@ video.ys-v{object-position:100% 100%}
 .ys-vn-box::after{right:6px;top:6px;transform:scaleX(-1)}
 .ys-vn-name{position:absolute;left:16px;top:-17px;display:flex;align-items:center;gap:8px;height:34px;padding:0 16px 0 4px;border-radius:17px;background:linear-gradient(180deg,#1f2b48,#141c30);border:1px solid #c9a45c99;box-shadow:0 4px 14px #0009}
 .ys-vn-name b{font:700 1rem/1 'Noto Serif KR',serif;color:#f3e3bd;letter-spacing:.12em}
-.ys-vn-name .ys-ava{width:26px;height:26px;border-radius:50%;background:url(/assets/yeonseo/hero.webp) 50% 16%/520% auto;box-shadow:0 0 0 1.5px var(--gold),0 0 10px #86d8ff55}
+.ys-vn-name .ys-ava{width:26px;height:26px;border-radius:50%;background:url(/assets/yeonseo/hero.webp?v=3) 50% 16%/520% auto;box-shadow:0 0 0 1.5px var(--gold),0 0 10px #86d8ff55}
 .ys-vn-text{min-height:3.4em;font-family:'Noto Serif KR',serif;font-size:1rem;line-height:1.75;color:#f1ece2;word-break:keep-all;white-space:pre-line;text-shadow:0 1px 0 #000}
 .ys-vn-box.typing .ys-vn-text::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--fire);box-shadow:0 0 6px var(--fire);animation:ysCaret .7s steps(1) infinite}
 @keyframes ysCaret{50%{opacity:0}}
@@ -337,11 +337,11 @@ video.ys-v{object-position:100% 100%}
 .ys-pn.seen{opacity:1;transform:none}
 .ys-pn.frameless{display:flex;flex-direction:column;padding:0 20px}
 /* 그림 컷: 화면 너비로 꽉 채우고, 대사는 그림 아래에 적는다 */
-.ys-pn-art{position:relative;overflow:hidden;aspect-ratio:var(--ratio);background:url(/assets/yeonseo/hero.webp) center 20%/cover}
+.ys-pn-art{position:relative;overflow:hidden;aspect-ratio:var(--ratio);background:url(/assets/yeonseo/hero.webp?v=3) center 20%/cover}
 .ys-paywall>.ys-pn-art{aspect-ratio:4/5;margin:0 -20px}
 .ys-paywall .ys-sparks{position:absolute;inset:0}
 .ys-ph,.ys-bb.sfx,.ys-symbol b{display:none}
-.ys-symbol{aspect-ratio:1;background:url(/assets/yeonseo/symbols.webp) 0 0/600% 300% no-repeat}
+.ys-symbol{aspect-ratio:1;background:center/cover no-repeat}
 .ys-comic .comic-end{position:static;flex:none;align-self:center;transform:none}
 .ys-bb{border-radius:0;font:500 1rem/1.75 'Noto Serif KR',serif;color:#f6f1e7;word-break:keep-all}
 .ys-pn>.ys-bb,.ys-paywall>.ys-bb{padding:24px 20px 0}
@@ -418,3 +418,21 @@ video.ys-v{object-position:100% 100%}
 
 /* 공통 결제 안내(plain.css .pay-*)를 이 화면의 어두운 바탕 색으로 */
 .ys-pay{--p-ink:var(--silver);--p-dim:var(--silver-2)}
+
+/* ---- 그림 오른쪽 아래 AI 표시(✦)가 잘리거나 덮이지 않게 ----
+   대사 장면: 그림 전체를 대사창 바로 위에 앉힌다. 대사창 높이는 yeonseo.js가 --say로 알려 준다.
+   입력칸이 열려 자리가 줄면 얼굴이 잘리지 않게 그림 전체를 줄인다.
+   연출 장면: 그림을 오른쪽 아래에 맞추고, 어둡게 하는 띠는 맨 아래 64px를 비운다. */
+.ys-art,.ys-art[data-mood]{inset:56px 0 var(--say,150px) 0;overflow:hidden;background:none!important;transition:none}
+.ys-art::after{content:none}
+.ys-art>.ys-still{inset:auto auto 0 50%;width:auto;height:min(106%,calc(min(100vw,480px)*16/9));aspect-ratio:9/16;transform:translateX(-50%);background-position:100% 100%}
+.ys-chat.ys-vn{background:var(--ink);padding-top:16px}
+.ys-vn-box,.ys-vn-box.in{min-height:92px}
+.ys-chat.ys-vn .ys-vn-echo{position:absolute;right:20px;bottom:calc(100% + 72px)}
+.ys-layer:not(.ys-fx-title)>.ys-still{background-position:100% 100%}
+.ys-fx-line.lit>.ys-v{filter:none}
+.ys-fx-line::after,.ys-fx-ledger::after{content:"";position:absolute;inset:0 0 64px;z-index:0;pointer-events:none;background:linear-gradient(180deg,#0d0f1499 calc(100% - 60px),#0d0f1400);opacity:0;transition:opacity .8s}
+.ys-fx-line.lit::after,.ys-fx-ledger.shown::after{opacity:1}
+.ys-fx-fire::after{background:linear-gradient(180deg,#0d0f1400 calc(100% - 330px),#0d0f14d9 calc(100% - 250px),#0d0f14d9 calc(100% - 110px),#0d0f1400 calc(100% - 64px))}
+.ys-fx-cap{bottom:104px}
+.ys-fx:not(.ys-fx-title) .ys-go{bottom:calc(72px + env(safe-area-inset-bottom))}

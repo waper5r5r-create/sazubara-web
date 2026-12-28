@@ -61,7 +61,7 @@ test('each body is filled after the scene ends, and load errors end the scene', 
   assert.match(ianViewer, /entry=!justPaid&&StoryEntry\.wanted\('se-ian'\)/);
   assert.match(ianViewer, /if\(entry\)entry\.ready\(data\.free,show\);else show\(\);/);
   assert.match(ianViewer, /if\(entry\)entry\.end\(\);/);
-  assert.match(ys, /await fxEntry\(P\);[^\n]*\n\s*scene\('T1','result'\);\n\s*showResult\(P, D\);/);
+  assert.match(ys, /await fxEntry\(P\);[^\n]*\n\s*scene\('hero','result'\);\n\s*showResult\(P, D\);/);
   assert.match(jtFree, /if\(fx\) fx\.end\(\); box\.innerHTML='<p class="jt-err">/);
   assert.match(jtFree, /if \(data\.paid\)\{ if\(fx\) fx\.end\(\); render\(data\); return; \}/);
   assert.match(jtFree, /if \(fx\) await new Promise\(function\(res\)\{ fx\.ready\(data\.free,res\); \}\);/);

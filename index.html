@@ -32,7 +32,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=42'],['script','siwoo.js?v=47'],['image','S1.webp?v=6']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=42'],['script','siwoo.js?v=48'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -5320,7 +5320,7 @@ var CONTENTS=[
   banner:{rotate:true,img:'/assets/banners/ian-v2.webp',kicker:'이안의 비밀',title:'누가 나에게 빠지고,<br>나는 언제 무너질까?',note:'향으로 읽는 내 사주 이야기'},
   intro:['향으로 따라가는 내 연애의 비밀','누가 나에게 빠지고, 나는 언제 무너지는지','7장 중 2장까지 무료예요'],left:'다섯 장이 더 남았어요',
   open:function(c){openIanViewer(c);},afterPay:function(c){openIanViewer(c,true);},onOwned:function(c){openIanViewer(c);}},
- {id:YS_CONCEPT.id,concept:YS_CONCEPT,slug:'yeonseo',letter:'인연 장부',ask:'의 끊긴 인연, 아직 이어져 있을까?',kind:'yeonseo',group:'story',who:'연서',single:true,thumb:'/assets/yeonseo/card-ledger.webp',
+ {id:YS_CONCEPT.id,concept:YS_CONCEPT,slug:'yeonseo',letter:'인연 장부',ask:'의 끊긴 인연, 아직 이어져 있을까?',kind:'yeonseo',group:'story',who:'연서',single:true,thumb:'/assets/yeonseo/cover-thumb.webp?v=3',
   banner:{rotate:true,img:'/assets/banners/yeonseo-v2.webp',kicker:'여우의 인연 장부',title:'그 사람과 나,<br>인연은 어디까지 닿을까?',note:'여우 연서가 적어 주는 둘의 장부'},
   intro:['그 사람과 나 사이의 인연 장부','둘의 사주로 보는 끌림과 엇갈림','첫 장은 무료예요'],
   open:function(){location.href=appUrl('yeonseo');},afterPay:function(){location.replace('/?yeonseo=1&resume=1');},
@@ -6914,7 +6914,7 @@ function wealthTimeline(result,fromYear,count){
 function wealthYearLabel(r){return r.store?'모은 돈이 쌓여 남는 해':r.tg==='jaeseong'&&r.rel==='liuhe'?'돈이 붙어 머무는 해':WEALTH_TG_LABEL[r.tg];}
 function wealthMonths(result,year){return yearMonthsFor('wealth',result,year);}
 /* 금비 대화 조각: 장면 그림(세로·정사각), 말풍선, 현실 장면(입력한 성별), 손 장면(일간 오행) */
-function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp?v='+(/^(hero|var)\//.test(name)?5:2)+'" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
+function gumbiScene(name,alt,shape){return '<figure class="wolha-scene'+(shape?' is-'+shape:'')+'"><img src="'+GUMBI_ART+'scenes/'+name+'.webp?v='+(/^(hero|var)\//.test(name)?6:2)+'" alt="'+esc(alt||'금빛 저울방의 금비')+'" loading="lazy" decoding="async"></figure>';}
 function gumbiSay(face,html){return '<div class="wolha-say"><img class="wolha-face" src="'+GUMBI_ART+'faces/gumbi-'+face+'.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wolha-bubble"><span class="wolha-name">금비</span>'+html+'</div></div>';}
 function wealthHero(result,key,alt){var shared=key==='saving'||key==='big-spend',g=(result.gender==='m'||result.gender==='male')?'m':'f';var n=key+(shared?'':'-'+g);return gumbiScene('hero/'+n,alt,WEALTH_FULL.indexOf(n)<0?'tall':'tall is-full');}
 /* 오른쪽 아래 AI 표시가 있는 그림: 어느 화면에서도 자르지 않는다 */
@@ -9249,14 +9249,14 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=32';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=35';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=36';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=42';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=42';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=47';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=48';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
