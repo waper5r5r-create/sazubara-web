@@ -121,7 +121,7 @@ test('B-1 ④: 결제 전 미리보기 블록이 2~12월 구간에 붙는다',()
   assert.ok(free.includes(total+'개 항목 중 7개만 열려 있어요'),'전체 항목 중 공개 항목 수');
   /* 앞 세 달은 실제 제목, 네 번째 달은 실제 제목을 흐리게 보여 준다 */
   for(const t of c.free.teasers.slice(0,3)) assert.ok(peek.includes('<li><b>'+t.month+'월</b> '+escText(t.title)+'</li>'),'보이는 달 '+t.month);
-  assert.ok(peek.includes('<span>'+c.free.teasers[3].month+'월 '+escText(c.free.teasers[3].title)+' · 연애·돈·일·건강과 이달의 한 가지</span>'),'가린 달 실제 제목');
+  assert.ok(peek.includes('<span>'+c.free.teasers[3].month+'월 '+escText(c.free.teasers[3].title)+' · 연애·돈·일·건강과 이달의 한 가지</span>')===false,'가린 달의 실제 제목은 HTML에도 넣지 않는다');
   /* 단순 제목 나열은 접어 두고, 미리보기가 결제 버튼 위에 온다 */
   assert.ok(free.includes('<details class="ny-fold ny-all-months">'));
   assert.ok(free.indexOf('lock-peek ny-peek')<free.indexOf('data-ny-buy'));
