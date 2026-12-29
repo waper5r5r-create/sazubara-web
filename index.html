@@ -3051,6 +3051,61 @@ function appUrl(key){var u=new URLSearchParams();u.set(key,'1');new URLSearchPar
 function trackStep(name,content){try{if(typeof window!=='undefined'&&window.va)window.va('event',{name:name,data:content?{content:content}:{}});}catch(e){}
  try{if(typeof navigator!=='undefined'&&navigator.sendBeacon&&typeof Blob==='function'){var dev=(typeof DEVICE!=='undefined'&&DEVICE&&DEVICE.shareCode)||'';navigator.sendBeacon('/api/stats',new Blob([JSON.stringify({step:name,content:content||'',ref:trackRef(),deviceId:dev})],{type:'application/json'}));}}catch(e){}}
 function trackContentName(){try{var t=document.querySelector('.report-page-topbar-title');return t?String(t.textContent||'').trim().slice(0,20):'';}catch(e){return '';}}
+/* 결제 단추가 있는 칸이 실제로 보일 때 화면마다 한 번 기록한다. */
+var watchOfferGate=(function(){
+ var buttons='.report-stage-buy,button.jt-open,button.ys-open-paid,button.fk-pay';
+ var gates='.reader-offer,.story-gate,.ny-offer,#ny-offer,.ian-offer,.jt-pay,.ys-pay,.fk-pay-area';
+ var seen=new WeakSet(),watched=new Set(),observer=null;
+ function offerGate(b){return b.closest(gates)||b.parentElement||b;}
+ function record(g){
+  if(!g.isConnected||seen.has(g))return;
+  var b=g.querySelector(buttons);if(!b)return;
+  var screen=g.closest('#report-page-root')||g;
+  var list=screen.querySelectorAll(buttons);
+  for(var i=0;i<list.length;i++){
+   if(seen.has(offerGate(list[i])))return;
+  }
+  for(var j=0;j<list.length;j++)seen.add(offerGate(list[j]));
+  seen.add(g);
+  var name=b.matches('button.jt-open')?'siwoo':b.matches('button.ys-open-paid')?'yeonseo':b.matches('button.fk-pay')?'fork':trackContentName();
+  trackStep('offer_view',name);
+ }
+ function watch(g){
+  if(!g||seen.has(g)||!g.querySelector(buttons))return;
+  if(observer){
+   if(!watched.has(g)){watched.add(g);observer.observe(g);}
+  }else{
+   var r=g.getBoundingClientRect();
+   if(r.height>0&&r.width>0&&r.bottom>0&&r.top<window.innerHeight&&r.right>0&&r.left<window.innerWidth)record(g);
+  }
+ }
+ function scan(){
+  var next=new Set(),list=document.querySelectorAll(buttons);
+  for(var i=0;i<list.length;i++){
+   var g=offerGate(list[i]);
+   if(seen.has(g)||next.has(g))continue;
+   next.add(g);
+   watch(g);
+  }
+  if(observer)watched.forEach(function(g){
+   if(!next.has(g)){observer.unobserve(g);watched.delete(g);}
+  });
+ }
+ if(typeof IntersectionObserver==='function'){
+  observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting&&entry.intersectionRect.height>0&&entry.intersectionRect.width>0)record(entry.target);
+   });
+  },{threshold:[0,0.00001]});
+ }else{
+  document.addEventListener('scroll',scan,true);
+ }
+ if(typeof MutationObserver==='function'&&document.documentElement){
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+ }
+ if(document.querySelectorAll)scan();
+ return watch;
+})();
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
  if(t.closest('.ci-go'))trackStep('intro_start');
  else if(t.closest('[data-char-go]'))trackStep('home_character');
@@ -5376,7 +5431,7 @@ function readerPrice(){return contentPrice(REPORT_READER.concept);}
 document.addEventListener('scroll',function(e){
  var root=e.target;if(!root||root.id!=='report-page-root')return;
  var max=root.scrollHeight-root.clientHeight;root.style.setProperty('--read',max>0?Math.min(1,root.scrollTop/max).toFixed(3):'0');
- var og=root.querySelector('.reader-offer,.ny-offer,.ian-offer');if(og&&!og.dataset.seen&&og.getBoundingClientRect().top<window.innerHeight){og.dataset.seen='1';trackStep('offer_view',trackContentName());}
+ var og=root.querySelector('.reader-offer,.ny-offer,.ian-offer');if(og&&typeof watchOfferGate==='function')watchOfferGate(og);
 },true);
 document.addEventListener('scroll',function(e){
  var root=e.target;if(!root||root.id!=='report-page-root')return;

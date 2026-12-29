@@ -612,3 +612,145 @@ test('기존 통계 단계 이름만 사용하고 서버 정규식을 통과한�
   }
   assert.ok(!steps.includes('sticky_buy'));
 });
+
+function offerBrowser() {
+  const b = browser();
+  const watched = new Set();
+  let intersect, mutate;
+  let buttons = [];
+  const screen = {
+    querySelectorAll() { return buttons; }
+  };
+  b.document.documentElement = {};
+  b.document.querySelectorAll = () => buttons;
+  b.document.querySelector = selector =>
+    selector === '.report-page-topbar-title' ? { textContent: '  오늘의 풀이  ' } : null;
+  b.context.IntersectionObserver = class {
+    constructor(fn) { intersect = fn; }
+    observe(g) { watched.add(g); }
+    unobserve(g) { watched.delete(g); }
+  };
+  b.context.MutationObserver = class {
+    constructor(fn) { mutate = fn; }
+    observe() {}
+  };
+  vm.runInContext(section(
+    '/* 결제 단추가 있는 칸이 실제로 보일 때 화면마다 한 번 기록한다. */',
+    "document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;"
+  ), b.context);
+
+  function render(gateSelector, buttonSelector, count = 1) {
+    for (const button of buttons) button.gate.isConnected = false;
+    buttons = [];
+    const gates = [];
+    for (let i = 0; i < count; i++) {
+      const gate = {
+        isConnected: true,
+        closest(selector) { return selector === '#report-page-root' ? screen : null; },
+        querySelector(selector) {
+          return selector.split(',').includes(buttonSelector) && buttons.includes(button)
+            ? button : null;
+        }
+      };
+      const button = {
+        gate,
+        matches(selector) { return selector === buttonSelector; },
+        closest(selector) {
+          return selector.split(',').includes(gateSelector) ? gate : null;
+        }
+      };
+      buttons.push(button);
+      gates.push(gate);
+    }
+    mutate();
+    return gates;
+  }
+
+  function show(gate, height = 10, visible = true) {
+    intersect([{
+      target: gate,
+      isIntersecting: visible,
+      intersectionRect: { height, width: 300 }
+    }]);
+  }
+  return { ...b, watched, render, show, mutate };
+}
+
+test('offer_view는 아홉 상품의 결제 칸이 보일 때 화면마다 한 번만 기록한다', () => {
+  const b = offerBrowser();
+  const cases = [
+    ['.reader-offer', '.report-stage-buy', '오늘의 풀이'],
+    ['.reader-offer', '.report-stage-buy', '오늘의 풀이'],
+    ['.reader-offer', '.report-stage-buy', '오늘의 풀이'],
+    ['.story-gate', '.report-stage-buy', '오늘의 풀이'],
+    ['.ian-offer', '.report-stage-buy', '오늘의 풀이'],
+    ['#ny-offer', '.report-stage-buy', '오늘의 풀이'],
+    ['.jt-pay', 'button.jt-open', 'siwoo'],
+    ['.ys-pay', 'button.ys-open-paid', 'yeonseo'],
+    ['.fk-pay-area', 'button.fk-pay', 'fork']
+  ];
+  const expected = [];
+  for (const [gateSelector, buttonSelector, name] of cases) {
+    const [gate] = b.render(gateSelector, buttonSelector);
+    assert.ok(b.watched.has(gate), gateSelector);
+    b.show(gate, 0, false);
+    b.show(gate, 0);
+    assert.deepEqual(b.events, expected);
+    b.show(gate, 1);
+    expected.push(['offer_view', name]);
+    b.show(gate, 0, false);
+    b.show(gate);
+    b.mutate();
+    b.show(gate);
+    assert.deepEqual(b.events, expected);
+  }
+});
+
+test('결제 칸이 여러 개여도 같은 화면에서는 한 번만 기록하고 다시 열면 새로 기록한다', () => {
+  const b = offerBrowser();
+  const [first, second] = b.render('.reader-offer', '.report-stage-buy', 2);
+  b.show(second);
+  b.show(first);
+  assert.equal(b.events.length, 1);
+  const [next] = b.render('.reader-offer', '.report-stage-buy');
+  b.show(next);
+  assert.equal(b.events.length, 2);
+});
+
+test('구매한 화면과 이미 닫힌 화면에서는 offer_view를 기록하지 않는다', () => {
+  const b = offerBrowser();
+  const [old] = b.render('.jt-pay', 'button.jt-open');
+  b.render('.jt-pay', 'button.jt-open', 0);
+  assert.equal(b.watched.size, 0);
+  b.show(old);
+  b.mutate();
+  assert.deepEqual(b.events, []);
+});
+
+test('기존 읽기 화면의 스크롤과 결제 칸 관찰이 겹쳐도 한 번만 기록한다', () => {
+  const b = offerBrowser();
+  const [gate] = b.render('.reader-offer', '.report-stage-buy');
+  b.context.watchOfferGate(gate);
+  b.context.watchOfferGate(gate);
+  assert.deepEqual(b.events, []);
+  b.show(gate);
+  b.context.watchOfferGate(gate);
+  b.show(gate);
+  assert.deepEqual(b.events, [['offer_view', '오늘의 풀이']]);
+});
+
+test('결제 단추가 없는 잠금 영역은 관찰하거나 기록하지 않는다', () => {
+  const b = offerBrowser();
+  const gate = {
+    isConnected: true,
+    querySelector() { return null; }
+  };
+  b.context.watchOfferGate(gate);
+  assert.equal(b.watched.size, 0);
+  b.show(gate);
+  assert.deepEqual(b.events, []);
+});
+
+test('offer_view 기록 경로는 하나만 남긴다', () => {
+  assert.equal((html.match(/trackStep\(\s*['"]offer_view['"]/g) || []).length, 1);
+});
