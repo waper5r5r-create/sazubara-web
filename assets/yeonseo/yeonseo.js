@@ -428,10 +428,17 @@ function showResult(P, D){
   var cal='<div class="ys-calwrap"><div class="ys-gauge"><p>앞으로 90일, 여우불의 세기</p><div class="ys-bar"><i style="width:'+D.gauge+'%"></i></div></div>'+
     (first?'<p class="ys-cal-first">가장 가까운 날은 <b>'+fmt(first.date)+'</b>. '+(D.lights.length>1?'나머지 '+(D.lights.length-1)+'개는 연기에 가려 있어.':'')+'</p>':'<p class="ys-cal-first">90일 안에는 여우불이 잘 안 켜져. 왜 그런지는 장부 7장에 적어 뒀어.</p>')+
     calendarHtml(D)+'<p class="ys-legend"><span class="fire">●</span> 켜지는 날 <span class="dark">●</span> 연락을 아낄 날</p></div>';
-  var pay='<div class="ys-paywall"><div class="ys-pn-art" data-img="T2" style="background-image:'+artUrl('T2')+'">'+sparks(10)+'</div>'+
-    '<div class="ys-bb round tr">나머지 일곱 장은 봉인해 뒀어. 풀어 볼래?</div>'+
-    '<div class="ys-locked"><p>장부 7장이 남아 있어요</p><ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li><li>여우의 부적 1장</li></ul></div>'+
-    '<div class="ys-pay">'+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="ys-open-paid">여우의 인연 장부 전체 보기 · 9,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="ys-proto" role="status"></p></div></div>';
+  var pay='<div class="ys-paywall">'+
+    '<div class="ys-locked"><p>장부 7장이 남아 있어요</p>'+
+    '<ul class="pay-outline">'+
+    '<li>그 사람의 지금 마음과 줄이 끊긴 이유</li>'+
+    '<li><strong>연락해도 되는 날 3개</strong>와 첫 문장</li>'+
+    '<li>다시 만난 첫 3달과 앞으로 12달의 흐름</li>'+
+    '<li>먹을 씻어낼 때와 다음 이름</li>'+
+    '<li><strong>여우의 부적 1장</strong></li></ul>'+
+    '<details class="pay-more"><summary>인연 장부 7장 상세 구성</summary>'+
+    '<ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li><li>여우의 부적 1장</li></ul></details></div>'+
+    '<div class="ys-pay">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="ys-open-paid">여우의 인연 장부 전체 보기 · 9,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="ys-proto" role="status"></p></div></div>';
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},

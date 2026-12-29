@@ -888,3 +888,348 @@ html.bf-open,html.bf-open body{overflow:hidden}
 .is-next>.scene-next{opacity:1}
 .sv[data-next]>:is(img,video){object-position:50% 34%}
 @media(prefers-reduced-motion:reduce){.scene-next{transition:none}}
+
+/* 결제 칸 9곳의 요약과 상세 목차 */
+body .pay-outline,
+body .ys-locked .pay-outline,
+body .jt-locked .pay-outline,
+body .fk-card .pay-outline{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:8px;
+ margin:14px 0 18px;
+ padding:0!important;
+ list-style:none;
+ border:0;
+ background:none;
+ color:var(--p-ink,#eee8df);
+ font:400 15px/1.6 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.035em;
+ word-break:keep-all;
+ overflow-wrap:break-word;
+ text-align:left;
+}
+body .pay-outline>li,
+body .ys-locked .pay-outline>li,
+body .jt-locked .pay-outline>li,
+body .fk-card .pay-outline>li{
+ position:relative;
+ display:block;
+ min-height:0;
+ margin:0;
+ padding:0 0 0 13px;
+ border:0;
+ background:none;
+ color:inherit;
+ font:inherit;
+ text-align:left;
+}
+body .pay-outline>li::before,
+body .ys-locked .pay-outline>li::before,
+body .jt-locked .pay-outline>li::before,
+body .fk-card .pay-outline>li::before{
+ content:"";
+ position:absolute;
+ top:.68em;
+ left:1px;
+ width:4px;
+ height:4px;
+ margin:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:var(--p-dim,#bcb2a6);
+ transform:none;
+}
+body .pay-outline strong{
+ display:inline;
+ color:var(--p-ink,#f0ebe3);
+ font-weight:700;
+ font-style:normal;
+ text-shadow:none;
+}
+body .pay-more{
+ display:block;
+ margin:0;
+ padding:0;
+ border:0;
+ border-block:1px solid var(--p-line,#3b362f);
+ border-radius:0;
+ background:none;
+ box-shadow:none;
+ color:var(--p-ink,#f0ebe3);
+ text-align:left;
+ word-break:keep-all;
+}
+body .pay-more>summary{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ box-sizing:border-box;
+ min-height:50px;
+ margin:0;
+ padding:11px 0;
+ border:0;
+ background:none;
+ color:inherit;
+ font:600 15px/1.6 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.025em;
+ list-style:none;
+ cursor:pointer;
+ touch-action:manipulation;
+}
+body .pay-more>summary::-webkit-details-marker{display:none}
+body .pay-more>summary::marker{content:""}
+body .pay-more>summary::before{content:none}
+body .pay-more>summary::after{
+ content:"펼치기";
+ position:static;
+ flex:none;
+ width:auto;
+ height:auto;
+ margin:0;
+ padding:0;
+ border:0;
+ background:none;
+ color:var(--p-dim,#bcb2a6);
+ font:400 13px/1.5 var(--p-ui,"Noto Sans KR",sans-serif);
+ transform:none;
+}
+body .pay-more[open]>summary::after{content:"접기";transform:none}
+body .pay-more>summary:focus-visible,
+body .pay-art-tabs>button:focus-visible,
+body .pay-art-scene:focus-visible{
+ outline:2px solid var(--p-ink,#f0ebe3);
+ outline-offset:-3px;
+}
+body .pay-more>.offer-toc{margin:0 0 12px;border-bottom:0}
+body .pay-more>.offer-benefits{padding:4px 0 18px!important}
+body .pay-more>.offer-benefits li+li{margin-top:12px}
+body .pay-more>p{margin:0 0 14px;font-size:15px;line-height:1.75}
+body .pay-more>ul:last-child,
+body .pay-more>ol:last-child{margin-bottom:16px}
+body .fk-card.fk-pay-area{padding-top:0}
+body .wealth-offer>.pay-more{margin-top:16px}
+body .reader-offer:has(.pay-art)>.pay-left,
+body .ny-offer:has(.pay-art)>.pay-left,
+body .ian-offer:has(.pay-art)>.pay-left{
+ margin:8px 0 0;
+ font:500 15px/1.6 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.03em;
+ color:var(--p-dim,#bcb2a6);
+}
+body .reader-offer:has(.pay-art)>h2,
+body .ny-offer:has(.pay-art)>h2,
+body .ian-offer:has(.pay-art)>h2,
+body .fk-card:has(.pay-outline)>h2{
+ font-family:var(--p-title,"Noto Serif KR",serif);
+ font-size:clamp(22px,6vw,25px);
+ font-weight:700;
+ font-style:normal;
+ line-height:1.45;
+ letter-spacing:-.045em;
+ text-shadow:none;
+ word-break:keep-all;
+}
+
+/* 인물 그림과 한마디 */
+body .pay-art{
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ margin:0;
+ padding:20px 0;
+ border:0;
+ border-radius:0;
+ background:none;
+ box-shadow:none;
+ color:var(--p-ink,#f0ebe3);
+ text-align:center;
+ font-style:normal;
+ text-shadow:none;
+ word-break:keep-all;
+ overflow-wrap:break-word;
+}
+body .pay-art .pay-art-scene{
+ position:relative;
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ max-width:none;
+ height:auto;
+ margin:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:none;
+ box-shadow:none;
+ overflow:visible;
+ transform:none!important;
+ animation:none!important;
+ transition:none!important;
+}
+body .pay-art .pay-art-scene[hidden]{display:none!important}
+body .pay-art .pay-art-scene>img{
+ position:static;
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ max-width:100%;
+ height:clamp(200px,56vw,224px);
+ max-height:250px;
+ margin:0 auto;
+ padding:0;
+ border:0;
+ border-radius:0;
+ object-fit:contain;
+ object-position:center;
+ box-shadow:none;
+ opacity:1;
+ transform:none!important;
+ animation:none!important;
+ transition:none!important;
+}
+body .pay-art .pay-art-scene>figcaption{
+ position:static;
+ display:block;
+ margin:0;
+ padding:10px 0 0;
+ border:0;
+ background:none;
+ color:inherit;
+ text-align:center;
+ font-style:normal;
+ text-shadow:none;
+}
+body .pay-art .pay-art-name,
+body .pay-art .pay-art-label{
+ display:block;
+ margin:0 0 4px;
+ color:#cebc9e;
+ font:500 14px/1.5 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.02em;
+}
+body .pay-art .pay-art-quote{
+ display:block;
+ margin:0;
+ color:inherit;
+ font:600 18px/1.65 var(--p-title,"Noto Serif KR",serif);
+ letter-spacing:-.04em;
+ text-shadow:none;
+ text-wrap:balance;
+}
+body .pay-art-marriage .pay-art-scene>img{
+ height:clamp(200px,59vw,240px);
+}
+body .pay-art-marriage .pay-art-quote{
+ font-size:clamp(17px,4.85vw,20px);
+ line-height:1.6;
+}
+body .pay-art-marriage .pay-art-name{margin-bottom:5px}
+body .pay-art-marriage .pay-art-scene>figcaption{padding-top:12px}
+
+/* 재물 사주 유료 구성 미리보기 */
+body .pay-art-wealth{padding:19px 0 0}
+body .pay-art-wealth .pay-art-label{text-align:left}
+body .pay-art .pay-art-title{
+ margin:4px 0 12px;
+ color:inherit;
+ text-align:left;
+ font:700 clamp(20px,5.75vw,24px)/1.5 var(--p-title,"Noto Serif KR",serif);
+ letter-spacing:-.05em;
+ text-shadow:none;
+}
+body .pay-art .pay-art-tabs{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:0;
+ margin:0 0 15px;
+ padding:0;
+ border-bottom:1px solid var(--p-line,#3b362f);
+}
+body .pay-art .pay-art-tabs>button{
+ position:relative;
+ display:block;
+ appearance:none;
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ min-height:46px;
+ margin:0;
+ padding:9px 1px;
+ border:0;
+ border-radius:0;
+ background:none;
+ color:var(--p-dim,#bcb2a6);
+ box-shadow:none;
+ font:500 15px/1.5 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.04em;
+ white-space:nowrap;
+ text-align:center;
+ text-shadow:none;
+ cursor:pointer;
+ touch-action:manipulation;
+ transform:none;
+}
+body .pay-art .pay-art-tabs>button[aria-selected="true"]{
+ color:var(--p-ink,#f0ebe3);
+ font-weight:700;
+}
+body .pay-art .pay-art-tabs>button[aria-selected="true"]::after{
+ content:"";
+ position:absolute;
+ inset:auto 0 -1px;
+ height:2px;
+ background:#d9bc8d;
+}
+body .pay-art-wealth .pay-art-scene>img{
+ height:clamp(210px,61vw,240px);
+}
+body .pay-art-wealth figcaption>strong{
+ display:block;
+ margin:0;
+ color:inherit;
+ font:600 21px/1.5 var(--p-title,"Noto Serif KR",serif);
+ letter-spacing:-.045em;
+}
+body .pay-art .pay-art-note{
+ display:block;
+ margin:4px 0 0;
+ color:var(--p-ink,#ded7cd);
+ font:400 15px/1.65 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.035em;
+ text-wrap:balance;
+}
+body .pay-art .pay-art-pos{
+ display:block;
+ margin:10px 0 14px;
+ color:var(--p-dim,#bcb2a6);
+ font:500 14px/1.5 var(--p-ui,"Noto Sans KR",sans-serif);
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.08em;
+}
+body .pay-art .pay-art-included{
+ margin:0;
+ padding:15px 0 17px;
+ border-top:1px solid var(--p-line,#3b362f);
+ color:inherit;
+ font:600 15px/1.65 var(--p-ui,"Noto Sans KR",sans-serif);
+ letter-spacing:-.045em;
+ text-wrap:balance;
+}
+@media(max-width:374px){
+ body .pay-outline,
+ body .ys-locked .pay-outline,
+ body .jt-locked .pay-outline,
+ body .fk-card .pay-outline{
+  font-size:14px;
+  gap:7px;
+ }
+ body .pay-art{padding-top:18px}
+ body .pay-art .pay-art-quote{font-size:17px}
+ body .pay-art .pay-art-tabs>button,
+ body .pay-art .pay-art-note,
+ body .pay-art .pay-art-included{font-size:14px}
+ body .pay-art-wealth figcaption>strong{font-size:20px}
+}

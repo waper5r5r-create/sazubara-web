@@ -1249,7 +1249,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=59">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=60">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2512,6 +2512,80 @@ function tryUnlock(unlockKey, priceKrw, label, onSuccess){
 var PAY_LOGIN_NOTE=globalThis.PAY_LOGIN_NOTE='<span class="pay-login">로그인하지 않으면 이 브라우저에만 저장돼요. 구매한 뒤 링크를 저장하면 다른 곳에서도 볼 수 있어요.</span>';
 /* 결제 칸 9개가 같이 쓰는 안내. 순서: 남은 풀이 한 줄 → 목록 → (앱 안 안내) → 단추 → 결제 방식 → 환불 → 문의.
    환불 문장은 실사이트 095a878의 문장 그대로다 (대표님 결정 12/27). 자세한 기준은 legal.html. */
+function payArtHtml(key){
+ var scenes={
+  marriage:['/assets/marriage/scenes/detail-talk.webp',1200,800,'창가에서 원앙 두 마리와 함께 웃는 월하','월하','둘이 함께 살면 어떤 모습일까요?<br>돈 이야기부터 다툰 뒤의 대화까지<br>같이 들여다봐요.'],
+  ny:['/assets/daon/bundle.webp',900,1200,'리본으로 묶은 편지를 들고 웃는 다온','다온','남은 열한 달의 편지도<br>한 통씩 열어 볼까요?'],
+  yeonseo:['/assets/yeonseo/hero.webp',1053,1404,'여우와 함께 붉은 장부를 안고 있는 연서','연서','그 사람의 지금 마음부터<br>같이 읽어 볼까?'],
+  siwoo:['/assets/siwoo/S4.webp',785,982,'추천서가 든 봉투를 내미는 시우','시우','서류를 내고 면접을 보기 좋은 날도<br>봉투 안에 적어 두었어요.'],
+  fork:['/assets/fork/first.webp',1080,1440,'등불을 들고 서 있는 갈림길 안내자','갈림길 안내자','두 길에서 무엇을 얻고<br>무엇을 치르는지 같이 살펴봐요.'],
+  ian:['/assets/scene/ian2.webp',960,1280,'두 병을 앞에 두고 검은 고양이와 함께 있는 이안','이안','끝내 원하는 사람은 누구인지<br>같이 얘기해 볼까?'],
+  love:['/assets/love/scenes/flower-gift.webp',1200,800,'꽃다발을 건네며 웃는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
+  career:['/assets/career/scenes/map-reveal.webp',1200,800,'일의 지도를 펼쳐 보여 주는 서림','서림','어떤 일이 잘 맞는지,<br>언제 길이 열리는지 짚어 볼게요.']
+ };
+ var many=key==='wealth',cards,html='',tabs='',figures='',i,c,id,attrs,caption;
+ if(many){
+  cards=[
+   ['/assets/wealth/scenes/ledger-open.webp',960,1200,'금비가 두 손으로 재물 장부를 펼쳐 보여 주는 모습','재물 장부','내 재물 장부 11칸','수입과 지출, 충동구매와 저축을 짚어봐요.'],
+   ['/assets/wealth/scenes/receipt.webp',960,960,'금비가 긴 영수증을 펼쳐 보여 주는 모습','금비의 영수증','금비의 영수증','이번 달에 해볼 돈 관리 방법을 담았어요.'],
+   ['/assets/wealth/scenes/timeline.webp',960,1200,'금비가 높이가 다른 동전 더미를 가리키는 모습','좋은 시기','돈 흐름이 좋은 세 해','그해 어느 달이 좋은지도 살펴봐요.']
+  ];
+ }else{
+  if(!Object.prototype.hasOwnProperty.call(scenes,key))return '';
+  cards=[scenes[key]];
+ }
+ for(i=0;i<cards.length;i++){
+  c=cards[i];
+  attrs='';
+  if(many){
+   id='pay-wealth-'+i;
+   tabs+='<button type="button" class="pay-art-tab" role="tab" id="'+id+'-tab" aria-controls="'+id+'" aria-selected="'+(i===0?'true':'false')+'" data-pay-tab="'+i+'">'+c[4]+'</button>';
+   attrs=' role="tabpanel" id="'+id+'" aria-labelledby="'+id+'-tab" tabindex="0"'+(i?' hidden':'');
+   caption='<strong>'+c[5]+'</strong><span class="pay-art-note">'+c[6]+'</span>';
+  }else{
+   caption='<span class="pay-art-name">'+c[4]+'</span><span class="pay-art-quote">“'+c[5]+'”</span>';
+  }
+  figures+='<figure class="pay-art-scene"'+attrs+'>'+
+   '<img src="'+c[0]+'" width="'+c[1]+'" height="'+c[2]+'" alt="'+c[3]+'" loading="lazy" decoding="async">'+
+   '<figcaption>'+caption+'</figcaption></figure>';
+ }
+ html='<div class="pay-art pay-art-'+key+'">';
+ if(many){
+  html+='<div class="pay-art-label">재물 사주 · 유료 구성 미리보기</div>'+
+   '<div class="pay-art-title">금비와 재물 장부를 펼쳐볼까요?</div>'+
+   '<div class="pay-art-tabs" role="tablist" aria-label="재물 사주 구성">'+tabs+'</div>';
+ }
+ html+=figures;
+ if(many){
+  html+='<div class="pay-art-pos" aria-live="polite" aria-atomic="true">1 / 3</div>'+
+   '<div class="pay-art-included">장부 11칸 · 12개월 흐름 · 심층 리포트 18개 항목</div>';
+ }
+ return html+'</div>';
+}
+
+ globalThis.payArtHtml=payArtHtml;
+
+if(typeof document!=='undefined'&&document.addEventListener){
+ document.addEventListener('click',function(e){
+  var target=e.target;
+  if(!target||!target.closest)return;
+  var tab=target.closest('button[data-pay-tab]');
+  if(!tab)return;
+  var root=tab.closest('.pay-art-wealth');
+  if(!root)return;
+  var tabs=root.querySelectorAll('.pay-art-tab');
+  var panels=root.querySelectorAll('.pay-art-scene');
+  var n=Number(tab.getAttribute('data-pay-tab'));
+  if(!panels[n]||tabs[n]!==tab||tabs.length!==panels.length)return;
+  for(var i=0;i<tabs.length;i++){
+   tabs[i].setAttribute('aria-selected',i===n?'true':'false');
+   panels[i].hidden=i!==n;
+  }
+  var pos=root.querySelector('.pay-art-pos');
+  if(pos)pos.textContent=(n+1)+' / '+tabs.length;
+ });
+}
+
 function payInappHtml(){
   var app=typeof navigator==='undefined'?'':inAppBrowserName();
   return app?'<p class="pay-inapp">'+app+' 안에서 보고 있어요. 구매한 뒤 ‘다시 보기 링크’를 저장해 두면 다른 곳에서도 볼 수 있어요.</p>':'';
@@ -5621,10 +5695,17 @@ function newYearPageHtml(result,data){
  if(!owned){
   var nyLeft=nySplit(free).left,tease=nyLeft[0]!==1?nyLeft[0]||0:0,hn=nyLeft.length>1?nyLeft.length-1:0;
   html+='<p class="ny-bridge">1월은 여기까지예요. '+(tease?'<b>'+tease+'월</b>이 왜 좋은 달인지는 '+tease+'월 편지에 있어요.':!hn?'달마다의 이유는 그 달 편지에 적어 뒀어요.':'<b>남은 좋은 달 '+(hn===2?'두 개':hn+'개')+'</b>의 이유는 그 달 편지에 적어 뒀어요.')+'</p>';
-  html+='<section class="ny-offer" id="ny-offer"><img src="/assets/daon/bundle.webp?v=2" alt="리본으로 묶은 편지 11통" loading="lazy" decoding="async"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p><p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
+  html+='<section class="ny-offer" id="ny-offer"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p>'+
+   '<ul class="pay-outline">'+
+   '<li>한 해의 <strong>연애·돈·일·건강</strong></li>'+
+   '<li>2월부터 12월까지 <strong>달별 편지 11통</strong></li>'+
+   '<li>달마다 잘 맞는 일과 피할 일</li>'+
+   '<li>이달의 한 가지와 마지막 한 해 정리</li></ul>'+
+   '<details class="pay-more"><summary>신년운세 상세 구성</summary>'+
+   '<p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
    nyOfferPeekHtml(free)+
    '<details class="ny-fold ny-all-months"><summary>2~12월 편지 제목</summary><ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul></details>'+
-   payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
+   '</details>'+payArtHtml('ny')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
  }else{
   var nyEnding=paid.ending;if(nyEnding)html+='<section class="ny-year ny-summary"><p class="ny-kicker">한 해 정리</p><h2>올해 달력에 적어 둘 것</h2>'+nyEnding.best.map(function(x){return '<p class="ny-summary-row"><b>'+x.month+'월 · '+esc(x.title)+'</b>'+esc(x.why)+'</p>';}).join('')+'<p class="ny-summary-row is-watch"><b>'+nyEnding.watch.month+'월 · 조심할 달</b>'+esc(nyEnding.watch.why)+'</p><p class="ny-tip"><b>올해 기억할 한 가지</b>'+esc(nyEnding.remember)+'</p></section>';
   html+='<section class="ny-end"><img src="/assets/daon/bye.webp?v=2" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
@@ -5851,9 +5932,17 @@ function ianPageHtml(result,data){
  return html;
 }
 function ianOfferHtml(result,data){
- return '<section class="ian-offer"><span class="sv ian-offer-art"><img src="/assets/scene/ian2.webp?v=2" alt="붉은 병과 푸른 병을 앞에 두고 웃는 이안과 검은 고양이" loading="lazy" decoding="async"></span><h2>여기부터는<br>남들이 모르는 쪽이에요</h2><p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
+ return '<section class="ian-offer"><h2>여기부터는<br>남들이 모르는 쪽이에요</h2><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
+  '<ul class="pay-outline">'+
+  '<li>나도 모르게 반복되는 모습</li>'+
+  '<li>언제 달아오르고 왜 먼저 식는지</li>'+
+  '<li>내가 무너지는 때와 버티는 법</li>'+
+  '<li>끝내 원하는 사람과 잡아야 할 사람</li>'+
+  '<li><strong>사주 요약 카드</strong></li></ul>'+
+  '<details class="pay-more"><summary>남은 이야기 5장</summary>'+
+  '<p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p>'+
   '<ul class="ian-teasers">'+data.teasers.map(function(t){return '<li><b>'+esc(t.title)+'</b><span>'+esc(t.note)+'</span></li>';}).join('')+'</ul>'+
-  payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
+  '</details>'+payArtHtml('ian')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
 }
 function ianCardBlock(){var data=REPORT_READER.data,found=null;((data&&data.paid&&data.paid.sections)||[]).forEach(function(s){s.forEach(function(b){if(b.t==='card')found=b;});});return found;}
 /* 요약 카드 저장 이미지 (1080×1350). 그림은 노출 없는 c13만 쓴다. */
@@ -6271,7 +6360,17 @@ function careerPreviewHtml(concept,result,rows){
 }
 function careerOffer(stage){
  var benefits=['일의 지도 카드와 10가지 일 상황으로 보는 나의 일하는 방식','앞으로 12개월, 달마다 일터 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 커리어 흐름, 길이 크게 열리는 세 해, 서림의 처방전','18개 항목 직업 심층 리포트: 적성과 추천 직무, 이직 판단, 연봉 협상, 번아웃, 커리어 로드맵'];
- return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'"><p class="reader-kicker">직업 사주 · 서림</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">직업 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('career')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">직업 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
+ return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'"><p class="reader-kicker">직업 사주 · 서림</p><h2>직업 사주 전체 풀이</h2><p class="pay-left">직업 심층 풀이 18개 항목이 남아 있어요.</p>'+
+  '<ul class="pay-outline">'+
+  '<li><strong>일의 지도 카드</strong>와 10가지 일 상황</li>'+
+  '<li>앞으로 12개월의 흐름과 달마다 해볼 일</li>'+
+  '<li>10년의 커리어 흐름과 <strong>길이 열리는 세 해</strong></li>'+
+  '<li>적성·이직·연봉 협상과 커리어 로드맵</li></ul>'+
+  '<details class="pay-more"><summary>직업 사주 상세 구성</summary>'+
+  '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+  lockedTocHtml('career')+'</details>'+
+  payArtHtml('career')+payInappHtml()+
+  '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">직업 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function careerStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,strong=result.strength==='strong',who=marriageCallName(result);
@@ -6456,7 +6555,17 @@ function lovePreviewHtml(concept,result,rows){
 }
 function loveOffer(stage){
  var benefits=['마음의 꽃 카드와 10가지 연애 상황으로 보는 나의 연애 방식','앞으로 12개월, 달마다 연인 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 인연 흐름, 꽃 피는 세 해, 해랑의 처방전','18개 항목 연애 심층 리포트: 연인 자리, 궁합, 상황별 대응법, 나 사용설명서, 이별과 회복'];
- return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'"><p class="reader-kicker">연애 사주 · 해랑</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">연애 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('love')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">연애 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
+ return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'"><p class="reader-kicker">연애 사주 · 해랑</p><h2>연애 사주 전체 풀이</h2><p class="pay-left">연애 심층 풀이 18개 항목이 남아 있어요.</p>'+
+  '<ul class="pay-outline">'+
+  '<li><strong>마음의 꽃 카드</strong>와 10가지 연애 상황</li>'+
+  '<li>앞으로 12개월의 흐름과 달마다 해볼 일</li>'+
+  '<li>10년의 인연 흐름과 <strong>꽃피는 세 해</strong></li>'+
+  '<li>궁합과 상황별 대응법, 이별과 회복</li></ul>'+
+  '<details class="pay-more"><summary>연애 사주 상세 구성</summary>'+
+  '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+  lockedTocHtml('love')+'</details>'+
+  payArtHtml('love')+payInappHtml()+
+  '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">연애 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function loveStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,strong=result.strength==='strong',who=marriageCallName(result);
@@ -6835,7 +6944,18 @@ function marriageStoryHtml(story,result,rows,deep){
 }
 function marriageOffer(stage){
  var benefits=['배우자 별 카드와 앞으로 12개월, 달마다 배우자 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년의 큰 그림, 가장 크게 빛나는 세 해','함께 살 때의 모습: 다툼, 돈, 양가 가족, 바로 쓸 대화, 체크리스트','18개 항목 결혼 심층 리포트: 배우자 자리, 궁합, 갈등 대응법, 결혼 준비 로드맵과 함께 나눌 질문'];
- return '<section class="reader-offer marriage-offer" data-gate="'+stage+'"><p class="reader-kicker">결혼 사주 · 월하</p><h2>나머지 풀이는<br>여기서 이어져요</h2><p class="pay-left">결혼 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('marriage')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">결혼 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
+ return '<section class="reader-offer marriage-offer" data-gate="'+stage+'"><p class="reader-kicker">결혼 사주 · 월하</p><h2>결혼 사주 전체 풀이</h2><p class="pay-left">결혼 심층 풀이 18개 항목이 남아 있어요.</p>'+
+  '<ul class="pay-outline">'+
+  '<li><strong>배우자 별 카드</strong>와 앞으로 12개월의 흐름</li>'+
+  '<li>앞으로 10년 중 <strong>가장 빛나는 세 해</strong></li>'+
+  '<li>함께 살 때의 다툼과 돈, 양가 가족 이야기</li>'+
+  '<li>둘이 바로 써 볼 <strong>대화와 체크리스트</strong></li>'+
+  '<li>궁합과 갈등 대응법, <strong>결혼 준비 로드맵</strong></li></ul>'+
+  '<details class="pay-more"><summary>결혼 사주 상세 구성</summary>'+
+  '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+  lockedTocHtml('marriage')+'</details>'+
+  payArtHtml('marriage')+payInappHtml()+
+  '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">결혼 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 /* 결혼 사주 계산 보조: 월별 흐름, 궁합 짝, 십신 묶음 */
 var ZHI_ORDER='子丑寅卯辰巳午未申酉戌亥';
@@ -7014,7 +7134,12 @@ function wealthPreviewHtml(concept,result,rows){
 }
 function wealthOffer(stage){
  var benefits=['재물 장부 카드와 장부 11칸: 수입, 지출, 충동구매, 저축, 가계부, 돈 태도, 빌려주기, 동업, 부업, 큰돈, 10년 흐름','앞으로 12개월, 달마다 돈의 흐름과 그달 해볼 일','3년 안의 흐름, 돈이 들어오는 세 해와 그해 좋은 달, 금비의 영수증(이번 달 할 일)','18개 항목 재물 심층 리포트: 저울, 재물 창고, 10년 흐름, 상황별 대응법, 나에게 맞는 돈 관리 방식'];
- return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>새는 구멍,<br>장부에서 같이 찾아요</h2><p class="pay-left">재물 심층 풀이 18개 항목이 남아 있어요.</p><ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+lockedTocHtml('wealth')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
+ return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>돈이 들어오는 때와<br>어디서 새는지 함께 살펴봐요</h2><p class="pay-left">재물 심층 풀이 18개 항목이 남아 있어요.</p>'+
+  '<details class="pay-more"><summary>재물 사주 상세 구성</summary>'+
+  '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+  lockedTocHtml('wealth')+'</details>'+
+  payArtHtml('wealth')+payInappHtml()+
+  '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function wealthStoryHtml(story,result,rows,deep){
  var stem=result.day.ganKr,card=story.cards[stem]||{},wx=result.dayGanWx,wk=PERSONA_KEY[result.day.ganKr]||result.dayGanWx,pf=wealthProfile(result),who=marriageCallName(result);
@@ -9319,13 +9444,13 @@ function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
   var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=36';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=42';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=43';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=44';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=50';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=51';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
