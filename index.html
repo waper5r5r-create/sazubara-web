@@ -2981,10 +2981,53 @@ document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)r
  if(t.closest('.ci-go'))trackStep('intro_start');
  else if(t.closest('[data-char-go]'))trackStep('home_character');
  else if(t.closest('.home-content-card'))trackStep('result_content');
- else if(t.closest('#birth-flow [data-bf="go"]'))trackStep('birth_done');
- else if(t.closest('[data-open-birth]'))trackStep('birth_start');
- else if(t.closest('.reader-cta button'))trackStep('sticky_buy',trackContentName());
+else if(t.closest('.reader-cta button'))return;
+ else if(t.closest('button.ys-open-paid'))trackStep('buy_click','yeonseo');
+ else if(t.closest('button.jt-open'))trackStep('buy_click','siwoo');
+ else if(t.closest('button.fk-pay'))trackStep('buy_click','fork');
  else if(t.closest('.report-stage-buy'))trackStep('buy_click',trackContentName());
+},true);
+
+function funnelBirthStartOnce(){
+ var started=false;
+ return function(value,content){
+  if(started||!/[0-9]/.test(String(value==null?'':value)))return;
+  started=true;
+  trackStep('birth_start',content);
+ };
+}
+var funnelHomeStart=funnelBirthStartOnce();
+function funnelDateInput(e){
+ var t=e.target;
+ if(!t||!t.closest||!t.matches||e.isComposing)return;
+ if(!t.closest('#birth-flow,#saju-form')||!t.matches('input'))return;
+ if(/^delete/.test(e.inputType||''))return;
+ var field=[t.id,t.name,t.getAttribute('data-bf'),t.getAttribute('autocomplete')].join(' ');
+ if(!/(?:^|[-_ ])(?:yy|yyyy|mm|dd|year|month|day|birth|birthday|bday|date)(?![a-z0-9])/i.test(field))return;
+ funnelHomeStart(e.data==null?t.value:e.data);
+}
+document.addEventListener('input',funnelDateInput,true);
+
+var funnelLastResult=null;
+function funnelObserveResult(content){
+ var before=typeof STATE!=='undefined'&&STATE&&STATE.mySaju;
+ setTimeout(function(){
+  try{
+   var result=typeof STATE!=='undefined'&&STATE&&STATE.mySaju;
+   if(!result||result===before||result===funnelLastResult)return;
+   funnelLastResult=result;
+   trackStep('birth_done',content);
+   if(!content)funnelHomeStart=funnelBirthStartOnce();
+  }catch(e){}
+ },0);
+}
+document.addEventListener('submit',function(e){
+ var form=e.target;
+ if(form&&form.id==='saju-form')funnelObserveResult();
+},true);
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest('#birth-flow [data-bf="go"]'))funnelObserveResult();
 },true);
 
 /* 휴대폰 "뒤로 가기": 열린 창(콘텐츠 화면, 메뉴, 운세 설명, 별첩 책, 풀이자 선택)이 있으면 그 창만 닫고,
@@ -5410,7 +5453,7 @@ function showContentIntro(concept,next){
  trackStep('landing_view',info.slug);
  var close=function(){root.innerHTML='';};
  var q=function(k){return root.querySelector('[data-ci="'+k+'"]');};
- var st={gender:'',lunar:false},started=false;
+var st={gender:'',lunar:false},startBirth=funnelBirthStartOnce();
  function opts(){
   var y=+q('yy').value,mo=+q('mm').value,d=+q('dd').value,t=q('time').value;
   if(q('yy').value.length!==4||y<1900||y>new Date().getFullYear()||!mo||mo>12||!d||d>31)return null;
@@ -5431,13 +5474,21 @@ function showContentIntro(concept,next){
  function refresh(){
   syncBands();
   q('err').textContent='';
-  if(!started){started=true;trackStep('birth_start',info.slug);}
- }
+}
  function digits(el,n){el.value=el.value.replace(/[^0-9]/g,'').slice(0,n);}
+ ['yy','mm','dd'].forEach(function(k){
+  q(k).addEventListener('input',function(e){
+   if(e.isComposing||/^delete/.test(e.inputType||''))return;
+   startBirth(e.data==null?this.value:e.data,info.slug);
+  });
+ });
+ root.querySelector('.ci-form').addEventListener('submit',function(){
+  funnelObserveResult(info.slug);
+ },true);
  q('yy').addEventListener('input',function(){digits(this,4);if(this.value.length===4)q('mm').focus({preventScroll:true});refresh();});
  q('mm').addEventListener('input',function(){digits(this,2);if(this.value.length===1&&+this.value>1)this.value='0'+this.value;if(this.value.length===2)q('dd').focus({preventScroll:true});refresh();});
  q('dd').addEventListener('input',function(){digits(this,2);if(this.value.length===1&&+this.value>3)this.value='0'+this.value;refresh();});
- q('yy').addEventListener('paste',function(e){var t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/[^0-9]/g,'');if(t.length>=8){e.preventDefault();this.value=t.slice(0,4);q('mm').value=t.slice(4,6);q('dd').value=t.slice(6,8);refresh();}});
+q('yy').addEventListener('paste',function(e){var t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/[^0-9]/g,'');if(t.length>=8){e.preventDefault();this.value=t.slice(0,4);q('mm').value=t.slice(4,6);q('dd').value=t.slice(6,8);startBirth(t,info.slug);refresh();}});
  ['name','time','city','leap'].forEach(function(k){q(k).addEventListener(k==='name'?'input':'change',refresh);});
  function pick(box,b){$all('button',box).forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});}
  q('gender').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.gender=b.dataset.val;pick(this,b);refresh();});

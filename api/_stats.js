@@ -28,7 +28,10 @@ module.exports = async (req, res) => {
     const row = { step, content: clip(b.content, 40), ref: clip(b.ref, 40), device_id: clip(b.deviceId, 64) };
     try {
       await sbFetch('/funnel_events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(row) });
-    } catch (e) { /* 기록 실패는 무시한다 */ }
+   } catch (e) {
+      console.error('[stats] funnel_events insert failed');
+      return res.status(503).json({ ok: false });
+    }
     return res.status(200).json({ ok: true });
   }
   if (req.method !== 'GET') return res.status(405).json({ ok: false });
