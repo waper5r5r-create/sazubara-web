@@ -1249,7 +1249,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=61">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=62">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -5537,13 +5537,43 @@ function openContentById(id,stage){
 }
 /* 홈·콘텐츠 탭 상단 배너. 넘기기는 브라우저 스크롤에 맡기고, 가만히 두면 5초마다 다음 장으로 넘어간다. */
 /* 콘텐츠를 골랐는데 아직 사주가 없을 때 먼저 보여 주는 첫 장면. 주소 ?c=love 처럼 바로 들어올 수도 있다. */
+function contentIntroOffer(slug){
+ var e=CONTENTS.filter(function(x){return x.slug===slug;})[0];
+ if(!e||!COVERS[slug])return '';
+ return '무료 '+COVERS[slug].free.replace(/\s*무료$/,'')+' · 전체 '+krwFmt(contentPrice(e.concept||e))+'원';
+}
+function watchContentIntroOffer(){
+ var params=new URLSearchParams(location.search);
+ var slug=params.get('yeonseo')==='1'?'yeonseo':params.get('siwoo')==='1'?'siwoo':params.get('fork')==='1'?'fork':'';
+ if(!slug||params.get('resume')==='1'||typeof MutationObserver==='undefined')return;
+ var selector={yeonseo:'.ys-fx-title .ys-title',siwoo:'.jt-art',fork:'.fk-app .fk-form'}[slug];
+ var observer=new MutationObserver(placeOffer);
+ function placeOffer(){
+  var target=document.querySelector(selector);
+  if(!target)return;
+  var parent=target.parentNode;
+  if(slug==='siwoo'&&parent.textContent.indexOf('사주 보는 헤드헌터')<0)return;
+  observer.disconnect();
+  if(parent.querySelector('.ci-entry-offer'))return;
+  var line=document.createElement('small');
+  line.className='ci-entry-offer';
+  line.textContent=contentIntroOffer(slug);
+  if(slug==='yeonseo')target.appendChild(line);
+  else parent.insertBefore(line,slug==='fork'?target:target.nextSibling);
+ }
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ placeOffer();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchContentIntroOffer);
+else watchContentIntroOffer();
 var CONTENT_INTRO={};
 CONTENTS.forEach(function(e){if(e.intro)CONTENT_INTRO[String(e.id)]={slug:e.slug,list:e.intro};});
 /* 인스타 등에서 ?c=love 로 바로 들어온 사람에게 보이는 랜딩. 첫 화면에서 바로 생일을 넣고, 풀이꾼이 입력에 맞춰 말을 건다. 사주가 없을 때만 보인다. */
 /* 처음 온 분께 생일을 받는 소개 화면이 있는 콘텐츠와 그 목차 */
 var CI_TOC={love:'love',money:'wealth',work:'career',marriage:'marriage',ian:'','2027':''};
 function ciBandOptions(list){return list.map(function(b,i){return '<option value="'+i+'">'+b.name+' · '+b.range+'</option>';}).join('');}
-function contentIntroForm(){
+var CI_GO={marriage:'무료로 내 결혼운 보기',love:'무료로 내 연애운 보기',money:'무료로 내 재물운 보기',work:'무료로 내 직업운 보기',ian:'무료로 내 연애 이야기 2장 읽기','2027':'무료로 한 해 총평과 1월 편지 보기'};
+function contentIntroForm(slug){
  /* 밤 11:30~자정 자시도 고를 수 있게 열세 칸을 모두 보여 줘요(전에는 빠져 있었어요) */
  var bands=ciBandOptions(BIRTH_BANDS);
  var city=$('#f-city')?$('#f-city').innerHTML:'<option>서울</option>';
@@ -5551,11 +5581,12 @@ function contentIntroForm(){
    '<div class="ci-f" role="group" aria-label="생년월일"><div class="ci-head"><span>생년월일</span><div class="ci-cal" data-ci="cal"><button type="button" data-val="solar" class="on" aria-pressed="true">양력</button><button type="button" data-val="lunar" aria-pressed="false">음력</button></div></div>'+
     '<div class="ci-date"><label><input class="y" inputmode="numeric" maxlength="4" data-ci="yy" placeholder="1994" autocomplete="off" aria-label="태어난 해">년</label><label><input inputmode="numeric" maxlength="2" data-ci="mm" placeholder="05" autocomplete="off" aria-label="태어난 달">월</label><label><input inputmode="numeric" maxlength="2" data-ci="dd" placeholder="12" autocomplete="off" aria-label="태어난 날">일</label></div>'+
     '<label class="ci-leap" data-ci="leapRow" hidden><input type="checkbox" data-ci="leap"> 윤달이에요</label></div>'+
+   '<button type="submit" class="rs-buy ci-submit ci-go">'+esc(CI_GO[slug]||'무료로 내 사주 보기')+'</button>'+
+   '<p class="ci-err" data-ci="err" role="alert"></p>'+
    '<label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
    '<div class="ci-f" role="group" aria-label="성별"><span>성별</span><div class="ci-seg" data-ci="gender"><button type="button" data-val="f" aria-pressed="false">여성</button><button type="button" data-val="m" aria-pressed="false">남성</button></div></div>'+
    '<div class="ci-two"><label class="ci-f"><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label class="ci-f"><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="note" data-ci="shiftNote" hidden></p>'+
-   '<p class="ci-err" data-ci="err" role="alert"></p>'+
-   '<button type="submit" class="rs-buy ci-submit">앞부분 무료로 보기</button><p class="note">가입하지 않아도 볼 수 있어요.</p>'+
+   '<p class="note">가입하지 않아도 볼 수 있어요.</p>'+
   '</form>';
 }
 function contentIntroMore(key){
@@ -5575,13 +5606,45 @@ function showContentIntro(concept,next){
  root.innerHTML='<div class="ci cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
   '<div class="ci-top"><span>별첩사주</span><button type="button" class="ci-close" data-close>닫기</button></div><div class="ci-main">'+
   '<div class="cv-art" style="background:'+v.c+'"><img src="'+v.art+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high">'+title+'</div>'+
-  '<div class="ci-body">'+'<h2 class="ci-q">'+v.q+'</h2><p class="note">'+v.free+' · 전체 '+krwFmt(contentPrice(concept))+'원</p>'+
-  contentIntroForm()+
+  '<div class="ci-body"><h2 class="ci-q">'+v.q+'</h2>'+
+  '<p class="ci-offer"><b>무료</b> '+esc(v.free.replace(/\s*무료$/,''))+'</p>'+
+  '<p class="ci-offer"><b>전체</b> '+krwFmt(contentPrice(concept))+'원</p>'+
+  contentIntroForm(info.slug)+
   '<section><h3>이 풀이에서 알 수 있는 것</h3><ul class="ci-list">'+info.list.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></section>'+
   contentIntroMore(CI_TOC[info.slug])+'</div></div></div>';
  trackStep('landing_view',info.slug);
  var close=function(){root.innerHTML='';};
  var q=function(k){return root.querySelector('[data-ci="'+k+'"]');};
+ var ciForm=root.querySelector('.ci-form');
+ function ciMissing(){
+  var name=!q('name').value.trim(),gender=!q('gender').querySelector('[aria-pressed="true"]');
+  if(name&&gender)return '이름을 적고 성별을 골라 주세요.';
+  if(name)return '이름이나 별명을 적어 주세요.';
+  if(gender)return '성별을 골라 주세요.';
+  return '';
+ }
+ var ciPrompt=false;
+ ciForm.addEventListener('submit',function(ev){
+  if(!q('yy').value.trim()||!q('mm').value.trim()||!q('dd').value.trim())return;
+  var msg=ciMissing();
+  if(!msg)return;
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+  ciPrompt=true;
+  q('err').textContent=msg;
+  var field=q('name').value.trim()?q('gender').querySelector('button'):q('name');
+  field.focus({preventScroll:true});
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  q('err').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+ },true);
+ function ciRefreshPrompt(){
+  if(!ciPrompt||!ciForm.isConnected)return;
+  var msg=ciMissing();
+  q('err').textContent=msg;
+  if(!msg)ciPrompt=false;
+ }
+ q('name').addEventListener('input',ciRefreshPrompt);
+ q('gender').addEventListener('click',function(){setTimeout(ciRefreshPrompt,0);});
 var st={gender:'',lunar:false},startBirth=funnelBirthStartOnce();
  function opts(){
   var y=+q('yy').value,mo=+q('mm').value,d=+q('dd').value,t=q('time').value;
