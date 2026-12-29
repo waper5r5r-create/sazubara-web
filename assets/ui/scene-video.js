@@ -11,12 +11,15 @@ function make(box){
  v.muted=true;v.playsInline=true;v.loop=!box.hasAttribute('data-once');v.preload='auto';
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
  v.addEventListener('playing',function(){v.classList.add('is-on');});
+ if(box.hasAttribute('data-next'))v.addEventListener('error',function(){v.remove();box.classList.add('is-next');});
  v.src='/assets/scene/'+box.getAttribute('data-vid')+'.mp4';
  box.appendChild(v);return v;
 }
 /* 그림 두 장: <span class="sv" data-next>는 반쯤 보이면 둘째 그림으로 한 번 밝아진다 */
 var io2=new IntersectionObserver(function(list){list.forEach(function(e){
  clearTimeout(e.target.svNext);if(!e.isIntersecting)return;
+ /* 영상이 있는 칸은 영상이 안 나올 때만 둘째 그림으로 바꾼다 */
+ if(e.target.hasAttribute('data-vid')&&!still())return;
  e.target.svNext=setTimeout(function(){e.target.classList.add('is-next');io2.unobserve(e.target);},still()?0:900);
 });},{threshold:.5});
 var io=new IntersectionObserver(function(list){list.forEach(function(e){

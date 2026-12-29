@@ -273,18 +273,25 @@ function blockHtml(b){
     (b.hold?'<div class="jt-day hold"><b>'+esc(b.hold.md)+'</b><small>미룰 날</small><p>'+esc(b.hold.why)+'</p></div>':'')+'</div>';
   return '';
 }
-/* 결제 뒤 한 번: 닫힌 봉투 그림이 열린 봉투 그림으로 밝아진다. 끝나거나 '건너뛰기'를 누르면 일곱 장이 열린다 */
+/* 결제 뒤 한 번: 학이 봉투를 건드리면 빛이 나오는 영상(8초). 영상이 안 나오면 열린 봉투 그림으로 밝아진다. 끝나거나 '건너뛰기'를 누르면 일곱 장이 열린다 */
 function openScene(done){
   if (reduce){ done(); return; }
   var src=ART+'video/vopen-', fin=false;
-  body.innerHTML='<figure class="jt-art jt-open"><img src="'+src+'first.webp" alt="책상 위 봉투를 내려다보는 시우와 학"><img src="'+src+'last.webp" alt="" aria-hidden="true"></figure>'+
+  body.innerHTML='<figure class="jt-art jt-open"><img src="'+src+'first.webp" alt="책상 위 봉투를 내려다보는 시우와 학"><img src="'+src+'last.webp" alt="" aria-hidden="true"><video muted playsinline preload="auto" tabindex="-1" src="'+ART+'video/vopen2.mp4" aria-hidden="true"></video></figure>'+
     '<div class="jt-say"><span class="who">시우</span><p>'+(S.name?esc(S.name)+'님, ':'')+'봉투를 열어 볼게요.</p></div>'+
     '<div class="jt-skip"><button type="button" class="jt-btn">건너뛰기</button></div>';
   top();
   var box=body.querySelector('.jt-open'), go=function(){ if(fin) return; fin=true; done(); };
   body.querySelector('.jt-skip button').addEventListener('click', go);
-  setTimeout(function(){ box.classList.add('is-next'); }, 1400);
-  setTimeout(go, 4600);
+  var v=box.querySelector('video'), plain=null, end=null, fell=false;
+  var fall=function(){ if(fell||fin) return; fell=true; clearTimeout(end); v.remove(); box.classList.add('is-next'); setTimeout(go, 3200); };
+  v.muted=true;
+  v.addEventListener('playing', function(){ clearTimeout(plain); v.classList.add('is-on'); if(!end) end=setTimeout(go, 13000); });
+  v.addEventListener('ended', function(){ setTimeout(go, 600); });
+  v.addEventListener('error', fall);
+  plain=setTimeout(fall, 4000);
+  if (navigator.connection&&navigator.connection.saveData) fall();
+  else { var p=v.play(); if(p&&p.catch) p.catch(fall); }
 }
 function render(data, opening){
   if (opening){ openScene(function(){ render(data); }); return; }
