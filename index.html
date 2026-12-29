@@ -1249,7 +1249,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=62">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=63">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2667,7 +2667,7 @@ function showSajuReveal(result,cb){
   try{cb();}finally{ov.classList.add('hide');ov.classList.remove('show');setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},420);}
  }
  ov.addEventListener('click',finish);
- setTimeout(finish,2200);
+ setTimeout(finish,900);
 }
 
 /* 생년월일·태어난 시간 입력: 달력·시계 창 대신
@@ -2842,6 +2842,74 @@ function enhanceBirthTime(time,unknown,onChange){
 /* 생년월일 입력 화면: 생년월일 → 이름과 성별 → 시간 → 궁금한 것을 한 장씩 답해요.
    다 고르면 숨겨 둔 원래 입력칸(#f-name, #f-date, #f-time …)에 값을 채우고 원래 제출 흐름으로 결과를 열어요. */
 var BF_SKIP_REVEAL=false,BF=null;
+/* 키보드가 가린 만큼만 여백을 두고 입력 칸과 다음 단추를 함께 보여 줘요. */
+(function(){
+ var vv=window.visualViewport;
+ if(!vv)return;
+ var selector='.ci-form input:not([type="checkbox"]),.ci-form select,#birth-flow input:not([type="checkbox"]),#birth-flow select,.ys-ask input,.ys-letter textarea,.jt-in';
+ var active=null,box=null,frame=0,oldPadding='',basePadding=0,oldBottom='';
+ function reset(){
+  if(box){
+   box.style.paddingBottom=oldPadding;
+   box.style.bottom=oldBottom;
+  }
+  active=null;box=null;
+ }
+ function update(){
+  frame=0;
+  var el=document.activeElement;
+  if(!el||!el.matches||!el.matches(selector)||!el.isConnected){reset();return;}
+  var chat=el.closest('.ys-chat');
+  if(el!==active){
+   reset();active=el;
+   box=chat||el.closest('.bf-pages');
+   if(!box){
+    var p=el.parentElement;
+    while(p&&p!==document.body){
+     if(/auto|scroll/.test(getComputedStyle(p).overflowY)){box=p;break;}
+     p=p.parentElement;
+    }
+    box=box||document.scrollingElement||document.documentElement;
+   }
+   oldPadding=box.style.paddingBottom;
+   oldBottom=box.style.bottom;
+   basePadding=parseFloat(getComputedStyle(box).paddingBottom)||0;
+  }
+  var top=vv.offsetTop+12,bottom=vv.offsetTop+vv.height-12;
+  var gap=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+  if(chat){
+   var stage=chat.parentElement.getBoundingClientRect();
+   chat.style.bottom=Math.max(0,Math.round(stage.bottom-vv.offsetTop-vv.height))+'px';
+  }else{
+   box.style.paddingBottom=gap?basePadding+gap+'px':oldPadding;
+   if(box!==document.scrollingElement&&box!==document.documentElement){
+    var bounds=box.getBoundingClientRect();
+    top=Math.max(top,bounds.top+12);
+    bottom=Math.min(bottom,bounds.bottom-12);
+   }
+  }
+  var group=el.closest('.bf-page,.ci-form,.ys-ask,.ys-letter,.jt-row');
+  var next=group&&group.querySelector('.bf-btn:not([hidden]),.ci-go,.ys-send,.jt-btn');
+  if(group&&el.matches('[data-bf="name"]')&&!next)next=group.querySelector('.bf-pick');
+  var r=el.getBoundingClientRect(),a=r.top,b=r.bottom;
+  if(next&&next.getClientRects().length){
+   var n=next.getBoundingClientRect();
+   if(Math.max(b,n.bottom)-Math.min(a,n.top)<=bottom-top){
+    a=Math.min(a,n.top);b=Math.max(b,n.bottom);
+   }
+  }
+  var dy=a<top?a-top:b>bottom?b-bottom:0;
+  if(Math.abs(dy)>1)box.scrollTop+=dy;
+ }
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(update);
+ }
+ document.addEventListener('focusin',schedule);
+ document.addEventListener('focusout',schedule);
+ document.addEventListener('input',schedule);
+ vv.addEventListener('resize',schedule);
+ vv.addEventListener('scroll',schedule);
+})();
 function openBirthFlow(prefill,opt){
  if(BF)return;opt=opt||{};
  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2866,7 +2934,7 @@ function openBirthFlow(prefill,opt){
     '<div class="bf-pick" data-bf="gender"><button type="button" data-val="f">여성</button><button type="button" data-val="m">남성</button></div>'+
     '<p class="bf-name-warn" data-bf="nameWarn" role="alert" hidden>풀이에서 부를 이름을 먼저 적어 주세요.</p>'+
     '<div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="who" hidden>다음</button></div></section>'+
-   '<section class="bf-page" data-page="3"><p class="bf-kicker">셋째 장</p><h2 class="bf-q">몇 시쯤 태어났나요?</h2>'+
+   '<section class="bf-page" data-page="3"><p class="bf-kicker">셋째 장</p><h2 class="bf-q">몇 시쯤 태어났나요?</h2><p class="bf-sub">시간을 몰라도 괜찮아요. ‘시간을 몰라요’를 누르면 시간 글자 없이 여섯 글자로 풀어요.</p>'+
     '<div class="bf-dial-wrap"><svg class="bf-dial" viewBox="-150 -150 300 300" role="slider" aria-label="태어난 시간대" tabindex="0"><g class="bf-secs">'+secs+'</g>'+
      '<circle class="bf-rim" r="138"/><circle class="bf-rim" r="96"/><text class="bf-mark" x="0" y="-80">낮 12시</text><text class="bf-mark" x="0" y="80">밤 12시</text><circle class="bf-orb" r="6"/></svg>'+
      '<div class="bf-dial-center"><b data-bf="range">시간을 골라 주세요</b><small data-bf="band">원 위를 누르거나 돌려요</small></div></div><p class="bf-shift-note" data-bf="shiftNote" hidden></p>'+
@@ -5585,7 +5653,7 @@ function contentIntroForm(slug){
    '<p class="ci-err" data-ci="err" role="alert"></p>'+
    '<label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
    '<div class="ci-f" role="group" aria-label="성별"><span>성별</span><div class="ci-seg" data-ci="gender"><button type="button" data-val="f" aria-pressed="false">여성</button><button type="button" data-val="m" aria-pressed="false">남성</button></div></div>'+
-   '<div class="ci-two"><label class="ci-f"><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label class="ci-f"><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="note" data-ci="shiftNote" hidden></p>'+
+   '<div class="ci-two"><label class="ci-f"><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label class="ci-f"><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="note">시간을 몰라도 볼 수 있어요. ‘몰라요’로 두면 시간 글자 없이 여섯 글자로 풀어요.</p><p class="note" data-ci="shiftNote" hidden></p>'+
    '<p class="note">가입하지 않아도 볼 수 있어요.</p>'+
   '</form>';
 }
@@ -9561,8 +9629,8 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=36';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=43';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=37';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=44';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};

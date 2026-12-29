@@ -1263,3 +1263,18 @@ body .pay-art .pay-art-included{
  .ci .ci-q+.ci-offer{margin-top:4px}
  .ci .ci-go{margin-top:8px}
 }
+/* 모바일 입력 칸은 자동 확대 없이 기존 글자 크기를 유지해요. */
+#intro-sheet-root .ci-form select,
+#birth-flow .bf-city select{font-size:16px}
+#intro-sheet-root .ci-form input[data-ci="name"],
+#birth-flow .bf-name,
+#birth-flow .bf-exact input,
+.jt .jt-in{font-size:20px}
+#intro-sheet-root .ci-form .ci-date input,
+#birth-flow .bf-ymd input{font-size:30px}
+#intro-sheet-root .ci-two+.note{margin:-12px 0 16px;word-break:keep-all}
+@media(max-width:390px){
+ #intro-sheet-root .ci-date,#birth-flow .bf-ymd{gap:12px}
+ #intro-sheet-root .ci-two{column-gap:16px}
+ #intro-sheet-root .ci-two select{min-width:0;max-width:100%}
+}

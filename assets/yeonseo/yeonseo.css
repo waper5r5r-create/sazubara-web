@@ -436,3 +436,10 @@ video.ys-v{object-position:100% 100%}
 .ys-fx-fire::after{background:linear-gradient(180deg,#0d0f1400 calc(100% - 330px),#0d0f14d9 calc(100% - 250px),#0d0f14d9 calc(100% - 110px),#0d0f1400 calc(100% - 64px))}
 .ys-fx-cap{bottom:104px}
 .ys-fx:not(.ys-fx-title) .ys-go{bottom:calc(72px + env(safe-area-inset-bottom))}
+.ys-chat.ys-vn .ys-ask .ys-field{font-size:20px}
+.ys-chat.ys-vn .ys-letter textarea{box-sizing:border-box;font-size:16px}
+.ys-chat.ys-vn .ys-ask-hint{word-break:keep-all;overflow-wrap:anywhere}
+@supports(height:100dvh){
+ .ys-chat.ys-vn:focus-within{box-sizing:border-box;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+ .ys-chat.ys-vn:focus-within .ys-input,.ys-chat.ys-vn:focus-within .ys-vn-box{flex-shrink:0}
+}

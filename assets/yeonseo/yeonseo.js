@@ -139,7 +139,7 @@ async function say(lines){
   vnBox.classList.add('in'); vnPrev.textContent=''; vnPrev.classList.remove('show'); vnText.textContent='';
   for (var i=0;i<lines.length;i++){
     var text=await typeLine(lines[i]);
-    if (i<lines.length-1) await hold(Math.max(1500, text.length*60));
+    if (i<lines.length-1) await hold(Math.max(1000, text.length*60));
   }
 }
 /* 내 답: 대사창 위에 장부에 적힌 쪽지처럼 잠깐 떠오른다 */
@@ -184,14 +184,14 @@ function askChoice(list, o){
       if (done) return; done=true;
       b.classList.add('picked'); b.insertAdjacentHTML('beforeend','<i class="ys-seal" aria-hidden="true">緣</i>');
       inputBox.querySelector('.ys-choices').classList.add('chosen');
-      setTimeout(function(){ clearInput(); res(list[+b.dataset.i]); }, reduce?0:520);
+      setTimeout(function(){ clearInput(); res(list[+b.dataset.i]); }, reduce?0:260);
     }); });
   });
 }
 /* 생년월일: 년·월·일 세 칸. 한 칸을 채우면 다음 칸으로 넘어간다. 돌려주는 값은 YYYYMMDD */
 function askDate(q, skip){ return askLine({q:q, ph:'1995.05.20', ok:'이 날이야', mode:'date', hint:'양력 생일로 적어 줘.', skip:skip}); }function timeLabel(h,m){ return (h<12?'오전':'오후')+' '+(h%12||12)+'시'+(m?' '+m+'분':''); }
 async function askTime(){
-  var v=await askLine({q:'내가 태어난 시간은…', ph:'13:30', ok:'이 시간이야', mode:'time', skip:'시간을 몰라'});
+  var v=await askLine({q:'내가 태어난 시간은…', ph:'13:30', ok:'이 시간이야', mode:'time', hint:'시간을 몰라도 돼. ‘시간을 몰라’를 누르면 시간 글자 없이 여섯 글자로 풀어 줄게.', skip:'시간을 몰라'});
   if (!v) return null;
   var h=+v.slice(0,2), m=+v.slice(2);
   return {hour:h, minute:m, label:timeLabel(h,m)+'이야.'};
@@ -347,7 +347,7 @@ async function run(){
     {ratio:'1/1', html:symbolHtml(S.me.day.gan), tilt:true, bubbles:[{type:'box',text:'너는 「'+esc(SYMBOL[S.me.day.gan])+'」 같은 사람이야.',pos:'b'}]}
   ],'그 사람 이야기로');
   scene('F04','');                                                    /* 8 대화: F04 */
-  await say(['이제, 그 사람.','이름이랑 생일을 알면 둘 사이 줄 모양까지 볼 수 있어. 모르면 넘어가도 돼.']);
+  await say(['이제 그 사람 이야기를 해 볼까?']);
   /* 궁합 탭에서 넘어왔으면 그때 넣은 상대를 그대로 쓸지 먼저 묻는다. */
   var pre=eng()&&eng().them?eng().them():null; if (pre&&!validDate(pre.ymd)) pre=null;
   var tg, tb;
@@ -360,6 +360,7 @@ async function run(){
   if (pre){
     S.themName=pre.name||'그 사람'; tg=pre.gender==='m'?'남성':'여성'; tb=pre.ymd;
   } else {
+  await say(['둘 사이의 줄을 보려고 그 사람의 이름과 성별, 생일을 물어볼게. 이름은 별명도 돼. 생일을 모르면 둘 사이의 줄을 그리는 장면만 건너뛰어.']);
   S.themName = await askText('그 사람 이름은…','이름 또는 별명'); me(S.themName+josa(S.themName,'이야.','야.'));
   tg = await askChoice(['남성','여성']); me(tg+josa(tg,'이야.','야.'));
   await say([esc(S.themName)+' 생일은?']);
