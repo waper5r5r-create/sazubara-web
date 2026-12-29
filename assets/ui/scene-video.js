@@ -14,6 +14,11 @@ function make(box){
  v.src='/assets/scene/'+box.getAttribute('data-vid')+'.mp4';
  box.appendChild(v);return v;
 }
+/* 그림 두 장: <span class="sv" data-next>는 반쯤 보이면 둘째 그림으로 한 번 밝아진다 */
+var io2=new IntersectionObserver(function(list){list.forEach(function(e){
+ clearTimeout(e.target.svNext);if(!e.isIntersecting)return;
+ e.target.svNext=setTimeout(function(){e.target.classList.add('is-next');io2.unobserve(e.target);},still()?0:900);
+});},{threshold:.5});
 var io=new IntersectionObserver(function(list){list.forEach(function(e){
  var v=e.target.querySelector('video');
  clearTimeout(e.target.svWait);
@@ -28,6 +33,8 @@ var io=new IntersectionObserver(function(list){list.forEach(function(e){
 function scan(node){
  if(node.nodeType!==1)return;
  if(node.matches('.sv[data-vid]'))io.observe(node);
+ if(node.matches('.sv[data-next]'))io2.observe(node);
+ node.querySelectorAll('.sv[data-next]').forEach(function(b){io2.observe(b);});
  node.querySelectorAll('.sv[data-vid]').forEach(function(b){io.observe(b);});
 }
 scan(document.body);

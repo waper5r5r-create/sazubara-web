@@ -32,7 +32,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=42'],['script','siwoo.js?v=48'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=43'],['script','siwoo.js?v=49'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -1244,12 +1244,12 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/newyear.css?v=17">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=4">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
-<link rel="stylesheet" href="/assets/ui/ian.css?v=11">
+<link rel="stylesheet" href="/assets/ui/ian.css?v=12">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=57">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=58">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1345,7 +1345,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
     <!-- ===================== 탭 4: 이야기(구 리포트, 건별결제) ===================== -->
     <section class="view" id="view-reports" hidden></section>
 
-    <footer class="site-legal"><nav class="sl-links" aria-label="약관과 정책"><a href="/legal.html#terms">이용약관</a><a href="/legal.html#privacy"><b>개인정보처리방침</b></a><a href="/legal.html#refund">환불 정책</a><a href="/legal.html#price">이용 요금</a><a href="/legal.html#business">사업자 정보</a><a href="mailto:ieumlab22@gmail.com?subject=%EA%B2%B0%EC%A0%9C%C2%B7%ED%99%98%EB%B6%88%20%EB%AC%B8%EC%9D%98">결제·환불 문의</a></nav><p class="sl-biz"><span>이음랩(IEUM LAB)</span><span>대표 정계준</span><span>사업자등록번호 195-50-01151</span><span>주소 경기도 시흥시 신흥마을2길 10, 301호</span><span>고객 문의 010-5440-0335</span><span>ieumlab22@gmail.com</span></p><p class="sl-note">사주 풀이는 참고용 콘텐츠예요.</p><p class="sl-note sl-ai">일부 그림과 영상은 AI로 만들었어요.</p></footer>
+    <footer class="site-legal"><nav class="sl-links" aria-label="약관과 정책"><a href="/legal.html#terms">이용약관</a><a href="/legal.html#privacy"><b>개인정보처리방침</b></a><a href="/legal.html#refund">환불 정책</a><a href="/legal.html#price">이용 요금</a><a href="/legal.html#business">사업자 정보</a><a href="mailto:ieumlab22@gmail.com?subject=%EA%B2%B0%EC%A0%9C%C2%B7%ED%99%98%EB%B6%88%20%EB%AC%B8%EC%9D%98">결제·환불 문의</a></nav><p class="sl-biz"><span>이음랩(IEUM LAB)</span><span>대표 정계준</span><span>사업자등록번호 195-50-01151</span><span>주소 경기도 시흥시 신흥마을2길 10, 301호</span><span>고객 문의 010-5440-0335</span><span>ieumlab22@gmail.com</span></p><p class="sl-note">사주 풀이는 참고용 콘텐츠예요.</p></footer>
   </main>
 
   <nav class="tabs-bar" aria-label="주요 메뉴">
@@ -5729,7 +5729,7 @@ function nyEntryConfig(name){
 }
 function ianEntryConfig(name){
  var who=name?name+'님':'';
- return {key:'se-ian',next:'/assets/scene/ian1.webp',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
+ return {key:'se-ian',next:'/assets/scene/iandoor.webp',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
   shots:[{src:'/assets/ian/w-alley.webp?v=2',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp?v=2',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
   faces:[{src:'/assets/ian/f-side.webp?v=2',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp?v=2',pos:'45% 40%'}],
   lines:[(who?'왔네요, '+who+'. ':'왔네요. ')+'비 맞기 전에 들어와요.','향을 맡아 보면 알아요. 당신 사주가 어떤 향인지.'],
@@ -5790,9 +5790,8 @@ function ianBlockHtml(b,result){
 }
 function ianPageHtml(result,data){
  var owned=!!(data.access&&data.access.story&&data.paid),free=data.free;
- var door=free.intro.filter(function(b){return b.t==='door';})[0];
  var html=free.intro.filter(function(b){return b.t!=='door';}).map(function(b){return ianBlockHtml(b,result);}).join('')+
-  '<figure class="ian-cut"><span class="sv" data-vid="ian1"><img src="/assets/scene/ian1.webp" alt="'+esc(door.alt)+'" decoding="async"></span><button type="button" class="ian-door" data-ian-door>문 열기</button></figure>';
+  '<figure class="ian-cut"><span class="ian-doorway"><img src="/assets/scene/iandoor.webp" alt="밤 골목의 닫힌 나무문과 그 앞에 앉은 검은 고양이" decoding="async"><img class="scene-next" src="/assets/scene/iandoor-open.webp" alt="" aria-hidden="true" decoding="async"></span><button type="button" class="ian-door" data-ian-door>문 열기</button></figure>';
  var sections=free.sections.slice();
  if(owned){sections[sections.length-1]=sections[sections.length-1].concat([data.paid.gate]);sections=sections.concat(data.paid.sections);}
  html+=sections.map(function(blocks,i){return '<div class="ian-sec" data-ian-sec="'+i+'" hidden>'+blocks.map(function(b){return ianBlockHtml(b,result);}).join('')+
@@ -5852,7 +5851,16 @@ function wireIan(root,concept,justPaid){
  }
  watch(root);
  var door=$('[data-ian-door]',root);
- if(door)door.addEventListener('click',function(){door.hidden=true;openSec(0,true);ianSaveProgress(Math.max(ianLoadProgress(),1));});
+ /* 문 열기: 닫힌 문 그림이 열린 문 그림으로 밝아진 뒤 이야기로 넘어간다. 움직임 줄이기를 켰으면 바로 넘어간다. */
+ if(door){
+  var way=$('.ian-doorway',root),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,opened=false;
+  var enter=function(){if(opened)return;opened=true;if(!door.isConnected)return;door.hidden=true;openSec(0,true);ianSaveProgress(Math.max(ianLoadProgress(),1));};
+  door.addEventListener('click',function(){
+   way.classList.add('is-next');if(still)return enter();
+   door.disabled=true;door.textContent='문이 열려요';setTimeout(enter,1500);
+  });
+  if(ianLoadProgress())way.classList.add('is-next');
+ }
  $all('[data-ian-hold]',root).forEach(function(box){
   var strip=box.querySelector('.ian-strip'),timer=null,sec=box.closest('[data-ian-sec]'),next=Number(sec.dataset.ianSec)+1;
   function done(){
@@ -6747,7 +6755,7 @@ function nearDeepYearHtml(t,deep,result,r,rows){
 function nearTeaseHtml(t,result){var c=NEAR_CFG[t];if(!c)return '';var ms=nearMonthsFor(t,result),f=ms[0],l=ms[ms.length-1];return c.say('serious','<p>더 가까운 이야기도 있어요. '+f.year+'년 '+f.month+'월부터 '+l.year+'년 '+l.month+'월까지, 앞으로 12개월 중 '+c.what+'을 골랐어요.</p><div class="marriage-locked-years" aria-hidden="true"><span>??월</span><span>??월</span><span>??월</span></div><p class="hint">달마다 '+c.name+'에 닿는 기운과 그달 해볼 일까지 이어서 읽어 드려요.</p>');}
 function marriageStoryHtml(story,result,rows,deep){
  var zhi=result.day.zhiKr,card=story.spouseCards[zhi]||{},dg=currentDaeunGroup(result),who=marriageCallName(result);
- var html='<section class="wolha-talk thread-talk">'+wolhaScene('thread-end','담장을 따라 이어진 붉은 실 옆에서 돌아보는 월하')+
+ var html='<section class="wolha-talk thread-talk">'+'<figure class="wolha-scene"><span class="sv is-tall" data-next><img src="/assets/scene/wedend-first.webp" alt="기와 담장 위 원앙 한 쌍과 붉은 실, 그 뒤에서 고개를 드는 월하" loading="lazy" decoding="async"><img class="scene-next" src="/assets/scene/wedend.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></figure>'+
   wolhaSay('smile','<p>그럼 시작할게요. 먼저 '+who+'과 잘 맞는 배우자부터요.</p>')+
   '<section class="spouse-card">'+spouseArtHtml(zhi)+'<p class="reader-kicker">배우자 별 카드</p><h2>'+esc(card.star||'')+'</h2><h3>잘 맞는 사람</h3><p>'+esc(card.who||'')+'</p><h3>만나기 쉬운 자리</h3><p>'+esc(card.meet||'')+'</p><h3>오래가는 비결</h3><p>'+esc(card.keep||'')+'</p>'+(function(){var ss=palaceSSOf(result),pl=story.palace&&story.palace[ss];return pl?'<h3>배우자 자리에 앉은 기운 · '+esc(pl.title)+'</h3><p>'+esc(pl[isFemale(result)?'f':'m'])+'</p>':'';})()+'</section>'+
   marriageNearHtml(story,deep,result,rows)+
@@ -9255,8 +9263,8 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
-  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=42';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=48';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=43';document.head.appendChild(jtCss);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=49';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
@@ -9276,6 +9284,6 @@ if (document.readyState==='loading'){
 
 
 <script src="/assets/ui/pc-toc.js?v=1" async></script>
-<script src="/assets/ui/scene-video.js?v=2" defer></script>
+<script src="/assets/ui/scene-video.js?v=3" defer></script>
 </body>
 </html>
