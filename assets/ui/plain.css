@@ -1184,7 +1184,7 @@ body .pay-art .pay-art-tabs>button[aria-selected="true"]::after{
  background:#d9bc8d;
 }
 body .pay-art-wealth .pay-art-scene>img{
- height:clamp(210px,61vw,240px);
+ height:clamp(200px,56vw,224px);
 }
 body .pay-art-wealth figcaption>strong{
  display:block;
