@@ -109,7 +109,7 @@ function mount(){
   root.querySelector('.ys-x').addEventListener('click',function(){ root.remove(); document.body.style.overflow=''; var e=eng(); if(e&&e.home) e.home(); });
 }
 /* 장면 바꾸기: crop = 기준 그림을 어디까지 당겨 볼지(full/face/hand/low), mood = 밝기·색 */
-var ART_V='?v=4';
+var ART_V='?v=5';
 function artUrl(id){ return 'url(/assets/yeonseo/'+id+'.webp'+ART_V+'), url(/assets/yeonseo/hero.webp'+ART_V+')'; }
 /* 장면 바꾸기: id = 그림 번호(F01…). 그림이 아직 없으면 기준 그림이 대신 보인다. */
 /* 연출 배경도 표지와 같은 그림체의 정지 그림이다. 옛 그림체 영상(video/)은 쓰지 않는다. */
