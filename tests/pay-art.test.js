@@ -49,7 +49,7 @@ test('공통 결제 함수의 전역 등록과 실제 페이지 초기화',()=>{
 const expected={
  marriage:{title:'결혼 사주',price:7900,files:[['marriage/scenes/detail-talk.webp',1200,800]]},
  wealth:{title:'재물 사주',price:7900,files:[['wealth/scenes/ledger-open.webp',960,1200],['wealth/scenes/receipt.webp',960,960],['wealth/scenes/timeline.webp',960,1200]]},
- love:{title:'연애 사주',price:7900,files:[['love/scenes/prescription.webp',900,900]]},
+ love:{title:'연애 사주',price:7900,files:[['love/scenes/greeting.webp',1200,800]]},
  career:{title:'직업 사주',price:7900,files:[['career/scenes/compass-gift.webp',1200,800]]},
  ny:{title:'2027 신년운세',price:4900,files:[['daon/bundle.webp',900,1200]]},
  yeonseo:{title:'여우의 인연 장부',price:9900,files:[['yeonseo/hero.webp',1053,1404]]},

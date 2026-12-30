@@ -2521,7 +2521,7 @@ function payArtHtml(key){
   siwoo:['/assets/siwoo/S4.webp',785,982,'추천서가 든 봉투를 내미는 시우','시우','서류를 내고 면접을 보기 좋은 날도<br>봉투 안에 적어 두었어요.'],
   fork:['/assets/fork/first.webp',1080,1440,'등불을 들고 서 있는 갈림길 안내자','갈림길 안내자','두 길에서 무엇을 얻고<br>무엇을 치르는지 같이 살펴봐요.'],
   ian:['/assets/scene/ian2.webp',960,1280,'두 병을 앞에 두고 검은 고양이와 함께 있는 이안','이안','내가 정말 원하는 사람은 누구인지<br>같이 얘기해 볼까요?'],
-  love:['/assets/love/scenes/prescription.webp?v=2',900,900,'꽃집에서 편지를 앞에 두고 웃는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
+  love:['/assets/love/scenes/greeting.webp?v=2',1200,800,'꽃집에서 활짝 웃으며 맞이하는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
   career:['/assets/career/scenes/compass-gift.webp?v=3',1200,800,'거북이와 함께 나침반을 보여 주는 서림','서림','어떤 일이 잘 맞는지,<br>언제 길이 열리는지 짚어 볼게요.']
  };
  var many=key==='wealth',cards,html='',tabs='',figures='',i,c,id,attrs,caption;
@@ -2629,7 +2629,11 @@ function revealLift(ov){
   function off(){ov.classList.remove('now');ov.classList.add('hide');ov.classList.remove('show');setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},420);}
   /* 연서·시우·갈림길은 다른 주소로 넘어간다. 넘어갈 때까지 덮어 두고, 못 넘어가면 4초 뒤에 걷는다. */
   if(/ now/.test(ov.className)&&!$('#report-page-root')){window.addEventListener('pagehide',off,{once:true});setTimeout(off,4000);return;}
-  off();
+  /* 콘텐츠 첫 그림이 준비된 뒤에 걷는다. 느리면 1.2초까지만 기다린다. */
+  var art=/ now/.test(ov.className)&&$('#report-page-root img');
+  if(!art||art.complete){off();return;}
+  var lifted=false,once=function(){if(!lifted){lifted=true;off();}};
+  art.addEventListener('load',once);art.addEventListener('error',once);setTimeout(once,1200);
 }
 function showReveal(text, sub, cb){
   var ov = document.createElement('div');
