@@ -32,7 +32,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=50'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=51'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -9688,7 +9688,7 @@ if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
   var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=7';s.async=false;document.head.appendChild(s);});
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=8';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
