@@ -233,7 +233,7 @@ function showPay(){
   /* 봉투가 열리기 직전까지 3초만 보여 준다. 결제하면 openScene에서 끝까지 이어진다 */
   var art=body&&body.querySelector&&body.querySelector('.jt-art');
   if(art) art.innerHTML='<span class="sv" data-vid="jttease" data-once><img src="'+ART+'video/vopen-first.webp" alt="책상 위 봉투를 내려다보는 시우와 학"></span>';
-  box.innerHTML='<div class="jt-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('siwoo'):'')+'<p>봉투 안 이야기 7장이 남아 있어요</p>'+
+  box.innerHTML='<div class="jt-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('siwoo'):'')+'<p>추천서 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
     '<li>추천 대상자와 지원 동기</li>'+
     '<li><strong>추천 시기</strong>와 서류·면접·연락하기 좋은 날</li>'+

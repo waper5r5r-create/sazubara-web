@@ -433,7 +433,7 @@ function showResult(P, D){
     '<div class="ys-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+'<p>여우의 인연 장부 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
     '<li>그 사람의 지금 마음과 멀어진 이유</li>'+
-    '<li><strong>연락해도 되는 날 3개</strong>와 첫 문장</li>'+
+    '<li><strong>연락해도 되는 날 3개</strong>'+(first?'(본 날 포함)':'')+'와 첫 문장</li>'+
     '<li>다시 만난 뒤 석 달과 앞으로 1년의 흐름</li>'+
     '<li>마음을 정리할 때와 다음 인연</li>'+
     '<li><strong>여우의 부적 1장</strong></li></ul>'+

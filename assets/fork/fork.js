@@ -52,13 +52,12 @@ function lock(f, opt){
   opt=opt||{};
   var n=f.concerns.length, mine=f.concerns.filter(function(c){ return c.id===f.concern; })[0]||f.concerns[0];
   return '<div class="fk-wrap">'+
-    '<div class="fk-card">'+(globalThis.payArtHtml?globalThis.payArtHtml('fork'):'')+'<span class="fk-kicker">'+esc(mine.label)+'</span><h2>갈림길 '+n+'개의 전체 풀이가 남아 있어요</h2>'+
+    '<div class="fk-card">'+(globalThis.payArtHtml?globalThis.payArtHtml('fork'):'')+'<span class="fk-kicker">'+esc(mine.label)+'</span><h2>2027년에는 어느 쪽에<br>힘이 더 실릴까요?</h2><p class="fk-left">고민 '+n+'개의 전체 풀이가 남아 있어요.</p>'+
     '<ul class="pay-outline">'+
     '<li><strong>고민 '+n+'개</strong>와 지금 마음이 움직이는 이유</li>'+
-    '<li>두 갈래에서 얻는 것과 치르는 것</li>'+
     '<li>2027년에 기운이 더 실리는 쪽과 이유</li>'+
     '<li>결정하기 전에 던질 질문과 확인할 것</li>'+
-    (f.month?'<li>나머지 고민 '+(n-1)+'개도 <strong>정하기 좋은 달</strong>과 이유까지</li>':'')+'</ul>'+
+    '<li>나머지 고민 '+(n-1)+'개의 두 갈래 풀이'+(f.month?'와 <strong>정하기 좋은 달</strong>':'')+'</li>'+'</ul>'+
     '<details class="pay-more"><summary>갈림길 상세 구성</summary><ul class="fk-list">'+
       '<li><b>고민 '+n+'개</b><span>고른 고민 하나만이 아니라 갈림길 '+n+'개를 모두 풀어 드려요.</span></li>'+
       '<li><b>지금 마음</b><span>태어난 날의 글자로 왜 지금 이 고민이 커졌는지 짚어 드려요.</span></li>'+

@@ -1409,3 +1409,4 @@ body .jt .jt-locked{padding-bottom:0}
 .is-plain .marriage-offer:has(.pay-art)>.offer-answer{margin:12px 0 0!important;padding:0 0 12px!important}
 .is-plain .marriage-offer:has(.pay-art)>.pay-left{margin:12px 0 0!important}
 .is-plain .marriage-offer:has(.pay-art)>.pay-outline{margin:8px 0 14px!important}
+body .fk-card .fk-left{margin:6px 0 0;color:var(--p-dim);font:400 15px/1.6 var(--p-ui)}

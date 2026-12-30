@@ -2519,7 +2519,7 @@ function payArtHtml(key){
   ny:['/assets/daon/bundle.webp',900,1200,'리본으로 묶은 편지를 들고 웃는 다온','다온','남은 열한 달의 편지도<br>한 통씩 열어 볼까요?'],
   yeonseo:['/assets/yeonseo/hero.webp',1053,1404,'여우와 함께 붉은 장부를 안고 있는 연서','연서','두 사람의 마음이 어떻게 흘러왔는지<br>같이 읽어 볼까?'],
   siwoo:['/assets/siwoo/E2.webp?v=2',900,1600,'좋은 날에 동그라미를 친 달력을 보여 주는 시우','시우','서류를 내고 면접을 보기 좋은 날,<br>달력에 동그라미를 쳐 두었어요.'],
-  fork:['/assets/fork/pay-wide.webp',1200,800,'등불을 들고 언덕 위 사슴을 돌아보는 갈림길 안내자','갈림길 안내자','두 길에서 얻는 것과 치르는 것을<br>같이 살펴봐요.'],
+  fork:['/assets/fork/pay-wide.webp',1200,800,'등불을 들고 언덕 위 사슴을 돌아보는 갈림길 안내자','갈림길 안내자','결정하기 전에 확인할 것까지<br>같이 살펴봐요.'],
   ian:['/assets/scene/ian-pay-wide.webp',1200,800,'빨간 향수병과 파란 향수병을 앞에 두고 검은 고양이와 함께 있는 이안','이안','내가 정말 원하는 사람은 누구인지<br>같이 얘기해 볼까요?'],
   love:['/assets/love/scenes/greeting.webp?v=2',1200,800,'꽃집에서 활짝 웃으며 맞이하는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
   career:['/assets/career/scenes/compass-gift.webp?v=3',1200,800,'거북이와 함께 나침반을 보여 주는 서림','서림','어떤 일이 잘 맞는지,<br>언제 길이 열리는지 짚어 볼게요.']
@@ -5523,7 +5523,7 @@ document.addEventListener('scroll',function(e){
  var gate=root.querySelector('.reader-offer,.story-gate,#ny-offer,.ian-offer'),bar=root.querySelector('.reader-cta');
  if(!gate){if(bar)bar.remove();return;}
  var my=STATE.mySaju||{},who=my.name?esc(my.name)+'님의':'내';
- if(!gate.dataset.hooked&&(root.textContent.indexOf('??월')>-1||root.textContent.indexOf('????년')>-1)){gate.dataset.hooked='1';var h=gate.querySelector('h2');if(h){var hw=hiddenMonthWord(root);h.innerHTML=root.textContent.indexOf('??월')>-1?who+' 가까운 좋은 달 '+(hw||'세')+' 개가<br>아직 가려져 있어요':who+' 좋은 해 두 개가<br>아직 가려져 있어요';h.classList.add('gate-hook-h');}}
+ if(!gate.dataset.hooked&&(root.textContent.indexOf('??월')>-1||root.textContent.indexOf('????년')>-1)){gate.dataset.hooked='1';var h=gate.querySelector('h2');if(h){var hw=hiddenMonthWord(root);var kq=[['love','인연이 가까워지는 달은'],['marriage','배우자감을 만나기 좋은 달은'],['wealth','돈이 잘 붙는 달은'],['career','일할 기회가 열리는 달은']].filter(function(k){return gate.querySelector('.pay-art-'+k[0]);})[0];h.innerHTML=kq&&root.textContent.indexOf('??월')>-1?kq[1]+'<br>언제일까요?':root.textContent.indexOf('??월')>-1?who+' 남은 좋은 달 '+(hw||'세')+' 개가<br>아직 가려져 있어요':who+' 좋은 해 두 개가<br>아직 가려져 있어요';h.classList.add('gate-hook-h');}}
  /* 첫 번째 무료 답이 화면 위로 지나간 뒤 나타나고, 본문 속 결제 버튼이 보이는 동안에는 숨는다 */
  var answer=root.querySelector('.love-letter,.route-stop,.ledger-row')||root.querySelector('.free-chapter,.ny-year'),passed=answer?answer.getBoundingClientRect().bottom<56:root.scrollTop>420;
  var buying=$all('.report-stage-buy',gate).some(function(b){var r=b.getBoundingClientRect();return r.height>0&&r.bottom>56&&r.top<window.innerHeight;});
@@ -6784,7 +6784,7 @@ function loveOffer(stage){
   '<ul class="pay-outline">'+
   '<li>연애할 때 자주 겪는 상황별 대처법</li>'+
   '<li>달마다 해볼 일과 앞으로 10년의 인연 흐름</li>'+
-  '<li>궁합과 상황별 대응법, 이별과 회복</li></ul>'+
+  '<li>궁합과 나 사용설명서, 이별과 회복</li></ul>'+
   '<details class="pay-more"><summary>연애 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('love')+'</details>'+
@@ -7204,8 +7204,7 @@ function marriageOffer(stage,result,rows){
   '<ul class="pay-outline">'+
   '<li>달마다 해볼 일과 앞으로 10년의 흐름</li>'+
   '<li>함께 살 때의 다툼과 돈, 양가 가족 이야기</li>'+
-  '<li>둘이 바로 써 볼 <strong>대화와 체크리스트</strong></li>'+
-  '<li>궁합과 갈등 대응법, <strong>결혼 준비 로드맵</strong></li></ul>'+
+  '<li><strong>대화와 체크리스트</strong>, 결혼 준비 로드맵</li></ul>'+
   '<details class="pay-more"><summary>결혼 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('marriage')+'</details>'+
@@ -9711,13 +9710,13 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=44';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=52';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=53';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
   var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=9';s.async=false;document.head.appendChild(s);});
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=10';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
