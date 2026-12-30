@@ -1343,13 +1343,20 @@ body .pay-art .pay-art-included{
 .fk .fk-btn,.jt .jt-btn,.inv-go,.ys-open-paid,.pr-submit,#birth-flow .bf-btn,.ci .ci-submit,.report-page.is-plain .report-stage-buy{width:100%!important;margin-left:0!important;margin-right:0!important}
 .ian-page .ian-door{width:calc(100% - 40px);margin:16px 20px 0}
 /* 받는 것 → 큰 가격 → 단추 */
-body .pay-price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:20px 0 16px!important;padding:0!important;color:var(--p-ink)}
+body .pay-price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:20px 0 16px!important;padding:0!important;color:var(--p-ink)!important}
 body .pay-price span{font:400 16px/1.5 var(--p-ui)}
 body .pay-price b{flex:none;font:700 32px/1.2 var(--p-title);letter-spacing:-.045em}
 /* 그림 아래 80px을 배경에 녹인다 */
 .wolha-scene:not(.love-letter *)>:is(img,.sv),.ny-scene>img,.topic-hero.is-love>.sv,.ian-page .ian-doorway,.home:not(.is-invite) .home-art img,.jt-art>.sv{-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}
-body .pay-art:not(.pay-art-wealth) .pay-art-scene{width:auto;margin:0 -20px}
-body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent),linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 56px),transparent),linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);mask-composite:intersect}
+/* 결제 앞 그림: 가로 그림은 통째로, 세로 그림은 얼굴부터 보이게 화면 폭으로 */
+body .pay-art:not(.pay-art-wealth){padding:0 0 12px}
+body .pay-art .pay-art-name,body .pay-art .pay-art-label{color:var(--p-dim,#cebc9e)}
+body .pay-art .pay-art-quote{line-height:1.5}
+body .pay-art:not(.pay-art-wealth) .pay-art-scene{width:auto;max-width:480px;margin:0 -20px}
+body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),transparent);mask-image:linear-gradient(#000 calc(100% - 64px),transparent)}
+body .pay-art:is(.pay-art-ny,.pay-art-fork,.pay-art-ian,.pay-art-yeonseo,.pay-art-siwoo) .pay-art-scene>img{aspect-ratio:4/3}
+body .pay-art.pay-art-siwoo .pay-art-scene>img{aspect-ratio:12/11;object-position:50% 46%;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+@media (min-width:600px){body .pay-art:not(.pay-art-wealth) .pay-art-scene{margin:0 auto}}
 .jt-art>.sv{position:absolute;inset:0;aspect-ratio:auto}
 /* 내 결과의 핵심값 */
 #report-page-root .free-key{display:flex;flex-wrap:wrap;gap:20px 36px;margin:28px 0 0}

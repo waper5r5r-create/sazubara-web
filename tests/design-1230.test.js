@@ -21,3 +21,7 @@ test('무료로 보는 결혼·이직 영상 파일이 있어요',()=>{
  for(const [src,vid] of [[html,'wedtease'],[read('assets/siwoo/siwoo.js'),'jttease']]){assert.ok(src.includes('data-vid=\\"'+vid)||src.includes('data-vid="'+vid));assert.ok(fs.statSync(root+'/assets/scene/'+vid+'.mp4').size>1e5);}
 });
 test('여우 장부는 밝은 화면에서도 밝은 글씨를 써요',()=>assert.match(css,/\.ys\{--p-ink:#ece8df/));
+test('결제 앞 그림은 얼굴이 있는 위쪽을 남기고 가로 그림은 통째로 보여 준다',()=>{
+ assert.match(css,/:not\(\.pay-art-wealth\) \.pay-art-scene>img\{height:auto;max-height:none;aspect-ratio:3\/2;object-fit:cover;object-position:50% 0;/);
+ assert.match(css,/pay-art-siwoo \.pay-art-scene>img\{aspect-ratio:12\/11;object-position:50% 46%/);
+});

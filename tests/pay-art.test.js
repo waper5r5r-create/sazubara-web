@@ -53,7 +53,7 @@ const expected={
  career:{title:'직업 사주',price:7900,files:[['career/scenes/compass-gift.webp',1200,800]]},
  ny:{title:'2027 신년운세',price:4900,files:[['daon/bundle.webp',900,1200]]},
  yeonseo:{title:'여우의 인연 장부',price:9900,files:[['yeonseo/hero.webp',1053,1404]]},
- siwoo:{title:'이직·합격 타이밍',price:7900,files:[['siwoo/S4.webp',785,982]]},
+ siwoo:{title:'이직·합격 타이밍',price:7900,files:[['siwoo/E2.webp',900,1600]]},
  fork:{title:'2027 갈림길',price:4900,files:[['fork/first.webp',1080,1440]]},
  ian:{title:'이안의 비밀',price:7900,files:[['scene/ian2.webp',960,1280]]}
 };

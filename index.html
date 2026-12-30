@@ -32,7 +32,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=51'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=52'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -1250,7 +1250,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=67">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=68">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2518,7 +2518,7 @@ function payArtHtml(key){
   marriage:['/assets/marriage/scenes/detail-talk.webp',1200,800,'창가에서 원앙 두 마리와 함께 웃는 월하','월하','둘이 함께 살면 어떤 모습일까요?<br>돈 이야기부터 다툰 뒤의 대화까지<br>같이 들여다봐요.'],
   ny:['/assets/daon/bundle.webp',900,1200,'리본으로 묶은 편지를 들고 웃는 다온','다온','남은 열한 달의 편지도<br>한 통씩 열어 볼까요?'],
   yeonseo:['/assets/yeonseo/hero.webp',1053,1404,'여우와 함께 붉은 장부를 안고 있는 연서','연서','두 사람의 마음이 어떻게 흘러왔는지<br>같이 읽어 볼까요?'],
-  siwoo:['/assets/siwoo/S4.webp',785,982,'추천서가 든 봉투를 내미는 시우','시우','서류를 내고 면접을 보기 좋은 날도<br>봉투 안에 적어 두었어요.'],
+  siwoo:['/assets/siwoo/E2.webp?v=2',900,1600,'좋은 날에 동그라미를 친 달력을 보여 주는 시우','시우','서류를 내고 면접을 보기 좋은 날도<br>봉투 안에 적어 두었어요.'],
   fork:['/assets/fork/first.webp',1080,1440,'등불을 들고 서 있는 갈림길 안내자','갈림길 안내자','두 길에서 무엇을 얻고<br>무엇을 치르는지 같이 살펴봐요.'],
   ian:['/assets/scene/ian2.webp',960,1280,'두 병을 앞에 두고 검은 고양이와 함께 있는 이안','이안','내가 정말 원하는 사람은 누구인지<br>같이 얘기해 볼까요?'],
   love:['/assets/love/scenes/greeting.webp?v=2',1200,800,'꽃집에서 활짝 웃으며 맞이하는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
