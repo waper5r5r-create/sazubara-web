@@ -108,6 +108,12 @@ test('키보드가 가릴 때만 움직이고 포커스가 빠지면 여백을 �
  assert.equal(box.scrollTop,102);
  vv.height=800;vvEvents.resize();flush();
  assert.equal(box.style.paddingBottom,'');
+ box.scrollTop=0;button.getBoundingClientRect=function(){return {top:830,bottom:890};};vvEvents.resize();flush();
+ assert.equal(box.scrollTop,0,'키보드가 없으면 자동 포커스로 화면을 밀지 않는다');
+ button.getBoundingClientRect=function(){return {top:470-box.scrollTop,bottom:530-box.scrollTop};};
+ ctx.window.innerHeight=440;vv.height=440;vvEvents.resize();flush();
+ assert.ok(box.scrollTop>0,'화면 자체가 줄어드는 휴대폰에서도 움직인다');
+ ctx.window.innerHeight=800;vv.height=800;box.scrollTop=0;
  doc.activeElement=null;events.focusout();flush();
  assert.equal(box.style.paddingBottom,'');
  assert.doesNotThrow(function(){vm.runInNewContext(src,{window:{}});});

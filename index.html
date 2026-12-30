@@ -2847,7 +2847,7 @@ var BF_SKIP_REVEAL=false,BF=null;
  var vv=window.visualViewport;
  if(!vv)return;
  var selector='.ci-form input:not([type="checkbox"]),.ci-form select,#birth-flow input:not([type="checkbox"]),#birth-flow select,.ys-ask input,.ys-letter textarea,.jt-in';
- var active=null,box=null,frame=0,oldPadding='',basePadding=0,oldBottom='';
+ var active=null,box=null,frame=0,oldPadding='',basePadding=0,oldBottom='',full=window.innerHeight,wide=window.innerWidth;
  function reset(){
   if(box){
    box.style.paddingBottom=oldPadding;
@@ -2899,7 +2899,10 @@ var BF_SKIP_REVEAL=false,BF=null;
    }
   }
   var dy=a<top?a-top:b>bottom?b-bottom:0;
-  if(Math.abs(dy)>1)box.scrollTop+=dy;
+  /* 키보드가 실제로 올라와 화면이 줄었을 때만 움직인다. 처음 열릴 때의 자동 포커스로 그림이 밀리지 않게 한다. */
+  if(window.innerWidth!==wide){wide=window.innerWidth;full=window.innerHeight;}
+  full=Math.max(full,window.innerHeight);
+  if(full-vv.height>120&&Math.abs(dy)>1)box.scrollTop+=dy;
  }
  function schedule(){
   if(!frame)frame=requestAnimationFrame(update);
