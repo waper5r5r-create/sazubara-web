@@ -1183,7 +1183,7 @@ body .pay-art .pay-art-tabs>button[aria-selected="true"]::after{
  background:#d9bc8d;
 }
 body .pay-art-wealth .pay-art-scene>img{
- height:clamp(200px,56vw,224px);
+ height:clamp(200px,64vw,250px);
 }
 body .pay-art-wealth figcaption>strong{
  display:block;
@@ -1353,7 +1353,7 @@ body .pay-art:not(.pay-art-wealth){padding:0 0 12px}
 body .pay-art .pay-art-name,body .pay-art .pay-art-label{color:var(--p-dim,#cebc9e)}
 body .pay-art .pay-art-quote{line-height:1.5}
 body .pay-art:not(.pay-art-wealth) .pay-art-scene{width:auto;max-width:480px;margin:0 -20px}
-body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 64px),transparent);mask-image:linear-gradient(#000 calc(100% - 64px),transparent)}
+body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 52px),transparent);mask-image:linear-gradient(#000 calc(100% - 52px),transparent)}
 body .pay-art:is(.pay-art-ny,.pay-art-fork,.pay-art-ian,.pay-art-yeonseo,.pay-art-siwoo) .pay-art-scene>img{aspect-ratio:4/3}
 body .pay-art.pay-art-siwoo .pay-art-scene>img{aspect-ratio:12/11;object-position:50% 46%;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
 @media (min-width:600px){body .pay-art:not(.pay-art-wealth) .pay-art-scene{margin:0 auto}}
@@ -1395,7 +1395,7 @@ body .pay-art.pay-art-siwoo .pay-art-scene>img{aspect-ratio:12/11;object-positio
 .is-plain .reader-cta button{width:100%!important;margin:0!important}
 .jt-art:has(>.sv){background:none!important}.jt-art>.sv>:is(img,video){object-position:50% 85%}
 /* 결혼: 밤 장면이 본문 배경으로 이어진다 */
-.topic-hero.is-marriage{padding-bottom:64px;background:linear-gradient(#0d0a18 calc(100% - 64px),var(--p-paper))}
+.topic-hero.is-marriage{padding-bottom:64px;background:linear-gradient(#0d0a18 calc(100% - 52px),var(--p-paper))}
 html:not([data-theme="dark"]) .topic-hero.is-marriage{padding-bottom:0;background:none;color:var(--p-ink)}
 html:not([data-theme="dark"]) .is-plain .is-marriage .topic-hero-title{color:var(--p-ink)}
 /* 여우 장부는 늘 밤 화면이라, 밝은 화면으로 보는 사람에게도 밝은 글씨를 쓴다 */
@@ -1404,3 +1404,4 @@ html:not([data-theme="dark"]) .topic-hero.is-marriage .note{color:var(--p-dim)}
 html:not([data-theme="dark"]) .topic-hero.is-marriage .note b{color:var(--p-ink)}
 body .jt .jt-locked>p:not(.pay-price){font-size:22px!important;line-height:1.4!important;text-wrap:balance}
 body .jt .jt-locked{padding-bottom:0}
+@media (max-width:379px){body .ian-offer:has(.pay-art)>h2{font-size:20px;letter-spacing:-.05em}}
