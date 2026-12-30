@@ -15,7 +15,7 @@ test('소개 6개에서 생년월일 바로 다음에 무료 시작 단추가 �
    assert.ok(at>prev,slug+' '+key);
    prev=at;
   }
-  assert.equal((h.match(/type="submit"/g)||[]).length,1,slug);
+  assert.equal((h.match(/type="submit"/g)||[]).length,2,slug);
   assert.equal((h.match(/data-ci="err"/g)||[]).length,1,slug);
   assert.ok(h.includes(p.CI_GO[slug]),slug);
   assert.match(p.CI_GO[slug],/^무료로 /);
@@ -122,4 +122,14 @@ test('모바일 표지는 짧은 화면에서도 날짜와 시작 단추 자리�
   const bottom=48+art+(short?12:16)+Math.ceil((short?22:23)*1.35*2)+(short?4:8)+48+(short?8:12)+44+48+44+(short?8:12)+56;
   assert.ok(bottom<=height,width+'x'+height+' 윤달과 두 줄 질문까지 포함한 단추 하단 '+bottom);
  }
+});
+
+test('입력을 다 채운 자리에도 시작 단추가 하나 더 있다',()=>{
+ const form=html.slice(html.indexOf('function contentIntroForm('),html.indexOf('function contentIntroMore('));
+ assert.equal((form.match(/type="submit"/g)||[]).length,2);
+ assert.ok(form.lastIndexOf('ci-go-last')>form.indexOf('data-ci="city"'));
+});
+test('결과 요약과 이어 보기 글 모양은 콘텐츠 화면에 걸려 있다',()=>{
+ for(const s of ['.free-answer{','.offer-answer>span{'])assert.ok(css.includes('#report-page-root '+s),s);
+ assert.doesNotMatch(css,/#saju-result \.(free-answer|offer-answer)/);
 });
