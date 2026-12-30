@@ -54,7 +54,7 @@ function lock(f, opt){
   return '<div class="fk-wrap">'+
     '<div class="fk-card">'+(globalThis.payArtHtml?globalThis.payArtHtml('fork'):'')+'<span class="fk-kicker">'+esc(mine.label)+'</span><h2>2027년에는 어느 쪽에<br>힘이 더 실릴까요?</h2><p class="fk-left">고민 '+n+'개의 전체 풀이가 남아 있어요.</p>'+
     '<ul class="pay-outline">'+
-    '<li><strong>고민 '+n+'개</strong>와 지금 마음이 움직이는 이유</li>'+
+    '<li>고민마다 지금 마음이 움직이는 이유</li>'+
     '<li>2027년에 기운이 더 실리는 쪽과 이유</li>'+
     '<li>결정하기 전에 던질 질문과 확인할 것</li>'+
     '<li>나머지 고민 '+(n-1)+'개의 두 갈래 풀이'+(f.month?'와 <strong>정하기 좋은 달</strong>':'')+'</li>'+'</ul>'+
