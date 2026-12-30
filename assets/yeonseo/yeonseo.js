@@ -360,7 +360,7 @@ async function run(){
   if (pre){
     S.themName=pre.name||'그 사람'; tg=pre.gender==='m'?'남성':'여성'; tb=pre.ymd;
   } else {
-  await say(['둘 사이의 줄을 보려고 그 사람의 이름과 성별, 생일을 물어볼게. 이름은 별명도 돼. 생일을 모르면 둘 사이의 줄을 그리는 장면만 건너뛰어.']);
+  await say(['그 사람의 이름과 성별, 생일을 알려 줘. 이름은 별명도 돼. 생일을 모르면 둘 사이의 줄은 그리지 않고, 풀이와 연락하기 좋은 날은 네 사주만 보고 알려 줄게.']);
   S.themName = await askText('그 사람 이름은…','이름 또는 별명'); me(S.themName+josa(S.themName,'이야.','야.'));
   tg = await askChoice(['남성','여성']); me(tg+josa(tg,'이야.','야.'));
   await say([esc(S.themName)+' 생일은?']);
@@ -443,8 +443,8 @@ function showResult(P, D){
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},
-    {html:cal, frameless:true, bubbles:[{type:'box',text:'여우불이 켜지는 날은, 두 사람 자리가 맞물리는 날이야.',pos:'t'}]},
-    {ratio:'2/1', img:'F11', crop:'eyes', label:'F11', bubbles:[{type:'round',text:'근데 말이야… 그 사람 마음은 따로 적혀 있어.',pos:'b'},{type:'sfx',text:'스윽',pos:'tr'}]},
+    {html:cal, frameless:true, bubbles:[{type:'box',text:S.them?'두 사람의 사주를 함께 보고 여우불이 켜지는 날을 골랐어.':'네 사주만 보고 여우불이 켜지는 날을 골랐어.',pos:'t'}]},
+    {ratio:'2/1', img:'F11', crop:'eyes', label:'F11', bubbles:[{type:'round',text:S.them?'근데 말이야… 그 사람 마음은 따로 적혀 있어.':'네 사주로 본 앞으로의 흐름도 적어 뒀어.',pos:'b'},{type:'sfx',text:'스윽',pos:'tr'}]},
     {html:pay, frameless:true}
   ]).then(function(l){ var btn=l.querySelector('.ys-open-paid'); if(btn) btn.addEventListener('click',function(){ openPaid(P,D,l); }); });
 }

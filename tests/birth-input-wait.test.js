@@ -25,9 +25,9 @@ test('시간을 모를 때의 안내가 각 입력 칸에 있어요',function(){
 test('상대 이름을 묻기 전에 별명과 생일을 모를 때 달라지는 점을 알려 줘요',function(){
  var run=ys.slice(ys.indexOf('async function run()'));
  var ask=run.indexOf("S.themName = await askText(");
- var note=run.indexOf('둘 사이의 줄을 보려고');
+ var note=run.indexOf('그 사람의 이름과 성별, 생일을 알려 줘');
  assert.ok(note>=0&&note<ask);
- assert.match(run.slice(note,ask),/이름과 성별, 생일.*별명도 돼.*생일을 모르면 둘 사이의 줄을 그리는 장면만 건너뛰어/);
+ assert.match(run.slice(note,ask),/이름과 성별, 생일.*별명도 돼.*생일을 모르면 둘 사이의 줄은 그리지 않고, 풀이와 연락하기 좋은 날은 네 사주만 보고 알려 줄게/);
  assert.match(run,/if \(S\.them\) await fxLine\(P\)/);
  assert.match(run,/if \(tb\).*S\.them=chart/);
 });

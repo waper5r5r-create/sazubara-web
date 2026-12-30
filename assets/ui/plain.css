@@ -1330,3 +1330,9 @@ body .pay-art .pay-art-included{
  #saju-result .ny-answer-sub>.free-answer{font-size:17px}
  #saju-result .offer-answer{font-size:14px}
 }
+@media (max-width:767px){
+ .ci.cv-2027 .cv-art .cv-t{bottom:8px;font-size:28px;line-height:1.1}
+}
+@media (max-width:767px) and (max-height:700px){
+ .ci.cv-2027 .cv-art .cv-t{font-size:25px;bottom:6px}
+}
