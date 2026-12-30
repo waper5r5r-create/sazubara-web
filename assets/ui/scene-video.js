@@ -12,7 +12,7 @@ function make(box){
  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
  v.addEventListener('playing',function(){v.classList.add('is-on');});
  if(box.hasAttribute('data-next'))v.addEventListener('error',function(){v.remove();box.classList.add('is-next');});
- v.src='/assets/scene/'+box.getAttribute('data-vid')+'.mp4';
+ v.src='/assets/scene/'+box.getAttribute('data-vid')+'.mp4?v=2';
  box.appendChild(v);return v;
 }
 /* 그림 두 장: <span class="sv" data-next>는 반쯤 보이면 둘째 그림으로 한 번 밝아진다 */

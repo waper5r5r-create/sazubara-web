@@ -45,7 +45,7 @@
 .ny-page .ny-letter h3{font-size:30px;line-height:1.35;letter-spacing:-.045em}
 .ny-page .ny-letter .ny-talk{padding:24px 0 8px}
 .ny-page .ny-note{padding-bottom:16px}
-.ny-page .ny-year-more p+p{margin-top:16px}
+.ny-page .ny-year-more p{margin-top:16px}
 .ny-page .ny-areas>div,.ny-page .ny-summary-row{padding:16px 0;border-top:1px solid var(--p-line)}
 .ny-page .ny-areas+.ny-summary-row{margin-top:0}
 .ny-page .ny-year-areas .ny-areas{margin-top:16px}

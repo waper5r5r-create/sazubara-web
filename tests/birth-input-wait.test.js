@@ -42,7 +42,7 @@ test('가림막은 900ms 뒤에 끝나고 먼저 눌러도 한 번만 열려요'
   document:{createElement:function(){return ov;},body:{appendChild:function(){}}},
   sajuRevealHtml:function(){return '별';},
   requestAnimationFrame:function(f){f();},
-  soundReveal:function(){},
+  soundReveal:function(){},revealCover:function(){},revealLift:function(){},
   setTimeout:function(f,ms){timers.push({f:f,ms:ms});}
  };
  vm.runInNewContext(src[0],ctx);

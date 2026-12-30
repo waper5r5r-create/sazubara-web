@@ -78,29 +78,26 @@ test('B-1 ①·②: 어떤 사주든 ??월은 정확히 2개이고 결제 제목
   assert.ok(html.includes('.ny-offer,.ian-offer'),'스크롤 처리 대상에 다온 잠금 영역이 있다');
 });
 
-test('B-1 ③: 총평은 첫 문단만 보이고 나머지 4문단은 "더 보기"로 접힌다',()=>{
+test('B-1 ③: 총평 다섯 문단이 접힘 없이 모두 보인다',()=>{
   const {c,free,owned}=page('甲','子');
   const body=c.free.year.body;
   assert.equal(body.length,5);
-  const atFold=free.indexOf('<details class="ny-fold ny-year-more">');
-  assert.ok(atFold>0,'총평 접기');
-  assert.ok(free.indexOf(escText(body[0]))<atFold,'첫 문단은 접기 밖에 보인다');
-  for(const t of body.slice(1)) assert.ok(free.indexOf(escText(t))>atFold,'나머지 문단은 접기 안에 남아 있다(삭제 아님)');
-  assert.ok(free.includes('총평 더 보기 (4문단)'));
+  const year=free.slice(free.indexOf('<section class="ny-year">'),free.indexOf('<nav class="ny-nav"'));
+  for(const t of body) assert.ok(year.includes(escText(t)),'총평 문단이 보인다');
+  assert.ok(!year.includes('<details'),'무료 총평은 접지 않는다');
   assert.ok(!free.includes('class="ny-months"'),'예전 좋은 달 3개 전체 노출 요약은 결과 카드로 옮긴다');
   assert.ok(free.includes('class="ny-year-bg"'),'총평 위 이미지는 흐린 배경으로');
-  assert.ok(owned.includes('<details class="ny-fold ny-year-more">'));
+  assert.ok(!owned.includes('ny-fold ny-year-more'));
   function escText(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 });
 
-test('B-1 ③: 1월 편지는 삭제하지 않고 접어 두되 펼치면 전문이 보인다',()=>{
+test('B-1 ③: 1월 편지 전문이 접힘 없이 보인다',()=>{
   const {c,free,owned}=page('甲','子');
   assert.equal((free.match(/class="ny-letter"/g)||[]).length,1);
-  assert.equal((free.match(/class="ny-fold ny-letter-more"/g)||[]).length,1);
-  assert.ok(free.includes('1월 편지 전체 보기</b>'));
-  assert.ok(free.includes('1월 편지 접기</b>'));
+  const letter=free.slice(free.indexOf('id="ny-m1"'),free.indexOf('class="ny-bridge"'));
+  assert.ok(!letter.includes('<details'),'무료 1월 편지는 접지 않는다');
   const L=c.free.letter;
-  for(const k of ['opening','love','money','work','health','good','avoid','tip']) assert.ok(free.includes(escText(L[k])),'1월 편지 '+k+' 전문 유지');
+  for(const k of ['opening','love','money','work','health','good','avoid','tip']) assert.ok(letter.includes(escText(L[k])),'1월 편지 '+k+' 전문 유지');
   /* 결제한 사람에게는 12통 모두 접지 않고 그대로 보인다 */
   assert.equal((owned.match(/class="ny-letter"/g)||[]).length,12);
   assert.equal((owned.match(/ny-letter-more/g)||[]).length,0);
