@@ -1403,3 +1403,4 @@ html:not([data-theme="dark"]) .is-plain .is-marriage .topic-hero-title{color:var
 html:not([data-theme="dark"]) .topic-hero.is-marriage .note{color:var(--p-dim)}
 html:not([data-theme="dark"]) .topic-hero.is-marriage .note b{color:var(--p-ink)}
 body .jt .jt-locked>p:not(.pay-price){font-size:22px!important;line-height:1.4!important;text-wrap:balance}
+body .jt .jt-locked{padding-bottom:0}

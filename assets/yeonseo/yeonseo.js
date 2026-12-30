@@ -430,7 +430,7 @@ function showResult(P, D){
     (first?'<p class="ys-cal-first">가장 가까운 날은 <b>'+fmt(first.date)+'</b>. '+(D.lights.length>1?'나머지 '+(D.lights.length-1)+'개는 연기에 가려 있어.':'')+'</p>':'<p class="ys-cal-first">90일 안에는 여우불이 잘 안 켜져. 왜 그런지는 장부 7장에 적어 뒀어.</p>')+
     calendarHtml(D)+'<p class="ys-legend"><span class="fire">●</span> 켜지는 날 <span class="dark">●</span> 연락을 아낄 날</p></div>';
   var pay='<div class="ys-paywall">'+
-    '<div class="ys-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+'<p>장부 7장이 남아 있어요</p>'+
+    '<div class="ys-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+'<p>여우의 인연 장부 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
     '<li>그 사람의 지금 마음과 줄이 끊긴 이유</li>'+
     '<li><strong>연락해도 되는 날 3개</strong>와 첫 문장</li>'+
