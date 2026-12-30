@@ -48,7 +48,7 @@ test('날짜만 넣으면 남은 필수 칸으로 이동하고 입력을 마치�
  const last="q('gender').addEventListener('click',function(){setTimeout(ciRefreshPrompt,0);});";
  const end=html.indexOf(last,start);
  assert.ok(start>=0&&end>start);
- const bind=new Function('root','q','window','setTimeout',html.slice(start,end+last.length));
+ const bind=new Function('root','q','window','setTimeout','opts',html.slice(start,end+last.length));
  for(const [name,gender,want,focus] of [
   ['',false,'이름을 적고 성별을 골라 주세요.','name'],
   ['  ',true,'이름이나 별명을 적어 주세요.','name'],
@@ -64,8 +64,8 @@ test('날짜만 넣으면 남은 필수 칸으로 이동하고 입력을 마치�
    gender:{querySelector(s){return s==='button'?{focus(){focused='gender';}}:gender;},addEventListener:listen},
    err:{textContent:'',scrollIntoView(options){scroll=options;}}
   };
-  const form={isConnected:true,addEventListener:listen};
-  bind({querySelector:()=>form},k=>fields[k],{matchMedia:()=>({matches:false})},fn=>fn());
+  const form={isConnected:true,addEventListener:listen,classList:{add(){}}};
+  bind({querySelector:()=>form},k=>fields[k],{matchMedia:()=>({matches:false})},fn=>fn(),()=>({}));
   events.submit({preventDefault(){prevented=true;},stopImmediatePropagation(){stopped=true;}});
   assert.equal(fields.err.textContent,want);
   assert.equal(focused,focus);

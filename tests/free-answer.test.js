@@ -173,7 +173,10 @@ test('네 가지 사주 결제 제목 다음에 두 줄이 있고 기존 결제 
   assert.match(a.before,/<\/h2><p class="offer-answer">/);
   assert.match(text(a.before),/지금 본 것.*이어서 볼 것.*남아 있어요/);
   assert.equal((a.before.match(/class="offer-answer"/g)||[]).length,1);
-  assert.ok(a.before.indexOf('offer-answer')<a.before.indexOf('class="pay-art '));
+  /* 받는 것 → 큰 가격 → 단추 */
+  const gets=a.before.lastIndexOf('class="pay-more"'),price=a.before.indexOf('class="pay-price"');
+  assert.ok(gets>0&&price>gets&&a.before.indexOf('offer-answer')<price);
+  assert.ok(a.before.slice(price).includes('7,900원'));
   assert.match(a.after,/pay-terms/);
  }
 });

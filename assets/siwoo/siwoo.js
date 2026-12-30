@@ -230,7 +230,10 @@ async function showFree(){
 function showPay(){
   step(4);
   var box=scene('S4',['나머지 줄과 날짜는 이 봉투 안에 담아 두었어요.',(S.two===false?'좋은 달에 꺼내 보시면 좋겠어요.':'좋은 두 달에 꺼내 보시면 좋겠어요.')]);
-  box.innerHTML='<div class="jt-locked"><p>봉투 안 이야기 7장이 남아 있어요</p>'+
+  /* 봉투가 열리기 직전까지 3초만 보여 준다. 결제하면 openScene에서 끝까지 이어진다 */
+  var art=body&&body.querySelector&&body.querySelector('.jt-art');
+  if(art) art.innerHTML='<span class="sv" data-vid="jttease" data-once><img src="'+ART+'video/vopen-first.webp" alt="책상 위 봉투를 내려다보는 시우와 학"></span>';
+  box.innerHTML='<div class="jt-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('siwoo'):'')+'<p>봉투 안 이야기 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
     '<li>추천 대상자와 지원 동기</li>'+
     '<li><strong>추천 시기</strong>와 서류·면접·연락하기 좋은 날</li>'+
@@ -239,7 +242,7 @@ function showPay(){
     '<details class="pay-more"><summary>추천서 7장 상세 구성</summary><ol>'+
     '<li><b>추천 대상자</b><span>위 글자와 아래 글자가 말하는 나</span></li><li><b>지원 동기</b><span>지금 마음이 움직이는 이유</span></li><li><b>추천 시기</b><span>'+(S.from>2?'2027년 '+(S.from===6?'5월과 6월':(S.from-1)+'월부터 6월까지'):'2027 상반기 여섯 달')+'</span></li>'+
     '<li><b>추천 일자</b><span>서류·면접·연락하기 좋은 날짜</span></li><li><b>면접관에게 전할 말</b><span>분야별 면접 준비</span></li><li><b>처우 의견</b><span>연봉과 조건</span></li><li><b>봉인</b><span>완성된 추천서와 시우의 편지</span></li></ol></details></div>'+
-    '<div class="jt-pay">'+(globalThis.payArtHtml?globalThis.payArtHtml('siwoo'):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="jt-btn gold jt-open">이직·합격 타이밍 전체 보기 · 7,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="jt-err" role="status"></p></div>';
+    '<div class="jt-pay">'+(globalThis.payPriceHtml?globalThis.payPriceHtml('추천서 7장 전체',7900):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="jt-btn gold jt-open">이직·합격 타이밍 전체 보기 · 7,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="jt-err" role="status"></p></div>';
   var btn=box.querySelector('.jt-open'), msg=box.querySelector('.jt-err');
   btn.addEventListener('click',function(){ openPaid({btn:btn,msg:msg}); });
 }

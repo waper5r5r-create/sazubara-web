@@ -109,7 +109,7 @@ function mount(){
   root.querySelector('.ys-x').addEventListener('click',function(){ root.remove(); document.body.style.overflow=''; var e=eng(); if(e&&e.home) e.home(); });
 }
 /* 장면 바꾸기: crop = 기준 그림을 어디까지 당겨 볼지(full/face/hand/low), mood = 밝기·색 */
-var ART_V='?v=3';
+var ART_V='?v=4';
 function artUrl(id){ return 'url(/assets/yeonseo/'+id+'.webp'+ART_V+'), url(/assets/yeonseo/hero.webp'+ART_V+')'; }
 /* 장면 바꾸기: id = 그림 번호(F01…). 그림이 아직 없으면 기준 그림이 대신 보인다. */
 /* 연출 배경도 표지와 같은 그림체의 정지 그림이다. 옛 그림체 영상(video/)은 쓰지 않는다. */
@@ -406,11 +406,11 @@ function calendarHtml(D){
     for (var b=0;b<first.getDay();b++) cells+='<span></span>';
     for (var d=1; d<=last; d++){
       var k=y+'-'+(m+1)+'-'+d, dt=new Date(y,m,d), inRange=dt>=s0 && dt<=end;
-      var cls=!inRange?'out':(k in lightKeys?(lightKeys[k]===0?'fire':'fire hide'):(darkKeys[k]?'dark':''));
-      cells+='<span class="'+cls+'">'+(cls==='fire hide'?'?':d)+'</span>';
+      var cls=!inRange?'out':(k in lightKeys?(lightKeys[k]===0?'fire':''):(darkKeys[k]?'dark':''));
+      cells+='<span class="'+cls+'">'+d+'</span>';
     }
     var month='<div class="ys-month"><p>'+y+'년 '+MONTHS_KR[m]+'</p><div class="ys-days"><b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b>'+cells+'</div></div>';
-    if (y+'-'+m===openKey) html+=month; else { rest+=month; restHidden+=(cells.match(/fire hide/g)||[]).length; }
+    if (y+'-'+m===openKey) html+=month; else { rest+=month; restHidden=0; }
     m++; if (m>11){ m=0; y++; }
   }
   if (rest) html+='<details class="ys-more-months"><summary>다른 달도 보기'+(restHidden?' · 연기에 가린 날 '+restHidden+'개':'')+'</summary>'+rest+'</details>';
@@ -430,7 +430,7 @@ function showResult(P, D){
     (first?'<p class="ys-cal-first">가장 가까운 날은 <b>'+fmt(first.date)+'</b>. '+(D.lights.length>1?'나머지 '+(D.lights.length-1)+'개는 연기에 가려 있어.':'')+'</p>':'<p class="ys-cal-first">90일 안에는 여우불이 잘 안 켜져. 왜 그런지는 장부 7장에 적어 뒀어.</p>')+
     calendarHtml(D)+'<p class="ys-legend"><span class="fire">●</span> 켜지는 날 <span class="dark">●</span> 연락을 아낄 날</p></div>';
   var pay='<div class="ys-paywall">'+
-    '<div class="ys-locked"><p>장부 7장이 남아 있어요</p>'+
+    '<div class="ys-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+'<p>장부 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
     '<li>그 사람의 지금 마음과 줄이 끊긴 이유</li>'+
     '<li><strong>연락해도 되는 날 3개</strong>와 첫 문장</li>'+
@@ -439,7 +439,7 @@ function showResult(P, D){
     '<li><strong>여우의 부적 1장</strong></li></ul>'+
     '<details class="pay-more"><summary>인연 장부 7장 상세 구성</summary>'+
     '<ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li><li>여우의 부적 1장</li></ul></details></div>'+
-    '<div class="ys-pay">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="ys-open-paid">여우의 인연 장부 전체 보기 · 9,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="ys-proto" role="status"></p></div></div>';
+    '<div class="ys-pay">'+(globalThis.payPriceHtml?globalThis.payPriceHtml('장부 7장 전체',9900):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="ys-open-paid">여우의 인연 장부 전체 보기 · 9,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="ys-proto" role="status"></p></div></div>';
   comic([
     {ratio:'2/3', img:'T3', crop:'face', label:'T3', bubbles:[{type:'round',text:'자, 네 장부 한 페이지.',pos:'tl'},{type:'sfx',text:'펄럭',pos:'br'}]},
     {html:page, frameless:true},

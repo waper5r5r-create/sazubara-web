@@ -1245,12 +1245,12 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/newyear.css?v=18">
 <link rel="stylesheet" href="/assets/ui/entry.css?v=4">
 <link rel="stylesheet" href="/assets/ui/topic-hero.css?v=7">
-<link rel="stylesheet" href="/assets/ui/ian.css?v=13">
+<link rel="stylesheet" href="/assets/ui/ian.css?v=14">
 <link rel="stylesheet" href="/assets/ui/reading-ux-v1.css?v=5">
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=66">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=67">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2597,7 +2597,9 @@ function payTermsHtml(){
     '<p class="pay-links"><a href="/legal.html#refund" target="_blank" rel="noopener">환불 정책 자세히 보기</a><a href="mailto:ieumlab22@gmail.com?subject=%EA%B2%B0%EC%A0%9C%C2%B7%ED%99%98%EB%B6%88%20%EB%AC%B8%EC%9D%98">결제·환불 문의</a></p>'+
     (typeof navigator!=='undefined'&&inAppBrowserName()?'':'<p>'+PAY_LOGIN_NOTE+'</p>')+'</div>';
 }
-globalThis.payInappHtml=payInappHtml;globalThis.payTermsHtml=payTermsHtml;
+/* 단추 바로 위의 큰 가격. 할인·정가 비교는 쓰지 않는다 */
+function payPriceHtml(label,price){return '<p class="pay-price"><span>'+esc(label)+'</span><b>'+krwFmt(price)+'원</b></p>';}
+globalThis.payPriceHtml=payPriceHtml;globalThis.payInappHtml=payInappHtml;globalThis.payTermsHtml=payTermsHtml;
 function lockedCardHtml(priceKrw, title, desc, btnLabel, facts){
   return '<div class="locked-card">'+
     '<span class="lock-ic" aria-hidden="true">'+uiIcon('lock')+'</span>'+
@@ -3754,10 +3756,10 @@ function weakestWx(wxCount){
   return { wx:worst, count:worstN };
 }
 
-function shinsalCardHtml(keys){
+function shinsalCardHtml(keys,known){
   if(!keys||!keys.length)return '<section><h2>신살(神殺)</h2><p><b>특별한 신살 없음</b></p><p>도화살·역마살·화개살 중 해당하는 것이 없는, 무난하고 평탄한 흐름의 사주예요.</p></section>';
   return '<section><h2>신살(神殺)</h2><p>타고난 특별한 기운 '+keys.length+'개</p>'+keys.map(function(k){var s=SHINSAL_TEXT[k];return '<h3>'+s.label+' <span lang="zh">'+s.hanja+'</span></h3><p>'+s.trait+'</p><p><b>장점</b> '+s.good+'</p><p><b>주의</b> '+s.caution+'</p>';}).join('')+
-    '<p class="note">일지를 기준으로 네 기둥의 지지를 대조해 판단한 참고용 콘텐츠예요.</p></section>';
+    '<p class="note">일지를 기준으로 '+(known?'네':'세')+' 기둥의 지지를 대조해 판단한 참고용 콘텐츠예요.</p></section>';
 }
 var SAJU_QUICK_SUMMARY = {
   '목':{strength:'새로운 일을 시작하고 꾸준히 키워가는 힘',tip:'속도를 내기 전에 주변의 의견도 함께 살펴보세요.'},
@@ -3797,7 +3799,7 @@ function sajuDepthHtml(result){
    html+='<h3>용신(간이) · 지금 기대어 볼 기운</h3><p>신강·신약 판정을 바탕으로, 일간을 돕거나 덜어내는 역할 중 내 사주 안에 실제로 가장 잘 갖춰진 쪽을 짚어봤어요. 지금은 <strong>'+esc(result.yongshin.wx)+'('+esc(result.yongshin.label)+')</strong> 기운에 기대어 보면 균형을 잡는 데 도움이 될 수 있어요. 조후·통관까지 고려한 정식 용신·희신 확정과는 다를 수 있는 간이 판정이에요.</p>';
  }
  if(result.gongmang && result.gongmang.length){
-   html+='<h3>공망(空亡) · 비어 보이는 자리</h3><p>일주를 기준으로 '+esc(result.gongmang.join('·'))+' 두 지지는 공망, 즉 기운이 비어 보이는 자리로 참고해요. '+(result.gongmangHit&&result.gongmangHit.length?'내 사주에서는 '+esc(result.gongmangHit.join('·'))+'가 여기에 해당해요.':'내 사주 네 기둥 중에는 공망에 해당하는 자리가 없어요.')+'</p>';
+   html+='<h3>공망(空亡) · 비어 보이는 자리</h3><p>일주를 기준으로 '+esc(result.gongmang.join('·'))+' 두 지지는 공망, 즉 기운이 비어 보이는 자리로 참고해요. '+(result.gongmangHit&&result.gongmangHit.length?'내 사주에서는 '+esc(result.gongmangHit.join('·'))+'가 여기에 해당해요.':'내 사주 '+(result.time?'네':'세')+' 기둥 중에는 공망에 해당하는 자리가 없어요.')+'</p>';
  }
  if(result.zhiInteractions){
    var relMeaning = {liuhe:'서로 끌어당겨 조화를 이루는 합',sanhe:'여러 지지가 모여 하나의 기운으로 뭉치는 합',chong:'정면으로 부딪혀 변화와 긴장을 만드는 충',xing:'어긋남과 조정이 필요한 형',hai:'은근한 방해나 걸림이 있는 해',yuanjin:'까닭 없이 서먹해지는 원진'};
@@ -3851,7 +3853,7 @@ function salNextHtml(keys,result){
 }
 function shinsalPeekHtml(result){
  var keys=(result.shinsal||[]).filter(function(k){return SHINSAL_TEXT[k];});if(!keys.length)return '';
- return '<section class="saju-sal"><h2>'+(result.name?esc(result.name)+'님':'내')+' 사주의 특별한 기운</h2><ul>'+keys.map(function(k){var t=SHINSAL_TEXT[k];return '<li><h3>'+t.label+' <span lang="zh">'+t.hanja+'</span></h3><p>'+esc(t.trait)+'</p><p class="sal-good">'+esc(t.good)+'</p></li>';}).join('')+'</ul><p class="note">일지를 기준으로 네 기둥의 지지를 대조해 본 결과예요.</p>'+salNextHtml(keys,result)+'</section>';
+ return '<section class="saju-sal"><h2>'+(result.name?esc(result.name)+'님':'내')+' 사주의 특별한 기운</h2><ul>'+keys.map(function(k){var t=SHINSAL_TEXT[k];return '<li><h3>'+t.label+' <span lang="zh">'+t.hanja+'</span></h3><p>'+esc(t.trait)+'</p><p class="sal-good">'+esc(t.good)+'</p></li>';}).join('')+'</ul><p class="note">일지를 기준으로 '+(result.time?'네':'세')+' 기둥의 지지를 대조해 본 결과예요.</p>'+salNextHtml(keys,result)+'</section>';
 }
 /* 무료 풀이 장 끝에 붙는 한 줄 다리: 그 주제의 이야기로 이어 준다(캐릭터 그림 없이 글 한 줄) */
 /* 잠금 미리보기: 유료 목차 키(이야기 종류 → DEEP_TOC 키) */
@@ -4253,7 +4255,7 @@ var SKY_DIR={목:0,화:90,금:180,수:-90};
 var SKY_TINT={목:'var(--el-wood)',화:'var(--el-fire)',토:'var(--el-earth)',금:'var(--el-metal)',수:'var(--el-water)'};
 var NEBULA_ART='/assets/album/deep-space-v3.webp'; /* 위아래 흐림을 그림에 미리 넣어 CSS 마스크 없이 움직인다 */
 /* 대부분의 궁합 점수가 50~69점이라 점수 구간만 쓰면 모두 같은 말이 된다. 일지 관계(7가지) → 일간 관계(5가지) 순으로 말을 고른다. */
-var SKY_ZHI_WORD={sanhe:'함께하면 힘이 나는 인연',liuhe:'편안하게 스며드는 인연',same:'닮은 점이 많은 인연',hai:'작은 오해만 조심하면 되는 인연',yuanjin:'표현이 엇갈리기 쉬운 인연',xing:'맞춰 가며 단단해지는 인연',chong:'서로에게 자극이 되는 인연'};
+var SKY_ZHI_WORD={sanhe:'함께하면 힘이 나는 인연',liuhe:'편안하게 스며드는 인연',same:'닮은 점이 많은 인연',hai:'말을 자주 맞춰 볼수록 편해지는 인연',yuanjin:'표현이 엇갈리기 쉬운 인연',xing:'맞춰 가며 단단해지는 인연',chong:'서로에게 자극이 되는 인연'};
 var SKY_GAN_WORD={sheng:'내가 힘이 되어 주는 인연',shengBack:'나를 든든하게 받쳐 주는 인연',same:'같은 곳을 바라보는 인연',ke:'내가 이끌어 주게 되는 인연',keBack:'나를 단단하게 다듬어 주는 인연'};
 function skyWord(e){
  if(typeof e!=='object'||!e){var n=Number(e)||0;return n>=88?'운명처럼 닿은 인연':n>=70?'마음이 잘 맞는 인연':n>=50?'알수록 편한 인연':'서로 다른 매력의 인연';}
@@ -4489,7 +4491,7 @@ function renderSajuResult(result){
       (ssRows.length?'<h3>십신으로 보는 각 기둥</h3>'+ssRows.map(function(r){return '<p><b>'+r[0]+' '+r[1]+'</b> '+esc(SHISHEN_TEXT[r[1]]||'')+'</p>';}).join(''):'')+
       '<p class="note">본 결과는 정통 명리 이론을 바탕으로 한 참고용 풀이이며, 대운·세운 등 정밀 분석은 전문가 상담을 권장해요.</p>'+
       '<button type="button" class="rs-link" id="btn-share-saju-summary">내 사주 요약 공유하기</button></section>'+
-    shinsalCardHtml(result.shinsal)+'</details>'+nextStepsHtml();
+    shinsalCardHtml(result.shinsal,!!result.time)+'</details>'+nextStepsHtml();
   var html='<section class="rs-worry"><h2>짧은 질문 상담</h2><p>한 가지 고민에 집중해 읽는 풀이예요. 위 주제별 콘텐츠에서는 성향과 장기 흐름을 함께 살펴봐요.</p>'+
       '<div class="chip-row" id="worry-chips">'+
         WORRY_CATEGORIES.map(function(cat){
@@ -5677,11 +5679,11 @@ function contentIntroForm(slug){
     '<label class="ci-leap" data-ci="leapRow" hidden><input type="checkbox" data-ci="leap"> 윤달이에요</label></div>'+
    '<button type="submit" class="rs-buy ci-submit ci-go">'+esc(CI_GO[slug]||'무료로 내 사주 보기')+'</button>'+
    '<p class="ci-err" data-ci="err" role="alert"></p>'+
-   '<label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
+   '<div class="ci-rest"><label class="ci-f"><span>이름</span><input type="text" data-ci="name" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명"></label>'+
    '<div class="ci-f" role="group" aria-label="성별"><span>성별</span><div class="ci-seg" data-ci="gender"><button type="button" data-val="f" aria-pressed="false">여성</button><button type="button" data-val="m" aria-pressed="false">남성</button></div></div>'+
    '<div class="ci-two"><label class="ci-f"><span>태어난 시간</span><select data-ci="time"><option value="">몰라요</option>'+bands+'</select></label><label class="ci-f"><span>태어난 곳</span><select data-ci="city">'+city+'</select></label></div><p class="note">시간을 몰라도 볼 수 있어요. ‘몰라요’로 두면 시간 글자 없이 여섯 글자로 풀어요.</p><p class="note" data-ci="shiftNote" hidden></p>'+
    '<p class="note">가입하지 않아도 볼 수 있어요.</p>'+
-   '<button type="submit" class="rs-buy ci-submit ci-go ci-go-last">'+esc(CI_GO[slug]||'무료로 내 사주 보기')+'</button>'+
+   '<button type="submit" class="rs-buy ci-submit ci-go ci-go-last">'+esc(CI_GO[slug]||'무료로 내 사주 보기')+'</button></div>'+
   '</form>';
 }
 function contentIntroMore(key){
@@ -5698,7 +5700,7 @@ function showContentIntro(concept,next){
  if(!root||!v||CI_TOC[info.slug]==null){next();return;}
  var title='<p class="cv-t">'+v.t+'</p>';
  /* 표지 글씨와 그림은 콘텐츠 탭의 표지(COVERS, .cv-*)를 그대로 쓴다 */
- root.innerHTML='<div class="ci cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
+ root.innerHTML='<div class="ci is-cover cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
   '<div class="ci-top"><span>별첩사주</span><button type="button" class="ci-close" data-close>닫기</button></div><div class="ci-main">'+
   '<div class="cv-art" style="background:'+v.c+'"><img src="'+v.art+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high">'+title+'</div>'+
   '<div class="ci-body"><h2 class="ci-q">'+v.q+'</h2>'+
@@ -5721,6 +5723,8 @@ function showContentIntro(concept,next){
  var ciPrompt=false;
  ciForm.addEventListener('submit',function(ev){
   if(!q('yy').value.trim()||!q('mm').value.trim()||!q('dd').value.trim())return;
+  if(!opts())return;
+  ciForm.classList.add('is-open');
   var msg=ciMissing();
   if(!msg)return;
   ev.preventDefault();
@@ -5926,7 +5930,7 @@ function newYearPageHtml(result,data){
  if(!owned){
   var nyLeft=nySplit(free).left,tease=nyLeft[0]!==1?nyLeft[0]||0:0,hn=nyLeft.length>1?nyLeft.length-1:0;
   html+='<p class="ny-bridge">1월은 여기까지예요. '+(tease?'<b>'+tease+'월</b>이 왜 좋은 달인지는 '+tease+'월 편지에 있어요.':!hn?'달마다의 이유는 그 달 편지에 적어 뒀어요.':'<b>남은 좋은 달 '+(hn===2?'두 개':hn+'개')+'</b>의 이유는 그 달 편지에 적어 뒀어요.')+'</p>';
-  html+='<section class="ny-offer" id="ny-offer"><h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p>'+
+  html+='<section class="ny-offer" id="ny-offer">'+payArtHtml('ny')+'<h2>나머지 편지도 받아 볼래요?</h2><p class="pay-left">편지 11통이 남아 있어요.</p>'+
    '<ul class="pay-outline">'+
    '<li>한 해의 <strong>연애·돈·일·건강</strong></li>'+
    '<li>2월부터 12월까지 <strong>달별 편지 11통</strong></li>'+
@@ -5936,7 +5940,7 @@ function newYearPageHtml(result,data){
    '<p>한 해의 연애·돈·일·건강과 2월부터 12월까지의 달별 풀이, 마지막 한 해 정리까지 드려요.</p>'+
    nyOfferPeekHtml(free)+
    '<details class="ny-fold ny-all-months"><summary>2~12월 편지 제목</summary><ul class="ny-teasers">'+free.teasers.map(function(t){return '<li><span>'+t.month+'월</span><b>'+esc(t.title)+'</b></li>';}).join('')+'</ul></details>'+
-   '</details>'+payArtHtml('ny')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
+   '</details>'+payPriceHtml('편지 12통 전체',NEWYEAR_CONCEPT.price_krw)+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ny-buy>2027 신년운세 전체 보기 · '+krwFmt(NEWYEAR_CONCEPT.price_krw)+'원</button><div class="ny-price-note">'+payTermsHtml()+'</div></section>';
  }else{
   var nyEnding=paid.ending;if(nyEnding)html+='<section class="ny-year ny-summary"><p class="ny-kicker">한 해 정리</p><h2>올해 달력에 적어 둘 것</h2>'+nyEnding.best.map(function(x){return '<p class="ny-summary-row"><b>'+x.month+'월 · '+esc(x.title)+'</b>'+esc(x.why)+'</p>';}).join('')+'<p class="ny-summary-row is-watch"><b>'+nyEnding.watch.month+'월 · 조심할 달</b>'+esc(nyEnding.watch.why)+'</p><p class="ny-tip"><b>올해 기억할 한 가지</b>'+esc(nyEnding.remember)+'</p></section>';
   html+='<section class="ny-end"><img src="/assets/daon/bye.webp?v=2" alt="손 흔들어 배웅하는 다온" loading="lazy" decoding="async"><h2>좋은 한 해 보내요</h2><p>'+(name?name+', ':'')+'편지 12통을 모두 전해 드렸어요. 생각날 때 언제든 다시 꺼내 읽어 주세요.</p></section>';
@@ -6163,7 +6167,7 @@ function ianPageHtml(result,data){
  return html;
 }
 function ianOfferHtml(result,data){
- return '<section class="ian-offer"><h2>여기부터는<br>겉으로 드러나지 않는 내 이야기예요</h2><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
+ return '<section class="ian-offer">'+payArtHtml('ian')+'<h2>여기부터는<br>겉으로 드러나지 않는 내 이야기예요</h2><p class="pay-left">'+(result.name?esc(result.name)+'님':'내')+' 이야기 5장과 사주 요약 카드가 남아 있어요.</p>'+
   '<ul class="pay-outline">'+
   '<li>나도 모르게 반복되는 모습</li>'+
   '<li>언제 달아오르고 왜 먼저 식는지</li>'+
@@ -6173,7 +6177,7 @@ function ianOfferHtml(result,data){
   '<details class="pay-more"><summary>남은 이야기 5장</summary>'+
   '<p>반복되는 모습과 잡아야 할 사람까지 짚어 줄게요.</p>'+
   '<ul class="ian-teasers">'+data.teasers.map(function(t){return '<li><b>'+esc(t.title)+'</b><span>'+esc(t.note)+'</span></li>';}).join('')+'</ul>'+
-  '</details>'+payArtHtml('ian')+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
+  '</details>'+payPriceHtml('이야기 전체',IAN_CONCEPT.price_krw)+payInappHtml()+'<button type="button" class="btn-primary report-stage-buy" data-ian-buy>이안의 비밀 전체 보기 · '+krwFmt(IAN_CONCEPT.price_krw)+'원</button>'+payTermsHtml()+'</section>';
 }
 function ianCardBlock(){var data=REPORT_READER.data,found=null;((data&&data.paid&&data.paid.sections)||[]).forEach(function(s){s.forEach(function(b){if(b.t==='card')found=b;});});return found;}
 /* 요약 카드 저장 이미지 (1080×1350). 그림은 노출 없는 c13만 쓴다. */
@@ -6232,7 +6236,8 @@ function wireIan(root,concept,justPaid){
    vid.addEventListener('playing',function(){vid.classList.add('is-on');clearTimeout(wait);wait=setTimeout(enter,12000);});
    vid.src='/assets/scene/iandoor.mp4';way.appendChild(vid);
   }
-  var enter=function(){if(opened)return;opened=true;clearTimeout(wait);if(vid)vid.pause();if(!door.isConnected)return;way.classList.add('is-next');door.hidden=true;openSec(0,true);ianSaveProgress(Math.max(ianLoadProgress(),1));};
+  var enter=function(){if(opened)return;opened=true;clearTimeout(wait);if(vid)vid.pause();if(!door.isConnected)return;if(still)return pass();way.classList.add('is-leaving');setTimeout(pass,600);};
+  var pass=function(){if(!door.isConnected)return;way.classList.add('is-next');door.hidden=true;var s=openSec(0,true);if(s&&!still)s.classList.add('is-arriving');if(vid)vid.classList.remove('is-on');way.classList.remove('is-leaving');ianSaveProgress(Math.max(ianLoadProgress(),1));};
   var fade=function(){if(opened)return;way.classList.add('is-next');setTimeout(enter,still?0:1500);};
   door.addEventListener('click',function(){
    if(door.dataset.on)return enter();
@@ -6591,7 +6596,7 @@ function careerPreviewHtml(concept,result,rows){
 }
 function careerOffer(stage){
  var benefits=['일의 지도 카드와 10가지 일 상황으로 보는 나의 일하는 방식','앞으로 12개월, 달마다 일터 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 커리어 흐름, 길이 크게 열리는 세 해, 서림의 처방전','18개 항목 직업 심층 리포트: 적성과 추천 직무, 이직 판단, 연봉 협상, 번아웃, 커리어 로드맵'];
- return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'"><p class="reader-kicker">직업 사주 · 서림</p><h2>직업 사주 전체 풀이</h2>'+offerAnswerHtml('일하는 성향과 기회를 잡기 좋은 해','내게 맞는 일과 일터')+'<p class="pay-left">직업 심층 풀이 18개 항목이 남아 있어요.</p>'+
+ return '<section class="reader-offer marriage-offer career-offer" data-gate="'+stage+'">'+payArtHtml('career')+'<p class="reader-kicker">직업 사주 · 서림</p><h2>직업 사주 전체 풀이</h2>'+offerAnswerHtml('일하는 성향과 기회를 잡기 좋은 해','내게 맞는 일과 일터')+'<p class="pay-left">직업 심층 풀이 18개 항목이 남아 있어요.</p>'+
   '<ul class="pay-outline">'+
   '<li>직장 생활에서 겪는 상황별 대처법</li>'+
   '<li>달마다 해볼 일과 앞으로 10년의 흐름</li>'+
@@ -6599,7 +6604,7 @@ function careerOffer(stage){
   '<details class="pay-more"><summary>직업 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('career')+'</details>'+
-  payArtHtml('career')+payInappHtml()+
+  payPriceHtml('18개 항목 전체',7900)+payInappHtml()+
   '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">직업 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function careerStoryHtml(story,result,rows,deep){
@@ -6785,7 +6790,7 @@ function lovePreviewHtml(concept,result,rows){
 }
 function loveOffer(stage){
  var benefits=['마음의 꽃 카드와 10가지 연애 상황으로 보는 나의 연애 방식','앞으로 12개월, 달마다 연인 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년 인연 흐름, 꽃 피는 세 해, 해랑의 처방전','18개 항목 연애 심층 리포트: 연인 자리, 궁합, 상황별 대응법, 나 사용설명서, 이별과 회복'];
- return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'"><p class="reader-kicker">연애 사주 · 해랑</p><h2>연애 사주 전체 풀이</h2>'+offerAnswerHtml('내 마음의 꽃과 연애하기 좋은 해','내 매력과 잘 맞는 연애 방식')+'<p class="pay-left">연애 심층 풀이 18개 항목이 남아 있어요.</p>'+
+ return '<section class="reader-offer marriage-offer love-offer" data-gate="'+stage+'">'+payArtHtml('love')+'<p class="reader-kicker">연애 사주 · 해랑</p><h2>연애 사주 전체 풀이</h2>'+offerAnswerHtml('내 마음의 꽃과 연애하기 좋은 해','내 매력과 잘 맞는 연애 방식')+'<p class="pay-left">연애 심층 풀이 18개 항목이 남아 있어요.</p>'+
   '<ul class="pay-outline">'+
   '<li>연애할 때 자주 겪는 상황별 대처법</li>'+
   '<li>달마다 해볼 일과 앞으로 10년의 인연 흐름</li>'+
@@ -6793,7 +6798,7 @@ function loveOffer(stage){
   '<details class="pay-more"><summary>연애 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('love')+'</details>'+
-  payArtHtml('love')+payInappHtml()+
+  payPriceHtml('18개 항목 전체',7900)+payInappHtml()+
   '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">연애 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function loveStoryHtml(story,result,rows,deep){
@@ -7010,10 +7015,13 @@ function freeAnswerHtml(kind,result,rows){
   career:['내 일의 지도는',CAREER_TITLE[stem],'일에서 기회를 잡기','내게 맞는 일과 일터']
  }[kind];
  var first=years[0],left=years.slice(1).length;
- var answer=info[1]?info[0]+' <strong>'+esc(info[1])+'</strong>'+josaIeyo(info[1])+'.':'';
- if(first)answer+=(answer?' ':'')+info[2]+' 좋은 해 가운데 <strong>'+first.year+'년</strong>이 가장 가까워요.';
+ /* 유형 이름은 위에 크게 적었으니 되풀이하지 않는다 */
+ var answer='';
+ if(first)answer=info[2]+' 좋은 해 가운데 <strong>'+first.year+'년</strong>이 가장 가까워요.';
  var next=left?'나머지 '+(left===1?'한 해':left===2?'두 해':left===3?'세 해':left+'년')+'와 그 이유':info[3];
- return '<p class="free-answer">'+answer+'<span class="free-next"><b>전체 풀이</b>에서 '+esc(next)+jo(next,'을','를')+' 살펴봐요.</span></p>';
+ var big={marriage:['잘 맞는 배우자 유형','결혼하기 좋은 해'],wealth:['내 돈 관리 유형','돈을 모으기 좋은 해'],love:['내 마음의 꽃','연애하기 좋은 해'],career:['내 일의 지도','기회를 잡기 좋은 해']}[kind];
+ var key=(info[1]?'<p><span>'+big[0]+'</span><b>'+esc(info[1])+'</b></p>':'')+(first?'<p class="is-year"><span>'+big[1]+'</span><b>'+first.year+'년</b></p>':'');
+ return (key?'<div class="free-key">'+key+'</div>':'')+'<p class="free-answer">'+answer+'<span class="free-next"><b>전체 풀이</b>에서 '+esc(next)+jo(next,'을','를')+' 살펴봐요.</span></p>';
 }
 function offerAnswerHtml(seen,next){
  return '<p class="offer-answer"><span><b>지금 본 것</b> '+esc(seen)+'</span><span><b>이어서 볼 것</b> '+esc(next)+'</span></p>';
@@ -7035,6 +7043,7 @@ function marriagePreviewHtml(concept,result,rows){
    return wolhaSay('thinking','<p>'+line+'</p>'+
     (good.length?'<div class="marriage-locked-years" aria-hidden="true">'+good.map(function(){return '<span>??월</span>';}).join('')+'</div>':''));
   })()+
+  '<figure class="wolha-scene"><span class="sv is-tall" data-vid="wedtease" data-once><img src="/assets/scene/wedend-first.webp?v=2" alt="밤 뜰에서 붉은 실로 이은 원앙 한 쌍을 내려다보는 월하" loading="lazy" decoding="async"></span></figure>'+
   lockedPeekHtml()+
  '</section>';
 }
@@ -7199,7 +7208,7 @@ function marriageOffer(stage,result,rows){
  var seen=first?'배우자 유형과 '+first.year+'년의 흐름':'배우자 유형과 좋은 해';
  var next=count?'좋은 달 '+count+'개와 만나기 쉬운 자리':'만나기 쉬운 자리와 오래가는 비결';
  var benefits=['배우자 별 카드와 앞으로 12개월, 달마다 배우자 자리에 닿는 기운과 그달 해볼 일','3년 안의 흐름과 10년의 큰 그림, 가장 크게 빛나는 세 해','함께 살 때의 모습: 다툼, 돈, 양가 가족, 바로 쓸 대화, 체크리스트','18개 항목 결혼 심층 리포트: 배우자 자리, 궁합, 갈등 대응법, 결혼 준비 로드맵과 함께 나눌 질문'];
- return '<section class="reader-offer marriage-offer" data-gate="'+stage+'"><p class="reader-kicker">결혼 사주 · 월하</p><h2>결혼 사주 전체 풀이</h2>'+offerAnswerHtml(seen,next)+'<p class="pay-left">결혼 심층 풀이 18개 항목이 남아 있어요.</p>'+
+ return '<section class="reader-offer marriage-offer" data-gate="'+stage+'">'+payArtHtml('marriage')+'<p class="reader-kicker">결혼 사주 · 월하</p><h2>결혼 사주 전체 풀이</h2>'+offerAnswerHtml(seen,next)+'<p class="pay-left">결혼 심층 풀이 18개 항목이 남아 있어요.</p>'+
   '<ul class="pay-outline">'+
   '<li>달마다 해볼 일과 앞으로 10년의 흐름</li>'+
   '<li>함께 살 때의 다툼과 돈, 양가 가족 이야기</li>'+
@@ -7208,7 +7217,7 @@ function marriageOffer(stage,result,rows){
   '<details class="pay-more"><summary>결혼 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('marriage')+'</details>'+
-  payArtHtml('marriage')+payInappHtml()+
+  payPriceHtml('18개 항목 전체',7900)+payInappHtml()+
   '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">결혼 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 /* 결혼 사주 계산 보조: 월별 흐름, 궁합 짝, 십신 묶음 */
@@ -7389,11 +7398,11 @@ function wealthPreviewHtml(concept,result,rows){
 }
 function wealthOffer(stage){
  var benefits=['재물 장부 카드와 장부 11칸: 수입, 지출, 충동구매, 저축, 가계부, 돈 태도, 빌려주기, 동업, 부업, 큰돈, 10년 흐름','앞으로 12개월, 달마다 돈의 흐름과 그달 해볼 일','3년 안의 흐름, 돈이 들어오는 세 해와 그해 좋은 달, 금비의 영수증(이번 달 할 일)','18개 항목 재물 심층 리포트: 저울, 재물 창고, 10년 흐름, 상황별 대응법, 나에게 맞는 돈 관리 방식'];
- return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>내게 맞는 돈 관리법</h2>'+offerAnswerHtml('돈 관리 유형과 돈을 모으기 좋은 해','돈이 새는 곳과 내게 맞는 저축법')+'<p class="pay-left">재물 심층 풀이 18개 항목이 남아 있어요.</p>'+
+ return '<section class="reader-offer marriage-offer wealth-offer" data-gate="'+stage+'"><p class="reader-kicker">재물 사주 · 금비</p><h2>내게 맞는 돈 관리법</h2>'+offerAnswerHtml('돈 관리 유형과 돈을 모으기 좋은 해','돈이 새는 곳과 내게 맞는 저축법')+'<p class="pay-left">재물 심층 풀이 18개 항목이 남아 있어요.</p>'+payArtHtml('wealth')+
   '<details class="pay-more"><summary>재물 사주 상세 구성</summary>'+
   '<ul class="offer-benefits">'+benefits.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
   lockedTocHtml('wealth')+'</details>'+
-  payArtHtml('wealth')+payInappHtml()+
+  payPriceHtml('18개 항목 전체',7900)+payInappHtml()+
   '<button type="button" class="btn-primary report-stage-buy" data-stage="'+stage+'">재물 사주 전체 보기 · 7,900원</button>'+payTermsHtml()+'</section>';
 }
 function wealthStoryHtml(story,result,rows,deep){
@@ -8173,8 +8182,9 @@ function compatPairHeroHtml(resA, resB, entry){
   var kindName = {lover:'연인 궁합',some:'썸 궁합',friend:'친구 궁합',family:'가족 궁합',work:'동료 궁합'}[kind] || '우리 궁합';
   var spouseNote = cc && compatRelIsLove(kind) && cc.spouse ? (cc.spouse.aSeesB && cc.spouse.bSeesA ? '서로에게 배우자 별이 되는 사이' : (cc.spouse.aSeesB || cc.spouse.bSeesA) ? '한 사람에게 배우자 별이 되는 사이' : '') : '';
   return '<div class="cp-hero"><div class="cp-pair">'+av(tA, resA.name || '나')+av(tB, entry.nameB)+'</div>'+
-    '<p class="cp-score"><b>'+entry.score+'</b>점</p>'+
+    '<p class="cp-score"><b>'+entry.score+'</b>점 <small>100점 만점</small></p>'+
     '<h2>'+heads[tier.key]+'</h2>'+
+    '<p class="cp-mean">'+{s:'타고난 기운이 서로 잘 이어지는 점수예요.',a:'맞는 점이 다른 점보다 많은 점수예요.',b:'맞는 점과 다른 점이 함께 있는 점수예요.',c:'기운의 결이 많이 달라 서로 맞춰 갈 부분이 있는 점수예요.'}[tier.key]+'</p>'+
     '<p class="note">'+kindName+(rel?' · '+rel:'')+(spouseNote?'<br>'+spouseNote:'')+'</p></div>';
 }
 function renderCompatResult(resA, resB, compat){
@@ -9698,20 +9708,20 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=37';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=45';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=38';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=46';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=44';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=51';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=52';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
   var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=8';s.async=false;document.head.appendChild(s);});
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=9';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
@@ -9725,6 +9735,6 @@ if (document.readyState==='loading'){
 
 
 <script src="/assets/ui/pc-toc.js?v=1" async></script>
-<script src="/assets/ui/scene-video.js?v=5" defer></script>
+<script src="/assets/ui/scene-video.js?v=6" defer></script>
 </body>
 </html>

@@ -74,7 +74,10 @@ function artOf(before,key){
  const start=before.indexOf(mark);
  assert.ok(start>=0,key+' 공통 그림 영역');
  assert.equal(before.indexOf(mark,start+mark.length),-1,key+' 그림 영역 중복');
- return before.slice(start);
+ /* 그림 칸은 '받는 것' 앞에 있고, 그 목록이 시작되는 곳에서 끝난다 */
+ const rest=before.slice(start),end=rest.search(/<ul class="pay-outline"|<details class="pay-more"/);
+ assert.ok(end>0,key+' 그림 다음 받는 것');
+ return rest.slice(0,end);
 }
 
 function webpSize(data){
@@ -133,9 +136,10 @@ for(const [browser,options] of [
    });
    const details=a.before.indexOf('<details class="pay-more">');
    const artStart=a.before.indexOf('<div class="pay-art pay-art-');
-   assert.ok(details>=0&&details<artStart,slug+' 상세 목차 다음 그림');
-   const detailHtml=a.before.slice(details,artStart);
-   assert.ok(detailHtml.includes('</details>'),slug+' 그림 앞에서 상세 목차 종료');
+   const price=a.before.indexOf('<p class="pay-price">');
+   assert.ok(artStart>=0&&artStart<details&&details<price,slug+' 그림, 받는 것, 가격 순서');
+   const detailHtml=a.before.slice(details,price);
+   assert.ok(detailHtml.includes('</details>'),slug+' 가격 앞에서 상세 목차 종료');
    assert.equal((detailHtml.match(/<details\b/g)||[]).length,(detailHtml.match(/<\/details>/g)||[]).length,slug+' 상세 목차 닫힘');
    if(key!=='wealth'){
     assert.match(art,/class="pay-art-name">[^<]+<\/span>/,slug+' 인물 이름');

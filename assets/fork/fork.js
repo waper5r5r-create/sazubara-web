@@ -52,7 +52,7 @@ function lock(f, opt){
   opt=opt||{};
   var n=f.concerns.length, mine=f.concerns.filter(function(c){ return c.id===f.concern; })[0]||f.concerns[0];
   return '<div class="fk-wrap">'+
-    '<div class="fk-card"><span class="fk-kicker">'+esc(mine.label)+'</span><h2>갈림길 '+n+'개의 전체 풀이가 남아 있어요</h2>'+
+    '<div class="fk-card">'+(globalThis.payArtHtml?globalThis.payArtHtml('fork'):'')+'<span class="fk-kicker">'+esc(mine.label)+'</span><h2>갈림길 '+n+'개의 전체 풀이가 남아 있어요</h2>'+
     '<ul class="pay-outline">'+
     '<li><strong>고민 '+n+'개</strong>와 지금 마음이 움직이는 이유</li>'+
     '<li>두 갈래에서 얻는 것과 치르는 것</li>'+
@@ -66,7 +66,7 @@ function lock(f, opt){
       '<li><b>기운</b><span>2027년에 어느 쪽에 기운이 더 실리는지와 그 이유를 알려 드려요.</span></li>'+
       '<li><b>확인할 것</b><span>정하기 전에 물어볼 질문과, 내 글자에 맞춘 확인할 것 하나를 드려요.</span></li>'+
       (f.month?'<li><b>정할 달</b><span>나머지 고민 '+(n-1)+'개의 정할 달과 이유를 알려 드려요.</span></li>':'')+'</ul></details></div>'+
-    '<div class="fk-card fk-pay-area">'+(globalThis.payArtHtml?globalThis.payArtHtml('fork'):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="fk-btn pay fk-pay">2027 갈림길 전체 보기 · 4,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="fk-err" role="status"></p></div></div>';
+    '<div class="fk-card fk-pay-area">'+(globalThis.payPriceHtml?globalThis.payPriceHtml('고민 '+n+'개 전체',4900):'')+(globalThis.payInappHtml?globalThis.payInappHtml():'')+'<button type="button" class="fk-btn pay fk-pay">2027 갈림길 전체 보기 · 4,900원</button>'+(globalThis.payTermsHtml?globalThis.payTermsHtml():'')+'<p class="fk-err" role="status"></p></div></div>';
 }
 
 /* 유료 결과: 고른 고민을 펼쳐 두고, 나머지 다섯 개는 접어 둔다.

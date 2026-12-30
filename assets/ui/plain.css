@@ -599,9 +599,8 @@ html body .sheet.is-plain{position:static;gap:0;padding:8px 20px 40px;border:0;b
 .is-plain .is-quiet:focus-visible,.ys-go.is-quiet:focus-visible,.site-menu .is-quiet:focus-visible{outline:0}
 .is-plain :is(.report-stage-buy,.reader-cta button):focus-visible{outline-color:#fff;outline-offset:-6px}
 
-/* 밝은 화면의 먹색 띠: 결과와 오늘의 운세 첫머리, 화면마다 한 곳, 맺음말. 어두운 화면과 PC(1024px부터)는 그대로 둔다 */
+/* 밝은 화면: 구역 사이 간격(먹색 띠는 걷었다) */
 @media(max-width:1023px){
-html:not([data-theme="dark"]) :is(.home-ex,.rs-head,.rs-self,.everyday-saju>.portrait-title,.pc-side,.everyday-saju>.daeun-chapter,.td-head,.td section:has(.td-lucky),.content>.site-legal){--p-paper:#14110f;--p-ink:#ece6dc;--p-dim:#a79f94;--p-line:#3a342e;--p-mark:#f08a84;--wx-wood:#84c4a5;--wx-fire:#f08a84;--wx-earth:#e0b465;--wx-metal:#bcc1ca;--wx-water:#a3b6ea;background:var(--p-paper);color:var(--p-ink)}
 html:not([data-theme="dark"]) .app .content{--foot-x:0;--foot-b:56px}
 html:not([data-theme="dark"]) .content>.site-legal{padding:40px 20px 16px;border:0;color:var(--p-dim)}
 html:not([data-theme="dark"]) .home-ex{margin-top:64px;padding:40px 20px 64px}
@@ -1076,7 +1075,7 @@ body .pay-art .pay-art-scene>img{
  box-sizing:border-box;
  width:100%;
  max-width:100%;
- height:clamp(200px,56vw,224px);
+ height:clamp(200px,64vw,250px);
  max-height:250px;
  margin:0 auto;
  padding:0;
@@ -1120,7 +1119,7 @@ body .pay-art .pay-art-quote{
  text-wrap:balance;
 }
 body .pay-art-marriage .pay-art-scene>img{
- height:clamp(200px,59vw,240px);
+ height:clamp(200px,64vw,250px);
 }
 body .pay-art-marriage .pay-art-quote{
  font-size:clamp(17px,4.85vw,20px);
@@ -1336,3 +1335,63 @@ body .pay-art .pay-art-included{
 @media (max-width:767px) and (max-height:700px){
  .ci.cv-2027 .cv-art .cv-t{font-size:25px;bottom:6px}
 }
+
+/* ===== 디자인 정리 12/30 ===== */
+/* 단추 하나로 통일: 본문 폭, 56px, 모서리 10px */
+:root{--btn-r:10px}
+.home-go,.rs-buy,.fk .fk-btn,.jt .jt-btn,.inv-go,.ian-page .ian-door,.ys-open-paid,.pr-submit,#birth-flow .bf-btn,.ci .ci-submit,.is-plain .report-stage-buy,.report-page.is-plain .report-stage-buy,.is-plain .reader-cta button{min-height:56px!important;padding:8px 20px!important;border-radius:var(--btn-r)!important;font:700 16px/1.5 var(--p-ui)!important;letter-spacing:-.02em}
+.fk .fk-btn,.jt .jt-btn,.inv-go,.ys-open-paid,.pr-submit,#birth-flow .bf-btn,.ci .ci-submit,.report-page.is-plain .report-stage-buy{width:100%!important;margin-left:0!important;margin-right:0!important}
+.ian-page .ian-door{width:calc(100% - 40px);margin:16px 20px 0}
+/* 받는 것 → 큰 가격 → 단추 */
+body .pay-price{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:20px 0 16px!important;padding:0!important;color:var(--p-ink)}
+body .pay-price span{font:400 16px/1.5 var(--p-ui)}
+body .pay-price b{flex:none;font:700 32px/1.2 var(--p-title);letter-spacing:-.045em}
+/* 그림 아래 80px을 배경에 녹인다 */
+.wolha-scene:not(.love-letter *)>:is(img,.sv),.ny-scene>img,.topic-hero.is-love>.sv,.ian-page .ian-doorway,.home:not(.is-invite) .home-art img,.jt-art>.sv{-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}
+body .pay-art:not(.pay-art-wealth) .pay-art-scene{width:auto;margin:0 -20px}
+body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent),linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 calc(100% - 56px),transparent),linear-gradient(90deg,transparent,#000 36px calc(100% - 36px),transparent);mask-composite:intersect}
+.jt-art>.sv{position:absolute;inset:0;aspect-ratio:auto}
+/* 내 결과의 핵심값 */
+#report-page-root .free-key{display:flex;flex-wrap:wrap;gap:20px 36px;margin:28px 0 0}
+#report-page-root .free-key p{margin:0}
+#report-page-root .free-key span{display:block;color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+#report-page-root .free-key b{display:block;margin-top:4px;color:var(--p-ink);font:700 38px/1.25 var(--p-title);letter-spacing:-.05em;word-break:keep-all}
+#report-page-root .free-key .is-year b{color:var(--p-mark)}
+#report-page-root .free-key+.free-answer{margin-top:20px;font:400 17px/1.75 var(--p-text)}
+.cp-score small{color:var(--p-dim);font:400 14px/1.6 var(--p-ui)}
+.cp-mean{margin:8px 0 0;font:400 16px/1.75 var(--p-text)}
+/* 첫 화면 표지: 그림이 화면 위쪽을 채우고 제목·생년월일·단추 하나 */
+.ci-form:not(.is-open) .ci-rest,.ci-form.is-open>.ci-go:not(.ci-go-last){display:none}
+@media(max-width:1023px){
+.ci.is-cover .ci-top{position:absolute;z-index:2;top:0;left:0;right:0;color:#fff;background:linear-gradient(#0009,#0000)}
+.ci.is-cover .cv-art{height:clamp(300px,100svh - 400px,560px);background:none!important}
+.ci.is-cover .cv-art>img{-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.ci.is-cover .cv-art::after{display:none}
+.ci.is-cover .cv-art .cv-t{bottom:0;color:var(--p-ink);font-size:42px;line-height:1.15}
+.ci.is-cover .ci-body{padding-top:12px}
+.ci.is-cover .ci-q{font-size:20px;font-weight:400;line-height:1.5}
+.ci.is-cover .ci-form{padding:16px 0 48px}
+.ci.is-cover .ci-form:not(.is-open)>.ci-f{padding-bottom:8px}
+}
+/* PC: 본문 폭과 글자를 키우고, 표지 옆 설명은 가운데 높이에 */
+@media(min-width:1024px){
+.covers>.cv.is-big,.home .cv.is-home{align-items:center}
+.covers>.cv.is-big .cv-cap,.cv.is-home .cv-cap{padding-bottom:0}
+.is-plain>#reader-hero,.is-plain>.report-page-body,.is-plain .reader-cta{width:680px}
+.is-plain>.pc-toc{margin-left:calc(var(--pc-l) + 720px)}
+.report-page.is-plain{--pc-l:calc((100% - 960px)/2)}
+.ci.is-cover .ci-body{align-self:center;max-width:480px}
+}
+.ci .ci-form.is-open>.ci-err:not(:empty){margin:0;padding-bottom:20px}
+/* 화면 아래 붙박이 단추도 같은 폭 */
+.is-plain .reader-cta{background:linear-gradient(transparent,var(--p-paper) 28%)!important;padding:20px 20px calc(12px + env(safe-area-inset-bottom,0px))!important}
+.is-plain .reader-cta button{width:100%!important;margin:0!important}
+.jt-art:has(>.sv){background:none!important}.jt-art>.sv>:is(img,video){object-position:50% 85%}
+/* 결혼: 밤 장면이 본문 배경으로 이어진다 */
+.topic-hero.is-marriage{padding-bottom:64px;background:linear-gradient(#0d0a18 calc(100% - 64px),var(--p-paper))}
+html:not([data-theme="dark"]) .topic-hero.is-marriage{padding-bottom:0;background:none;color:var(--p-ink)}
+html:not([data-theme="dark"]) .is-plain .is-marriage .topic-hero-title{color:var(--p-ink)}
+/* 여우 장부는 늘 밤 화면이라, 밝은 화면으로 보는 사람에게도 밝은 글씨를 쓴다 */
+.ys{--p-ink:#ece8df;--p-dim:#b9b6ad;--p-line:#363b49;--p-mark:#f08a84;--p-red:#c2303b}
+html:not([data-theme="dark"]) .topic-hero.is-marriage .note{color:var(--p-dim)}
+html:not([data-theme="dark"]) .topic-hero.is-marriage .note b{color:var(--p-ink)}
