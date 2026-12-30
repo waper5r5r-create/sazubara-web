@@ -432,10 +432,10 @@ function showResult(P, D){
   var pay='<div class="ys-paywall">'+
     '<div class="ys-locked">'+(globalThis.payArtHtml?globalThis.payArtHtml('yeonseo'):'')+'<p>여우의 인연 장부 7장이 남아 있어요</p>'+
     '<ul class="pay-outline">'+
-    '<li>그 사람의 지금 마음과 줄이 끊긴 이유</li>'+
+    '<li>그 사람의 지금 마음과 멀어진 이유</li>'+
     '<li><strong>연락해도 되는 날 3개</strong>와 첫 문장</li>'+
-    '<li>다시 만난 첫 3달과 앞으로 12달의 흐름</li>'+
-    '<li>먹을 씻어낼 때와 다음 이름</li>'+
+    '<li>다시 만난 뒤 석 달과 앞으로 1년의 흐름</li>'+
+    '<li>마음을 정리할 때와 다음 인연</li>'+
     '<li><strong>여우의 부적 1장</strong></li></ul>'+
     '<details class="pay-more"><summary>인연 장부 7장 상세 구성</summary>'+
     '<ul><li>그 사람의 지금 마음</li><li>연락해도 되는 날 3개와 그날의 첫 문장</li><li>줄이 끊긴 진짜 이유</li><li>같은 이유로 끝나지 않으려면 · 다시 만나면 첫 3달</li><li>앞으로 12달, 둘 사이의 흐름</li><li>먹을 씻어낼 때, 그리고 다음 이름</li><li>여우의 부적 1장</li></ul></details></div>'+

@@ -26,13 +26,14 @@ for(const kind of kinds){
    assert.match(h,/class="free-next"/);
    assert.ok(h.includes(tops[0].year+'년'));
    for(const r of tops.slice(1))assert.ok(!h.includes(String(r.year)));
-   assert.match(h,/나머지 두 해와 그 이유/);
+   assert.match(h,/나머지 두 해는 언제인지/);
+   assert.match(h,/12개월 안에도 좋은 달이 <strong>(?:한|두|세|네|다섯) 번<\/strong>/);
    assert.doesNotMatch(h,/undefined|NaN/);
    assert.equal(JSON.stringify(rows),original);
    const single=api.freeAnswerHtml(kind,result,[tops[0]]);
    assert.doesNotMatch(single,/나머지|0개/);
    const pair=api.freeAnswerHtml(kind,result,[tops[1],tops[0]]);
-   assert.match(pair,/나머지 한 해와 그 이유/);
+   assert.match(pair,/나머지 한 해는 언제인지/);
    assert.ok(!pair.includes(String(tops[1].year)));
   }
  });

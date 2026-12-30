@@ -58,7 +58,7 @@ function lock(f, opt){
     '<li>두 갈래에서 얻는 것과 치르는 것</li>'+
     '<li>2027년에 기운이 더 실리는 쪽과 이유</li>'+
     '<li>결정하기 전에 던질 질문과 확인할 것</li>'+
-    (f.month?'<li>나머지 고민 '+(n-1)+'개의 <strong>정할 달</strong>과 이유</li>':'')+'</ul>'+
+    (f.month?'<li>나머지 고민 '+(n-1)+'개도 <strong>정하기 좋은 달</strong>과 이유까지</li>':'')+'</ul>'+
     '<details class="pay-more"><summary>갈림길 상세 구성</summary><ul class="fk-list">'+
       '<li><b>고민 '+n+'개</b><span>고른 고민 하나만이 아니라 갈림길 '+n+'개를 모두 풀어 드려요.</span></li>'+
       '<li><b>지금 마음</b><span>태어난 날의 글자로 왜 지금 이 고민이 커졌는지 짚어 드려요.</span></li>'+

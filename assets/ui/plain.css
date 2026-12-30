@@ -1129,8 +1129,6 @@ body .pay-art-marriage .pay-art-name{margin-bottom:5px}
 body .pay-art-marriage .pay-art-scene>figcaption{padding-top:12px}
 
 /* 재물 사주 유료 구성 미리보기 */
-body .pay-art-wealth{padding:19px 0 0}
-body .pay-art-wealth .pay-art-label{text-align:left}
 body .pay-art .pay-art-title{
  margin:4px 0 12px;
  color:inherit;
@@ -1143,7 +1141,7 @@ body .pay-art .pay-art-tabs{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:0;
- margin:0 0 15px;
+ margin:14px 0 0;
  padding:0;
  border-bottom:1px solid var(--p-line,#3b362f);
 }
@@ -1349,14 +1347,15 @@ body .pay-price b{flex:none;font:700 32px/1.2 var(--p-title);letter-spacing:-.04
 /* 그림 아래 80px을 배경에 녹인다 */
 .wolha-scene:not(.love-letter *)>:is(img,.sv),.ny-scene>img,.topic-hero.is-love>.sv,.ian-page .ian-doorway,.home:not(.is-invite) .home-art img,.jt-art>.sv{-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}
 /* 결제 앞 그림: 가로 그림은 통째로, 세로 그림은 얼굴부터 보이게 화면 폭으로 */
-body .pay-art:not(.pay-art-wealth){padding:0 0 12px}
+body .pay-art.pay-art{padding:0 0 12px}
 body .pay-art .pay-art-name,body .pay-art .pay-art-label{color:var(--p-dim,#cebc9e)}
 body .pay-art .pay-art-quote{line-height:1.5}
-body .pay-art:not(.pay-art-wealth) .pay-art-scene{width:auto;max-width:480px;margin:0 -20px}
-body .pay-art:not(.pay-art-wealth) .pay-art-scene>img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 52px),transparent);mask-image:linear-gradient(#000 calc(100% - 52px),transparent)}
-body .pay-art:is(.pay-art-ny,.pay-art-fork,.pay-art-ian,.pay-art-yeonseo,.pay-art-siwoo) .pay-art-scene>img{aspect-ratio:4/3}
+body .pay-art.pay-art .pay-art-scene{width:auto;max-width:480px;margin:0 -20px}
+body .pay-art.pay-art .pay-art-scene>img{height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(#000 calc(100% - 52px),transparent);mask-image:linear-gradient(#000 calc(100% - 52px),transparent)}
+body .pay-art:is(.pay-art-ny,.pay-art-yeonseo,.pay-art-siwoo) .pay-art-scene>img{aspect-ratio:4/3}
+body .pay-art:is(.pay-art-fork,.pay-art-ian,.pay-art-wealth) .pay-art-scene>img{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
 body .pay-art.pay-art-siwoo .pay-art-scene>img{aspect-ratio:12/11;object-position:50% 46%;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
-@media (min-width:600px){body .pay-art:not(.pay-art-wealth) .pay-art-scene{margin:0 auto}}
+@media (min-width:600px){body .pay-art.pay-art .pay-art-scene{margin:0 auto}}
 .jt-art>.sv{position:absolute;inset:0;aspect-ratio:auto}
 /* 내 결과의 핵심값 */
 #report-page-root .free-key{display:flex;flex-wrap:wrap;gap:20px 36px;margin:28px 0 0}
@@ -1405,3 +1404,8 @@ html:not([data-theme="dark"]) .topic-hero.is-marriage .note b{color:var(--p-ink)
 body .jt .jt-locked>p:not(.pay-price){font-size:22px!important;line-height:1.4!important;text-wrap:balance}
 body .jt .jt-locked{padding-bottom:0}
 @media (max-width:379px){body .ian-offer:has(.pay-art)>h2{font-size:20px;letter-spacing:-.05em}}
+/* 네 사주 결제 칸: 가격이 첫 화면 가까이 오게 겹치는 이름줄을 빼고 간격을 줄인다 */
+.is-plain .marriage-offer:has(.pay-art)>.reader-kicker{display:none!important}
+.is-plain .marriage-offer:has(.pay-art)>.offer-answer{margin:12px 0 0!important;padding:0 0 12px!important}
+.is-plain .marriage-offer:has(.pay-art)>.pay-left{margin:12px 0 0!important}
+.is-plain .marriage-offer:has(.pay-art)>.pay-outline{margin:8px 0 14px!important}

@@ -48,14 +48,14 @@ test('공통 결제 함수의 전역 등록과 실제 페이지 초기화',()=>{
 
 const expected={
  marriage:{title:'결혼 사주',price:7900,files:[['marriage/scenes/detail-talk.webp',1200,800]]},
- wealth:{title:'재물 사주',price:7900,files:[['wealth/scenes/ledger-open.webp',960,1200],['wealth/scenes/receipt.webp',960,960],['wealth/scenes/timeline.webp',960,1200]]},
+ wealth:{title:'재물 사주',price:7900,files:[['wealth/scenes/pay-ledger.webp',1200,800],['wealth/scenes/pay-receipt.webp',1200,800],['wealth/scenes/pay-timeline.webp',1200,800]]},
  love:{title:'연애 사주',price:7900,files:[['love/scenes/greeting.webp',1200,800]]},
  career:{title:'직업 사주',price:7900,files:[['career/scenes/compass-gift.webp',1200,800]]},
  ny:{title:'2027 신년운세',price:4900,files:[['daon/bundle.webp',900,1200]]},
  yeonseo:{title:'여우의 인연 장부',price:9900,files:[['yeonseo/hero.webp',1053,1404]]},
  siwoo:{title:'이직·합격 타이밍',price:7900,files:[['siwoo/E2.webp',900,1600]]},
- fork:{title:'2027 갈림길',price:4900,files:[['fork/first.webp',1080,1440]]},
- ian:{title:'이안의 비밀',price:7900,files:[['scene/ian2.webp',960,1280]]}
+ fork:{title:'2027 갈림길',price:4900,files:[['fork/pay-wide.webp',1200,800]]},
+ ian:{title:'이안의 비밀',price:7900,files:[['scene/ian-pay-wide.webp',1200,800]]}
 };
 
 function attr(tag,name){
@@ -141,7 +141,7 @@ for(const [browser,options] of [
    const detailHtml=a.before.slice(details,price);
    assert.ok(detailHtml.includes('</details>'),slug+' 가격 앞에서 상세 목차 종료');
    assert.equal((detailHtml.match(/<details\b/g)||[]).length,(detailHtml.match(/<\/details>/g)||[]).length,slug+' 상세 목차 닫힘');
-   if(key!=='wealth'){
+   {
     assert.match(art,/class="pay-art-name">[^<]+<\/span>/,slug+' 인물 이름');
     assert.match(art,/class="pay-art-quote">“[^”]+”<\/span>/,slug+' 인물 한마디');
     const outline=a.before.match(/<ul class="pay-outline">([\s\S]*?)<\/ul>/);
@@ -149,7 +149,7 @@ for(const [browser,options] of [
     const count=(outline[1].match(/<li\b/g)||[]).length;
     assert.ok(count>0&&count<=5,slug+' 요약 목록 '+count+'개');
     assert.ok(a.before.indexOf(outline[0])<details,slug+' 요약 다음 상세 목차');
-    assert.equal((art.match(/<figure\b/g)||[]).length,1,slug+' 그림 한 장');
+    assert.equal((art.match(/<figure\b/g)||[]).length,key==='wealth'?3:1,slug+' 그림 수');
    }
    if(key==='marriage'){
     for(const word of ['배우자 별 카드','12개월','3년','10년','다툼','양가 가족','체크리스트','궁합','갈등 대응법','결혼 준비 로드맵','함께 나눌 질문']){
@@ -224,9 +224,9 @@ for(const [browser,options] of [
    assert.equal(new Set(tabs.map(t=>attr(t,'id'))).size,3);
    assert.equal(new Set(panels.map(t=>attr(t,'id'))).size,3);
    const art=artOf(a.before,key);
-   assert.match(art,/유료 구성 미리보기/);
-   assert.match(art,/장부 11칸 · 12개월 흐름 · 심층 리포트 18개 항목/);
-   assert.match(art,/1 \/ 3/);
+   /* 다른 결제 칸처럼 그림이 먼저, 탭은 그림 아래 */
+   assert.ok(art.indexOf('role="tabpanel"')<art.indexOf('role="tablist"'));
+   assert.match(a.before,/장부 11칸/);
    assert.doesNotMatch(art,/\d{4}년|\d[\d,]*원|\d+%/);
   }
   assert.equal(wealthCount,1);
@@ -289,26 +289,20 @@ test('재물 탭은 위임한 클릭 이벤트 하나로 그림과 선택 상태
   }
  }));
  const panels=[{hidden:false},{hidden:true},{hidden:true}];
- const pos={textContent:'1 / 3'};
  const gallery={
   querySelectorAll(selector){
    if(selector==='.pay-art-tab')return tabs;
    if(selector==='.pay-art-scene')return panels;
    throw new Error(selector);
   },
-  querySelector(selector){
-   assert.equal(selector,'.pay-art-pos');
-   return pos;
-  }
  };
  for(const n of [1,2,0,2,1]){
   listeners[0].fn({target:tabs[n]});
   assert.deepEqual(tabs.map(t=>t.selected),tabs.map((t,i)=>String(i===n)));
   assert.deepEqual(panels.map(p=>p.hidden),panels.map((p,i)=>i!==n));
-  assert.equal(pos.textContent,(n+1)+' / 3');
  }
  listeners[0].fn({target:{closest(){return null;}}});
- assert.equal(pos.textContent,'2 / 3');
+ assert.deepEqual(tabs.map(t=>t.selected),['false','true','false']);
 });
 
 test('결제 그림은 잘리지 않고 움직이지 않으며 높이 범위를 지킨다',()=>{
