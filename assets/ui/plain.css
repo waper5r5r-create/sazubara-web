@@ -1410,3 +1410,12 @@ body .jt .jt-locked{padding-bottom:0}
 .is-plain .marriage-offer:has(.pay-art)>.pay-left{margin:12px 0 0!important}
 .is-plain .marriage-offer:has(.pay-art)>.pay-outline{margin:8px 0 14px!important}
 body .fk-card .fk-left{margin:6px 0 0;color:var(--p-dim);font:400 15px/1.6 var(--p-ui)}
+
+/* 2027 첫 화면 영상: 표지 그림과 같은 첫 장면에서 한 번만 움직인다 */
+.ci .cv-art>.sv{position:absolute;inset:0;aspect-ratio:auto;pointer-events:none}
+.ci.cv-2027 .cv-art>.sv>video{object-position:50% 20%}
+.ci .cv-art:has(>.sv>video.is-on)>img{visibility:hidden}
+@media(max-width:1023px){
+.ci.is-cover .cv-art>.sv{-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.ci.cv-2027 .cv-art>.sv>video{object-position:50% 22%}
+}

@@ -1250,7 +1250,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=70">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=71">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -5356,7 +5356,7 @@ function reportSectionsFrom(list){
 /* 콘텐츠 표지. 콘텐츠마다 그림과 제목 글씨가 다르다.
    art 그림 · at 그림에서 보일 자리 · t 표지 제목 · q 한 줄 질문 · free 무료로 읽는 만큼 */
 var COVERS={
- '2027':{art:'/assets/shelf/2027.webp?v=3',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
+ '2027':{art:'/assets/shelf/2027.webp?v=3',vid:'daon27',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
  ian:{art:'/assets/shelf/ian.webp?v=3',c:'#7a3b26',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'7장 중 2장 무료'},
  yeonseo:{art:'/assets/shelf/yeonseo.webp?v=3',c:'#571c2e',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
  fork:{art:'/assets/shelf/fork.webp?v=3',c:'#853a26',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
@@ -5692,7 +5692,7 @@ function showContentIntro(concept,next){
  /* 표지 글씨와 그림은 콘텐츠 탭의 표지(COVERS, .cv-*)를 그대로 쓴다 */
  root.innerHTML='<div class="ci is-cover cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
   '<div class="ci-top"><span>별첩사주</span><button type="button" class="ci-close" data-close>닫기</button></div><div class="ci-main">'+
-  '<div class="cv-art" style="background:'+v.c+'"><img src="'+v.art+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high">'+title+'</div>'+
+  '<div class="cv-art" style="background:'+v.c+'"><img src="'+v.art+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high">'+(v.vid?'<span class="sv" data-vid="'+v.vid+'" data-once></span>':'')+title+'</div>'+
   '<div class="ci-body"><h2 class="ci-q">'+v.q+'</h2>'+
   '<p class="ci-offer"><b>무료</b> '+esc(v.free.replace(/\s*무료$/,''))+'</p>'+
   '<p class="ci-offer"><b>전체</b> '+krwFmt(contentPrice(concept))+'원</p>'+
