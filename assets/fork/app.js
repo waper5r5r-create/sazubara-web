@@ -52,7 +52,7 @@ function showForm(msg){
   show('<div class="fk-wrap">'+V.cover()+'<form class="fk-form" novalidate>'+
     '<label>이름<input name="n" maxlength="12" autocomplete="given-name" placeholder="이름 또는 별명" value="'+esc(S.name)+'"></label>'+
     '<label>태어난 날 (양력)<input name="b" inputmode="numeric" maxlength="12" placeholder="1995.05.20" value="'+esc(S.bd)+'"></label>'+
-    '<p class="fk-err" role="alert">'+esc(msg||'')+'</p><button type="submit" class="fk-btn">내 갈림길 보기</button>'+
+    '<p class="fk-err" role="alert">'+esc(msg||'')+'</p><button type="submit" class="fk-btn">무료로 내 갈림길 보기</button>'+
     '<small class="fk-small">태어난 날의 두 글자로 풀어 드려요. 앞부분은 무료예요.</small></form></div>');
   var f=body.querySelector('form');
   f.addEventListener('submit',function(ev){

@@ -124,4 +124,17 @@ test('저절로 움직이는 것: 넘어가는 배너에는 멈춤 단추가 있
   const normal = run(false);
   assert.deepStrictEqual(normal.on, ['play']);
   assert.deepStrictEqual(normal.off, ['pause'], '화면 밖으로 나가면 멈춘다');
+  /* 다른 화면이 위를 덮고 있으면 영상을 받지 않고, 덮은 것이 사라지면 재생한다 */
+  let cover = true, waits = [], played = 0, watch;
+  const over = { contains: () => false }, kid = { muted: true, classList: { add() {} }, setAttribute() {}, addEventListener() {}, play() { played++; }, pause() {} };
+  const boxed = { isConnected: true, hasAttribute: () => false, getAttribute: () => 'x', querySelector: () => null, appendChild() {}, getBoundingClientRect: () => ({ top: 0, bottom: 100, left: 0, width: 100 }) };
+  boxed.parentNode = { parentNode: { contains: () => false } };
+  const doc = { body: { nodeType: 1, matches: () => false, querySelectorAll: () => [boxed] }, createElement: () => kid, querySelectorAll: () => [], elementFromPoint: () => (cover ? over : { contains: () => true }) };
+  const IO = function (f) { watch = f; this.observe = () => {}; }, MO = function () { this.observe = () => {}; };
+  vm.runInNewContext(src, { window: { IntersectionObserver: IO, MutationObserver: MO, matchMedia: () => ({ matches: false }) }, document: doc, IntersectionObserver: IO, MutationObserver: MO, navigator: {}, innerHeight: 800, setTimeout: f => waits.push(f), clearTimeout() {} });
+  watch([{ target: boxed, isIntersecting: true }]);
+  waits.shift()();
+  assert.equal(played, 0, '덮인 동안에는 재생하지 않는다');
+  cover = false; waits.shift()();
+  assert.equal(played, 1, '덮은 화면이 사라지면 재생한다');
 });

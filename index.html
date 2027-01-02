@@ -1250,7 +1250,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=73">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=75">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2937,7 +2937,7 @@ function openBirthFlow(prefill,opt){
     '<div class="bf-cal" data-bf="cal"><button type="button" class="on" data-val="solar">양력</button><button type="button" data-val="lunar">음력</button></div>'+
     '<div class="bf-ymd"><label><input class="y" data-bf="yy" inputmode="numeric" maxlength="4" placeholder="1994" autocomplete="off" aria-label="태어난 해">년</label><label><input class="m" data-bf="mm" inputmode="numeric" maxlength="2" placeholder="05" autocomplete="off" aria-label="태어난 달">월</label><label><input class="d" data-bf="dd" inputmode="numeric" maxlength="2" placeholder="12" autocomplete="off" aria-label="태어난 날">일</label></div>'+
     '<label class="bf-leap" data-bf="leapRow" hidden><input type="checkbox" data-bf="leap"> 윤달이에요</label>'+
-    '<p class="bf-echo" data-bf="echo" aria-live="polite"></p><div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="date" hidden>다음</button></div></section>'+
+    '<p class="bf-echo" data-bf="echo" aria-live="polite"></p><div class="bf-actions"><button class="bf-btn" type="button" data-bf-next="date" disabled>다음</button></div></section>'+
    '<section class="bf-page" data-page="2"><p class="bf-kicker">둘째 장</p><h2 class="bf-q" data-bf="hello">이름과 성별을 알려 주세요</h2><p class="bf-sub">성별은 10년마다 바뀌는 큰 흐름을 계산할 때 써요.</p>'+
     '<input class="bf-line bf-name" data-bf="name" type="text" maxlength="12" placeholder="이름 또는 별명" autocomplete="off" enterkeyhint="next" aria-label="풀이에서 부를 이름" required>'+
     '<div class="bf-pick" data-bf="gender"><button type="button" data-val="f">여성</button><button type="button" data-val="m">남성</button></div>'+
@@ -2995,7 +2995,7 @@ function openBirthFlow(prefill,opt){
  function refreshDate(auto){
   var yo=yearOk(),mo=yo&&monthOk(),ok=mo&&dayOk();
   yy.classList.toggle('ok',yo);mm.classList.toggle('ok',monthOk());dd.classList.toggle('ok',dayOk());
-  clearTimeout(timer);dateNext.hidden=!ok;
+  clearTimeout(timer);dateNext.disabled=!ok;
   if(ok){
    S.y=+yy.value;S.m=+mm.value;S.d=+dd.value;var info='';
    try{var r=computeSaju({year:S.y,month:S.m,day:S.d,hour:12,minute:0,isLunar:S.lunar,isLeapMonth:S.lunar&&S.leap,unknownTime:true,gender:'f',name:'',city:'서울',useCorrection:false});if(r&&r.year)info=' · '+r.year.ganKr+r.year.zhiKr+'년생 '+(BIRTH_ANIMAL[r.year.zhiKr]||'')+'띠';}catch(e){}
@@ -5363,10 +5363,10 @@ var COVERS={
  yeonseo:{art:'/assets/shelf/yeonseo.webp?v=3',c:'#571c2e',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
  fork:{art:'/assets/shelf/fork.webp?v=3',c:'#853a26',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
  siwoo:{art:'/assets/shelf/siwoo.webp?v=3',c:'#3f5a3f',at:'50% 0',t:'이직 합격<br>타이밍',q:'2027 상반기, 언제 움직이면 좋을까?',free:'추천서 첫 줄 무료'},
- love:{art:'/assets/shelf/love.webp?v=3',c:'#6a3247',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'성향과 좋은 해 하나 무료'},
- money:{art:'/assets/shelf/money.webp?v=3',c:'#3f5638',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'성향과 좋은 해 하나 무료'},
- marriage:{art:'/assets/shelf/marriage.webp?v=3',c:'#8a3b50',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'성향과 좋은 해 하나 무료'},
- work:{art:'/assets/shelf/work.webp?v=3',c:'#435a41',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'성향과 좋은 해 하나 무료'}
+ love:{art:'/assets/shelf/love.webp?v=3',c:'#6a3247',at:'50% 0',t:'연애<br>사주',q:'나는 어떤 사람에게 끌릴까?',free:'연애 성향과 연애하기 좋은 해 무료'},
+ money:{art:'/assets/shelf/money.webp?v=3',c:'#3f5638',at:'50% 0',t:'재물<br>사주',q:'돈을 모으는 힘과 새는 습관은?',free:'돈 관리 유형과 돈 모으기 좋은 해 무료'},
+ marriage:{art:'/assets/shelf/marriage.webp?v=3',c:'#8a3b50',at:'50% 0',t:'결혼<br>사주',q:'나는 언제쯤 결혼하게 될까?',free:'배우자 유형과 결혼운 좋은 해 무료'},
+ work:{art:'/assets/shelf/work.webp?v=3',c:'#435a41',at:'50% 0',t:'직업<br>사주',q:'나에게 맞는 일은 따로 있을까?',free:'일하는 성향과 기회가 오는 해 무료'}
 };
 /* 콘텐츠 탭 차례. 맨 위 하나만 크게, 나머지는 묶음마다 같은 크기 두 칸. 표지 그림은 모두 3:4, 얼굴 크기와 밝기를 맞춘 것 */
 var COVER_GROUPS=[['','2027'],['그 사람과 나','ian','yeonseo','love','marriage'],['일과 돈','siwoo','fork','money','work']];
@@ -9705,8 +9705,8 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=39';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=50';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=40';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=51';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
@@ -9718,7 +9718,7 @@ if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
   var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=11';s.async=false;document.head.appendChild(s);});
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=12';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){

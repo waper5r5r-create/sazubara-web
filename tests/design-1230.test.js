@@ -22,6 +22,6 @@ test('무료로 보는 결혼·이직 영상 파일이 있어요',()=>{
 });
 test('여우 장부는 밝은 화면에서도 밝은 글씨를 써요',()=>assert.match(css,/\.ys\{--p-ink:#ece8df/));
 test('결제 앞 그림은 얼굴이 있는 위쪽을 남기고 가로 그림은 통째로 보여 준다',()=>{
- assert.match(css,/\.pay-art\.pay-art \.pay-art-scene>img\{height:auto;max-height:none;aspect-ratio:3\/2;object-fit:cover;object-position:50% 0;/);
- assert.match(css,/pay-art-siwoo \.pay-art-scene>img\{aspect-ratio:12\/11;object-position:50% 46%/);
+ assert.match(css,/\.pay-art\.pay-art \.pay-art-scene>img\{height:auto;max-height:none;aspect-ratio:16\/10;object-fit:cover;object-position:50% 0;/);
+ assert.match(css,/pay-art-siwoo \.pay-art-scene>img\{aspect-ratio:5\/4;object-position:50% 44%/);
 });

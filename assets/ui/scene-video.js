@@ -24,6 +24,7 @@ var io2=new IntersectionObserver(function(list){list.forEach(function(e){
 });},{threshold:.5});
 /* 다른 화면(소개·콘텐츠)이 위를 덮고 있으면 영상을 받지 않고 기다린다 */
 function covered(box){
+ if(!document.elementFromPoint)return false;
  var r=box.getBoundingClientRect(),y=(Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2;
  var el=document.elementFromPoint(r.left+r.width/2,y),near=box.parentNode.parentNode;
  return !!(el&&near&&!el.contains(box)&&!near.contains(el));
