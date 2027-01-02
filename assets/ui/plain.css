@@ -1490,3 +1490,9 @@ body .ny-page .ny-nav::after{content:"›";display:grid;place-items:center end;b
 .ys-tails i{background:#ffffff3d}
 .ys-tails{transition:opacity .5s 1.2s}
 .ys-tails:not(:has(i:not(.on))){opacity:0}
+/* 결제 화면 바닥에 숨 쉴 자리: 이름을 그림의 흐려지는 끝에 얹고 단추 아래 간격을 줄인다 */
+@media (max-width:520px){
+body .pay-art .pay-art-scene>figcaption{position:relative;z-index:1;margin-top:-14px}
+body .pay-terms .offer-assure{margin-top:-6px;line-height:1.5}
+}
+.ys-top .ys-tails:not(:has(.on)){opacity:0;transition:none}
