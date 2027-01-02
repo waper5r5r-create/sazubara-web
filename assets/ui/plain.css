@@ -1469,3 +1469,12 @@ body .pay-art+:is(h2,.offer-answer){margin-top:4px}
 @media(max-width:1023px){body .ny-page .ny-nav::after{content:"";position:sticky;right:-20px;flex:none;width:64px;margin-left:-16px;background:linear-gradient(90deg,transparent,var(--p-paper) 75%);pointer-events:none}}
 body .pay-art.pay-art.pay-art-siwoo .pay-art-scene>.sv{aspect-ratio:3/2}
 body .pay-art.pay-art.pay-art-siwoo .pay-art-scene>.sv>video{object-position:50% 34%}
+/* 단추 아래 '한 번 결제 · 자동결제 없음' 줄까지 한 화면에 */
+@media (max-width:520px){
+body .pay-art.pay-art:is(.pay-art-marriage,.pay-art-love,.pay-art-ny,.pay-art-ian,.pay-art-fork,.pay-art-career) .pay-art-scene>:is(img,.sv){aspect-ratio:16/9}
+body .pay-art.pay-art.pay-art-career .pay-art-scene>img,body .pay-art.pay-art.pay-art-career .pay-art-scene>.sv>video{object-position:50% 85%}
+body .pay-art.pay-art:is(.pay-art-ian,.pay-art-marriage,.pay-art-fork) .pay-art-scene>img,body .pay-art.pay-art:is(.pay-art-ian,.pay-art-marriage,.pay-art-fork) .pay-art-scene>.sv>video{object-position:50% 55%}
+.is-plain :is(.ny-offer,.ian-offer) .pay-outline{margin-top:10px!important}
+body .pay-price{margin:6px 0 10px!important}
+body .ny-page .ny-nav::after{width:44px}
+}
