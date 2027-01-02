@@ -1478,3 +1478,15 @@ body .pay-art.pay-art:is(.pay-art-ian,.pay-art-marriage,.pay-art-fork) .pay-art-
 body .pay-price{margin:6px 0 10px!important}
 body .ny-page .ny-nav::after{width:44px}
 }
+/* 마지막 검수 보완: 상세 구성 표시를 또렷하게, 달 탭 옆 넘김 표시, 여우 진행 표시, 갈림길·재물 여백 */
+body .pay-more>summary::after{color:var(--p-ink);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:520px){
+.is-plain .wealth-offer .pay-art.pay-art .pay-art-scene>:is(img,.sv){aspect-ratio:9/4}
+body .pay-art .pay-art-tabs>button{min-height:44px;padding-block:7px}
+body .pay-outline>li{line-height:1.5}
+body .fk-form label{padding-bottom:16px}
+body .ny-page .ny-nav::after{content:"›";display:grid;place-items:center end;box-sizing:border-box;padding-right:20px;color:var(--p-ink);font:500 20px/1 var(--p-ui)}
+}
+.ys-tails i{background:#ffffff3d}
+.ys-tails{transition:opacity .5s 1.2s}
+.ys-tails:not(:has(i:not(.on))){opacity:0}
