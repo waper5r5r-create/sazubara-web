@@ -32,7 +32,7 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=54'],['image','../scene/open-siwoo-first.webp']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=55'],['image','../scene/open-siwoo-first.webp']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
@@ -1250,7 +1250,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=75">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=77">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -5694,7 +5694,7 @@ function showContentIntro(concept,next){
  /* 표지 글씨와 그림은 콘텐츠 탭의 표지(COVERS, .cv-*)를 그대로 쓴다 */
  root.innerHTML='<div class="ci is-cover cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
   '<div class="ci-top"><span>별첩사주</span><button type="button" class="ci-close" data-close>닫기</button></div><div class="ci-main">'+
-  '<div class="cv-art" style="background:'+v.c+'"><img src="'+(v.first||v.art)+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high"><span class="sv" data-vid="cover-'+info.slug+'"></span>'+title+'</div>'+
+  '<div class="cv-art" style="background:'+v.c+'"><img src="'+(v.first||v.art)+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high"><span class="sv" data-vid="'+(info.slug==='siwoo'?'open-siwoo':'cover-'+info.slug)+'"></span>'+title+'</div>'+
   '<div class="ci-body"><h2 class="ci-q">'+v.q+'</h2>'+
   '<p class="ci-offer"><b>무료</b> '+esc(v.free.replace(/\s*무료$/,''))+'</p>'+
   '<p class="ci-offer"><b>전체</b> '+krwFmt(contentPrice(concept))+'원</p>'+
@@ -6090,7 +6090,7 @@ function ianEntryConfig(name){
  var who=name?name+'님':'';
  return {key:'se-ian',next:'/assets/scene/iandoor.webp?v=2',theme:'ian',fx:'rain',label:'조향사 이안이 내 향을 읽어 주는 장면',who:'이안',tap:'화면을 누르면 향을 맡아요',
   shots:[{src:'/assets/ian/w-alley.webp?v=2',alt:'비 내리는 밤, 네온이 켜진 골목',pos:'50% 50%'},{src:'/assets/ian/c02.webp?v=2',alt:'향수병을 들어 보이는 이안',pos:'50% 30%'}],
-  faces:[{src:'/assets/ian/f-side.webp?v=2',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp?v=2',pos:'45% 40%'}],
+  faces:[{src:'/assets/ian/f-side.webp?v=2',pos:'50% 35%'},{src:'/assets/ian/f-smell.webp?v=3',pos:'45% 40%'}],
   lines:[(who?'왔네요, '+who+'. ':'왔네요. ')+'비 맞기 전에 들어와요.','향을 맡아 보면 알아요. 당신 사주가 어떤 향인지.'],
   paper:{seal:{text:'香'},kicker:who?who+'의 시향지':'내 시향지',head:['내 향'],sign:'조향사 이안'},
   fill:function(free){var s=(free&&free.sections)||[],c1=(s[1]||[])[0]||{},c2=(s[2]||[])[0]||{};
@@ -9712,7 +9712,7 @@ if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search))
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=44';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=54';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=55';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};

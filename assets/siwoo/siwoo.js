@@ -101,9 +101,9 @@ function choose(box, q, list, stay){
     }); });
   });
 }
-function ask(box, q, ph, hint, check){
+function ask(box, q, ph, hint, check, go){
   return new Promise(function(done){
-    var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><form class="jt-row"><input class="jt-in" autocomplete="off" placeholder="'+esc(ph)+'"><button class="jt-btn" type="submit">다음</button></form>'+(hint?'<p class="jt-hint">'+esc(hint)+'</p>':'')+'<p class="jt-err" role="alert"></p>';
+    var w=document.createElement('div'); w.innerHTML='<p class="jt-q">'+esc(q)+'</p><form class="jt-row"><input class="jt-in" autocomplete="off" placeholder="'+esc(ph)+'"><button class="jt-btn" type="submit">'+(go||'다음')+'</button></form>'+(hint?'<p class="jt-hint">'+esc(hint)+'</p>':'')+'<p class="jt-err" role="alert"></p>';
     box.appendChild(w); var f=w.querySelector('form'), inp=w.querySelector('input'), err=w.querySelector('.jt-err');
     setTimeout(function(){ try{ inp.focus({preventScroll:true}); }catch(e){} }, 300);
     f.addEventListener('submit',function(ev){ ev.preventDefault(); var v=inp.value.trim(), m=check?check(v):(v?'':'이름이나 별명을 적어 주세요.');
@@ -169,7 +169,7 @@ async function run(){
     var use=await choose(body,'',[['yes','네, 그걸로 봐 주세요'],['no','다른 생일로 볼게요']], true);
     if (use==='yes'){ S.bd=mine.ymd; S.g=mine.gender; S.t=mine.time; S.city=mine.city; S.name=mine.name||''; }
   }
-  if (!S.name){ S.name=await ask(body,'이름이 어떻게 되세요?','이름 또는 별명'); }
+  if (!S.name){ S.name=await ask(body,'이름이 어떻게 되세요?','이름 또는 별명','',null,'무료로 추천서 첫 줄 보기'); }
   if (!S.bd){
     step(2); box=scene('S2',[esc(S.name)+'님, 반가워요.','태어난 날을 알려 주세요. 그날의 두 글자가 추천서의 첫 줄이 돼요.']);
     var raw=await ask(box,'태어난 날 (양력)','1995.05.20','태어난 시간은 몰라도 괜찮아요.',function(v){ var d=normDate(v); return validDate(d)?'':'1995.05.20처럼 여덟 자리로 적어 주세요.'; });

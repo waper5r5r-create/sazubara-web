@@ -1450,3 +1450,20 @@ body .pay-more>summary{min-height:44px;padding-top:8px;padding-bottom:8px}
 .is-plain .wealth-offer .pay-art.pay-art .pay-art-scene>:is(img,.sv){aspect-ratio:16/9}
 .is-plain .wealth-offer .pay-art.pay-art .pay-art-tabs{margin-top:2px}
 .ian-offer:has(.pay-art)>.pay-left,body .fk-card .fk-left{display:none!important}
+/* 높이가 낮은 휴대폰: 그림을 낮춰 이름 칸과 단추가 첫 화면에 들어오게 */
+@media (max-height:780px) and (max-width:520px){
+body .jt .jt-art[data-s=S1]{aspect-ratio:4/3}
+body .jt .jt-art[data-s=S1] :is(img,video){object-fit:cover;object-position:50% 18%}
+body .fk-wrap:has(.fk-form) .fk-cover :is(img,.sv){aspect-ratio:5/4}
+body .fk-wrap:has(.fk-form) .fk-cover :is(img,video){object-fit:cover;object-position:50% 12%}
+}
+body .ci-entry-offer.ci-entry-offer{color:var(--p-ink);font-weight:500}
+/* 결제 단추 아래 안심 문구 첫 줄까지 보이게 여백을 줄인다 */
+body .pay-art.pay-art.pay-art-siwoo .pay-art-scene>img{aspect-ratio:3/2;object-position:50% 34%}
+body .pay-art.pay-art.pay-art-ny .pay-art-scene>:is(img,.sv){aspect-ratio:16/10}
+.is-plain .wealth-offer .pay-art.pay-art .pay-art-scene>:is(img,.sv){aspect-ratio:2/1}
+body .pay-outline{margin-bottom:8px!important}
+body .pay-art+:is(h2,.offer-answer){margin-top:4px}
+@media (min-height:781px) and (max-width:520px){body .jt .jt-art[data-s=S1]{aspect-ratio:10/9}}
+/* 달 탭은 오른쪽에 더 있다는 것이 보이게 끝을 흐린다 */
+@media(max-width:1023px){body .ny-page .ny-nav::after{content:"";position:sticky;right:-20px;flex:none;width:64px;margin-left:-16px;background:linear-gradient(90deg,transparent,var(--p-paper) 75%);pointer-events:none}}
