@@ -1496,3 +1496,4 @@ body .pay-art .pay-art-scene>figcaption{position:relative;z-index:1;margin-top:-
 body .pay-terms .offer-assure{margin-top:-6px;line-height:1.5}
 }
 .ys-top .ys-tails:not(:has(.on)){opacity:0;transition:none}
+@media (max-width:375px){body .ny-page .ny-nav::after{width:72px;background:linear-gradient(90deg,transparent,var(--p-paper) 35%)}}
