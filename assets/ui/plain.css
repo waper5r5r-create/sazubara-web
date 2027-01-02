@@ -1467,3 +1467,5 @@ body .pay-art+:is(h2,.offer-answer){margin-top:4px}
 @media (min-height:781px) and (max-width:520px){body .jt .jt-art[data-s=S1]{aspect-ratio:10/9}}
 /* 달 탭은 오른쪽에 더 있다는 것이 보이게 끝을 흐린다 */
 @media(max-width:1023px){body .ny-page .ny-nav::after{content:"";position:sticky;right:-20px;flex:none;width:64px;margin-left:-16px;background:linear-gradient(90deg,transparent,var(--p-paper) 75%);pointer-events:none}}
+body .pay-art.pay-art.pay-art-siwoo .pay-art-scene>.sv{aspect-ratio:3/2}
+body .pay-art.pay-art.pay-art-siwoo .pay-art-scene>.sv>video{object-position:50% 34%}
