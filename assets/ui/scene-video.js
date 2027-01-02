@@ -22,13 +22,20 @@ var io2=new IntersectionObserver(function(list){list.forEach(function(e){
  if(e.target.hasAttribute('data-vid')&&!still())return;
  e.target.svNext=setTimeout(function(){e.target.classList.add('is-next');io2.unobserve(e.target);},still()?0:900);
 });},{threshold:.5});
+/* 다른 화면(소개·콘텐츠)이 위를 덮고 있으면 영상을 받지 않고 기다린다 */
+function covered(box){
+ var r=box.getBoundingClientRect(),y=(Math.max(r.top,0)+Math.min(r.bottom,innerHeight))/2;
+ var el=document.elementFromPoint(r.left+r.width/2,y),near=box.parentNode.parentNode;
+ return !!(el&&near&&!el.contains(box)&&!near.contains(el));
+}
 var io=new IntersectionObserver(function(list){list.forEach(function(e){
  var v=e.target.querySelector('video');
  clearTimeout(e.target.svWait);
  if(!e.isIntersecting||still()){if(v)v.pause();return;}
  /* 잠깐 스쳐 간 칸이나 구매한 사람에게 곧 사라질 무료 화면의 영상은 받지 않는다 */
- e.target.svWait=setTimeout(function(){
+ e.target.svWait=setTimeout(function start(){
   if(!e.target.isConnected||still())return;
+  if(covered(e.target)){if(v)v.pause();e.target.svWait=setTimeout(start,1200);return;}
   v=v||make(e.target);
   if(!v.ended){var p=v.play();if(p&&p.catch)p.catch(function(){});}
  },v?0:400);

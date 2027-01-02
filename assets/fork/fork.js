@@ -13,9 +13,9 @@ var STEM='<svg class="fk-stem" viewBox="0 0 300 46" preserveAspectRatio="none" a
   '<path d="M150 0 V14 C150 30 75 26 75 46" fill="none"/>'+
   '<path d="M150 0 V14 C150 30 225 26 225 46" fill="none"/></svg>';
 /* 표지 A 등불 안내인 (2026-12-23 대표님 선택) */
-var COVER_IMG="/assets/fork/first.webp";
+var COVER_IMG="/assets/shelf/fork.webp?v=3";
 function cover(img){
-  return '<div class="fk-cover">'+(img?'<span class="sv"><img src="'+esc(img)+'" alt="" decoding="async"></span>':'')+
+  return '<div class="fk-cover">'+(img?'<span class="sv"'+(img===COVER_IMG?' data-vid="cover-fork"':'')+'><img src="'+esc(img)+'" alt="" decoding="async"></span>':'')+
     '<div class="fk-title"><h1>2027 갈림길</h1><p>둘 중 뭘 골라야 덜 후회할까</p></div></div>';
 }
 

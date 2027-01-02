@@ -218,7 +218,7 @@ function tapToGo(l, label){
 }
 function sparks(n){ var h=''; for(var i=0;i<n;i++) h+='<i style="--x:'+(Math.random()*100).toFixed(0)+'%;--d:'+(Math.random()*1.6).toFixed(2)+'s;--s:'+(0.6+Math.random()*0.8).toFixed(2)+'"></i>'; return '<div class="ys-sparks">'+h+'</div>'; }
 async function fxTitle(){
-  var l=layer('ys-fx ys-fx-title',stillHtml('hero')+'<div class="ys-title"><p>천 년 묵은 여우가 적어 둔</p><h1>여우의 인연 장부</h1><small>끊긴 줄, 아직 이어져 있을까</small></div>'+sparks(14));
+  var l=layer('ys-fx ys-fx-title','<div class="ys-v"><span class="sv" data-vid="open-yeonseo"><img src="/assets/scene/open-yeonseo-first.webp" alt=""></span></div>'+'<div class="ys-title"><p>천 년 묵은 여우가 적어 둔</p><h1>여우의 인연 장부</h1><small>끊긴 줄, 아직 이어져 있을까</small></div>'+sparks(14));
   await tapToGo(l,'장부 펼치기');
 }
 function ledgerCard(r){

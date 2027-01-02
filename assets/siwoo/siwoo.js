@@ -57,6 +57,8 @@ var VID={}, sound=false;
 function artHtml(img, short){
   if (img==='S1'&&short) img='S1q'; /* 낮은 자리에는 정사각형 그림: AI 표시까지 통째로 보인다 */
   var v=VID[img], src=ART+'video/'+v;
+  /* 처음 인사하는 장면은 움직인다(scene-video.js). 움직임 줄이기면 그림만 */
+  if (img==='S1') return '<figure class="jt-art" data-s="S1"><span class="sv" data-vid="open-siwoo"><img src="/assets/scene/open-siwoo-first.webp" alt="책상에 기대어 웃으며 인사하는 시우와 창가의 학"></span></figure>';
   return '<figure class="jt-art'+(short?' short':'')+'" data-s="'+img+'" style="background-image:url('+ART+img+'.webp?v='+(img==='S3'?7:8)+')">'+
     (v&&!short&&!reduce?'<video class="jt-v" '+(sound?'':'muted ')+'autoplay loop playsinline preload="auto" poster="'+src+'.webp?v=6" src="'+src+'.mp4?v=6" aria-hidden="true"></video>'+
     '<button type="button" class="jt-sound" aria-pressed="'+sound+'">'+(sound?'소리 끄기':'소리 켜기')+'</button>'+
@@ -160,14 +162,14 @@ async function run(){
   step(1);
   var mine=eng()&&eng().mine?eng().mine():null; if (mine&&!validDate(mine.ymd)) mine=null;
   /* 생일을 아는 손님은 첫 화면에 시우 얼굴과 고르는 단추가 함께 보이게 낮은 정지 그림을 쓴다(영상은 오른쪽 아래 AI 표시가 보여야 해서 위로 올려 자르지 않는다) */
-  var box=scene('S1',['안녕하세요. 사주 보는 헤드헌터, 시우예요.','2027년 상반기에 언제 움직이면 좋을지, 사주를 보고 당신을 위한 추천서를 한 장 써 드릴게요.'], !!mine);
+  var box=scene('S1',['사주 보는 헤드헌터 시우예요.','2027년 상반기, 언제 움직이면 좋을지<br>추천서 한 장에 써 드릴게요.'], !!mine);
   if (mine){
     addSay([(mine.name?esc(mine.name)+'님, ':'')+'별첩에 저장된 생일이 있네요. '+ymdKr(mine.ymd)+'생, 이걸로 볼까요?'], true);
     body.querySelector('.jt-art').classList.add('first');
     var use=await choose(body,'',[['yes','네, 그걸로 봐 주세요'],['no','다른 생일로 볼게요']], true);
     if (use==='yes'){ S.bd=mine.ymd; S.g=mine.gender; S.t=mine.time; S.city=mine.city; S.name=mine.name||''; }
   }
-  if (!S.name){ S.name=await ask(body,'추천서에 적을 이름을 알려 주세요.','이름 또는 별명'); }
+  if (!S.name){ S.name=await ask(body,'이름이 어떻게 되세요?','이름 또는 별명'); }
   if (!S.bd){
     step(2); box=scene('S2',[esc(S.name)+'님, 반가워요.','태어난 날을 알려 주세요. 그날의 두 글자가 추천서의 첫 줄이 돼요.']);
     var raw=await ask(box,'태어난 날 (양력)','1995.05.20','태어난 시간은 몰라도 괜찮아요.',function(v){ var d=normDate(v); return validDate(d)?'':'1995.05.20처럼 여덟 자리로 적어 주세요.'; });

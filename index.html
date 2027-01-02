@@ -32,14 +32,14 @@
  if(typeof location==='undefined'||!document.head)return;
  var q=location.search,me=false,m,k,p;
  /* 이직·합격 타이밍은 화면 코드가 따로 있어 늦게 뜬다. 필요한 셋을 먼저 받고, 그동안 뒤 화면이 비쳐 보이지 않게 가린다(길어도 4초) */
- if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=52'],['image','S1.webp?v=8']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
+ if(/[?&]siwoo=1(&|$)/.test(q)){[['style','siwoo.css?v=44'],['script','siwoo.js?v=54'],['image','../scene/open-siwoo-first.webp']].forEach(function(x){var l=document.createElement('link');l.rel='preload';l.as=x[0];l.href='/assets/siwoo/'+x[1];document.head.appendChild(l);});
   document.documentElement.classList.add('wait-jt');setTimeout(function(){document.documentElement.classList.remove('wait-jt');},4000);}
  try{me=/"mySajuOpts":\{/.test(localStorage.getItem('mysaju_state')||'');}catch(e){}
  m=q.match(/[?&](?:c|go)=([a-z0-9]+)/);
  k=m?m[1]:/[?&]newyear/.test(q)?'2027':/[?&]ian/.test(q)?'ian':/[?&]fork=1/.test(q)?'fork':/[?&](yeonseo|siwoo|today)(=|&|$)/.test(q)||/^#today/.test(location.hash)?'none':/^#reports/.test(location.hash)?'reports':/[?&]compat(=|&|$)/.test(q)||/^#compat/.test(location.hash)?'compat':/[?&]invite=/.test(q)?'invite':'home';
  /* 이름: [처음 온 사람, 생일을 넣어 둔 사람] */
  p={home:['daon/home'],reports:['daon/winter','daon/winter'],invite:['guardians/fire-yin.webp?v=4'],compat:['guardians/metal.webp?v=4'],
-  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh.webp?v=2','ian/w-alley.webp?v=2'],fork:['fork/first','fork/first'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
+  '2027':['daon/winter','daon/cover'],ian:['ian/f-shh.webp?v=2','ian/w-alley.webp?v=2'],fork:['shelf/fork','shelf/fork'],love:['love/scenes/cover.webp?v=2','scene/love1.webp?v=2'],
   money:['wealth/scenes/ledger-open','wealth/scenes/cover'],marriage:['marriage/scenes/cover.webp?v=3','marriage/scenes/cover.webp?v=3'],work:['career/scenes/cover.webp?v=2','career/scenes/cover.webp?v=2']};
  p.wealth=p.money;p.career=p.work;
  p=(p[k]||[])[me?1:0];if(!p)return;
@@ -1250,7 +1250,7 @@ main h1,main h1.section-title{font-family:var(--font-serif-heading);font-weight:
 <link rel="stylesheet" href="/assets/ui/album-detail-v1.css?v=3">
 <link rel="stylesheet" href="/assets/ui/design-system.css?v=86">
 <link rel="stylesheet" href="/assets/ui/desktop.css?v=5">
-<link rel="stylesheet" href="/assets/ui/plain.css?v=71">
+<link rel="stylesheet" href="/assets/ui/plain.css?v=73">
 <!-- 방문 통계: Vercel Web Analytics. 쿠키 없이 방문 수와 들어온 경로만 세요. -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2524,6 +2524,8 @@ function payArtHtml(key){
   love:['/assets/love/scenes/greeting.webp?v=2',1200,800,'꽃집에서 활짝 웃으며 맞이하는 해랑','해랑','사랑할 때의 내 모습부터<br>인연이 꽃피는 때까지 같이 봐요.'],
   career:['/assets/career/scenes/compass-gift.webp?v=3',1200,800,'거북이와 함께 나침반을 보여 주는 서림','서림','어떤 일이 잘 맞는지,<br>언제 길이 열리는지 짚어 볼게요.']
  };
+ /* 그림과 같은 장면에서 시작하는 영상(scene-video.js). 나머지는 그림만 */
+ var vids={marriage:'pay-marriage',love:'pay-love',wealth:'pay-wealth',ian:'pay-ian',ny:'pay-ny',yeonseo:'cover-yeonseo'};
  var many=key==='wealth',cards,html='',tabs='',figures='',i,c,id,attrs,caption;
  if(many){
   cards=[
@@ -2545,7 +2547,7 @@ function payArtHtml(key){
   }
   caption='<span class="pay-art-name">'+(many?'금비':c[4])+'</span><span class="pay-art-quote">“'+c[5]+'”</span>';
   figures+='<figure class="pay-art-scene"'+attrs+'>'+
-   '<img src="'+c[0]+'" width="'+c[1]+'" height="'+c[2]+'" alt="'+c[3]+'" loading="lazy" decoding="async">'+
+   '<img src="'+c[0]+'" width="'+c[1]+'" height="'+c[2]+'" alt="'+c[3]+'" loading="lazy" decoding="async">'+(vids[key]&&!i?'<span class="sv" data-vid="'+vids[key]+'"></span>':'')+
    '<figcaption>'+caption+'</figcaption></figure>';
  }
  html='<div class="pay-art pay-art-'+key+'">';
@@ -4053,7 +4055,7 @@ function starHeroHtml(){
  if(inv)return '<div class="home is-invite"><div class="home-art home-pair is-art" aria-hidden="true">'+PAIR_ART+'</div>'+
   '<div class="home-start"><p class="note home-from" data-invite-from>'+inviteFromTag()+'</p><h1 data-invite-title>'+inviteFromTitle()+'</h1><p class="home-sub">내 생일만 넣으면 둘이 잘 맞는 점과 엇갈리는 점을 볼 수 있어요. 궁합은 무료이고, 내 별 동물 카드도 한 장 받아요.</p>'+
   '<button type="button" class="home-go" data-open-birth>내 생일 넣고 우리 사이 보기</button>'+note+'</div></div>';
- return '<div class="home"><div class="home-art"><picture><source media="(max-width:767px)" srcset="/assets/daon/home-m.webp"><img src="/assets/daon/home.webp" alt="편지를 든 다온과 먼저 읽으려는 붉은 양" width="900" height="1200" fetchpriority="high" decoding="async"></picture></div>'+
+ return '<div class="home"><div class="home-art"><picture><source media="(max-width:767px)" srcset="/assets/daon/home-m.webp"><img src="/assets/daon/home.webp" alt="편지를 든 다온과 먼저 읽으려는 붉은 양" width="900" height="1200" fetchpriority="high" decoding="async"></picture><span class="sv" data-vid="cover-home"></span></div>'+
   '<div class="home-start"><h1>태어난 날에<br>적힌 나의 사주</h1>'+
   '<button type="button" class="home-fill" data-open-birth aria-label="내 생년월일 넣기">나는 <i class="y">1994</i>년 <i>05</i>월 <i>12</i>일에 태어났어요</button>'+
   '<button type="button" class="home-go" data-open-birth>무료로 풀어 보기</button>'+note+'</div>'+
@@ -5356,7 +5358,7 @@ function reportSectionsFrom(list){
 /* 콘텐츠 표지. 콘텐츠마다 그림과 제목 글씨가 다르다.
    art 그림 · at 그림에서 보일 자리 · t 표지 제목 · q 한 줄 질문 · free 무료로 읽는 만큼 */
 var COVERS={
- '2027':{art:'/assets/shelf/2027.webp?v=3',vid:'daon27',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
+ '2027':{art:'/assets/shelf/2027.webp?v=3',first:'/assets/shelf/2027-first.webp',c:'#8f4a2a',at:'50% 20%',t:'2027년이<br>보낸 편지',q:'나의 2027년, 언제 가장 좋을까?',free:'한 해 총평과 1월 편지 무료'},
  ian:{art:'/assets/shelf/ian.webp?v=3',c:'#7a3b26',at:'50% 0',t:'이안의<br>비밀',q:'누가 나에게 빠지고 나는 언제 무너질까?',free:'7장 중 2장 무료'},
  yeonseo:{art:'/assets/shelf/yeonseo.webp?v=3',c:'#571c2e',at:'50% 0',t:'여우의<br>인연 장부',q:'끊긴 인연, 아직 이어져 있을까?',free:'1장 무료'},
  fork:{art:'/assets/shelf/fork.webp?v=3',c:'#853a26',at:'50% 0',t:'2027<br>갈림길',q:'둘 중 무엇을 골라야 덜 후회할까?',free:'두 갈래 첫 문장 무료'},
@@ -5692,7 +5694,7 @@ function showContentIntro(concept,next){
  /* 표지 글씨와 그림은 콘텐츠 탭의 표지(COVERS, .cv-*)를 그대로 쓴다 */
  root.innerHTML='<div class="ci is-cover cv-'+info.slug+'" role="dialog" aria-modal="true" aria-label="'+esc(concept.title)+'">'+
   '<div class="ci-top"><span>별첩사주</span><button type="button" class="ci-close" data-close>닫기</button></div><div class="ci-main">'+
-  '<div class="cv-art" style="background:'+v.c+'"><img src="'+v.art+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high">'+(v.vid?'<span class="sv" data-vid="'+v.vid+'" data-once></span>':'')+title+'</div>'+
+  '<div class="cv-art" style="background:'+v.c+'"><img src="'+(v.first||v.art)+'" alt="" style="object-position:'+v.at+'" decoding="async" fetchpriority="high"><span class="sv" data-vid="cover-'+info.slug+'"></span>'+title+'</div>'+
   '<div class="ci-body"><h2 class="ci-q">'+v.q+'</h2>'+
   '<p class="ci-offer"><b>무료</b> '+esc(v.free.replace(/\s*무료$/,''))+'</p>'+
   '<p class="ci-offer"><b>전체</b> '+krwFmt(contentPrice(concept))+'원</p>'+
@@ -9151,7 +9153,7 @@ function initVisualFeedback(){
   button.appendChild(dot);setTimeout(function(){dot.remove();},600);
  },true);
  if(!('IntersectionObserver' in window)||!('MutationObserver' in window))return;
- var seen=new WeakSet(),selector='.fortune-grid,.journal-hero,.card,.report-card,.personal-traits,.reading-point,.report-page .saju-hook,.home-contents,.tab-intro,.saju-hero,.reader-cover,.wolha-scene,.wolha-say,.free-chapter,.love-free-card,.love-letter,.ledger-row,.gumbi-scale,.ny-talk,.ny-year,.ny-scene,.ny-letter,.reader-offer h2,.ny-offer h2,.offer-benefits,.ny-teasers,.offer-toc,.report-stage-buy';
+ var seen=new WeakSet(),selector='.fortune-grid,.journal-hero,.card,.report-card,.personal-traits,.reading-point,.report-page .saju-hook,.home-contents,.tab-intro,.saju-hero,.reader-cover,.wolha-scene,.wolha-say,.free-chapter,.love-free-card,.love-letter,.ledger-row,.gumbi-scale,.ny-talk,.ny-year,.ny-scene,.ny-letter,.ny-teasers';
  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(!entry.isIntersecting)return;if(!reduce||!reduce.matches)entry.target.classList.add('ui-arrive');observer.unobserve(entry.target);});},{threshold:.08});
  function scan(node){if(node.nodeType!==1)return;var nodes=Array.from(node.querySelectorAll(selector));if(node.matches(selector))nodes.unshift(node);nodes.forEach(function(el){if(seen.has(el))return;seen.add(el);observer.observe(el);});}
  scan(document.body);new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(scan);});}).observe(document.body,{childList:true,subtree:true});
@@ -9703,20 +9705,20 @@ function ysMine(){var o=STATE&&STATE._mySajuOpts;if(!o||!o.year)return null;var 
 function ysThem(){try{var r=sessionStorage.getItem('ys-them');if(!r)return null;sessionStorage.removeItem('ys-them');var t=JSON.parse(r);return t&&/^\d{8}$/.test(t.ymd)?t:null;}catch(e){return null;}}
 globalThis.YS_ENGINE={mine:ysMine,them:ysThem,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,zhiRelation:zhiRelation,todayGanZhi:todayGanZhi,SS_KR:SS_KR,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(YS_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]yeonseo=1(&|$)/.test(location.search)){
-  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=38';document.head.appendChild(ysCss);
-  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=49';ysJs.defer=true;document.head.appendChild(ysJs);
+  var ysCss=document.createElement('link');ysCss.rel='stylesheet';ysCss.href='/assets/yeonseo/yeonseo.css?v=39';document.head.appendChild(ysCss);
+  var ysJs=document.createElement('script');ysJs.src='/assets/yeonseo/yeonseo.js?v=50';ysJs.defer=true;document.head.appendChild(ysJs);
 }
 /* 시우의 추천서(2027 상반기 이직·합격 타이밍)가 쓰는 사주 계산과 결제. 화면 코드는 주소에 ?siwoo=1 이 있을 때만 불러온다. */
 globalThis.JT_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(JT_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]siwoo=1(&|$)/.test(location.search)){
   var jtCss=document.createElement('link');jtCss.rel='stylesheet';jtCss.href='/assets/siwoo/siwoo.css?v=44';document.head.appendChild(jtCss);
-  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=53';jtJs.defer=true;document.head.appendChild(jtJs);
+  var jtJs=document.createElement('script');jtJs.src='/assets/siwoo/siwoo.js?v=54';jtJs.defer=true;document.head.appendChild(jtJs);
 }
 /* 2027 갈림길이 쓰는 사주 계산과 결제 */
 globalThis.FK_ENGINE={mine:ysMine,home:function(){try{history.replaceState({},'','/');}catch(e){}switchTab('reports');},computeSaju:computeSaju,device:function(){return DEVICE.shareCode||'';},buy:function(){startReportUnlock(FK_CONCEPT,'story');}};
 if (typeof location!=='undefined' && /[?&]fork=1(&|$)/.test(location.search)){
   var fkCss=document.createElement('link');fkCss.rel='stylesheet';fkCss.href='/assets/fork/fork.css?v=10';document.head.appendChild(fkCss);
-  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=10';s.async=false;document.head.appendChild(s);});
+  ['fork.js','app.js'].forEach(function(f){var s=document.createElement('script');s.src='/assets/fork/'+f+'?v=11';s.async=false;document.head.appendChild(s);});
 }
 
 if (document.readyState==='loading'){
@@ -9730,6 +9732,6 @@ if (document.readyState==='loading'){
 
 
 <script src="/assets/ui/pc-toc.js?v=1" async></script>
-<script src="/assets/ui/scene-video.js?v=6" defer></script>
+<script src="/assets/ui/scene-video.js?v=7" defer></script>
 </body>
 </html>
